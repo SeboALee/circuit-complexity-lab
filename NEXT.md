@@ -1,5 +1,12 @@
 # Task queue (do the top unchecked item)
 
+- [ ] Second kernel for the element-distinctness closure: build nanoda (github.com/ammkrn/nanoda_lib)
+      and lean4export in Actions (same pinned commits as audit-element-distinctness-v2.yml), export the
+      closure of `ListDistinctExposition.circuit_lower`, run nanoda with permitted axioms
+      [propext, Classical.choice, Quot.sound] plus a negative control. Removes the shared-kernel caveat.
+- [ ] Next audit: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
+      replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
+
 - [x] Tooling: SAT exact-circuit solver, Lean export, Lean checks via GitHub Actions (2026-12-06)
 - [x] Survey: write `ideas/00-landscape.md` (2026-12-06) — the main known approaches to P vs NP
       (circuit lower bounds, proof complexity, GCT, Williams' algorithms-to-lower-bounds
