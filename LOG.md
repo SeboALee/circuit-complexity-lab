@@ -22,3 +22,12 @@
 - Not available: installing Lean via its installer script and fetching drat-trim
   were blocked in this environment. Plan: write a small independent RUP checker
   in Python instead; Lean only with owner's approval.
+
+## 2026-12-06 — Lean added (owner approved the download)
+- Installed official Lean 4.35.0 (Linux release, ~594 MB) in the interactive session only.
+- New `lean_export.py`: writes each found circuit to `lean/<NAME>.lean` with a theorem,
+  proved by `decide`, that the circuit computes the target truth table on every input.
+- Lean 4.35.0 accepted all five: XOR2 (1 gate), AND3 (2), PAR3 (2), MAJ3 (4), PAR4 (3).
+  This independently checks UPPER bounds only; lower bounds still rely on SAT.
+- Lean is NOT available in scheduled runs (download needs owner approval each time).
+  Scheduled runs should still export Lean files; they get checked in interactive sessions.
