@@ -40,3 +40,15 @@
 - New brief: barrier checks, literature checks, adversarial review, Lean for finite lemmas, no public claims.
 - Two tracks: A = main problem, B = improve explicit linear circuit lower bounds (realistic, publishable).
 - Circuit-size tooling kept for Track B.
+
+## 2026-12-06 — first research session (interactive)
+- Wrote ideas/00-landscape.md (approaches + barriers), 01-linear-lower-bounds.md (Track B),
+  02-algorithmic-method.md (Track A pick: Williams' method).
+- Key finding: the B2 frontier moved. Mishra & Santhanam, ECCC TR26-260 rev. 1 (3 Nov 2026,
+  preprint) claims 4n − O(log n) for affine dispersers, beating Li–Yang's 3.1n (STOC 2022).
+- Adversarial review (separate subagent) found 4 substantive issues, all fixed:
+  wrong reason for Williams' method avoiding natural proofs (it's constructivity, not
+  largeness); missing gate-elimination limits result; Mishra–Santhanam function was
+  identifiable; Yianni–Allahyar 17/7 n bound is below 3n and needed context. Plus 4 minor fixes.
+- Recorded 3 known dead ends in DEAD_ENDS.md.
+- Status: survey stage. No claims.
