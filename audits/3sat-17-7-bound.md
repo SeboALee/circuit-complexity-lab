@@ -1,0 +1,64 @@
+# Audit: (17/7 − o(1))n circuit lower bound for binary-encoded 3-SAT
+
+**Claim:** Yianni & Allahyar, arXiv:2611.30887. For the binary encoding F_w of 3-SAT
+(m = 2^w − 1 clauses and variables, each literal w identifier bits + 1 sign bit,
+n = 3m(w+1) input bits), every B2 circuit has size ≥ (17/7)n − O(n log log n / log n).
+**Lean package:** Zenodo 10.5281/zenodo.23925452, `lean_proofs_17_7.zip`
+(sha256 0939fea0…d75a), Lean 4.35.0, Mathlib 56a00585. All 214 files match the package's
+own SHA256SUMS.txt (checked 2026-12-06). No `sorry` and no `axiom` declarations in source.
+**Status: in progress. Not peer reviewed. No claim of correctness by us.**
+
+## 1. Statement faithfulness (DONE, by reading the definitions)
+Main theorems: `Credit/TwoLevel/ManuscriptTheorem.lean`
+(`paper_finite_ceiling_bound`, `paper_logarithmic_bound_graph_equations`,
+`paper_finite_ceiling_bound_graph_equations`).
+- Circuit model (`SatLowerBound/Circuit.lean`, `Gates.lean`): straight-line program; each gate
+  is any of the 16 two-input tables (`Table` = 4 bits), reads any two available signals,
+  unbounded fan-out; size = number of gates (degenerate constant/unary gates also count; since removing them
+  never increases size, this is equivalent to standard B2). Output may be any signal. ✓
+  The graph-equation versions also cover arbitrary labelled acyclic networks, proved
+  equivalent via `toOrdered`.
+- Function (`SatLowerBound/Encoding.lean`): `satFunction w x = decide (Valid ∧ ∃ assignment
+  satisfying every clause)`; identifier 0 is invalid (forces output 0); identifiers range over
+  1..m exactly (w bits, m = 2^w − 1, so no out-of-range case exists); sign bit negates.
+  Coordinates are a bijective row-major packing; identifier = w low bits little-endian, sign =
+  bit w, all w+1 bits used; variable v ↦ index v−1 (no off-by-one). Consistent with the
+  arXiv HTML's description of Def. 2.1 (not compared line-by-line with the PDF).
+  Scope: this exact convention (total function, ID 0 invalid, exactly m clauses over m vars). ✓
+- Inputs: exactly `inputBits w = 3·(2^w − 1)·(w + 1)` = n. ✓
+- Graph-equation versions: the hypothesis is a genuine "computes" condition — consistent gate
+  assignments are unique (`consistent_unique`, NetworkSemantics.lean), acyclicity is real
+  (TransGen-irreflexive), and compilation keeps gate count. ✓
+- Side conditions: the logarithmic theorem requires w ≥ 32. Also present but not listed above:
+  `seventeen_sevenths_epsilon` (AsymptoticFidelity.lean), the 17/7 − ε form.
+- No `sorry`, `axiom`, `native_decide` or `implemented_by` in the source (grep).
+
+## 2. Caveat found: the headline constant only applies at astronomically large n
+Not an error (the claim is explicitly asymptotic, "− o(1)"), but material for anyone
+reading "17/7 ≈ 2.43n":
+- The logarithmic theorem's bound (17/7)n − 70·n·log log n/log n is **negative (vacuous)
+  until log₂ n ≈ 225**, i.e. n ≈ 2^225.
+- The finite theorem (eq. 5), optimized over its parameters r, k (our computation):
+
+  | w | log₂ n | best bound / n |
+  |---|---|---|
+  | 16 | 21.7 | 1.13 |
+  | 20 | 26.0 | 1.28 |
+  | 32 | 38.6 | 1.63 |
+  | 64 | 71.6 | 1.96 |
+  | 100 | 108 | 2.09 |
+  | 200 | 209 | 2.24 |
+
+  (For w ≤ 9 no admissible (r, k) exists; at w = 10 the bound is 0.857n, below n.
+  The bound first exceeds 2n at w = 72, log₂ n ≈ 79.8.)
+  So for every input size that could physically exist, the proven bound is below ~2.1n,
+  and exceeds 2n only beyond n ≈ 2^80. Prior explicit B2 bounds (3n, 3.1n, 4n preprint) are
+  for functions in P, not for this SAT encoding, so this does not contradict novelty claims.
+
+## 3. Remaining (in progress)
+- Independent rebuild + kernel replay: GitHub Actions job `audit-3sat-replay.yml`
+  (run started 2026-12-07 04:14 UTC). Result to be recorded here.
+- Adversarial review of §1–§2: DONE (separate subagent). No correctness errors; numbers
+  reproduced exactly; 4 precision fixes applied.
+- Not checked: whether external cited results the paper relies on are formalized
+  (if the build passes with standard axioms only, they are, inside the closure).
