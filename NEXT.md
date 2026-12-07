@@ -11,7 +11,7 @@
 - [x] Track A: pick the most promising approach from the survey (likely hardness
       magnification or Williams' paradigm); write `ideas/02-*.md` with full
       barrier check before any attempt.
-- [~] **TOP PRIORITY (see audits/element-distinctness-superlinear.md):** Audit the superlinear element-distinctness bound. Statement-faithfulness step DONE 2026-12-06. Next: independent full kernel replay (needs Sebo's approval for Mathlib build / Actions).
+- [~] **TOP PRIORITY (see audits/element-distinctness-superlinear.md):** Audit the superlinear element-distinctness bound. Statement-faithfulness step DONE 2026-12-06. Kernel replay: run 1 partial, v2 with controls pending (see below).
       Fetch OpenAI's "matrix multiplication exponent is nine-fourths" preprint (Thm 2.2;
       github.com/openai/math), Daniel Weis's Nov 25 note, and rille111/matmul-9-4-listdistinct.
       Goal: independently check the tensor-network → Boolean-circuit translation (2n + 4s
@@ -20,7 +20,14 @@
       upstream lemmas are trusted vs. checked. Report to Sebo; do not post anywhere.
 - [x] Audit 3-SAT (17/7)n bound — COMPLETE, confirmed with size caveat (audits/3sat-17-7-bound.md): statement check + reviewer DONE;
       rebuild/kernel replay running in Actions (audit-3sat-replay.yml). Record result.
-- [ ] When both replays finish: read logs (`gh run view <id> --log`), record axioms, leanchecker
+- [x] Read ED replay run 47746781219 (2026-12-07): PARTIAL — silent exit 0, no negative
+      control, logs lost, --help anomaly. Recorded in audit §3. Fixed workflow v2 pushed.
+- [ ] **TOP:** Read ED replay v2 (`audit-element-distinctness-v2.yml`): console "Print all logs"
+      step via `gh api repos/SeboALee/circuit-complexity-lab/actions/jobs/<id>/logs`. Check controls
+      (NegControlImport: plain pass, --fresh FAIL; NegControl FAIL), fresh exit, time, AXIOMS lines,
+      package state. If a control file failed to elaborate (Lean API names), fix and rerun.
+      Then update audit §3 verdict + adversarial review of the new verdict.
+- [ ] (old, done for 3-SAT) When both replays finish: read logs (`gh run view <id> --log`), record axioms, leanchecker
       results, any failures in the audit files. A failure of `--fresh` because the flag is
       unsupported is a tooling issue, not a finding — then try lean4checker instead.
 - [ ] Next audit candidates (from kingy.ai tracker, Dec 2026), pick by: has Lean artifact,

@@ -1,0 +1,155 @@
+name: Audit - element distinctness kernel replay v2 (with controls)
+
+# Second run of the approved (2026-12-06) element-distinctness replay, fixing what the
+# adversarial review of run 47746781219 found (see audits/element-distinctness-superlinear.md §3):
+#   - logs were written outside the uploaded path   -> all logs now go to $GITHUB_WORKSPACE/logs
+#   - pipes hid exit codes (bash -e, no pipefail)   -> shell: bash (-eo pipefail)
+#   - no evidence --fresh replays imports           -> control: a module that imports a
+#     deliberately kernel-unchecked FALSE theorem must PASS plain leanchecker and FAIL --fresh
+#   - axioms printed by Robin's own file            -> printed from our own file AuditAxioms.lean
+#   - no timing / work evidence                     -> /usr/bin/time -v on every checker call
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/audit-element-distinctness-v2.yml"]
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  ROBIN_COMMIT: 0556ffa1e15403dd960057d08a49db176150ed9c
+  LISTDISTINCT_SHA256: 12b017a49872e161e1bc8ee3d413411893c20f40716d2ef4cd64cba28caeaa29
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Free disk space; make log dir
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          mkdir -p "$GITHUB_WORKSPACE/logs"
+          df -h /
+
+      - name: Fetch openai/math and Robin's file at pinned commits; verify hash
+        run: |
+          L="$GITHUB_WORKSPACE/logs"
+          mkdir work && cd work
+          git init -q math && (cd math && git remote add origin https://github.com/openai/math \
+            && git fetch -q --depth 1 origin "$OPENAI_MATH_COMMIT" && git checkout -q FETCH_HEAD \
+            && git rev-parse HEAD | tee "$L/openai_commit.txt")
+          git init -q robin && (cd robin && git remote add origin https://github.com/rille111/matmul-9-4-listdistinct \
+            && git fetch -q --depth 1 origin "$ROBIN_COMMIT" && git checkout -q FETCH_HEAD \
+            && echo "$LISTDISTINCT_SHA256  ListDistinct.lean" | sha256sum -c - | tee "$L/hash_check.txt")
+          cp robin/ListDistinct.lean math/lean/ListDistinct.lean
+
+      - name: Install Lean toolchain (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Toolchain and leanchecker identity
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          { cat lean-toolchain; lean --version; lake --version
+            echo "leanchecker path: $(lake env which leanchecker)"
+            sha256sum "$(lake env which leanchecker)"
+            echo "--- leanchecker with no arguments (usage?) ---"
+            set +e; timeout 120 lake env leanchecker; echo "exit: $?"; set -e
+          } 2>&1 | tee "$L/toolchain.txt"
+
+      - name: Get Mathlib build cache
+        run: |
+          cd work/math/lean
+          lake exe cache get 2>&1 | tail -5
+
+      - name: Record dependency package state (the 'local changes' warnings)
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean/.lake/packages
+          for p in */; do echo "== $p"; (cd "$p" && git rev-parse HEAD && git status --short | head -20); done 2>&1 | tee "$L/packages_state.txt"
+
+      - name: Build upstream modules
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          lake build OAI.LinearAlgebra.MatrixExponent.BatchDescent.Hard OAI.LinearAlgebra.MatrixExponent.Distinctness 2>&1 | tee "$L/lake_build.log" | tail -5
+
+      - name: Write our own control and axiom files
+        run: |
+          cd work/math/lean
+          cat > NegControl.lean <<'EOF'
+          import Lean
+          open Lean Elab Command
+          -- Deliberately add a FALSE theorem while skipping the kernel check.
+          -- A real kernel replay of this module must reject it.
+          set_option debug.skipKernelTC true in
+          run_cmd liftCoreM <| addDecl <| Declaration.thmDecl
+            { name := `NegControl.bad, levelParams := [], type := mkConst ``False,
+              value := mkConst ``True.intro }
+          EOF
+          cat > NegControlImport.lean <<'EOF'
+          import NegControl
+          theorem NegControlImport.good : True := trivial
+          EOF
+          cat > PosControl.lean <<'EOF'
+          theorem PosControl.ok : 2 + 2 = 4 := rfl
+          EOF
+          cat > AuditAxioms.lean <<'EOF'
+          import ListDistinct
+          open Lean in
+          #eval show CoreM Unit from do
+            for n in [``ListDistinctExposition.circuit_lower, ``ListDistinctExposition.deterministic_lower,
+                      ``OAI.LinearAlgebra.MatrixExponent.BatchDescent.hard,
+                      ``OAI.LinearAlgebra.MatrixExponent.BatchDescent.manyList] do
+              let ax ← collectAxioms n
+              IO.println s!"AXIOMS {n}: {ax.toList}"
+            IO.println s!"CONSTANTS in environment: {(← getEnv).constants.fold (fun c _ _ => c + 1) 0}"
+          #check @ListDistinctExposition.circuit_lower
+          EOF
+
+      - name: Elaborate ListDistinct (fatal on error)
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          O=.lake/build/lib/lean; mkdir -p $O
+          lake env lean -R . -o $O/ListDistinct.olean ListDistinct.lean 2>&1 | { grep -v "has local changes" || true; } | tee "$L/build_listdistinct.log"
+
+      - name: Elaborate our axiom file and control files (non-fatal)
+        continue-on-error: true
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          O=.lake/build/lib/lean; set +e
+          for f in AuditAxioms PosControl NegControl NegControlImport; do
+            echo "### $f"; lake env lean -R . -o $O/$f.olean $f.lean 2>&1 | { grep -v "has local changes" || true; }; echo "exit: ${PIPESTATUS[0]}"
+          done 2>&1 | tee "$L/build_ours.log"
+
+      - name: Controls (expect PosControl pass; NegControlImport pass non-fresh, FAIL fresh; NegControl FAIL)
+        continue-on-error: true
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          run() { echo "### leanchecker $*"; set +e; /usr/bin/time -v lake env leanchecker "$@" 2>&1 | { grep -v "has local changes" || true; }; echo "exit: ${PIPESTATUS[0]}"; }
+          { run PosControl; run --fresh PosControl; run NegControl; run NegControlImport; run --fresh NegControlImport; } 2>&1 | tee "$L/controls.log"
+
+      - name: Kernel replay of ListDistinct module (non-fresh)
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          set +e; /usr/bin/time -v lake env leanchecker ListDistinct 2>&1 | { grep -v "has local changes" || true; } | tee "$L/leanchecker_module.log"; echo "exit: ${PIPESTATUS[0]}" | tee -a "$L/leanchecker_module.log"
+
+      - name: Kernel replay of FULL closure (fresh)
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          set +e; /usr/bin/time -v lake env leanchecker --fresh ListDistinct 2>&1 | { grep -v "has local changes" || true; } | tee "$L/leanchecker_fresh.log"; echo "exit: ${PIPESTATUS[0]}" | tee -a "$L/leanchecker_fresh.log"
+
+      - name: Print all logs to console (artifact download may be blocked for readers)
+        if: always()
+        run: |
+          for f in "$GITHUB_WORKSPACE"/logs/*; do echo "=================== $f"; grep -v "^\s*$" "$f" | tail -80; done
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-element-distinctness-v2-logs
+          path: logs/

@@ -6,7 +6,7 @@
 Thm 2.2 (Lean: `BatchDescent.manyList`, openai/math); Boolean corollary `circuit_lower` by
 Rickard Robin, github.com/rille111/matmul-9-4-listdistinct (commit 0556ffa, 26 Nov 2026).
 **Audit date:** 2026-12-06. openai/math checked at commit 231fff3 (4 Dec 2026).
-**Status: in progress. Not peer reviewed by anyone. No claim of correctness by us.**
+**Status: in progress (kernel replay partial, v2 rerun pending). Not peer reviewed by anyone. No claim of correctness by us.**
 
 ## 1. What is machine-checked vs trusted (per Robin's repo, not replayed by us)
 - `circuit_lower` and its full dependency closure (45,579 declarations, incl. the upstream
@@ -37,15 +37,47 @@ Findings:
 Adversarial review (separate subagent): found no flaw in (a)–(e).
 **Verdict on this step: the formal statement says what is claimed.**
 
-## 3. Remaining gaps (open)
-1. **Independent replay of the full kernel check.** So far only Robin reports checking the full
-   closure. An independent replay (build openai/math at a pinned commit + Mathlib, run
-   leanchecker on the full closure, check axioms) would remove reliance on one person's report.
-   Needs a large download/build (Mathlib); needs Sebo's approval. Could run on GitHub Actions.
+## 3. Our replay on GitHub Actions — run 47746781219 (2026-12-07 UTC): PARTIAL, not yet conclusive
+Setup: openai/math @ 231fff3 + Robin's ListDistinct.lean @ 0556ffa (sha256 verified before copy),
+Lean 4.34.1 (commit 5045d00), Mathlib oleans from the community cache, OAI modules built from source
+(3352 jobs, "Build completed successfully"). Workflow: `.github/workflows/audit-element-distinctness.yml`.
+Console log read via the API (artifact download blocked from our sandbox).
+
+What it shows:
+- Elaboration of ListDistinct.lean: no errors. `#print axioms` (commands inside Robin's file) for
+  `circuit_lower`, `circuit_dnet`, `deterministic_lower`, `BatchDescent.hard`, `BatchDescent.manyList`:
+  only propext, Classical.choice, Quot.sound. Grep of the MatrixExponent tree: 0 `sorry`, 0 `axiom`.
+- The printed statement of `circuit_lower` is `n(w^σ − 3) < 3(2n + 4s + 1)`, n = listBits w = 2w·2^w,
+  eventually in w, σ > 0 non-explicit — identical to what §2(e) analysed (⇔ 12s > n(w^σ − 9) − 3).
+- `leanchecker ListDistinct` (module only, imports trusted): no output, 37 s.
+- `leanchecker --fresh ListDistinct`: no output, logged exit status 0, ~8 min.
+
+Why this is NOT yet an independent full-closure check (adversarial subagent review, 2026-12-06; all
+findings verified by us against the log timestamps):
+1. No negative control: silent exit 0 is also what an ignored flag or a no-op would print.
+2. `leanchecker --help` printed nothing and ran ~16 min (04:43→04:59); behaviour of the CLI was
+   never confirmed. (We first misread this as a 24-min fresh replay — wrong; fresh took ~8 min.)
+   No declaration count to compare with Robin's 45,579.
+3. Artifact lost all log files (written to `work/`, uploaded from repo root). Only console remains.
+4. No `pipefail`: exit codes of every piped step except the fresh one were masked.
+5. Axiom output came from Robin's own file; should be printed from a file we write.
+6. "Independent" means re-execution by us with the same toolchain binary, upstream code and Mathlib
+   cache — not a second kernel (Robin also ran nanoda; we did not).
+7. 11 dependency packages (iut, belyi, pi1, …) reported "local changes"; not yet examined.
+**Status of this step: partial corroboration of Robin's report.**
+
+Fix pushed: `audit-element-distinctness-v2.yml` — pipefail, logs to `logs/` and echoed to console,
+`time -v` on every checker call, axioms + constant count from our own `AuditAxioms.lean`, package
+git state, and controls: `NegControl` adds a FALSE theorem with kernel checking skipped;
+`NegControlImport` imports it. Expected: plain `leanchecker NegControlImport` passes, `--fresh`
+FAILS. If that holds and `--fresh ListDistinct` exits 0, the full-closure replay is confirmed.
+
+## 4. Remaining gaps (open)
+1. Read v2 results (above). Optional later: second kernel (nanoda / lean4lean) — Robin did this.
 2. **Plausibility / expert review.** A superlinear bound for general B2 circuits would far exceed
-   the linear frontier (4n preprint). Reviewer: this makes a subtle issue more likely than not
-   — but if the statement is faithful (§2) and the kernel check replays, a "hidden problem"
-   would have to be a Lean kernel bug. Expert review of the result's mathematical content is
-   still needed for acceptance.
-3. Two companion manuscripts the prose proof relies on: irrelevant to the formal claim if the
-   kernel check covers the whole closure, but relevant to human understanding.
+   the linear frontier (4n preprint). If the statement is faithful (§2) and the kernel check replays,
+   a hidden problem would have to be a kernel bug — but expert review of the mathematics is still
+   needed for acceptance.
+3. Scope caveat for any summary: n restricted to 2w·2^w; σ non-explicit and possibly tiny.
+4. Two companion manuscripts the prose proof relies on: irrelevant to the formal claim if the
+   kernel check covers the closure, relevant to human understanding.

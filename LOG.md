@@ -76,3 +76,13 @@
 ## 2026-12-06 — 3-SAT audit complete
 - Independent Actions rebuild + leanchecker --fresh replay of Yianni–Allahyar package: passed, standard axioms only.
 - Verdict: confirmed as formally stated; caveat: bound < ~2.1n at every physically possible n; 17/7 only asymptotic (log bound vacuous until n ~ 2^225).
+
+## 2026-12-06 (scheduled) — element-distinctness replay results: partial
+- Read Actions run 47746781219 via API (artifact blob host blocked from sandbox; artifact also
+  turned out empty — path bug). Build + elaboration clean; axioms standard only; printed
+  `circuit_lower` statement matches audit §2(e); `leanchecker --fresh` silent, exit 0, ~8 min.
+- Adversarial subagent: conclusion not warranted — no negative control, `--help` call ran 16 min
+  with no output, logs lost, no pipefail, axioms printed by Robin's own file. Verified against
+  timestamps (I had first mis-attributed 24 min to the fresh replay). Downgraded to partial.
+- Pushed `audit-element-distinctness-v2.yml` with fixes and a kernel-skipped false-theorem control.
+  Same approved build, rerun. Result to be read next session.
