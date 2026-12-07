@@ -34,3 +34,9 @@
 
 ## 2026-12-06 — Lean CI
 - Added GitHub Actions workflow `lean-check.yml` (owner approved). First run: success, 40 s, all 5 Lean proofs pass on GitHub's servers.
+
+## 2026-12-06 — project refocused on P vs NP itself
+- Owner chose to attempt P vs NP directly (Millennium Prize). Clay bar: qualifying publication, 2-year wait, general acceptance.
+- New brief: barrier checks, literature checks, adversarial review, Lean for finite lemmas, no public claims.
+- Two tracks: A = main problem, B = improve explicit linear circuit lower bounds (realistic, publishable).
+- Circuit-size tooling kept for Track B.
