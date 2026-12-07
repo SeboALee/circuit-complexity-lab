@@ -6,7 +6,9 @@ n = 3m(w+1) input bits), every B2 circuit has size ≥ (17/7)n − O(n log log n
 **Lean package:** Zenodo 10.5281/zenodo.23925452, `lean_proofs_17_7.zip`
 (sha256 0939fea0…d75a), Lean 4.35.0, Mathlib 56a00585. All 214 files match the package's
 own SHA256SUMS.txt (checked 2026-12-06). No `sorry` and no `axiom` declarations in source.
-**Status: in progress. Not peer reviewed. No claim of correctness by us.**
+**Status: audit complete (2026-12-06). Verdict: CONFIRMED as formally stated, with a size
+caveat (§2). This is a machine-check + statement-reading audit, not peer review of the
+mathematics; human expert review is still needed for acceptance.**
 
 ## 1. Statement faithfulness (DONE, by reading the definitions)
 Main theorems: `Credit/TwoLevel/ManuscriptTheorem.lean`
@@ -56,8 +58,14 @@ reading "17/7 ≈ 2.43n":
   for functions in P, not for this SAT encoding, so this does not contradict novelty claims.
 
 ## 3. Remaining (in progress)
-- Independent rebuild + kernel replay: GitHub Actions job `audit-3sat-replay.yml`
-  (run started 2026-12-07 04:14 UTC). Result to be recorded here.
+- **Independent rebuild + kernel replay: PASSED** (GitHub Actions run 47747881431,
+  2026-12-07 04:14–04:33 UTC, ubuntu-latest, Lean 4.35.0 via elan, Mathlib cache):
+  all package files match SHA256SUMS; 0 `sorry`, 0 `axiom` declarations; `lake build Credit`
+  (3270 jobs) and `lake build SatLowerBound Audit` succeed; package audits print
+  AXIOM AUDIT PASSED for all listed theorems; our own `#print axioms` on the three main
+  theorems: only [propext, Classical.choice, Quot.sound]; `#check` confirms the statement
+  as read in §1; `leanchecker --fresh Credit.TwoLevel.ManuscriptTheorem` (full-closure kernel
+  replay) exit 0.
 - Adversarial review of §1–§2: DONE (separate subagent). No correctness errors; numbers
   reproduced exactly; 4 precision fixes applied.
 - Not checked: whether external cited results the paper relies on are formalized

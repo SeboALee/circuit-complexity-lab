@@ -72,3 +72,7 @@
   distinctness, Ω(n (log n)^σ)). Separate adversarial subagent found no flaw.
 - Open: independent replay of the full kernel check (needs approval); expert review.
 - Written up in audits/element-distinctness-superlinear.md.
+
+## 2026-12-06 — 3-SAT audit complete
+- Independent Actions rebuild + leanchecker --fresh replay of Yianni–Allahyar package: passed, standard axioms only.
+- Verdict: confirmed as formally stated; caveat: bound < ~2.1n at every physically possible n; 17/7 only asymptotic (log bound vacuous until n ~ 2^225).
