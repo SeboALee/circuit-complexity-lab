@@ -75,8 +75,10 @@ How this project applies it:
 5. **Parallel variants.** Use all CPU cores (`multiprocessing`) on independent
    functions/sizes.
 6. **Literature check** before writing that anything is new.
-7. **Human review** of anything surprising. Lean formalization is optional and
-   only if Lean can be installed with the owner's approval.
+7. **Human review** of anything surprising. For every newly reported circuit, run
+   `lean_export.py`-style export into `lean/` so Lean can check it. Do NOT
+   download Lean in scheduled runs (needs owner approval each time); log new
+   Lean files as "awaiting Lean check" for the next interactive session.
 
 ## Trust gap — label results accurately
 A checked UNSAT certificate proves only that the *formula* has no solution. It
