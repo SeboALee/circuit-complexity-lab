@@ -31,3 +31,6 @@
   This independently checks UPPER bounds only; lower bounds still rely on SAT.
 - Lean is NOT available in scheduled runs (download needs owner approval each time).
   Scheduled runs should still export Lean files; they get checked in interactive sessions.
+
+## 2026-12-06 — Lean CI
+- Added GitHub Actions workflow `lean-check.yml` (owner approved). First run: success, 40 s, all 5 Lean proofs pass on GitHub's servers.

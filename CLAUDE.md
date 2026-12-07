@@ -77,8 +77,10 @@ How this project applies it:
 6. **Literature check** before writing that anything is new.
 7. **Human review** of anything surprising. For every newly reported circuit, run
    `lean_export.py`-style export into `lean/` so Lean can check it. Do NOT
-   download Lean in scheduled runs (needs owner approval each time); log new
-   Lean files as "awaiting Lean check" for the next interactive session.
+   download Lean in scheduled runs. GitHub Actions (`.github/workflows/
+   lean-check.yml`) checks every file in `lean/` on each push. After pushing,
+   wait ~1 minute and run `gh run list -R SeboALee/circuit-complexity-lab
+   --limit 3`; record pass/fail in LOG.md. A failed Lean check is a STOP-and-flag.
 
 ## Trust gap — label results accurately
 A checked UNSAT certificate proves only that the *formula* has no solution. It
