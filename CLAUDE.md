@@ -78,6 +78,16 @@ How this project applies it:
 7. **Human review** of anything surprising. Lean formalization is optional and
    only if Lean can be installed with the owner's approval.
 
+## Trust gap — label results accurately
+A checked UNSAT certificate proves only that the *formula* has no solution. It
+does not prove the formula correctly encodes "a g-gate circuit computes f".
+An encoding bug would make a valid certificate support a false claim.
+- Label lower bounds "certified relative to the encoding", not "proved".
+- Reduce the gap with cross-checks: published tables (Knuth 4A §7.1.2) and a
+  second, independently written encoding; record agreement counts in LOG.md.
+- Fully closing it needs a formal (e.g. Lean) proof of encoding correctness.
+  Only consider that if a result looks new; ask the owner first.
+
 ## Known reference points (check, don't trust blindly)
 - Knuth, TAOCP Vol. 4A, §7.1.2: exact B2 costs of all 4-variable functions;
   reported maximum is 7 gates. (verify the exact statement before relying on it)

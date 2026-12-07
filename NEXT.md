@@ -11,6 +11,7 @@
       size for one representative per class, save `results/n4_npn_sizes.csv`.
       Compare the maximum and the distribution with Knuth TAOCP 4A §7.1.2.
       Split across sessions if needed; save partial progress.
+- [ ] Second, independently written encoding (different variable scheme); confirm it agrees with circuit_sat.py on all 3- and 4-input results.
 - [ ] Speed up the verifier: symmetry breaking (ordered gate inputs, topological
       ordering), compare CaDiCaL / Glucose / other pysat solvers. Log before/after.
 - [ ] Exact sizes of named 5-input functions: MAJ5, PAR5, threshold-2-of-5,
