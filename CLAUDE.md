@@ -42,13 +42,17 @@ proofs with gaps are worth nothing and are the main failure mode to guard agains
 barrier-check it, literature-check it, then push it as far as it honestly goes.
 Expected outcome of almost every attempt: a documented dead end.
 
-**Track B — concrete frontier (the realistic route to a recognized result).**
-The best known explicit lower bound for general Boolean circuits is only about
-3.1n gates (Li & Yang, STOC 2022 — verify the exact statement). Proving P≠NP
-needs super-polynomial. Any improvement of the linear constant for an explicit
-function would be a genuine, publishable result in this exact area. Computer
-search (SAT, gate-elimination case analysis) has been used in this line of work.
-Use `circuit_sat.py` and Lean here.
+**Track B — independent auditing (current top priority, see ideas/03).**
+Oct–Dec 2026 brought a wave of AI-lab circuit lower bound claims (most with partial
+Lean artifacts). The best explicit B2 bound is now Mishra–Santhanam 4n − O(log n)
+(ECCC TR26-260, preprint, AI-elicited); a superlinear bound for element distinctness is
+claimed from OpenAI's 9/4 matmul preprint. Audit procedure for any claim (including
+links Sebo sends): (1) write the exact statement; (2) list what is Lean-checked vs
+trusted; (3) replay the Lean independently, check axioms and no `sorry`;
+(4) check that formal definitions match the informal claim; (5) attack unchecked steps
+(paper, small counterexamples, Lean); (6) adversarial subagent review; (7) verdict file
+`audits/<name>.md`: confirmed / gap / error, with scope. Never post or contact authors;
+Sebo decides.
 
 ## Files
 - `NEXT.md` — task queue; do the top unchecked item.
