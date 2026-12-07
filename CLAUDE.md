@@ -47,6 +47,37 @@ plainly in the summary, one or two sentences.
 8. Commit with a clear message and push to `main`.
 9. End with a 1–2 sentence plain-English summary for Sebo.
 
+## Method — borrowed from the big AI-assisted math results (2023–2026)
+Every one of them pairs a creative generator with a strict automatic checker,
+and only trusts what the checker accepts:
+- FunSearch (DeepMind, Nature 2023, cap sets) and AlphaEvolve (DeepMind 2025;
+  complexity-theory gadgets, arXiv:2509.18057): evolve *programs* that build
+  objects; a deterministic evaluator scores them; keep a diverse pool.
+  AlphaEvolve also evolved its *verifier* to run up to 10,000x faster.
+- AlphaProof-style formal search (DeepMind, arXiv:2605.22763, Erdős problems)
+  and OpenAI's Navier–Stokes claim (Sept 2026): generate, then machine-check in
+  Lean; split the problem into variants (prove vs disprove) and attack in parallel.
+- Erdős-problem work (arXiv:2601.22401): biggest failure mode was results that
+  were already known ("rediscovery"). Literature check before any novelty claim.
+
+How this project applies it:
+1. **Certified lower bounds.** A size-g lower bound is an UNSAT result. Generate
+   the solver's DRUP/DRAT proof (pysat Glucose4 `with_proof=True` works) and check
+   it with an independent checker before calling a bound verified. Our SAT
+   analogue of "checked in Lean".
+2. **Certified upper bounds.** Every circuit is re-simulated on all inputs.
+3. **Generate–verify search for bigger n.** Where exact SAT is too slow, the
+   session itself proposes circuit-building programs/heuristics (the "LLM" step),
+   scores them with the simulator, keeps the best in `results/pool/`, and
+   iterates. Upper bounds only; never call them optimal without UNSAT proof.
+4. **Speed up the verifier** (symmetry breaking, better encodings, solver choice)
+   and log before/after timings, as AlphaEvolve did.
+5. **Parallel variants.** Use all CPU cores (`multiprocessing`) on independent
+   functions/sizes.
+6. **Literature check** before writing that anything is new.
+7. **Human review** of anything surprising. Lean formalization is optional and
+   only if Lean can be installed with the owner's approval.
+
 ## Known reference points (check, don't trust blindly)
 - Knuth, TAOCP Vol. 4A, §7.1.2: exact B2 costs of all 4-variable functions;
   reported maximum is 7 gates. (verify the exact statement before relying on it)
