@@ -1,0 +1,99 @@
+name: Audit - leanchecker negative control
+
+# Purpose: show that `leanchecker --fresh` really re-checks IMPORTED modules.
+# We plant a FALSE theorem (`False`) that skips the kernel when it is added, put it in an
+# imported module, and check:
+#   leanchecker NegImport          -> expected PASS  (imports trusted, the false theorem is not re-checked)
+#   leanchecker --fresh NegImport  -> expected FAIL  (full closure replayed, the false theorem rejected)
+# If both expectations hold, a silent exit 0 from `--fresh` on a real project means the whole
+# dependency closure was replayed by the kernel. Run on the Lean versions used by our audits.
+# Two independent ways of planting the false theorem are used (A and B), in case one does not compile.
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/leanchecker-control.yml"]
+
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lean: ["v4.34.1", "v4.35.0"]
+    steps:
+      - name: Install Lean toolchain (elan, official installer)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Create a minimal Lake project with control modules
+        run: |
+          mkdir ctl && cd ctl
+          echo "leanprover/lean4:${{ matrix.lean }}" > lean-toolchain
+          cat > lakefile.toml <<'EOF'
+          name = "ctl"
+          defaultTargets = ["PosControl", "NegA", "NegImportA", "NegB", "NegImportB"]
+          [[lean_lib]]
+          name = "PosControl"
+          [[lean_lib]]
+          name = "NegA"
+          [[lean_lib]]
+          name = "NegImportA"
+          [[lean_lib]]
+          name = "NegB"
+          [[lean_lib]]
+          name = "NegImportB"
+          EOF
+          cat > PosControl.lean <<'EOF'
+          theorem PosControl.ok : 2 + 2 = 4 := rfl
+          EOF
+          cat > NegA.lean <<'EOF'
+          import Lean
+          open Lean Elab Command
+          -- Variant A: add a FALSE theorem with the kernel type check switched off.
+          set_option debug.skipKernelTC true in
+          run_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))
+          #print axioms NegA.bad
+          EOF
+          cat > NegImportA.lean <<'EOF'
+          import NegA
+          theorem NegImportA.good : True := trivial
+          EOF
+          cat > NegB.lean <<'EOF'
+          import Lean
+          open Lean Elab Command
+          -- Variant B: insert a FALSE theorem into the environment without kernel checking.
+          run_cmd do
+            let decl := Declaration.thmDecl { name := `NegB.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }
+            match (← getEnv).addDeclWithoutChecking decl with
+            | .ok newEnv => setEnv newEnv
+            | .error _ => throwError "addDeclWithoutChecking failed"
+          #print axioms NegB.bad
+          EOF
+          cat > NegImportB.lean <<'EOF'
+          import NegB
+          theorem NegImportB.good : True := trivial
+          EOF
+          lean --version
+          set +e
+          for t in PosControl NegA NegImportA NegB NegImportB; do
+            echo "### lake build $t"; lake build $t 2>&1 | tail -15; echo "exit: ${PIPESTATUS[0]}"
+          done
+
+      - name: Run leanchecker on controls
+        run: |
+          cd ctl
+          set +e
+          run() { echo "### leanchecker $*"; timeout 600 lake env leanchecker "$@" 2>&1 | tail -15; echo "exit: ${PIPESTATUS[0]}"; }
+          run PosControl
+          run --fresh PosControl
+          run NegA
+          run NegImportA
+          run --fresh NegImportA
+          run NegB
+          run NegImportB
+          run --fresh NegImportB
+          echo "EXPECTED: PosControl pass (both); NegImport* pass without --fresh; NegImport* FAIL with --fresh; Neg* likely FAIL (own module replayed)."
