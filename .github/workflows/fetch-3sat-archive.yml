@@ -10,6 +10,9 @@ on:
   push:
     paths: [".github/workflows/fetch-3sat-archive.yml"]
 
+permissions:
+  contents: write
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -43,8 +46,14 @@ jobs:
           for f in *.tar.gz *.tgz; do [ -e "$f" ] && mkdir -p "unz_$f" && tar -xzf "$f" -C "unz_$f"; done
           find . -type f | head -300
 
-      - name: Upload contents
-        uses: actions/upload-artifact@v4
-        with:
-          name: zenodo-3sat-archive
-          path: archive/
+      - name: Commit sources to branch audit-3sat-archive (artifacts are not reachable from the audit workspace)
+        run: |
+          cd archive
+          rm -f *.zip
+          git init -q
+          git config user.name "audit-bot"
+          git config user.email "audit-bot@users.noreply.github.com"
+          git checkout -q -b audit-3sat-archive
+          git add -A
+          git commit -qm "Zenodo 10.5281/zenodo.23925452 contents (unpacked), fetched by audit workflow"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" audit-3sat-archive
