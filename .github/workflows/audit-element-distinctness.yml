@@ -1,0 +1,112 @@
+name: Audit - element distinctness kernel replay
+
+# Independent rebuild and kernel replay of the Lean proof behind the claimed
+# superlinear circuit lower bound for element distinctness:
+#   - openai/math (OpenAI, "The matrix multiplication exponent is nine-fourths", Thm 2.2)
+#   - rille111/matmul-9-4-listdistinct (Rickard Robin's Boolean circuit corollary)
+# Owner (Sebo Lee) approved this long-running build on 2026-12-06.
+# See audits/element-distinctness-superlinear.md for context.
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/audit-element-distinctness.yml"]
+
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  ROBIN_COMMIT: 0556ffa1e15403dd960057d08a49db176150ed9c
+  LISTDISTINCT_SHA256: 12b017a49872e161e1bc8ee3d413411893c20f40716d2ef4cd64cba28caeaa29
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Fetch openai/math at pinned commit
+        run: |
+          mkdir work && cd work
+          git init -q math && cd math
+          git remote add origin https://github.com/openai/math
+          git fetch -q --depth 1 origin "$OPENAI_MATH_COMMIT"
+          git checkout -q FETCH_HEAD
+          git rev-parse HEAD | tee ../openai_commit.txt
+
+      - name: Fetch Robin's ListDistinct.lean at pinned commit and verify hash
+        run: |
+          cd work
+          git init -q robin && cd robin
+          git remote add origin https://github.com/rille111/matmul-9-4-listdistinct
+          git fetch -q --depth 1 origin "$ROBIN_COMMIT"
+          git checkout -q FETCH_HEAD
+          echo "$LISTDISTINCT_SHA256  ListDistinct.lean" | sha256sum -c -
+          cp ListDistinct.lean ../math/lean/ListDistinct.lean
+
+      - name: Install Lean toolchain (elan, official installer)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Toolchain info
+        run: |
+          cd work/math/lean
+          cat lean-toolchain
+          lean --version
+          lake --version
+
+      - name: Get Mathlib build cache
+        run: |
+          cd work/math/lean
+          lake exe cache get 2>&1 | tail -20
+          df -h /
+
+      - name: Scan source for sorry / axiom declarations in the MatrixExponent tree
+        run: |
+          cd work/math/lean
+          echo "sorry occurrences:"; grep -rn --include='*.lean' -w 'sorry' OAI/LinearAlgebra/MatrixExponent | tee ../../sorry_scan.txt | wc -l
+          echo "axiom declarations:"; grep -rnE --include='*.lean' '^\s*(private\s+)?axiom\s' OAI/LinearAlgebra/MatrixExponent | tee ../../axiom_scan.txt | wc -l
+
+      - name: Build the upstream modules used by ListDistinct
+        run: |
+          cd work/math/lean
+          lake build OAI.LinearAlgebra.MatrixExponent.BatchDescent.Hard OAI.LinearAlgebra.MatrixExponent.Distinctness 2>&1 | tail -40
+
+      - name: Elaborate ListDistinct.lean (prints axioms of every main theorem)
+        run: |
+          cd work/math/lean
+          mkdir -p .lake/build/lib/lean
+          lake env lean -R . -o .lake/build/lib/lean/ListDistinct.olean ListDistinct.lean 2>&1 | tee ../../build_listdistinct.log
+          echo "--- axiom lines ---"
+          grep -n "depends on axioms\|sorryAx" ../../build_listdistinct.log || true
+
+      - name: Kernel replay of ListDistinct module
+        run: |
+          cd work/math/lean
+          lake env leanchecker ListDistinct 2>&1 | tee ../../leanchecker_module.log
+
+      - name: Kernel replay of the FULL dependency closure (fresh)
+        continue-on-error: true
+        run: |
+          cd work/math/lean
+          lake env leanchecker --help 2>&1 | head -30 | tee ../../leanchecker_help.txt
+          lake env leanchecker --fresh ListDistinct 2>&1 | tee ../../leanchecker_fresh.log
+          echo "exit status: ${PIPESTATUS[0]}" | tee -a ../../leanchecker_fresh.log
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-element-distinctness-logs
+          path: |
+            work/openai_commit.txt
+            sorry_scan.txt
+            axiom_scan.txt
+            build_listdistinct.log
+            leanchecker_module.log
+            leanchecker_help.txt
+            leanchecker_fresh.log
