@@ -11,7 +11,19 @@
 - [x] Track A: pick the most promising approach from the survey (likely hardness
       magnification or Williams' paradigm); write `ideas/02-*.md` with full
       barrier check before any attempt.
-- [ ] Track B (top priority): read Mishra–Santhanam ECCC TR26-260 rev. 1 in full; map
+- [ ] **TOP PRIORITY (see ideas/03):** Audit the superlinear element-distinctness bound.
+      Fetch OpenAI's "matrix multiplication exponent is nine-fourths" preprint (Thm 2.2;
+      github.com/openai/math), Daniel Weis's Nov 25 note, and rille111/matmul-9-4-listdistinct.
+      Goal: independently check the tensor-network → Boolean-circuit translation (2n + 4s
+      vertex embedding) — on paper first, then in Lean (build locally only in interactive
+      sessions; in scheduled runs push and use GitHub Actions). Record exactly which
+      upstream lemmas are trusted vs. checked. Report to Sebo; do not post anywhere.
+- [ ] Check whether anyone has already published an independent audit of that translation
+      (tracker, Aaronson blog, GitHub issues) before investing heavily.
+- [~] Track B: Mishra–Santhanam read (§1). Crowded: community Lean formalization already
+      in progress (cslib-frontier #4322); authors think 4n is near gate elimination's limit.
+      Deprioritized. Old item: map its case analysis; search whether anyone has machine-checked it. If not, plan a
+      Lean/SAT check of its finite cases — a concrete, useful contribution. ECCC TR26-260 rev. 1 in full; map
       its case analysis; search whether anyone has machine-checked it. If not, plan a
       Lean/SAT check of its finite cases — a concrete, useful contribution.
 - [ ] Track B: reproduce a known small gate-elimination case analysis with SAT to

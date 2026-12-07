@@ -52,3 +52,13 @@
   identifiable; Yianni–Allahyar 17/7 n bound is below 3n and needed context. Plus 4 minor fixes.
 - Recorded 3 known dead ends in DEAD_ENDS.md.
 - Status: survey stage. No claims.
+
+## 2026-12-06 (later) — state of play; proposed pivot to auditing
+- Read Mishra–Santhanam rev. 1 §1: proof was AI-elicited; authors think 4n is near gate
+  elimination's limit; a community Lean formalization is already underway (cslib-frontier #4322).
+- Found via the kingy.ai P vs NP tracker: Oct–Dec 2026 wave of AI-lab claims (VP ≠ VNP by
+  OpenAI and Anthropic, ETH-refutation claims, superlinear Ω(N (log N)^σ) Boolean circuit bound
+  for element distinctness from OpenAI's 9/4 matmul preprint). All preprints.
+- Conclusion: we can't out-discover labs; the useful, recognized niche is independent
+  verification. Wrote ideas/03-state-of-play-dec-2026.md; new top task: audit the
+  tensor-network → Boolean-circuit translation behind the element-distinctness bound.
