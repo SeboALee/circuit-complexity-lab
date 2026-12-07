@@ -1,0 +1,75 @@
+name: Audit - 3-SAT 17/7 bound rebuild and kernel replay
+
+# Independent rebuild of the Lean package for Yianni & Allahyar, arXiv:2611.30887
+# (Zenodo 10.5281/zenodo.23925452, lean_proofs_17_7.zip, sha256
+# 0939fea05a31876a15f37e7259e9fc51880955e01cb2683c5abb46898166d75a), taken from
+# branch audit-3sat-archive (unpacked by fetch-3sat-archive.yml).
+# Owner (Sebo Lee) approved long-running audit builds on 2026-12-06.
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/audit-3sat-replay.yml"]
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+
+      - name: Check out archive branch
+        uses: actions/checkout@v4
+        with:
+          ref: audit-3sat-archive
+
+      - name: Verify package checksums
+        run: |
+          cd unz_lean_proofs_17_7/lean_proofs_17_7
+          sha256sum -c SHA256SUMS.txt | grep -v ': OK$' || echo "all package files match SHA256SUMS.txt"
+          echo "sorry count:"; grep -rnw --include='*.lean' sorry . | wc -l
+          echo "axiom declarations:"; grep -rnE --include='*.lean' '^\s*(private\s+)?axiom\s' . | wc -l
+
+      - name: Install Lean toolchain (elan, official installer)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Mathlib cache
+        run: |
+          cd unz_lean_proofs_17_7/lean_proofs_17_7
+          cat lean-toolchain
+          lake exe cache get 2>&1 | tail -5
+
+      - name: Build (as in the package README)
+        run: |
+          cd unz_lean_proofs_17_7/lean_proofs_17_7
+          lake build Credit 2>&1 | tail -30
+          lake build SatLowerBound Audit 2>&1 | tail -30
+
+      - name: Run the package's own audits
+        run: |
+          cd unz_lean_proofs_17_7/lean_proofs_17_7
+          lake env lean -DwarningAsError=true Credit/TwoLevel/AuditBasic.lean 2>&1 | tail -40
+          lake env lean -DwarningAsError=true Credit/Audit125.lean 2>&1 | tail -40
+
+      - name: Our own axiom check of the three main theorems
+        run: |
+          cd unz_lean_proofs_17_7/lean_proofs_17_7
+          cat > OurAxiomCheck.lean <<'EOF'
+          import Credit.TwoLevel.ManuscriptTheorem
+          #print axioms SatLowerBound.paper_finite_ceiling_bound
+          #print axioms SatLowerBound.paper_logarithmic_bound_graph_equations
+          #print axioms SatLowerBound.paper_finite_ceiling_bound_graph_equations
+          #check @SatLowerBound.paper_logarithmic_bound_graph_equations
+          EOF
+          lake env lean OurAxiomCheck.lean 2>&1 | tee our_axioms.log
+
+      - name: Kernel replay (leanchecker, fresh, full closure of the main theorem module)
+        continue-on-error: true
+        run: |
+          cd unz_lean_proofs_17_7/lean_proofs_17_7
+          lake env leanchecker --fresh Credit.TwoLevel.ManuscriptTheorem 2>&1 | tail -20
+          echo "exit status: ${PIPESTATUS[0]}"
