@@ -11,7 +11,7 @@
 - [x] Track A: pick the most promising approach from the survey (likely hardness
       magnification or Williams' paradigm); write `ideas/02-*.md` with full
       barrier check before any attempt.
-- [ ] **TOP PRIORITY (see ideas/03):** Audit the superlinear element-distinctness bound.
+- [~] **TOP PRIORITY (see audits/element-distinctness-superlinear.md):** Audit the superlinear element-distinctness bound. Statement-faithfulness step DONE 2026-12-06. Next: independent full kernel replay (needs Sebo's approval for Mathlib build / Actions).
       Fetch OpenAI's "matrix multiplication exponent is nine-fourths" preprint (Thm 2.2;
       github.com/openai/math), Daniel Weis's Nov 25 note, and rille111/matmul-9-4-listdistinct.
       Goal: independently check the tensor-network → Boolean-circuit translation (2n + 4s

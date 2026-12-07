@@ -62,3 +62,13 @@
 - Conclusion: we can't out-discover labs; the useful, recognized niche is independent
   verification. Wrote ideas/03-state-of-play-dec-2026.md; new top task: audit the
   tensor-network → Boolean-circuit translation behind the element-distinctness bound.
+
+## 2026-12-06 — audit: element distinctness superlinear bound (step 1)
+- The circuit→network translation was already Lean-checked by Rickard Robin (rille111 repo),
+  with a second kernel (nanoda) on the full closure. So the real open gap was whether the
+  formal statement means what's claimed.
+- Read every definition in `circuit_lower` (Robin's file + openai/math Network, FunctionNetwork,
+  ListBounds at commit 231fff3). Verdict: statement is faithful (B2 circuits, record
+  distinctness, Ω(n (log n)^σ)). Separate adversarial subagent found no flaw.
+- Open: independent replay of the full kernel check (needs approval); expert review.
+- Written up in audits/element-distinctness-superlinear.md.
