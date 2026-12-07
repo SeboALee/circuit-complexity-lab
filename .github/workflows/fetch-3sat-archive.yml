@@ -1,0 +1,50 @@
+name: Audit - fetch 3-SAT Lean archive (Zenodo)
+
+# Fetches the Lean archive for Yianni & Allahyar, "A (17/7 - o(1))n Circuit Lower
+# Bound for Binary-Encoded 3-SAT" (arXiv:2611.30887), Zenodo DOI 10.5281/zenodo.23925452,
+# and uploads its contents as an artifact so the audit can read the source.
+# Owner (Sebo Lee) approved audit downloads on 2026-12-06.
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/fetch-3sat-archive.yml"]
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download record metadata and files
+        run: |
+          mkdir -p archive && cd archive
+          curl -sSfL "https://zenodo.org/api/records/23925452" -o record.json
+          python3 - <<'EOF'
+          import json, subprocess
+          record = json.load(open("record.json"))
+          print("title:", record["metadata"].get("title"))
+          print("version:", record["metadata"].get("version"))
+          print("publication_date:", record["metadata"].get("publication_date"))
+          for entry in record.get("files", []):
+              name = entry["key"]
+              size = entry["size"]
+              url = entry["links"]["self"]
+              checksum = entry.get("checksum")
+              print(name, size, checksum)
+              subprocess.run(["curl", "-sSfL", url, "-o", name], check=True)
+          EOF
+          ls -la
+          sha256sum * | tee SHA256SUMS.txt
+
+      - name: Unpack archives
+        run: |
+          cd archive
+          for f in *.zip; do [ -e "$f" ] && unzip -q "$f" -d "unz_${f%.zip}"; done
+          for f in *.tar.gz *.tgz; do [ -e "$f" ] && mkdir -p "unz_$f" && tar -xzf "$f" -C "unz_$f"; done
+          find . -type f | head -300
+
+      - name: Upload contents
+        uses: actions/upload-artifact@v4
+        with:
+          name: zenodo-3sat-archive
+          path: archive/
