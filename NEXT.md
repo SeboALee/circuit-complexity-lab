@@ -18,7 +18,16 @@
       vertex embedding) — on paper first, then in Lean (build locally only in interactive
       sessions; in scheduled runs push and use GitHub Actions). Record exactly which
       upstream lemmas are trusted vs. checked. Report to Sebo; do not post anywhere.
-- [ ] Check whether anyone has already published an independent audit of that translation
+- [~] Audit 3-SAT (17/7)n bound (audits/3sat-17-7-bound.md): statement check + reviewer DONE;
+      rebuild/kernel replay running in Actions (audit-3sat-replay.yml). Record result.
+- [ ] When both replays finish: read logs (`gh run view <id> --log`), record axioms, leanchecker
+      results, any failures in the audit files. A failure of `--fresh` because the flag is
+      unsupported is a tooling issue, not a finding — then try lean4checker instead.
+- [ ] Next audit candidates (from kingy.ai tracker, Dec 2026), pick by: has Lean artifact,
+      no independent replay reported yet, statement checkable by reading:
+      Tomar Ω(N√log N) linear circuits (Lean appendix "with hypotheses" — check the hypotheses!);
+      Zhou Ω(N(log N)^η) SAT encoding (revision); van Bremen–Pote decomposable circuits.
+- [x] Check whether anyone has already published an independent audit of that translation
       (tracker, Aaronson blog, GitHub issues) before investing heavily.
 - [~] Track B: Mishra–Santhanam read (§1). Crowded: community Lean formalization already
       in progress (cslib-frontier #4322); authors think 4n is near gate elimination's limit.
