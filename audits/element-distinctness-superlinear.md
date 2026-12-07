@@ -81,3 +81,28 @@ FAILS. If that holds and `--fresh ListDistinct` exits 0, the full-closure replay
 3. Scope caveat for any summary: n restricted to 2w·2^w; σ non-explicit and possibly tiny.
 4. Two companion manuscripts the prose proof relies on: irrelevant to the formal claim if the
    kernel check covers the closure, relevant to human understanding.
+
+## Kernel-replay control (2026-12-07, runs 47765972819 and 47766664758)
+Standalone job `leanchecker-control.yml`, on Lean v4.34.1 AND v4.35.0: module `NegA` plants
+`NegA.bad : False` with kernel checking skipped (`debug.skipKernelTC`); `NegImportA` imports it;
+`NegHop2` imports `NegImportA` (two hops). Results, identical on both versions:
+- `leanchecker NegImportA`, `leanchecker NegHop2` (imports trusted): exit 0 — the false theorem slips through.
+- `leanchecker --fresh NegImportA` and `--fresh NegHop2`: exit 1, "(kernel) declaration type mismatch, 'NegA.bad'".
+- `#print axioms NegA.bad` printed "does not depend on any axioms" — axiom printing alone cannot detect this.
+Conclusion: `leanchecker --fresh M` re-runs the kernel on the full transitive import closure of M;
+a silent exit 0 means every declaration in that closure passed the kernel.
+
+## Verdict (2026-12-07)
+**Confirmed, as formally stated, by independent kernel replay.** Run 47755688590 (Lean 4.34.1,
+openai/math @231fff3 built from source, Mathlib oleans from the community cache at the manifest's
+pinned rev d13f23b7, Robin's file sha-verified): `leanchecker --fresh ListDistinct` exit 0
+(12:07 wall, 4.1 GB, environment of 473,124 constants); our own `collectAxioms` on `circuit_lower`,
+`deterministic_lower`, `BatchDescent.hard`, `BatchDescent.manyList`: only propext, Classical.choice,
+Quot.sound (would show Lean.ofReduceBool / trustCompiler if native_decide were used). Together with
+the control above and the statement-faithfulness check (§2), this independently corroborates
+Robin's report.
+Shared trust (not independent of Robin): same Lean kernel implementation and binary version,
+same Mathlib cache, Robin's source file for the Boolean corollary. A second kernel (nanoda, which
+Robin ran; or lean4lean) would remove the shared-kernel caveat.
+Still needed for acceptance: human expert review of the mathematics. Scope: n = 2w·2^w only;
+σ > 0 non-explicit and possibly tiny; element distinctness is in P, so no bearing on P ≠ NP.

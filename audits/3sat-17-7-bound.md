@@ -6,10 +6,9 @@ n = 3m(w+1) input bits), every B2 circuit has size ≥ (17/7)n − O(n log log n
 **Lean package:** Zenodo 10.5281/zenodo.23925452, `lean_proofs_17_7.zip`
 (sha256 0939fea0…d75a), Lean 4.35.0, Mathlib 56a00585. All 214 files match the package's
 own SHA256SUMS.txt (checked 2026-12-06). No `sorry` and no `axiom` declarations in source.
-**Status (revised 2026-12-06 late): statement check and build/axiom check done; full-closure
-kernel replay NOT yet conclusive (no negative control — same weakness the scheduled session
-found in the element-distinctness replay). Provisional verdict: consistent with the formal
-claim, with a size caveat (§2). Not peer review; expert review still needed.**
+**Status (2026-12-07): audit complete. Verdict: CONFIRMED as formally stated by independent
+kernel replay (control validated, see below), with a material size caveat (§2). Not peer review;
+expert review of the mathematics still needed for acceptance.**
 
 ## 1. Statement faithfulness (DONE, by reading the definitions)
 Main theorems: `Credit/TwoLevel/ManuscriptTheorem.lean`
@@ -66,10 +65,22 @@ reading "17/7 ≈ 2.43n":
   AXIOM AUDIT PASSED for all listed theorems; our own `#print axioms` on the three main
   theorems: only [propext, Classical.choice, Quot.sound]; `#check` confirms the statement
   as read in §1; `leanchecker --fresh Credit.TwoLevel.ManuscriptTheorem` exited 0 silently after ~6.5 min.
-  **Caveat:** without a negative control (a planted false theorem that `--fresh` must reject),
-  a silent exit 0 does not prove the full closure was re-checked. Pending: rerun with the
-  control pattern from `audit-element-distinctness-v2.yml`, once that control is shown to work.
+  This is meaningful: the negative control below shows `--fresh` on Lean 4.35.0 rejects a
+  planted false theorem even two imports away.
 - Adversarial review of §1–§2: DONE (separate subagent). No correctness errors; numbers
   reproduced exactly; 4 precision fixes applied.
 - Not checked: whether external cited results the paper relies on are formalized
   (if the build passes with standard axioms only, they are, inside the closure).
+
+## Kernel-replay control (2026-12-07, runs 47765972819 and 47766664758)
+Standalone job `leanchecker-control.yml`, on Lean v4.34.1 AND v4.35.0: module `NegA` plants
+`NegA.bad : False` with kernel checking skipped (`debug.skipKernelTC`); `NegImportA` imports it;
+`NegHop2` imports `NegImportA` (two hops). Results, identical on both versions:
+- `leanchecker NegImportA`, `leanchecker NegHop2` (imports trusted): exit 0 — the false theorem slips through.
+- `leanchecker --fresh NegImportA` and `--fresh NegHop2`: exit 1, "(kernel) declaration type mismatch, 'NegA.bad'".
+- `#print axioms NegA.bad` printed "does not depend on any axioms" — axiom printing alone cannot detect this.
+Conclusion: `leanchecker --fresh M` re-runs the kernel on the full transitive import closure of M;
+a silent exit 0 means every declaration in that closure passed the kernel.
+
+Shared trust: same Lean kernel implementation as the authors; Mathlib from the community cache
+at the package's pinned rev 56a00585. No second kernel run by us.

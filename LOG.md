@@ -86,3 +86,15 @@
   timestamps (I had first mis-attributed 24 min to the fresh replay). Downgraded to partial.
 - Pushed `audit-element-distinctness-v2.yml` with fixes and a kernel-skipped false-theorem control.
   Same approved build, rerun. Result to be read next session.
+
+## 2026-12-07 — both audits complete
+- v2 element-distinctness replay (scheduled session's job): its planted-false-theorem control had a
+  syntax error, so it never ran. Built a standalone control job (Lean 4.34.1 + 4.35.0): `--fresh`
+  rejects a planted false theorem one and two imports away; non-fresh lets it through; `#print axioms`
+  reports it as axiom-free. So `--fresh` exit 0 = full transitive kernel replay.
+- Element distinctness: CONFIRMED as formally stated (fresh replay 12 min, 473k constants, standard
+  axioms; statement checked in §2). Shared caveats: same kernel/binary/Mathlib cache as Robin.
+- 3-SAT 17/7: CONFIRMED as formally stated, with the size caveat.
+- Adversarial reviewer on the replay conclusion: asked for transitive control (done), Mathlib rev
+  noted, shared-kernel caveat stated. Tomar: triaged, skip. Zhou arXiv:2611.38525 (145 pp, no Lean)
+  extends the element-distinctness bound to SAT encodings — depends on the audited result; too big to audit.
