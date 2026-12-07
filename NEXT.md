@@ -18,7 +18,7 @@
       vertex embedding) — on paper first, then in Lean (build locally only in interactive
       sessions; in scheduled runs push and use GitHub Actions). Record exactly which
       upstream lemmas are trusted vs. checked. Report to Sebo; do not post anywhere.
-- [x] Audit 3-SAT (17/7)n bound — COMPLETE, confirmed with size caveat (audits/3sat-17-7-bound.md): statement check + reviewer DONE;
+- [~] Audit 3-SAT (17/7)n bound — statement + build/axioms done; kernel replay needs the negative-control rerun (reuse v2 control pattern once it's validated) (audits/3sat-17-7-bound.md): statement check + reviewer DONE;
       rebuild/kernel replay running in Actions (audit-3sat-replay.yml). Record result.
 - [x] Read ED replay run 47746781219 (2026-12-07): PARTIAL — silent exit 0, no negative
       control, logs lost, --help anomaly. Recorded in audit §3. Fixed workflow v2 pushed.
