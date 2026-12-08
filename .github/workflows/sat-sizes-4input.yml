@@ -1,0 +1,23 @@
+name: Track B tooling - exact B2 sizes of all 4-input functions (SAT, NPN classes)
+
+# Validation of circuit_sat.py against the classical table (Knuth, TAOCP 4A §7.1.2).
+# Too slow for the 2-core scheduled sandbox; runs here. Read the log next session.
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/sat-sizes-4input.yml"]
+
+jobs:
+  sizes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-sat
+      - name: 3-input cross-check (BFS vs SAT)
+        run: python3 bf_sizes_3input.py /tmp/bf3.json && python3 sat_sizes_3input.py /tmp/bf3.json
+      - name: 4-input NPN classes
+        run: python3 sat_sizes_4input_npn.py
+      - name: Print result JSON
+        if: always()
+        run: cat results/b2_size_4input_npn.json || true

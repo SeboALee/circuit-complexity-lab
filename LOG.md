@@ -114,3 +114,16 @@
 ## 2026-12-07 (late) — nanoda passed; edge-function audit complete
 - nanoda @7aa17cf: 45,579 declarations, no errors; planted false theorem rejected; export identical to Robin's. Element distinctness now confirmed by two kernels.
 - Edge-function forests: Lean replay passed (4 statements, ~7 min each, standard axioms, control OK on 4.36.0). Confirmed.
+
+## 2026-12-08 (scheduled) — UGC job still building; SAT tooling validated on 3 inputs
+- Unique Games audit job 47977117184: still in step 8 (build of the solution module) after >2 h at 05:30 UTC.
+  Did not start a duplicate. Risk noted in NEXT.md: 355-min job timeout.
+- Tried to read the kingy.ai tracker for the next audit candidate: fetch permission not granted in this
+  unattended run; did not work around it. Candidate selection deferred.
+- Tooling (parked Track B item): exact B2 circuit size of all 256 3-input functions computed two
+  independent ways (SAT via circuit_sat.py; plain BFS over sets of computed functions). 0 mismatches;
+  distribution {0:8, 1:30, 2:114, 3:80, 4:24} (negated literals counted as size 0).
+- Adversarial subagent: no flaw in BFS minimality, SAT encoding completeness, or NPN invariance;
+  asked that the size-0 convention be stated (done) and noted UNSAT answers are uncertified.
+- 4-input NPN computation (222 classes) too slow here (one class > 100 s); pushed to Actions
+  (`sat-sizes-4input.yml`). This is tooling validation only — no bearing on P vs NP.
