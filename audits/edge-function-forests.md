@@ -1,0 +1,51 @@
+# Audit: exact circuit size of the edge function on forests (Brilliant / OpenGoat P vs NP project)
+
+**Claim:** for a forest G with at least one edge, the edge function
+f_G(x) = OR over edges uv of (x_u AND x_v) has minimum circuit size exactly |E| + τ(G) − 1,
+in the model: fan-in-two AND, OR, NOT gates, every gate counted (NOT included), inputs free.
+Also: cycle C_n (n ≥ 5) minimum n + ⌈n/2⌉ − 1; 4-cycle minimum 3.
+**Source:** note https://pequalnp.com/papers/note-1 (24 Nov 2026); Lean statements L104 (forest
+lower bound), L105 (upper bound for any graph from any vertex cover), L106 (cycles), L112 (C4) in
+github.com/open-goat/pequalnp-proofs, audited at commit 4db4bf9 (6 Dec 2026), Lean v4.36.0,
+Mathlib fc4f59e. Tracker: no human mathematical review; prior-work status unclear.
+**Status: in progress (2026-12-07). Not peer review.**
+
+## 1. Statement faithfulness (DONE, by reading the definitions)
+- `HasCircuitSize n f s` (Defs/MetaComplexity.lean): ∃ circuit with `FanInTwo`, `size ≤ s`, computing
+  f on every input. `FanInTwo`: every gate is AND/OR/NOT with ≤ 2 input wires. `size` = number of
+  gates (Defs/CircuitLowerBounds.lean), so NOT and constant gates count; inputs free. ✓
+- Gate semantics: AND = all, OR = any, NOT = negation of first input; 0-input AND/OR are constants;
+  repeated inputs allowed. Output may be any wire. Standard fan-in-2 De Morgan-style model with
+  negations counted as gates. ✓
+- L104: ∀ forest G with an edge, ∀ k ≤ every vertex cover's size, HasCircuitSize … s →
+  |E| + k ≤ s + 1. With k = τ(G): s ≥ |E| + τ − 1. Function is exactly f_G (decide ∃ i j, Adj i j ∧
+  x i ∧ x j); `edgeFinset.card` = |E| for a SimpleGraph. ✓
+- L105: ∀ G with an edge, ∀ vertex cover T: HasCircuitSize … (|E| + |T| − 1). ✓ L104 + L105 with
+  T a minimum cover give the exact value for forests.
+- L106 (n ≥ 5, edges i ~ i+1 mod n): HasCircuitSize s ↔ n + ⌈n/2⌉ ≤ s + 1. ✓ L112: C4 ↔ s ≥ 3. ✓
+- Source scan: 0 `sorry` in MetaComplexity; the only "axiom" matches in the repo are words in
+  comments, not declarations.
+
+## 2. Independent computational check (DONE) — does not use Lean
+`edge_function_check.py`: exact minimum circuit size by SAT (CaDiCaL), same gate model
+restricted to AND2/OR2/NOT (constants and copies never shrink a minimum circuit for a
+non-constant function). Minimum g has a SAT witness, re-simulated on all 2^n inputs, and an
+UNSAT result for g − 1 (relative to our encoding). Results (`results/edge_function_forests.csv`):
+- **All 72 non-isomorphic forests with 2–7 vertices and ≥ 1 edge: SAT minimum = |E| + τ − 1. 0 mismatches.**
+- Cycles: C4 = 3, C5 = 7, C6 = 8, all as claimed. C7 timed out (not checked).
+Our SAT circuits are valid in their (larger) model, so they confirm the upper bound directly; the
+lower-bound agreement is relative to our restricted gate set (justified above) and our encoding.
+
+## 3. Prior work (partial)
+- The upper-bound construction (OR over a vertex cover T of x_t AND (OR of its assigned neighbours))
+  is the standard vertex-cover representation of quadratic functions / graph complexity (Jukna,
+  Boolean Function Complexity, graph-complexity chapters). Not new.
+- Exact lower bound for forests: no prior statement found in a short search. Undetermined —
+  needs an expert in gate elimination / graph complexity.
+
+## 4. Remaining
+- Lean rebuild + `leanchecker --fresh` + planted-false-theorem control on v4.36.0:
+  Actions job `audit-edge-function-replay.yml` (started 2026-12-08 01:15 UTC).
+- Adversarial review.
+- Significance (for any summary): linear-size bounds for a function in P on very structured
+  inputs; no bearing on P ≠ NP. Value is as an exact-complexity result, if new.
