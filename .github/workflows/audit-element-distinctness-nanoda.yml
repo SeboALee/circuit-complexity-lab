@@ -7,6 +7,8 @@ name: Audit - element distinctness second kernel (nanoda)
 #   - nanoda_lib built from a newer commit (pinned below) on Linux;
 #   - a stronger negative control: an export containing a planted FALSE theorem must be rejected
 #     (Robin's control only removed Classical.choice from the permitted axioms).
+# Run 1 (47958669674): our export matched Robin's SHA-256 byte for byte; nanoda then exited at once
+# because it does not create the pp output file (fixed with touch).
 # Owner (Sebo Lee) approved long-running audit builds on 2026-12-06 and asked to run this 2026-12-07.
 
 on:
@@ -130,6 +132,7 @@ jobs:
             "print_success_message": true
           }
           EOF
+          touch nanoda-pp.txt   # this nanoda version opens the pp output file without creating it
           set +e
           /usr/bin/time -v $GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin nanoda-main.json > "$L/nanoda_main.log" 2>&1
           echo "exit: $?" | tee -a "$L/nanoda_main.log"
