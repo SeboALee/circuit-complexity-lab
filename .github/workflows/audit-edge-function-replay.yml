@@ -1,0 +1,100 @@
+name: Audit - edge function (forests/cycles) rebuild and kernel replay
+
+# Independent rebuild of the Brilliant / OpenGoat P vs NP project statements L104, L105, L106,
+# L112 (edge-function circuit bounds for forests and cycles; note https://pequalnp.com/papers/note-1)
+# at a pinned commit, our own axiom check, full-closure kernel replay (`leanchecker --fresh`,
+# whose behaviour we validated with leanchecker-control.yml), and the planted-false-theorem control
+# on this project's Lean version (v4.36.0).
+# Owner (Sebo Lee) approved audit builds on 2026-12-06 and asked to run audits 2026-12-07.
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/audit-edge-function-replay.yml"]
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PROOFS_COMMIT: 4db4bf951404b36631eab8311508cfb712268273
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+
+      - name: Fetch open-goat/pequalnp-proofs at pinned commit
+        run: |
+          git init -q proofs && cd proofs
+          git remote add origin https://github.com/open-goat/pequalnp-proofs
+          git fetch -q --depth 1 origin "$PROOFS_COMMIT" && git checkout -q FETCH_HEAD
+          git rev-parse HEAD
+          echo "sorry in MetaComplexity:"; grep -rnw --include='*.lean' sorry lean/PEqualNP/MetaComplexity | wc -l
+          echo "axiom declarations anywhere:"; grep -rnE --include='*.lean' '^\s*(private\s+|protected\s+)?axiom\s' lean | wc -l
+          echo "native_decide / implemented_by in MetaComplexity:"; grep -rnE --include='*.lean' 'native_decide|implemented_by|ofReduceBool' lean/PEqualNP/MetaComplexity | wc -l
+
+      - name: Install Lean toolchain (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Mathlib cache and build the four statements
+        run: |
+          cd proofs/lean
+          cat lean-toolchain; lean --version
+          lake exe cache get 2>&1 | tail -3
+          lake build PEqualNP.MetaComplexity.L104 PEqualNP.MetaComplexity.L105 PEqualNP.MetaComplexity.L106 PEqualNP.MetaComplexity.L112 2>&1 | tail -5
+
+      - name: Our own axiom check and statement print
+        run: |
+          cd proofs/lean
+          cat > AuditEdge.lean <<'EOF'
+          import PEqualNP.MetaComplexity.L104
+          import PEqualNP.MetaComplexity.L105
+          import PEqualNP.MetaComplexity.L106
+          import PEqualNP.MetaComplexity.L112
+          open Lean in
+          #eval show CoreM Unit from do
+            for n in [``PEqualNP.MetaComplexity.L104, ``PEqualNP.MetaComplexity.L105,
+                      ``PEqualNP.MetaComplexity.L106, ``PEqualNP.MetaComplexity.L112] do
+              let ax ← collectAxioms n
+              IO.println s!"AXIOMS {n}: {ax.toList}"
+          #check @PEqualNP.MetaComplexity.L104
+          #check @PEqualNP.MetaComplexity.HasCircuitSize
+          #print PEqualNP.MetaComplexity.FanInTwo
+          #print PEqualNP.CircuitLowerBounds.GateOp.eval
+          #print PEqualNP.CircuitLowerBounds.Circuit.size
+          EOF
+          mkdir -p .lake/build/lib/lean
+          lake env lean -R . -o .lake/build/lib/lean/AuditEdge.olean AuditEdge.lean 2>&1 | tail -60
+
+      - name: Planted-false-theorem control on this Lean version (expect --fresh to FAIL)
+        run: |
+          cd proofs/lean
+          cat > NegA.lean <<'EOF'
+          import Lean
+          open Lean Elab Command
+          set_option debug.skipKernelTC true in
+          run_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))
+          EOF
+          cat > NegImportA.lean <<'EOF'
+          import NegA
+          theorem NegImportA.good : True := trivial
+          EOF
+          lake env lean -R . -o .lake/build/lib/lean/NegA.olean NegA.lean
+          lake env lean -R . -o .lake/build/lib/lean/NegImportA.olean NegImportA.lean
+          set +e
+          echo "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -3; echo "exit: ${PIPESTATUS[0]}"
+          echo "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -3; echo "exit: ${PIPESTATUS[0]}"
+
+      - name: Full-closure kernel replay of the audit module (imports all four statements)
+        run: |
+          cd proofs/lean
+          set +e
+          /usr/bin/time -v lake env leanchecker --fresh AuditEdge 2>&1 | grep -vE "^\s+(Page|Volunt|Invol|File|Socket|Signal|Swap|Average|Exit|Major|Minor|Percent|System|User|Command)" | tail -8
+          echo "exit: ${PIPESTATUS[0]}"
