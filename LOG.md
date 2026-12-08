@@ -110,3 +110,7 @@
 - Lean replay job hit two script bugs (grep exit code under pipefail; the four statement modules
   cannot be imported together: name clash `Helpers.getD_ofFn` in Parity3 vs OrChain — a minor
   hygiene finding). Fixed; per-statement replays running.
+
+## 2026-12-07 (late) — nanoda passed; edge-function audit complete
+- nanoda @7aa17cf: 45,579 declarations, no errors; planted false theorem rejected; export identical to Robin's. Element distinctness now confirmed by two kernels.
+- Edge-function forests: Lean replay passed (4 statements, ~7 min each, standard axioms, control OK on 4.36.0). Confirmed.

@@ -106,3 +106,24 @@ same Mathlib cache, Robin's source file for the Boolean corollary. A second kern
 Robin ran; or lean4lean) would remove the shared-kernel caveat.
 Still needed for acceptance: human expert review of the mathematics. Scope: n = 2w·2^w only;
 σ > 0 non-explicit and possibly tiny; element distinctness is in P, so no bearing on P ≠ NP.
+
+## Second kernel: nanoda (2026-12-07, Actions run 47965756317) — PASSED
+- Our own rebuild (openai/math @231fff3, Robin's file sha-verified, Lean 4.34.1, lean4export @076e8e5
+  built with v4.34.1) produced an export of the same five declarations Robin exported whose
+  SHA-256 **matches Robin's published export byte for byte** (e5390fa9…7d04, 462,908,674 bytes).
+- nanoda_lib @7aa17cf (v0.4.33, newer than Robin's 0.4.32 @0da9f98), built from source on Linux,
+  permitted axioms [propext, Classical.choice, Quot.sound], unpermitted_axiom_hard_error = true:
+  **"Checked 45579 declarations with no errors"**, exit 0, 41.8 s — same declaration count as Robin.
+  nanoda's own pretty-print of `circuit_lower` matches the statement checked in §2.
+- Negative control (stronger than Robin's): an export of a planted FALSE theorem (`NegA.bad : False`
+  with value `True.intro`, added with the Lean kernel skipped) → nanoda exit 101,
+  "assertion failed: self.def_eq(u, v)" in its declaration type check — i.e. rejected.
+
+## Verdict, updated (2026-12-07)
+**Confirmed as formally stated by two independent kernel implementations** — Lean's C++ kernel
+(`leanchecker --fresh`, control-validated) and nanoda (Rust), on proof data that is byte-identical to
+what Robin checked. The shared-kernel caveat is removed. Remaining shared trust: the Lean elaborator
+and lean4export that produced the data (a kernel check of the export still validates whatever it
+contains), Mathlib cache, Robin's source file for the Boolean corollary (statement checked in §2).
+Still needed: human expert review of the mathematics. Scope unchanged (n = 2w·2^w; σ non-explicit;
+element distinctness is in P).

@@ -1,6 +1,6 @@
 # Task queue (do the top unchecked item)
 
-- [~] (running 2026-12-07) Second kernel for the element-distinctness closure: build nanoda (github.com/ammkrn/nanoda_lib)
+- [x] DONE 2026-12-07: nanoda passed (45,579 decls), export byte-identical to Robin's. Second kernel for the element-distinctness closure: build nanoda (github.com/ammkrn/nanoda_lib)
       and lean4export in Actions (same pinned commits as audit-element-distinctness-v2.yml), export the
       closure of `ListDistinctExposition.circuit_lower`, run nanoda with permitted axioms
       [propext, Classical.choice, Quot.sound] plus a negative control. Removes the shared-kernel caveat.
