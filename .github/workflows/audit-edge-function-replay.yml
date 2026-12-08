@@ -50,28 +50,17 @@ jobs:
           lake exe cache get 2>&1 | tail -3
           lake build PEqualNP.MetaComplexity.L104 PEqualNP.MetaComplexity.L105 PEqualNP.MetaComplexity.L106 PEqualNP.MetaComplexity.L112 2>&1 | tail -5
 
-      - name: Our own axiom check and statement print
+      - name: Our own axiom check and statement print (one file per statement; the four cannot be imported together)
         run: |
           cd proofs/lean
-          cat > AuditEdge.lean <<'EOF'
-          import PEqualNP.MetaComplexity.L104
-          import PEqualNP.MetaComplexity.L105
-          import PEqualNP.MetaComplexity.L106
-          import PEqualNP.MetaComplexity.L112
-          open Lean in
-          #eval show CoreM Unit from do
-            for n in [``PEqualNP.MetaComplexity.L104, ``PEqualNP.MetaComplexity.L105,
-                      ``PEqualNP.MetaComplexity.L106, ``PEqualNP.MetaComplexity.L112] do
-              let ax ← collectAxioms n
-              IO.println s!"AXIOMS {n}: {ax.toList}"
-          #check @PEqualNP.MetaComplexity.L104
-          #check @PEqualNP.MetaComplexity.HasCircuitSize
-          #print PEqualNP.MetaComplexity.FanInTwo
-          #print PEqualNP.CircuitLowerBounds.GateOp.eval
-          #print PEqualNP.CircuitLowerBounds.Circuit.size
-          EOF
           mkdir -p .lake/build/lib/lean
-          lake env lean -R . -o .lake/build/lib/lean/AuditEdge.olean AuditEdge.lean 2>&1 | tail -60
+          for L in L104 L105 L106 L112; do
+            printf 'import PEqualNP.MetaComplexity.%s\nopen Lean in\n#eval show CoreM Unit from do\n  let ax ← collectAxioms ``PEqualNP.MetaComplexity.%s\n  IO.println s!"AXIOMS %s: {ax.toList}"\n#check @PEqualNP.MetaComplexity.%s\n' $L $L $L $L > Audit$L.lean
+            echo "### Audit$L"; lake env lean -R . -o .lake/build/lib/lean/Audit$L.olean Audit$L.lean 2>&1 | tail -12
+          done
+          printf 'import PEqualNP.MetaComplexity.L104\n#print PEqualNP.MetaComplexity.HasCircuitSize\n#print PEqualNP.MetaComplexity.FanInTwo\n#print PEqualNP.CircuitLowerBounds.GateOp.eval\n#print PEqualNP.CircuitLowerBounds.Circuit.wires\n#print PEqualNP.CircuitLowerBounds.Circuit.size\n' > AuditDefs.lean
+          lake env lean AuditDefs.lean 2>&1 | tail -40
+          echo "### name clash documented:"; grep -rn "getD_ofFn" lean/PEqualNP/MetaComplexity/Helpers/Parity3.lean lean/PEqualNP/MetaComplexity/Helpers/OrChain.lean 2>/dev/null | head -4 || grep -rn "theorem getD_ofFn" PEqualNP/MetaComplexity/Helpers | head -4
 
       - name: Planted-false-theorem control on this Lean version (expect --fresh to FAIL)
         run: |
@@ -92,9 +81,12 @@ jobs:
           echo "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -3; echo "exit: ${PIPESTATUS[0]}"
           echo "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -3; echo "exit: ${PIPESTATUS[0]}"
 
-      - name: Full-closure kernel replay of the audit module (imports all four statements)
+      - name: Full-closure kernel replay of each audit module
         run: |
           cd proofs/lean
           set +e
-          /usr/bin/time -v lake env leanchecker --fresh AuditEdge 2>&1 | grep -vE "^\s+(Page|Volunt|Invol|File|Socket|Signal|Swap|Average|Exit|Major|Minor|Percent|System|User|Command)" | tail -8
-          echo "exit: ${PIPESTATUS[0]}"
+          for L in L104 L105 L106 L112; do
+            echo "### leanchecker --fresh Audit$L"
+            /usr/bin/time -v lake env leanchecker --fresh Audit$L 2>&1 | grep -E "Elapsed|Maximum resident|error|exception" | tail -6
+            echo "exit: ${PIPESTATUS[0]}"
+          done
