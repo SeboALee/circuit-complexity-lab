@@ -14,9 +14,11 @@ Mathlib fc4f59e. Tracker: no human mathematical review; prior-work status unclea
 - `HasCircuitSize n f s` (Defs/MetaComplexity.lean): ∃ circuit with `FanInTwo`, `size ≤ s`, computing
   f on every input. `FanInTwo`: every gate is AND/OR/NOT with ≤ 2 input wires. `size` = number of
   gates (Defs/CircuitLowerBounds.lean), so NOT and constant gates count; inputs free. ✓
-- Gate semantics: AND = all, OR = any, NOT = negation of first input; 0-input AND/OR are constants;
-  repeated inputs allowed. Output may be any wire. Standard fan-in-2 De Morgan-style model with
-  negations counted as gates. ✓
+- Gate semantics: AND = all, OR = any, NOT = negation of first input; 0-input AND/OR (and 0-input
+  NOT = true) are constants; repeated inputs allowed. Output may be any wire. A gate reading a
+  wire index that does not exist yet (including later wires or itself) reads `false` — so acyclicity
+  holds, and out-of-range indices act as a free constant 0. Otherwise a fan-in-2 De Morgan-style
+  model with negations counted as gates. Unused gates count toward size (only weakens upper bounds). ✓
 - L104: ∀ forest G with an edge, ∀ k ≤ every vertex cover's size, HasCircuitSize … s →
   |E| + k ≤ s + 1. With k = τ(G): s ≥ |E| + τ − 1. Function is exactly f_G (decide ∃ i j, Adj i j ∧
   x i ∧ x j); `edgeFinset.card` = |E| for a SimpleGraph. ✓
@@ -33,19 +35,30 @@ non-constant function). Minimum g has a SAT witness, re-simulated on all 2^n inp
 UNSAT result for g − 1 (relative to our encoding). Results (`results/edge_function_forests.csv`):
 - **All 72 non-isomorphic forests with 2–7 vertices and ≥ 1 edge: SAT minimum = |E| + τ − 1. 0 mismatches.**
 - Cycles: C4 = 3, C5 = 7, C6 = 8, all as claimed. C7 timed out (not checked).
-Our SAT circuits are valid in their (larger) model, so they confirm the upper bound directly; the
-lower-bound agreement is relative to our restricted gate set (justified above) and our encoding.
+Our SAT circuits are valid in their (larger) model, so they confirm the upper bound directly. For the
+lower bound: constants (incl. the free `false`), copies and repeated inputs can always be removed
+without adding gates for a non-constant, non-literal function, and trimming to the output cone is
+safe; the adversarial reviewer confirmed by brute force in the full Lean-like model (free false,
+0/1/2-input gates, repeats, any output wire) that P4, P5, 2K2, star K1,3 and C4 have no smaller
+circuits than claimed. Every size below the minimum is UNSAT (not only g − 1). Caveat: UNSAT results
+are not certified with DRAT proofs; they are relative to our encoding.
 
 ## 3. Prior work (partial)
 - The upper-bound construction (OR over a vertex cover T of x_t AND (OR of its assigned neighbours))
-  is the standard vertex-cover representation of quadratic functions / graph complexity (Jukna,
-  Boolean Function Complexity, graph-complexity chapters). Not new.
-- Exact lower bound for forests: no prior statement found in a short search. Undetermined —
-  needs an expert in gate elimination / graph complexity.
+  matches the vertex-cover representation of quadratic functions that appears in Jukna's Boolean
+  Function Complexity drafts (exact chapter/theorem not pinned down) — likely folklore; not verified.
+- Exact lower bound for forests: one web search on 2026-12-07 (query: circuit complexity graph
+  function "vertex cover" quadratic monotone Boolean function exact gates edges forest) found
+  Alon–Boppana (monotone), Jukna (single-level conjecture, quadratic functions), Jukna's book drafts,
+  and the project's own note; none states this exact bound. Undetermined — needs an expert in
+  gate elimination / graph complexity.
 
 ## 4. Remaining
 - Lean rebuild + `leanchecker --fresh` + planted-false-theorem control on v4.36.0:
-  Actions job `audit-edge-function-replay.yml` (started 2026-12-08 01:15 UTC).
-- Adversarial review.
+  Actions job `audit-edge-function-replay.yml` (started 2026-12-08 01:15 UTC = 2026-12-07 17:15 Pacific; first run failed on a grep-exit-code
+  bug in the script (0 matches = failure under pipefail), fixed and rerun).
+- Adversarial review: DONE (subagent). No substantive flaw; 3 precision fixes applied (free `false`
+  constant, uncertified UNSAT, prior-work citation softened and search recorded). Forest counts
+  per n confirmed against the known sequence (1,2,5,9,19,36 for n = 2..7).
 - Significance (for any summary): linear-size bounds for a function in P on very structured
   inputs; no bearing on P ≠ NP. Value is as an exact-complexity result, if new.

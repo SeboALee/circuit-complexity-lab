@@ -33,9 +33,9 @@ jobs:
           git remote add origin https://github.com/open-goat/pequalnp-proofs
           git fetch -q --depth 1 origin "$PROOFS_COMMIT" && git checkout -q FETCH_HEAD
           git rev-parse HEAD
-          echo "sorry in MetaComplexity:"; grep -rnw --include='*.lean' sorry lean/PEqualNP/MetaComplexity | wc -l
-          echo "axiom declarations anywhere:"; grep -rnE --include='*.lean' '^\s*(private\s+|protected\s+)?axiom\s' lean | wc -l
-          echo "native_decide / implemented_by in MetaComplexity:"; grep -rnE --include='*.lean' 'native_decide|implemented_by|ofReduceBool' lean/PEqualNP/MetaComplexity | wc -l
+          echo "sorry in MetaComplexity:"; { grep -rnw --include='*.lean' sorry lean/PEqualNP/MetaComplexity || true; } | wc -l
+          echo "axiom declarations anywhere:"; { grep -rnE --include='*.lean' '^\s*(private\s+|protected\s+)?axiom\s' lean || true; } | wc -l
+          echo "native_decide / implemented_by in MetaComplexity:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|ofReduceBool' lean/PEqualNP/MetaComplexity || true; } | wc -l
 
       - name: Install Lean toolchain (elan)
         run: |
