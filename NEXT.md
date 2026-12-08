@@ -4,7 +4,7 @@
       and lean4export in Actions (same pinned commits as audit-element-distinctness-v2.yml), export the
       closure of `ListDistinctExposition.circuit_lower`, run nanoda with permitted axioms
       [propext, Classical.choice, Quot.sound] plus a negative control. Removes the shared-kernel caveat.
-- [~] Edge-function forests audit (audits/edge-function-forests.md): SAT + statement + review done; Lean replay running.
+- [x] Edge-function forests audit — COMPLETE 2026-12-07: confirmed (Lean replay + SAT on 72 forests).
 - [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
       replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
 

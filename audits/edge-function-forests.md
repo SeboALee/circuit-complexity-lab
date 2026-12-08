@@ -8,7 +8,9 @@ Also: cycle C_n (n ≥ 5) minimum n + ⌈n/2⌉ − 1; 4-cycle minimum 3.
 lower bound), L105 (upper bound for any graph from any vertex cover), L106 (cycles), L112 (C4) in
 github.com/open-goat/pequalnp-proofs, audited at commit 4db4bf9 (6 Dec 2026), Lean v4.36.0,
 Mathlib fc4f59e. Tracker: no human mathematical review; prior-work status unclear.
-**Status: in progress (2026-12-07). Not peer review.**
+**Status: audit complete (2026-12-07). Verdict: CONFIRMED as formally stated — by independent Lean
+kernel replay AND by an independent SAT computation on all forests up to 7 vertices. Prior-work status
+of the lower bound unknown. Not peer review; no bearing on P vs NP.**
 
 ## 1. Statement faithfulness (DONE, by reading the definitions)
 - `HasCircuitSize n f s` (Defs/MetaComplexity.lean): ∃ circuit with `FanInTwo`, `size ≤ s`, computing
@@ -54,8 +56,15 @@ are not certified with DRAT proofs; they are relative to our encoding.
   gate elimination / graph complexity.
 
 ## 4. Remaining
-- Lean rebuild + `leanchecker --fresh` + planted-false-theorem control on v4.36.0:
-  Actions job `audit-edge-function-replay.yml` (started 2026-12-08 01:15 UTC = 2026-12-07 17:15 Pacific; first run failed on a grep-exit-code
+- **Lean rebuild + replay: PASSED** (Actions run 47965009431, Lean 4.36.0, Mathlib fc4f59e, commit
+  4db4bf9): our own `collectAxioms` on L104, L105, L106, L112 → only [propext, Classical.choice,
+  Quot.sound]; planted-false-theorem control on 4.36.0: plain leanchecker exit 0, `--fresh` exit 1
+  (works as validated earlier on 4.34.1/4.35.0); `leanchecker --fresh` on each statement's audit
+  module: exit 0, ~7 min each. 0 `sorry`; the 5 regex hits for "axiom" are doc-comment lines.
+- Minor hygiene finding: the four statement modules cannot be imported into one file — helper lemmas
+  share names (`getD_ofFn` in Helpers/CoverCircuitList.lean and Helpers/LgpB/OrChain.lean; also
+  `getD_ofFn_ext` twice). Harmless for correctness (each statement checks on its own).
+- Earlier attempts: Actions job `audit-edge-function-replay.yml` (started 2026-12-08 01:15 UTC = 2026-12-07 17:15 Pacific; first run failed on a grep-exit-code
   bug in the script (0 matches = failure under pipefail), fixed and rerun).
 - Adversarial review: DONE (subagent). No substantive flaw; 3 precision fixes applied (free `false`
   constant, uncertified UNSAT, prior-work citation softened and search recorded). Forest counts
