@@ -1,0 +1,214 @@
+name: Audit - Unique Games theorem replay + second kernel (nanoda)
+
+# Audit of OpenAI's Lean formalization of the Unique Games theorem (family 102,
+# OAI.UniqueGamesTheorem.theorem11; challenge lean/ComparatorChallenges/UniqueGamesTheorem.lean,
+# whose Comparator config has "enable_nanoda": false). Elboim's Comparator run (9 Oct 2026, commit
+# fd4aeeb) passed with Lean's kernel only. Here, at a newer pinned commit:
+#   - build OAI.Computability.UniqueGames.Main, print axioms and the solution's definitions (to compare
+#     with the challenge file by hand);
+#   - leanchecker --fresh on an audit module importing it (control validated in leanchecker-control.yml);
+#   - lean4export of theorem11's closure and nanoda (second, independent kernel), with a planted
+#     false-theorem negative control.
+# Owner (Sebo Lee) asked for more audit research 2026-12-07 ("do more research rn").
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/audit-unique-games.yml"]
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+
+jobs:
+  ugc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Free disk space; make log dir
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          mkdir -p "$GITHUB_WORKSPACE/logs"
+          df -h /; nproc; free -g
+
+      - name: Fetch openai/math at pinned commit
+        run: |
+          L="$GITHUB_WORKSPACE/logs"
+          mkdir work && cd work
+          git init -q math && (cd math && git remote add origin https://github.com/openai/math \
+            && git fetch -q --depth 1 origin "$OPENAI_MATH_COMMIT" && git checkout -q FETCH_HEAD \
+            && git rev-parse HEAD | tee "$L/openai_commit.txt")
+          cd math/lean
+          sha256sum ComparatorChallenges/UniqueGamesTheorem.lean ComparatorChallenges/UniqueGamesTheorem.json | tee "$L/challenge_hash.txt"
+          echo "sorry in UniqueGames tree:"; { grep -rnw --include='*.lean' sorry OAI/Computability/UniqueGames || true; } | wc -l
+          echo "axiom decls in UniqueGames tree:"; { grep -rnE --include='*.lean' '^\s*(private\s+|protected\s+)?axiom\s' OAI/Computability/UniqueGames || true; } | wc -l
+          echo "native_decide/implemented_by/extern in UniqueGames tree:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' OAI/Computability/UniqueGames || true; } | wc -l
+
+      - name: Fetch lean4export and nanoda_lib at pinned commits
+        run: |
+          cd work
+          git init -q lean4export && (cd lean4export && git remote add origin https://github.com/leanprover/lean4export \
+            && git fetch -q --depth 1 origin "$LEAN4EXPORT_COMMIT" && git checkout -q FETCH_HEAD && git rev-parse HEAD)
+          git init -q nanoda && (cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib \
+            && git fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD && git rev-parse HEAD \
+            && grep '^version' Cargo.toml)
+
+      - name: Build nanoda (Rust, release)
+        run: |
+          cd work/nanoda
+          cargo --version
+          cargo build --release 2>&1 | tail -3
+          ls -la target/release/nanoda_bin
+
+      - name: Install Lean toolchain (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build lean4export with the project's toolchain (v4.34.1)
+        run: |
+          cd work/lean4export
+          cp ../math/lean/lean-toolchain lean-toolchain
+          cat lean-toolchain
+          lake build 2>&1 | tail -3
+          ls -la .lake/build/bin/
+
+      - name: Get Mathlib build cache and build the Unique Games solution module
+        run: |
+          cd work/math/lean
+          lake exe cache get 2>&1 | tail -3
+          /usr/bin/time -v lake build OAI.Computability.UniqueGames.Main 2>&1 | grep -vE "has local changes" | grep -E "Build completed|error|Elapsed|Maximum resident" | tail -8
+
+      - name: Audit module (axioms, statement, solution definitions) and control module
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          O=.lake/build/lib/lean; mkdir -p $O
+          cat > AuditUGC.lean <<'EOF'
+          import OAI.Computability.UniqueGames.Main
+          open Lean in
+          #eval show CoreM Unit from do
+            let ax ← collectAxioms ``OAI.UniqueGamesTheorem.theorem11
+            IO.println s!"AXIOMS theorem11: {ax.toList}"
+          #check @OAI.UniqueGamesTheorem.theorem11
+          EOF
+          lake env lean -R . -o $O/AuditUGC.olean AuditUGC.lean 2>&1 | { grep -v "has local changes" || true; } | tee "$L/audit_ugc.log"
+          cat > AuditUGCDefs.lean <<'EOF'
+          import OAI.Computability.UniqueGames.Main
+          set_option pp.fieldNotation false
+          #print OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction
+          #print OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite
+          #print OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable
+          #print OAI.UniqueGamesTheorem.Foundations.Target.Constraint
+          #print OAI.UniqueGamesTheorem.Foundations.Target.Constraint.satisfied
+          #print OAI.UniqueGamesTheorem.Foundations.Target.Instance
+          #print OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied
+          #print OAI.UniqueGamesTheorem.BinaryFormula.Literal
+          #print OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval
+          #print OAI.UniqueGamesTheorem.BinaryFormula.Clause
+          #print OAI.UniqueGamesTheorem.BinaryFormula.Clause.eval
+          #print OAI.UniqueGamesTheorem.BinaryFormula.Formula
+          #print OAI.UniqueGamesTheorem.BinaryFormula.Formula.Satisfiable
+          #print OAI.UniqueGamesTheorem.BinaryEncoding.bitsValue
+          #print OAI.UniqueGamesTheorem.BinaryEncoding.parseFrame
+          #print OAI.UniqueGamesTheorem.BinaryEncoding.parseName
+          #print OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral
+          #print OAI.UniqueGamesTheorem.BinaryEncoding.parseClause
+          #print OAI.UniqueGamesTheorem.BinaryEncoding.parseClauses
+          #print OAI.UniqueGamesTheorem.BinaryEncoding.decodeFormula
+          #print OAI.UniqueGamesTheorem.BinaryLanguage.language
+          #print OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance
+          #print OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWord
+          #print OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWords
+          #print OAI.UniqueGamesTheorem.Foundations.Complexity.tableWords
+          #print OAI.UniqueGamesTheorem.Foundations.Complexity.constraintWords
+          #print OAI.UniqueGamesTheorem.Foundations.Complexity.gameWords
+          #print OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits
+          #print OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet
+          #print Turing.TM2ComputableInPolyTime
+          #print Turing.FinTM2
+          EOF
+          set +e
+          lake env lean AuditUGCDefs.lean 2>&1 | { grep -v "has local changes" || true; } | tee "$L/audit_ugc_defs.log"
+          echo "defs print exit: ${PIPESTATUS[0]} (non-fatal; errors here mean a name differs from the challenge file)"
+          set -e
+          cat > NegA.lean <<'EOF'
+          import Lean
+          open Lean Elab Command
+          -- Planted FALSE theorem, added with the Lean kernel check skipped. Must be rejected.
+          set_option debug.skipKernelTC true in
+          run_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))
+          EOF
+          cat > NegImportA.lean <<'EOF'
+          import NegA
+          theorem NegImportA.good : True := trivial
+          EOF
+          lake env lean -R . -o $O/NegA.olean NegA.lean
+          lake env lean -R . -o $O/NegImportA.olean NegImportA.lean
+
+      - name: Lean kernel full-closure replay (with control)
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          set +e
+          echo "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"
+          echo "### leanchecker --fresh AuditUGC"
+          /usr/bin/time -v lake env leanchecker --fresh AuditUGC 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception" | tee "$L/leanchecker_fresh.log"
+          echo "exit: ${PIPESTATUS[0]}" | tee -a "$L/leanchecker_fresh.log"
+
+      - name: Export theorem11 closure and the control
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          X=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export
+          /usr/bin/time -v lake env $X OAI.Computability.UniqueGames.Main -- OAI.UniqueGamesTheorem.theorem11 > circuit_lower.ndjson 2> "$L/export_time.txt"
+          ls -la circuit_lower.ndjson | tee "$L/export.txt"
+          sha256sum circuit_lower.ndjson | tee -a "$L/export.txt"
+          grep -E "Elapsed|Maximum resident" "$L/export_time.txt" || true
+          lake env $X NegA -- NegA.bad > neg.ndjson
+          ls -la neg.ndjson | tee -a "$L/export.txt"
+
+      - name: Run nanoda on the closure (expected PASS)
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          cat > nanoda-main.json <<'EOF'
+          {
+            "export_file_path": "circuit_lower.ndjson",
+            "num_threads": 2,
+            "stack_size_bytes": 1073741824,
+            "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+            "unpermitted_axiom_hard_error": true,
+            "nat_extension": true,
+            "string_extension": true,
+            "pp_declars": ["OAI.UniqueGamesTheorem.theorem11"],
+            "pp_output_path": "nanoda-pp.txt",
+            "pp_to_stdout": false,
+            "print_success_message": true
+          }
+          EOF
+          touch nanoda-pp.txt   # this nanoda version opens the pp output file without creating it
+          set +e
+          /usr/bin/time -v $GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin nanoda-main.json > "$L/nanoda_main.log" 2>&1
+          echo "exit: $?" | tee -a "$L/nanoda_main.log"
+          set -e
+          cat "$L/nanoda_main.log" | grep -vE "^\s+(Page|Volunt|Invol|File|Socket|Signal|Swap|Average|Exit|Major|Minor|Percent|System|User)" | tail -20
+          echo "--- nanoda pretty-printed statement of theorem11 ---"
+          cat nanoda-pp.txt | tee "$L/nanoda_pp.txt"
+
+      - name: Run nanoda on the planted-false-theorem export (expected FAIL)
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+          sed 's/circuit_lower.ndjson/neg.ndjson/; s/"pp_declars": \["OAI.UniqueGamesTheorem.theorem11"\]/"pp_declars": []/' nanoda-main.json > nanoda-neg.json
+          set +e
+          $GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin nanoda-neg.json > "$L/nanoda_neg.log" 2>&1
+          echo "exit: $?" | tee -a "$L/nanoda_neg.log"
+          set -e
+          tail -10 "$L/nanoda_neg.log"
+          echo "EXPECTED: main run 'Checked N declarations with no errors' and exit 0; negative control non-zero exit naming NegA.bad"
+
+      - name: Print all logs to console
+        if: always()
+        run: for f in "$GITHUB_WORKSPACE"/logs/*; do echo "===== $f"; cat "$f"; done
