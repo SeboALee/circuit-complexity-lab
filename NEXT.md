@@ -5,6 +5,12 @@
       closure of `ListDistinctExposition.circuit_lower`, run nanoda with permitted axioms
       [propext, Classical.choice, Quot.sound] plus a negative control. Removes the shared-kernel caveat.
 - [x] Edge-function forests audit — COMPLETE 2026-12-07: confirmed (Lean replay + SAT on 72 forests).
+- [~] **Unique Games theorem audit (audits/unique-games-theorem.md) — IN PROGRESS (interactive session
+      2026-12-07 evening).** Statement analysis written; adversarial review running; Actions job
+      `audit-unique-games.yml` (run 47977117184, ~1–3 h) builds, replays (leanchecker --fresh) and runs
+      nanoda. If you are a scheduled run and the job has finished: read its log
+      (`gh run view 47977117184 -R SeboALee/circuit-complexity-lab --log`), record axioms, defs-vs-challenge
+      comparison, leanchecker and nanoda results + controls in the audit file. Do NOT start a duplicate job.
 - [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
       replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
 
