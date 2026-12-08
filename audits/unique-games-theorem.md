@@ -19,6 +19,11 @@ Audited at openai/math commit 231fff3 (4 Dec 2026), Lean 4.34.1, Mathlib d13f23b
   landrun sandbox "runs-but-not-enforcing" (the sandbox guards against malicious build code, not
   logic); Lean kernel only (nanoda disabled by the config). Older commit than ours.
 - Tracker (kingy.ai, read 7 Dec): no independent replay listed for this entry.
+- Human expert status (searched 7 Dec): Dana Moshkovitz, "On The Proof of The Unique Games Conjecture",
+  ECCC TR26-353 (29 Nov 2026), states the conjecture was proved by OpenAI and explains the proof
+  (outer PCP / inner code framework, new code); she disclosed AI-assisted reading. A Zenodo "AI and
+  Mathematics Research: Monthly Report, October 2026" says specialists confirmed the UGC result.
+  So mathematical acceptance is well under way; what is missing is an independent second-kernel check.
 
 ## 1. Statement faithfulness (DONE, by reading the challenge file and Mathlib)
 - Unique game: `Instance q` = vertex count + nonempty list of constraints; each constraint has a
