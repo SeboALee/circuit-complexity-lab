@@ -98,3 +98,15 @@
 - Adversarial reviewer on the replay conclusion: asked for transitive control (done), Mathlib rev
   noted, shared-kernel caveat stated. Tomar: triaged, skip. Zhou arXiv:2611.38525 (145 pp, no Lean)
   extends the element-distinctness bound to SAT encodings — depends on the audited result; too big to audit.
+
+## 2026-12-07 (evening, interactive) — second kernel + new audit
+- nanoda second-kernel job for element distinctness: run 1 rebuilt the export independently and its
+  SHA-256 **matches Robin's byte for byte** (e5390fa9…), so both checks are of identical proof data;
+  nanoda then stopped at once (this version does not create the pp output file) — fixed, rerunning.
+- New audit: Brilliant/OpenGoat edge function on forests (|E| + τ − 1 exact). Statement check done;
+  **independent SAT check: all 72 non-isomorphic forests on 2–7 vertices match, C4/C5/C6 match**;
+  adversarial reviewer found no substantive flaw (3 precision fixes). Prior work: upper-bound
+  construction likely folklore (vertex-cover representation); lower bound status unknown.
+- Lean replay job hit two script bugs (grep exit code under pipefail; the four statement modules
+  cannot be imported together: name clash `Helpers.getD_ofFn` in Parity3 vs OrChain — a minor
+  hygiene finding). Fixed; per-statement replays running.
