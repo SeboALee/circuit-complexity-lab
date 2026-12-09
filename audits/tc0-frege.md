@@ -3,8 +3,9 @@
 **Claim (main theorem, `thm_main_strong_depth`):** there are C₀ and C(·) such that every unsatisfiable
 CNF F (n variables, L literal occurrences) has a PTK refutation of depth ≤ 4546 and size
 ≤ 2^(C₀·sparseExponent(L)) · (|F|+2)^C₀, and for width ≤ k also ≤ 2^(C(k)·g_k(n)) · (|F|+2)^C(k), with
-sparseExponent(L) ≈ L / log₂log₂(L+4) (sub-exponential, beating the trivial 2^O(n) refutation by a
-log log factor in the exponent). Uniform versions (Theorems A/B): one Turing machine outputs such a
+sparseExponent(L) = L / log₂log₂(L+4). Caveat: the L-bound beats the trivial 2^n·poly refutation only for
+sparse CNFs (L ≲ n·log log L / C₀); for dense CNFs it is weaker than trivial. The width bound 2^(C(k)·g_k(n))
+is o(n) in the exponent but purely asymptotic (see §2). Uniform versions (Theorems A/B): one Turing machine outputs such a
 refutation within the same time bound.
 **Source:** arXiv:2612.06123; Lean development github.com/shosonoda/lean-cs, `tc0-subexp/`, audited at
 public main cf28672 ("Publish 7629f2d", 4 Dec 2026), Lean 4.35.0, Mathlib v4.35.0; ~295k lines, 517 files.
@@ -27,8 +28,16 @@ commit**; Lean default kernel only; macOS with fake-landrun (no sandbox). No sec
   indices counted as one symbol (standard); depth = max formula depth over all lines (negations count). ✓
   Note: thresholds j > list length are constant false, so the one-symbol convention hides no information.
 - `thm_ptk_sound` (in the challenge) makes refutation non-vacuous: a PTK refutation implies unsatisfiable.
-- Pending: CNF / Satisfiable / encLength / sparseExponent / g_k definitions; uniform-machine statements
-  (`OutputsWithin`, encodings); adversarial review.
+- CNF: literals evaluate as expected (`ofLit (v,true) = var v`, `(v,false) = neg (var v)`), clause sequents
+  are ⇒ (OR of literals), `Satisfiable` ranges over all assignments Fin n → Bool; `encLength` includes n. ✓
+- Bounds: sparseExponent(L) ≤ L; g_k(n) = o(n) (`thm_g_little_o` in the challenge). Not trivially large. ✓
+- Uniform statements: machine chosen before F (uniform); `∀ i, Finite (Γ i)` closes Mathlib FinTM2's
+  looseness (same fix as OpenAI's UGC statement); time = TM2 steps; input encodes n in unary. ✓
+- `thm_main : MainTheorem` is `∀ A : ArithPackage, MainTheoremFor A` with A unused — vacuous if ArithPackage
+  is empty; do not cite it. `thm_main_explicit` / `thm_main_strong_depth` have no such hypothesis. 
+- Not machine-checked: the authors' remark that PTK's rule variants (multi-formula struct, thrL/thrR forms)
+  are polynomially equivalent to textbook TC⁰-Frege; plausible, unformalized.
+- **Adversarial review (subagent, 2026-12-09): no fatal flaw; definitions match the informal claim.**
 
 ## 2. Findings so far
 - **Documentation inconsistency (minor):** `Uniform/Compile/Laws.lean` module doc says 19 laws are
@@ -38,6 +47,10 @@ commit**; Lean default kernel only; macOS with fake-landrun (no sandbox). No sec
 - **Public vs checked commit:** the authors' Comparator record names development commit 92cd523, while the
   public repo exposes a published snapshot (main cf28672 = "Publish 7629f2d"). We audit the public one.
 - Paper says depth 4546; the library proves 4544 for the width form (stronger; noted by the authors).
+- **Size caveat (material, like the 3-SAT audit):** the reviewer computed g_k(n)/n: below 1 for all n only
+  when k = 2; for k = 3 only once n + 16 > 2^(2^18); for k = 4 for no ℓ_n ≤ 80. With unknown constants
+  C₀, C(k), the width bound is a purely asymptotic statement with no effect at any physically meaningful n.
+  The L-bound helps only for sparse CNFs.
 
 ## 3. Machine checks (running: Actions `audit-tc0-frege.yml`, run 48408087181, started 2026-12-09 21:20 UTC)
 Build Challenge + Solution; `collectAxioms` on all 21 Comparator theorems; `leanchecker --fresh` with
@@ -47,3 +60,5 @@ planted-false-theorem control; lean4export + nanoda with control.
 Proof complexity: bounded-depth threshold Frege refutations of every unsatisfiable CNF of size
 2^O(L / log log L). Upper bound (proofs exist), not a lower bound; does not separate anything.
 Super-polynomial lower bounds for TC⁰-Frege remain open; this result does not bear on NP vs coNP or P vs NP.
+Novelty versus prior proof-complexity literature: not checked (known constant-depth Frege lower bounds are
+of the form 2^(n^ε), so no conflict as far as the reviewer knows).
