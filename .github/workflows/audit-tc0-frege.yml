@@ -1,0 +1,169 @@
+name: Audit - TC0-Frege refutations (Uezato-Sonoda) replay + second kernel (nanoda)
+
+# Audit of Uezato & Sonoda, "Uniform Subexponential TC0-Frege Refutations of CNFs" (arXiv:2612.06123),
+# Lean development github.com/shosonoda/lean-cs, directory tc0-subexp, public main cf28672
+# ("Publish 7629f2d"). The authors' Comparator record (2026-12-04) was for development commit 92cd523,
+# Lean kernel only, macOS without a sandbox. Here: build Challenge + Solution at the public commit,
+# collectAxioms on all 21 Comparator theorems, leanchecker --fresh (full closure) with the
+# planted-false-theorem control, lean4export + nanoda (second kernel) with control.
+# Owner (Sebo Lee) asked to run audits now (2026-12-09).
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/audit-tc0-frege.yml"]
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  LEANCS_COMMIT: cf28672a50f0681bf9e9778ab0750311274ba1e2
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+
+jobs:
+  tc0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Free disk space; log dir
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          mkdir -p "$GITHUB_WORKSPACE/logs"; nproc; free -g
+
+      - name: Fetch lean-cs at pinned commit; source scan
+        run: |
+          mkdir work && cd work
+          git init -q lean-cs && cd lean-cs && git remote add origin https://github.com/shosonoda/lean-cs
+          git fetch -q --depth 1 origin "$LEANCS_COMMIT" && git checkout -q FETCH_HEAD && git rev-parse HEAD
+          cd tc0-subexp
+          sha256sum comparator/Challenge.lean comparator/Solution.lean comparator/config.json
+          echo "sorry tokens outside comments are what matters; collectAxioms below is authoritative."
+          echo "lines containing the word sorry (incl. comments), per dir:"; { grep -rnw --include='*.lean' sorry . || true; } | awk -F/ '{print $2}' | sort | uniq -c
+          echo "axiom declarations:"; { grep -rnE --include='*.lean' '^axiom\s|^(private|protected) axiom\s' . || true; } | wc -l
+          echo "native_decide / implemented_by / extern:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' TC0SubExp comparator || true; } | wc -l
+
+      - name: Build nanoda (Rust)
+        run: |
+          cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+          git fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD
+          cargo build --release 2>&1 | tail -2; ls -la target/release/nanoda_bin
+
+      - name: Install Lean toolchain (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build lean4export v4.35.0
+        run: |
+          cd work && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export
+          git fetch -q --depth 1 origin refs/tags/v4.35.0 && git checkout -q FETCH_HEAD && git rev-parse HEAD
+          cp ../lean-cs/tc0-subexp/lean-toolchain lean-toolchain; cat lean-toolchain
+          lake build 2>&1 | tail -2; ls .lake/build/bin/
+
+      - name: Mathlib cache; build Challenge and Solution
+        run: |
+          cd work/lean-cs/tc0-subexp
+          lean --version
+          lake exe cache get 2>&1 | tail -2
+          /usr/bin/time -v lake build Challenge Solution 2>&1 | grep -vE "has local changes" | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30
+
+      - name: Axioms of all 21 solution theorems; statements
+        run: |
+          L="$GITHUB_WORKSPACE/logs"; cd work/lean-cs/tc0-subexp
+          O=.lake/build/lib/lean; mkdir -p $O
+          cat > AuditTC0.lean <<'EOF'
+          import Solution
+          open Lean in
+          #eval show CoreM Unit from do
+            for n in [
+              ``TC0SubExp.Challenge.thm_ptk_sound_derivation,
+              ``TC0SubExp.Challenge.thm_ptk_sound,
+              ``TC0SubExp.Challenge.thm_size,
+              ``TC0SubExp.Challenge.thm_width,
+              ``TC0SubExp.Challenge.thm_main_strong_depth,
+              ``TC0SubExp.Challenge.thm_main_strong,
+              ``TC0SubExp.Challenge.thm_g_little_o,
+              ``TC0SubExp.Challenge.cor_occ,
+              ``TC0SubExp.Challenge.cor_linear,
+              ``TC0SubExp.Challenge.thm_main_strong_occurring,
+              ``TC0SubExp.Challenge.cor_csp,
+              ``TC0SubExp.Challenge.cor_derive_unsat,
+              ``TC0SubExp.Challenge.cor_derive_transfer,
+              ``TC0SubExp.Challenge.thm_main_derivation,
+              ``TC0SubExp.Challenge.thm_uniform_sized,
+              ``TC0SubExp.Challenge.thm_uniform,
+              ``TC0SubExp.Challenge.thm_uniform_A,
+              ``TC0SubExp.Challenge.thm_uniform_B,
+              ``TC0SubExp.Challenge.thm_main,
+              ``TC0SubExp.Challenge.thm_main_explicit,
+              ``TC0SubExp.Challenge.lem_A_top
+            ] do
+              let ax ← collectAxioms n
+              IO.println s!"AXIOMS {n}: {ax.toList}"
+          #check @TC0SubExp.Challenge.thm_main_strong_depth
+          #check @TC0SubExp.Challenge.thm_main_explicit
+          #check @TC0SubExp.Challenge.thm_uniform
+          EOF
+          lake env lean -R . -o $O/AuditTC0.olean AuditTC0.lean 2>&1 | { grep -v "has local changes" || true; } | tee "$L/audit_tc0.log"
+
+      - name: Planted-false-theorem controls
+        run: |
+          cd work/lean-cs/tc0-subexp; O=.lake/build/lib/lean
+          cat > NegA.lean <<'EOF'
+          import Lean
+          open Lean Elab Command
+          set_option debug.skipKernelTC true in
+          run_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))
+          EOF
+          printf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > NegImportA.lean
+          lake env lean -R . -o $O/NegA.olean NegA.lean
+          lake env lean -R . -o $O/NegImportA.olean NegImportA.lean
+          set +e
+          echo "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"
+
+      - name: Lean kernel full-closure replay
+        run: |
+          cd work/lean-cs/tc0-subexp
+          set +e
+          echo "### leanchecker --fresh AuditTC0"
+          /usr/bin/time -v lake env leanchecker --fresh AuditTC0 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception" | tail -6
+          echo "exit: ${PIPESTATUS[0]}"
+
+      - name: Export the 21 theorems' closure and the control
+        run: |
+          cd work/lean-cs/tc0-subexp
+          X=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export
+          /usr/bin/time -v lake env $X Solution -- TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top > tc0.ndjson 2> export_time.txt
+          grep -E "Elapsed|Maximum resident" export_time.txt || tail -5 export_time.txt
+          ls -la tc0.ndjson; sha256sum tc0.ndjson
+          lake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson
+
+      - name: nanoda on the closure (expect PASS) and on the control (expect FAIL)
+        run: |
+          cd work/lean-cs/tc0-subexp
+          N=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin
+          for f in tc0 neg; do
+            pp='[]'; [ $f = tc0 ] && pp='["TC0SubExp.Challenge.thm_main_strong_depth"]'
+            cat > nanoda-$f.json <<EOF
+          {
+            "export_file_path": "$f.ndjson",
+            "num_threads": 2,
+            "stack_size_bytes": 1073741824,
+            "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+            "unpermitted_axiom_hard_error": true,
+            "nat_extension": true,
+            "string_extension": true,
+            "pp_declars": $pp,
+            "pp_output_path": "nanoda-pp-$f.txt",
+            "pp_to_stdout": false,
+            "print_success_message": true
+          }
+          EOF
+            touch nanoda-pp-$f.txt
+            set +e
+            echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json 2>&1 | grep -E "Checked|error|panicked|assert|Elapsed|Maximum resident" | tail -8; echo "exit: ${PIPESTATUS[0]}"
+            set -e
+          done
+          echo "--- nanoda print of thm_main_strong_depth ---"; cat nanoda-pp-tc0.txt | head -60
