@@ -1,0 +1,1314 @@
+﻿2026-12-08T03:13:38.8662407Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {91feb29b-d11c-476f-a87f-ed939c6c7b77}
+Region: westus2
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+Packages: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Complete job name: ugc
+##[group]Run sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+[36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true[0m
+[36;1mmkdir -p "$GITHUB_WORKSPACE/logs"[0m
+[36;1mdf -h /; nproc; free -g[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        72G   39G   33G  55% /
+2
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           1           6
+Swap:              2           0           2
+##[group]Run L="$GITHUB_WORKSPACE/logs"
+[36;1mL="$GITHUB_WORKSPACE/logs"[0m
+[36;1mmkdir work && cd work[0m
+[36;1mgit init -q math && (cd math && git remote add origin https://github.com/openai/math \[0m
+[36;1m  && git fetch -q --depth 1 origin "$OPENAI_MATH_COMMIT" && git checkout -q FETCH_HEAD \[0m
+[36;1m  && git rev-parse HEAD | tee "$L/openai_commit.txt")[0m
+[36;1mcd math/lean[0m
+[36;1msha256sum ComparatorChallenges/UniqueGamesTheorem.lean ComparatorChallenges/UniqueGamesTheorem.json | tee "$L/challenge_hash.txt"[0m
+[36;1mecho "sorry in UniqueGames tree:"; { grep -rnw --include='*.lean' sorry OAI/Computability/UniqueGames || true; } | wc -l[0m
+[36;1mecho "axiom decls in UniqueGames tree:"; { grep -rnE --include='*.lean' '^\s*(private\s+|protected\s+)?axiom\s' OAI/Computability/UniqueGames || true; } | wc -l[0m
+[36;1mecho "native_decide/implemented_by/extern in UniqueGames tree:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' OAI/Computability/UniqueGames || true; } | wc -l[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+231fff3d84657fd4e36282e32c099d048bbe6b68
+c82b5f04d79075ffca1e8048243fc86f256668030173a497a177a981429533a0  ComparatorChallenges/UniqueGamesTheorem.lean
+bff621deccd4007c2b213201d4d97938b095ed0411cfd5fed3f66a65d4358050  ComparatorChallenges/UniqueGamesTheorem.json
+sorry in UniqueGames tree:
+0
+axiom decls in UniqueGames tree:
+0
+native_decide/implemented_by/extern in UniqueGames tree:
+0
+##[group]Run cd work
+[36;1mcd work[0m
+[36;1mgit init -q lean4export && (cd lean4export && git remote add origin https://github.com/leanprover/lean4export \[0m
+[36;1m  && git fetch -q --depth 1 origin "$LEAN4EXPORT_COMMIT" && git checkout -q FETCH_HEAD && git rev-parse HEAD)[0m
+[36;1mgit init -q nanoda && (cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib \[0m
+[36;1m  && git fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD && git rev-parse HEAD \[0m
+[36;1m  && grep '^version' Cargo.toml)[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+076e8e57707e813375e8f9da8bf989799ace9680
+7aa17cf6d5aca6a298db935f5a317076db2d1e25
+version = "0.4.33"
+##[group]Run cd work/nanoda
+[36;1mcd work/nanoda[0m
+[36;1mcargo --version[0m
+[36;1mcargo build --release 2>&1 | tail -3[0m
+[36;1mls -la target/release/nanoda_bin[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+   Compiling semver v1.0.27
+   Compiling nanoda_lib v0.4.33 (/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda)
+    Finished `release` profile [optimized] target(s) in 25.26s
+-rwxr-xr-x 2 runner runner 1378320 Dec  8 03:16 target/release/nanoda_bin
+##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+[36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+[36;1msh elan-init.sh -y --default-toolchain none[0m
+[36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+info: downloading installer
+##[group]Run cd work/lean4export
+[36;1mcd work/lean4export[0m
+[36;1mcp ../math/lean/lean-toolchain lean-toolchain[0m
+[36;1mcat lean-toolchain[0m
+[36;1mlake build 2>&1 | tail -3[0m
+[36;1mls -la .lake/build/bin/[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+leanprover/lean4:v4.34.1
+✔ [5/6] Built Export:c.o (2.4s)
+✔ [6/6] Built lean4export:exe (1.1s)
+Build completed successfully (6 jobs).
+total 228492
+drwxr-xr-x 2 runner runner      4096 Dec  8 03:17 .
+drwxr-xr-x 5 runner runner      4096 Dec  8 03:17 ..
+-rwxr-xr-x 1 runner runner 233952032 Dec  8 03:17 lean4export
+-rw-r--r-- 1 runner runner        16 Dec  8 03:17 lean4export.hash
+-rw-r--r-- 1 runner runner      1083 Dec  8 03:17 lean4export.rsp
+-rw-r--r-- 1 runner runner      1141 Dec  8 03:17 lean4export.trace
+##[group]Run cd work/math/lean
+[36;1mcd work/math/lean[0m
+[36;1mlake exe cache get 2>&1 | tail -3[0m
+[36;1m/usr/bin/time -v lake build OAI.Computability.UniqueGames.Main 2>&1 | grep -vE "has local changes" | grep -E "Build completed|error|Elapsed|Maximum resident" | tail -8[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+
+Downloaded: 1 file(s) [attempted 1/8908 = 0%, 477 KB/s], Decompressed: 0
+Downloaded: 117 file(s) [attempted 117/8908 = 1%, 1717 KB/s], Decompressed: 5
+Downloaded: 275 file(s) [attempted 275/8908 = 3%, 3356 KB/s], Decompressed: 23
+Downloaded: 426 file(s) [attempted 426/8908 = 4%, 761 KB/s], Decompressed: 23
+Downloaded: 554 file(s) [attempted 554/8908 = 6%, 2994 KB/s], Decompressed: 23
+Downloaded: 662 file(s) [attempted 662/8908 = 7%, 532 KB/s], Decompressed: 23
+Downloaded: 772 file(s) [attempted 772/8908 = 8%, 250 KB/s], Decompressed: 23
+Downloaded: 932 file(s) [attempted 932/8908 = 10%, 6672 KB/s], Decompressed: 128
+Downloaded: 1116 file(s) [attempted 1116/8908 = 12%, 1294 KB/s], Decompressed: 128
+Downloaded: 1286 file(s) [attempted 1286/8908 = 14%, 830 KB/s], Decompressed: 128
+Downloaded: 1410 file(s) [attempted 1410/8908 = 15%, 5650 KB/s], Decompressed: 128
+Downloaded: 1558 file(s) [attempted 1558/8908 = 17%, 1898 KB/s], Decompressed: 128
+Downloaded: 1675 file(s) [attempted 1675/8908 = 18%, 420 KB/s], Decompressed: 128
+Downloaded: 1817 file(s) [attempted 1817/8908 = 20%, 1386 KB/s], Decompressed: 128
+Downloaded: 1922 file(s) [attempted 1922/8908 = 21%, 2978 KB/s], Decompressed: 128
+Downloaded: 1990 file(s) [attempted 1990/8908 = 22%, 857 KB/s], Decompressed: 128
+Downloaded: 2036 file(s) [attempted 2036/8908 = 22%, 14 KB/s], Decompressed: 128
+Downloaded: 2038 file(s) [attempted 2038/8908 = 22%, 4 KB/s], Decompressed: 128
+Downloaded: 2052 file(s) [attempted 2052/8908 = 23%, 38 KB/s], Decompressed: 128
+Downloaded: 2084 file(s) [attempted 2084/8908 = 23%, 8 KB/s], Decompressed: 128
+Downloaded: 2087 file(s) [attempted 2087/8908 = 23%, 4 KB/s], Decompressed: 833
+Downloaded: 2199 file(s) [attempted 2199/8908 = 24%, 965 KB/s], Decompressed: 833
+Downloaded: 2279 file(s) [attempted 2279/8908 = 25%, 2415 KB/s], Decompressed: 833
+Downloaded: 2411 file(s) [attempted 2411/8908 = 27%, 6733 KB/s], Decompressed: 833
+Downloaded: 2562 file(s) [attempted 2562/8908 = 28%, 903 KB/s], Decompressed: 833
+Downloaded: 2665 file(s) [attempted 2665/8908 = 29%, 1585 KB/s], Decompressed: 833
+Downloaded: 2715 file(s) [attempted 2715/8908 = 30%, 64 KB/s], Decompressed: 833
+Downloaded: 2818 file(s) [attempted 2818/8908 = 31%, 1140 KB/s], Decompressed: 833
+Downloaded: 2968 file(s) [attempted 2968/8908 = 33%, 5989 KB/s], Decompressed: 833
+Downloaded: 3136 file(s) [attempted 3136/8908 = 35%, 5385 KB/s], Decompressed: 833
+Downloaded: 3200 file(s) [attempted 3200/8908 = 35%, 421 KB/s], Decompressed: 833
+Downloaded: 3287 file(s) [attempted 3287/8908 = 36%, 686 KB/s], Decompressed: 833
+Downloaded: 3310 file(s) [attempted 3310/8908 = 37%, 10 KB/s], Decompressed: 833
+Downloaded: 3319 file(s) [attempted 3319/8908 = 37%, 15 KB/s], Decompressed: 833
+Downloaded: 3335 file(s) [attempted 3335/8908 = 37%, 60 KB/s], Decompressed: 833
+Downloaded: 3337 file(s) [attempted 3337/8908 = 37%, 51 KB/s], Decompressed: 833
+Downloaded: 3344 file(s) [attempted 3344/8908 = 37%, 24 KB/s], Decompressed: 833
+Downloaded: 3365 file(s) [attempted 3365/8908 = 37%, 6 KB/s], Decompressed: 833
+Downloaded: 3374 file(s) [attempted 3374/8908 = 37%, 12 KB/s], Decompressed: 833
+Downloaded: 3386 file(s) [attempted 3386/8908 = 38%, 59 KB/s], Decompressed: 833
+Downloaded: 3437 file(s) [attempted 3437/8908 = 38%, 446 KB/s], Decompressed: 833
+Downloaded: 3531 file(s) [attempted 3531/8908 = 39%, 1887 KB/s], Decompressed: 833
+Downloaded: 3690 file(s) [attempted 3690/8908 = 41%, 1587 KB/s], Decompressed: 833
+Downloaded: 3798 file(s) [attempted 3798/8908 = 42%, 2896 KB/s], Decompressed: 833
+Downloaded: 3958 file(s) [attempted 3958/8908 = 44%, 753 KB/s], Decompressed: 833
+Downloaded: 4042 file(s) [attempted 4042/8908 = 45%, 792 KB/s], Decompressed: 833
+Downloaded: 4107 file(s) [attempted 4107/8908 = 46%, 1638 KB/s], Decompressed: 833
+Downloaded: 4266 file(s) [attempted 4266/8908 = 47%, 931 KB/s], Decompressed: 833
+Downloaded: 4408 file(s) [attempted 4408/8908 = 49%, 996 KB/s], Decompressed: 833
+Downloaded: 4590 file(s) [attempted 4590/8908 = 51%, 909 KB/s], Decompressed: 833
+Downloaded: 4716 file(s) [attempted 4716/8908 = 52%, 1973 KB/s], Decompressed: 833
+Downloaded: 4862 file(s) [attempted 4862/8908 = 54%, 259 KB/s], Decompressed: 833
+Downloaded: 5021 file(s) [attempted 5021/8908 = 56%, 1022 KB/s], Decompressed: 833
+Downloaded: 5201 file(s) [attempted 5201/8908 = 58%, 3393 KB/s], Decompressed: 833
+Downloaded: 5329 file(s) [attempted 5329/8908 = 59%, 244 KB/s], Decompressed: 833
+Downloaded: 5463 file(s) [attempted 5463/8908 = 61%, 801 KB/s], Decompressed: 833
+Downloaded: 5619 file(s) [attempted 5619/8908 = 63%, 405 KB/s], Decompressed: 833
+Downloaded: 5698 file(s) [attempted 5698/8908 = 63%, 97 KB/s], Decompressed: 833
+Downloaded: 5851 file(s) [attempted 5851/8908 = 65%, 1346 KB/s], Decompressed: 833
+Downloaded: 6009 file(s) [attempted 6009/8908 = 67%, 951 KB/s], Decompressed: 833
+Downloaded: 6145 file(s) [attempted 6145/8908 = 68%, 518 KB/s], Decompressed: 833
+Downloaded: 6353 file(s) [attempted 6353/8908 = 71%, 3698 KB/s], Decompressed: 833
+Downloaded: 6554 file(s) [attempted 6554/8908 = 73%, 568 KB/s], Decompressed: 833
+Downloaded: 6716 file(s) [attempted 6716/8908 = 75%, 2769 KB/s], Decompressed: 833
+Downloaded: 6903 file(s) [attempted 6903/8908 = 77%, 2425 KB/s], Decompressed: 833
+Downloaded: 7029 file(s) [attempted 7029/8908 = 78%, 1795 KB/s], Decompressed: 833
+Downloaded: 7153 file(s) [attempted 7153/8908 = 80%, 412 KB/s], Decompressed: 833
+Downloaded: 7277 file(s) [attempted 7277/8908 = 81%, 4213 KB/s], Decompressed: 833
+Downloaded: 7418 file(s) [attempted 7418/8908 = 83%, 2929 KB/s], Decompressed: 833
+Downloaded: 7566 file(s) [attempted 7566/8908 = 84%, 431 KB/s], Decompressed: 833
+Downloaded: 7775 file(s) [attempted 7775/8908 = 87%, 386 KB/s], Decompressed: 833
+Downloaded: 7960 file(s) [attempted 7960/8908 = 89%, 557 KB/s], Decompressed: 833
+Downloaded: 8060 file(s) [attempted 8060/8908 = 90%, 816 KB/s], Decompressed: 833
+Downloaded: 8313 file(s) [attempted 8313/8908 = 93%, 1783 KB/s], Decompressed: 833
+Downloaded: 8527 file(s) [attempted 8527/8908 = 95%, 558 KB/s], Decompressed: 833
+Downloaded: 8635 file(s) [attempted 8635/8908 = 96%, 1085 KB/s], Decompressed: 2087
+Downloaded: 8746 file(s) [attempted 8746/8908 = 98%, 2477 KB/s], Decompressed: 2087
+Downloaded: 8900 file(s) [attempted 8900/8908 = 99%, 2296 KB/s], Decompressed: 2087
+Downloaded: 8907 file(s) [attempted 8907/8908 = 99%, 2749 KB/s], Decompressed: 2087
+Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 2749 KB/s], Decompressed: 2087
+Decompressed 8908 file(s)
+Already decompressed 8908 file(s)
+Build completed successfully (9401 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:18:31
+	Maximum resident set size (kbytes): 6537300
+##[group]Run L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+[36;1mL="$GITHUB_WORKSPACE/logs"; cd work/math/lean[0m
+[36;1mO=.lake/build/lib/lean; mkdir -p $O[0m
+[36;1mcat > AuditUGC.lean <<'EOF'[0m
+[36;1mimport OAI.Computability.UniqueGames.Main[0m
+[36;1mopen Lean in[0m
+[36;1m#eval show CoreM Unit from do[0m
+[36;1m  let ax ← collectAxioms ``OAI.UniqueGamesTheorem.theorem11[0m
+[36;1m  IO.println s!"AXIOMS theorem11: {ax.toList}"[0m
+[36;1m#check @OAI.UniqueGamesTheorem.theorem11[0m
+[36;1mEOF[0m
+[36;1mlake env lean -R . -o $O/AuditUGC.olean AuditUGC.lean 2>&1 | { grep -v "has local changes" || true; } | tee "$L/audit_ugc.log"[0m
+[36;1mcat > AuditUGCDefs.lean <<'EOF'[0m
+[36;1mimport OAI.Computability.UniqueGames.Main[0m
+[36;1mset_option pp.fieldNotation false[0m
+[36;1m#print OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction[0m
+[36;1m#print OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Target.Constraint[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Target.Constraint.satisfied[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Target.Instance[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryFormula.Literal[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryFormula.Clause[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryFormula.Clause.eval[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryFormula.Formula[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryFormula.Formula.Satisfiable[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryEncoding.bitsValue[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryEncoding.parseFrame[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryEncoding.parseName[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryEncoding.parseClause[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryEncoding.parseClauses[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryEncoding.decodeFormula[0m
+[36;1m#print OAI.UniqueGamesTheorem.BinaryLanguage.language[0m
+[36;1m#print OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWord[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWords[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Complexity.tableWords[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Complexity.constraintWords[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Complexity.gameWords[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits[0m
+[36;1m#print OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet[0m
+[36;1m#print Turing.TM2ComputableInPolyTime[0m
+[36;1m#print Turing.FinTM2[0m
+[36;1mEOF[0m
+[36;1mset +e[0m
+[36;1mlake env lean AuditUGCDefs.lean 2>&1 | { grep -v "has local changes" || true; } | tee "$L/audit_ugc_defs.log"[0m
+[36;1mecho "defs print exit: ${PIPESTATUS[0]} (non-fatal; errors here mean a name differs from the challenge file)"[0m
+[36;1mset -e[0m
+[36;1mcat > NegA.lean <<'EOF'[0m
+[36;1mimport Lean[0m
+[36;1mopen Lean Elab Command[0m
+[36;1m-- Planted FALSE theorem, added with the Lean kernel check skipped. Must be rejected.[0m
+[36;1mset_option debug.skipKernelTC true in[0m
+[36;1mrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))[0m
+[36;1mEOF[0m
+[36;1mcat > NegImportA.lean <<'EOF'[0m
+[36;1mimport NegA[0m
+[36;1mtheorem NegImportA.good : True := trivial[0m
+[36;1mEOF[0m
+[36;1mlake env lean -R . -o $O/NegA.olean NegA.lean[0m
+[36;1mlake env lean -R . -o $O/NegImportA.olean NegImportA.lean[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+AXIOMS theorem11: [propext, Classical.choice, Quot.sound]
+OAI.UniqueGamesTheorem.theorem11 : ∀ (ε δ : ℝ),
+  0 < ε →
+    ε < 1 / 2 →
+      0 < δ → δ < 1 / 2 → Nonempty (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ)
+structure OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction (ε δ : ℝ) : Type 1
+number of parameters: 2
+fields:
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet : ℕ
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabetAtLeastTwo : 2 ≤
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet self
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.dimension : ℕ
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.dimensionPositive : 1 ≤
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.dimension self
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.coordinates : Fin
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet self) ≃
+      OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.dimension self)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct : List Bool →
+      OAI.UniqueGamesTheorem.Foundations.Target.Instance
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet self)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.simpleBipartite : (input : List Bool) →
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.translations : ∀ (input : List Bool),
+      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.coordinates self)
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.computation : Turing.TM2ComputableInPolyTime
+      id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits
+      (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet
+      (Turing.TM2ComputableAux.tm
+        (Turing.TM2ComputableInPolyTime.toTM2ComputableAux
+          (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.computation self)))
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.completeness : ∀ (input : List Bool),
+      OAI.UniqueGamesTheorem.BinaryLanguage.language input →
+        ∃ labeling,
+          1 - ε ≤
+            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling
+                  (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+                    (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input))) /
+              ↑(List.length
+                  (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+                    (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input)))
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.soundness : ∀ (input : List Bool),
+      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →
+        ∀
+          (labeling :
+            Fin
+                (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices
+                  (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input)) →
+              Fin (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet self)),
+          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling
+                  (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+                    (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input))) /
+              ↑(List.length
+                  (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+                    (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input))) ≤
+            δ
+constructor:
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : ℕ)
+    (alphabetAtLeastTwo : 2 ≤ alphabet) (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)
+    (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)
+    (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)
+    (simpleBipartite :
+      (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))
+    (translations :
+      ∀ (input : List Bool),
+        OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance coordinates (construct input))
+    (computation : Turing.TM2ComputableInPolyTime id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits construct)
+    (finiteAlphabet :
+      OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet
+        (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux computation)))
+    (completeness :
+      ∀ (input : List Bool),
+        OAI.UniqueGamesTheorem.BinaryLanguage.language input →
+          ∃ labeling,
+            1 - ε ≤
+              ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling
+                    (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints (construct input))) /
+                ↑(List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints (construct input))))
+    (soundness :
+      ∀ (input : List Bool),
+        ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →
+          ∀
+            (labeling :
+              Fin (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices (construct input)) → Fin alphabet),
+            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling
+                    (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints (construct input))) /
+                ↑(List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints (construct input))) ≤
+              δ) :
+    OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ
+structure OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite {q : ℕ}
+  (game : OAI.UniqueGamesTheorem.Foundations.Target.Instance q) : Type
+number of parameters: 2
+fields:
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.side : Fin
+        (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices game) →
+      Bool
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.sourceSide : ∀
+      (i : Fin (List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game))),
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.side self
+          (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source
+            (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i]) =
+        false
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.targetSide : ∀
+      (i : Fin (List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game))),
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.side self
+          (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target
+            (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i]) =
+        true
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.endpoints_injective : Function.Injective
+      fun i =>
+      (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source
+          (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i],
+        OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target
+          (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i])
+constructor:
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.mk {q : ℕ}
+    {game : OAI.UniqueGamesTheorem.Foundations.Target.Instance q}
+    (side : Fin (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices game) → Bool)
+    (sourceSide :
+      ∀ (i : Fin (List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game))),
+        side
+            (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source
+              (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i]) =
+          false)
+    (targetSide :
+      ∀ (i : Fin (List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game))),
+        side
+            (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target
+              (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i]) =
+          true)
+    (endpoints_injective :
+      Function.Injective fun i =>
+        (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source
+            (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i],
+          OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target
+            (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i])) :
+    OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite game
+structure OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable (alphabet : ℕ) : Type
+number of parameters: 1
+fields:
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images : Vector (Fin alphabet) alphabet
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.inverseImages : Vector (Fin alphabet) alphabet
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.leftInverse : ∀ (label : Fin alphabet),
+      (OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.inverseImages
+            self)[(OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images self)[label]] =
+        label
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.rightInverse : ∀ (label : Fin alphabet),
+      (OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images
+            self)[(OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.inverseImages self)[label]] =
+        label
+constructor:
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.mk {alphabet : ℕ}
+    (images inverseImages : Vector (Fin alphabet) alphabet)
+    (leftInverse : ∀ (label : Fin alphabet), inverseImages[images[label]] = label)
+    (rightInverse : ∀ (label : Fin alphabet), images[inverseImages[label]] = label) :
+    OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable alphabet
+structure OAI.UniqueGamesTheorem.Foundations.Target.Constraint (vertices alphabet : ℕ) : Type
+number of parameters: 2
+fields:
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source : Fin vertices
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target : Fin vertices
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation : OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable
+      alphabet
+constructor:
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint.mk {vertices alphabet : ℕ} (source target : Fin vertices)
+    (permutation : OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable alphabet) :
+    OAI.UniqueGamesTheorem.Foundations.Target.Constraint vertices alphabet
+def OAI.UniqueGamesTheorem.Foundations.Target.Constraint.satisfied : {n q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint n q → (Fin n → Fin q) → Bool :=
+fun {n q} constraint labeling =>
+  decide
+    ((OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images
+          (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation
+            constraint))[labeling (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source constraint)] =
+      labeling (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target constraint))
+structure OAI.UniqueGamesTheorem.Foundations.Target.Instance (alphabet : ℕ) : Type
+number of parameters: 1
+fields:
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices : ℕ
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints : List
+      (OAI.UniqueGamesTheorem.Foundations.Target.Constraint
+        (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices self) alphabet)
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance.nonempty : OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+        self ≠
+      []
+constructor:
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance.mk {alphabet : ℕ} (vertices : ℕ)
+    (constraints : List (OAI.UniqueGamesTheorem.Foundations.Target.Constraint vertices alphabet))
+    (nonempty : constraints ≠ []) : OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet
+def OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied : {n q : ℕ} →
+  (Fin n → Fin q) → List (OAI.UniqueGamesTheorem.Foundations.Target.Constraint n q) → ℕ :=
+fun {n q} labeling x => List.brecOn x (OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied._f labeling)
+structure OAI.UniqueGamesTheorem.BinaryFormula.Literal : Type
+number of parameters: 0
+fields:
+  OAI.UniqueGamesTheorem.BinaryFormula.Literal.name : ℕ
+  OAI.UniqueGamesTheorem.BinaryFormula.Literal.positive : Bool
+constructor:
+  OAI.UniqueGamesTheorem.BinaryFormula.Literal.mk (name : ℕ) (positive : Bool) :
+    OAI.UniqueGamesTheorem.BinaryFormula.Literal
+def OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval : OAI.UniqueGamesTheorem.BinaryFormula.Literal →
+  (ℕ → Bool) → Bool :=
+fun literal assignment =>
+  if OAI.UniqueGamesTheorem.BinaryFormula.Literal.positive literal = true then
+    assignment (OAI.UniqueGamesTheorem.BinaryFormula.Literal.name literal)
+  else !assignment (OAI.UniqueGamesTheorem.BinaryFormula.Literal.name literal)
+@[reducible] def OAI.UniqueGamesTheorem.BinaryFormula.Clause : Type :=
+Vector OAI.UniqueGamesTheorem.BinaryFormula.Literal 3
+def OAI.UniqueGamesTheorem.BinaryFormula.Clause.eval : OAI.UniqueGamesTheorem.BinaryFormula.Clause →
+  (ℕ → Bool) → Bool :=
+fun clause assignment =>
+  OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval clause[0] assignment ||
+      OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval clause[1] assignment ||
+    OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval clause[2] assignment
+structure OAI.UniqueGamesTheorem.BinaryFormula.Formula : Type
+number of parameters: 0
+fields:
+  OAI.UniqueGamesTheorem.BinaryFormula.Formula.clauses : List OAI.UniqueGamesTheorem.BinaryFormula.Clause
+constructor:
+  OAI.UniqueGamesTheorem.BinaryFormula.Formula.mk (clauses : List OAI.UniqueGamesTheorem.BinaryFormula.Clause) :
+    OAI.UniqueGamesTheorem.BinaryFormula.Formula
+def OAI.UniqueGamesTheorem.BinaryFormula.Formula.Satisfiable : OAI.UniqueGamesTheorem.BinaryFormula.Formula → Prop :=
+fun F =>
+  ∃ assignment,
+    ∀ clause ∈ OAI.UniqueGamesTheorem.BinaryFormula.Formula.clauses F,
+      OAI.UniqueGamesTheorem.BinaryFormula.Clause.eval clause assignment = true
+def OAI.UniqueGamesTheorem.BinaryEncoding.bitsValue : List Bool → ℕ :=
+fun x => List.brecOn x OAI.UniqueGamesTheorem.BinaryEncoding.bitsValue._f
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseFrame : List Bool → Option (List Bool × List Bool) :=
+fun x => List.brecOn x OAI.UniqueGamesTheorem.BinaryEncoding.parseFrame._f
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseName : List Bool → Option (ℕ × List Bool) :=
+fun input => do
+  let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseFrame input
+  match __x with
+    | (digits, rest) =>
+      have name := OAI.UniqueGamesTheorem.BinaryEncoding.bitsValue digits;
+      if digits = Nat.bits name then some (name, rest) else none
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral : List Bool →
+  Option (OAI.UniqueGamesTheorem.BinaryFormula.Literal × List Bool) :=
+fun x =>
+  match x with
+  | sign :: input => do
+    let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseName input
+    match __x with
+      | (name, rest) => pure ({ name := name, positive := sign }, rest)
+  | [] => none
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseClause : List Bool →
+  Option (OAI.UniqueGamesTheorem.BinaryFormula.Clause × List Bool) :=
+fun input => do
+  let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral input
+  match __x with
+    | (a, input) => do
+      let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral input
+      match __x with
+        | (b, input) => do
+          let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral input
+          match __x with
+            | (c, rest) => pure (#v[a, b, c], rest)
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseClauses : ℕ →
+  List Bool → Option (List OAI.UniqueGamesTheorem.BinaryFormula.Clause × List Bool) :=
+fun x x_1 =>
+  Nat.brecOn (motive := fun x => List Bool → Option (List OAI.UniqueGamesTheorem.BinaryFormula.Clause × List Bool)) x
+    OAI.UniqueGamesTheorem.BinaryEncoding.parseClauses._f x_1
+def OAI.UniqueGamesTheorem.BinaryEncoding.decodeFormula : List Bool →
+  Option OAI.UniqueGamesTheorem.BinaryFormula.Formula :=
+fun input => do
+  let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseClauses (List.length input + 1) input
+  match __x with
+    | (clauses, rest) => if rest = [] then some { clauses := clauses } else none
+def OAI.UniqueGamesTheorem.BinaryLanguage.language : List Bool → Prop :=
+fun input =>
+  ∃ formula,
+    OAI.UniqueGamesTheorem.BinaryEncoding.decodeFormula input = some formula ∧
+      OAI.UniqueGamesTheorem.BinaryFormula.Formula.Satisfiable formula
+def OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance : {q s : ℕ} →
+  Fin q ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector s →
+    OAI.UniqueGamesTheorem.Foundations.Target.Instance q → Prop :=
+fun {q s} coordinates g =>
+  ∀ constraint ∈ OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints g,
+    ∃ shift,
+      ∀ (label : Fin q),
+        coordinates
+            (OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images
+                (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation constraint))[label] =
+          coordinates label + shift
+def OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWord : ℕ → List Bool :=
+fun n => List.replicate n true ++ [false]
+def OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWords : List ℕ → List Bool :=
+fun x => List.brecOn x OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWords._f
+def OAI.UniqueGamesTheorem.Foundations.Complexity.tableWords : {q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable q → List ℕ :=
+fun {q} table =>
+  List.map Fin.val (Vector.toList (OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images table))
+def OAI.UniqueGamesTheorem.Foundations.Complexity.constraintWords : {n q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint n q → List ℕ :=
+fun {n q} constraint =>
+  [↑(OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source constraint),
+      ↑(OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target constraint)] ++
+    OAI.UniqueGamesTheorem.Foundations.Complexity.tableWords
+      (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation constraint)
+def OAI.UniqueGamesTheorem.Foundations.Complexity.gameWords : {q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance q → List ℕ :=
+fun {q} game =>
+  [OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices game, q,
+      List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)] ++
+    List.flatMap OAI.UniqueGamesTheorem.Foundations.Complexity.constraintWords
+      (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)
+def OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits : {q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance q → List Bool :=
+fun {q} game =>
+  OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWords
+    (OAI.UniqueGamesTheorem.Foundations.Complexity.gameWords game)
+def OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet : Turing.FinTM2 → Prop :=
+fun M => ∀ (k : Turing.FinTM2.K M), Finite (Turing.FinTM2.Γ M k)
+structure Turing.TM2ComputableInPolyTime {α β αΓ βΓ : Type} (ea : α → List αΓ) (eb : β → List βΓ) (f : α → β) : Type 1
+number of parameters: 7
+parents:
+  Turing.TM2ComputableInPolyTime.toTM2ComputableAux : Turing.TM2ComputableAux αΓ βΓ
+fields:
+  Turing.TM2ComputableAux.tm : Turing.FinTM2
+  Turing.TM2ComputableAux.inputAlphabet : Turing.FinTM2.Γ
+        (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))
+        (Turing.FinTM2.k₀ (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))) ≃
+      αΓ
+  Turing.TM2ComputableAux.outputAlphabet : Turing.FinTM2.Γ
+        (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))
+        (Turing.FinTM2.k₁ (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))) ≃
+      βΓ
+  Turing.TM2ComputableInPolyTime.time : Polynomial ℕ
+  Turing.TM2ComputableInPolyTime.outputsFun : (a : α) →
+      Turing.TM2OutputsInTime (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))
+        (List.map
+          (Equiv.invFun
+            (Turing.TM2ComputableAux.inputAlphabet (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self)))
+          (ea a))
+        (some
+          (List.map
+            (Equiv.invFun
+              (Turing.TM2ComputableAux.outputAlphabet (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self)))
+            (eb (f a))))
+        (Polynomial.eval (List.length (ea a)) (Turing.TM2ComputableInPolyTime.time self))
+constructor:
+  Turing.TM2ComputableInPolyTime.mk {α β αΓ βΓ : Type} {ea : α → List αΓ} {eb : β → List βΓ} {f : α → β}
+    (toTM2ComputableAux : Turing.TM2ComputableAux αΓ βΓ) (time : Polynomial ℕ)
+    (outputsFun :
+      (a : α) →
+        Turing.TM2OutputsInTime (Turing.TM2ComputableAux.tm toTM2ComputableAux)
+          (List.map (Equiv.invFun (Turing.TM2ComputableAux.inputAlphabet toTM2ComputableAux)) (ea a))
+          (some (List.map (Equiv.invFun (Turing.TM2ComputableAux.outputAlphabet toTM2ComputableAux)) (eb (f a))))
+          (Polynomial.eval (List.length (ea a)) time)) :
+    Turing.TM2ComputableInPolyTime ea eb f
+field notation resolution order:
+  Turing.TM2ComputableInPolyTime, Turing.TM2ComputableAux
+structure Turing.FinTM2 : Type 1
+number of parameters: 0
+fields:
+  Turing.FinTM2.K : Type
+  Turing.FinTM2.kDecidableEq : DecidableEq (Turing.FinTM2.K self)
+  Turing.FinTM2.kFin : Fintype (Turing.FinTM2.K self)
+  Turing.FinTM2.k₀ : Turing.FinTM2.K self
+  Turing.FinTM2.k₁ : Turing.FinTM2.K self
+  Turing.FinTM2.Γ : Turing.FinTM2.K self → Type
+  Turing.FinTM2.Λ : Type
+  Turing.FinTM2.main : Turing.FinTM2.Λ self
+  Turing.FinTM2.ΛFin : Fintype (Turing.FinTM2.Λ self)
+  Turing.FinTM2.σ : Type
+  Turing.FinTM2.initialState : Turing.FinTM2.σ self
+  Turing.FinTM2.σFin : Fintype (Turing.FinTM2.σ self)
+  Turing.FinTM2.Γk₀Fin : Fintype (Turing.FinTM2.Γ self (Turing.FinTM2.k₀ self))
+  Turing.FinTM2.m : Turing.FinTM2.Λ self →
+      Turing.TM2.Stmt (Turing.FinTM2.Γ self) (Turing.FinTM2.Λ self) (Turing.FinTM2.σ self)
+constructor:
+  Turing.FinTM2.mk {K : Type} [kDecidableEq : DecidableEq K] [kFin : Fintype K] (k₀ k₁ : K) (Γ : K → Type) (Λ : Type)
+    (main : Λ) [ΛFin : Fintype Λ] (σ : Type) (initialState : σ) [σFin : Fintype σ] [Γk₀Fin : Fintype (Γ k₀)]
+    (m : Λ → Turing.TM2.Stmt Γ Λ σ) : Turing.FinTM2
+defs print exit: 0 (non-fatal; errors here mean a name differs from the challenge file)
+warning: belyi: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/iut' has local changes
+warning: belyi: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/iut' has local changes
+##[group]Run L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+[36;1mL="$GITHUB_WORKSPACE/logs"; cd work/math/lean[0m
+[36;1mset +e[0m
+[36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+[36;1mecho "### leanchecker --fresh AuditUGC"[0m
+[36;1m/usr/bin/time -v lake env leanchecker --fresh AuditUGC 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception" | tee "$L/leanchecker_fresh.log"[0m
+[36;1mecho "exit: ${PIPESTATUS[0]}" | tee -a "$L/leanchecker_fresh.log"[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+### leanchecker --fresh NegImportA (expect non-zero)
+but it is expected to have type
+  False
+exit: 1
+### leanchecker --fresh AuditUGC
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 37:19.84
+	Maximum resident set size (kbytes): 6699424
+exit: 0
+##[group]Run L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+[36;1mL="$GITHUB_WORKSPACE/logs"; cd work/math/lean[0m
+[36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+[36;1m/usr/bin/time -v lake env $X OAI.Computability.UniqueGames.Main -- OAI.UniqueGamesTheorem.theorem11 > circuit_lower.ndjson 2> "$L/export_time.txt"[0m
+[36;1mls -la circuit_lower.ndjson | tee "$L/export.txt"[0m
+[36;1msha256sum circuit_lower.ndjson | tee -a "$L/export.txt"[0m
+[36;1mgrep -E "Elapsed|Maximum resident" "$L/export_time.txt" || true[0m
+[36;1mlake env $X NegA -- NegA.bad > neg.ndjson[0m
+[36;1mls -la neg.ndjson | tee -a "$L/export.txt"[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+-rw-r--r-- 1 runner runner 682344979 Dec  8 06:25 circuit_lower.ndjson
+324a6b4bfa1f899f6ddd5bc977a9cd839805d5ce2cfbd6a3f0182b3c12f86e92  circuit_lower.ndjson
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38.52
+	Maximum resident set size (kbytes): 5493756
+warning: belyi: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/iut' has local changes
+-rw-r--r-- 1 runner runner 2440 Dec  8 06:26 neg.ndjson
+##[group]Run L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+[36;1mL="$GITHUB_WORKSPACE/logs"; cd work/math/lean[0m
+[36;1mcat > nanoda-main.json <<'EOF'[0m
+[36;1m{[0m
+[36;1m  "export_file_path": "circuit_lower.ndjson",[0m
+[36;1m  "num_threads": 2,[0m
+[36;1m  "stack_size_bytes": 1073741824,[0m
+[36;1m  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],[0m
+[36;1m  "unpermitted_axiom_hard_error": true,[0m
+[36;1m  "nat_extension": true,[0m
+[36;1m  "string_extension": true,[0m
+[36;1m  "pp_declars": ["OAI.UniqueGamesTheorem.theorem11"],[0m
+[36;1m  "pp_output_path": "nanoda-pp.txt",[0m
+[36;1m  "pp_to_stdout": false,[0m
+[36;1m  "print_success_message": true[0m
+[36;1m}[0m
+[36;1mEOF[0m
+[36;1mtouch nanoda-pp.txt   # this nanoda version opens the pp output file without creating it[0m
+[36;1mset +e[0m
+[36;1m/usr/bin/time -v $GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin nanoda-main.json > "$L/nanoda_main.log" 2>&1[0m
+[36;1mecho "exit: $?" | tee -a "$L/nanoda_main.log"[0m
+[36;1mset -e[0m
+[36;1mcat "$L/nanoda_main.log" | grep -vE "^\s+(Page|Volunt|Invol|File|Socket|Signal|Swap|Average|Exit|Major|Minor|Percent|System|User)" | tail -20[0m
+[36;1mecho "--- nanoda pretty-printed statement of theorem11 ---"[0m
+[36;1mcat nanoda-pp.txt | tee "$L/nanoda_pp.txt"[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+exit: 0
+Checked 71042 declarations with no errors
+	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-main.json"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:56.72
+	Maximum resident set size (kbytes): 882464
+exit: 0
+--- nanoda pretty-printed statement of theorem11 ---
+theorem OAI.UniqueGamesTheorem.theorem11 (ε δ : Real) (hε : LT.lt (OfNat.ofNat 0) ε)
+  (_hεhalf : LT.lt ε (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (hδ : LT.lt (OfNat.ofNat 0) δ)
+  (_hδhalf : LT.lt δ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :
+  Nonempty (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+##[group]Run L="$GITHUB_WORKSPACE/logs"; cd work/math/lean
+[36;1mL="$GITHUB_WORKSPACE/logs"; cd work/math/lean[0m
+[36;1msed 's/circuit_lower.ndjson/neg.ndjson/; s/"pp_declars": \["OAI.UniqueGamesTheorem.theorem11"\]/"pp_declars": []/' nanoda-main.json > nanoda-neg.json[0m
+[36;1mset +e[0m
+[36;1m$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin nanoda-neg.json > "$L/nanoda_neg.log" 2>&1[0m
+[36;1mecho "exit: $?" | tee -a "$L/nanoda_neg.log"[0m
+[36;1mset -e[0m
+[36;1mtail -10 "$L/nanoda_neg.log"[0m
+[36;1mecho "EXPECTED: main run 'Checked N declarations with no errors' and exit 0; negative control non-zero exit naming NegA.bad"[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+exit: 101
+
+thread 'thread_0' (12089) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit: 101
+EXPECTED: main run 'Checked N declarations with no errors' and exit 0; negative control non-zero exit naming NegA.bad
+##[group]Run for f in "$GITHUB_WORKSPACE"/logs/*; do echo "===== $f"; cat "$f"; done
+[36;1mfor f in "$GITHUB_WORKSPACE"/logs/*; do echo "===== $f"; cat "$f"; done[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/audit_ugc.log
+AXIOMS theorem11: [propext, Classical.choice, Quot.sound]
+OAI.UniqueGamesTheorem.theorem11 : ∀ (ε δ : ℝ),
+  0 < ε →
+    ε < 1 / 2 →
+      0 < δ → δ < 1 / 2 → Nonempty (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ)
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/audit_ugc_defs.log
+structure OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction (ε δ : ℝ) : Type 1
+number of parameters: 2
+fields:
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet : ℕ
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabetAtLeastTwo : 2 ≤
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet self
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.dimension : ℕ
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.dimensionPositive : 1 ≤
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.dimension self
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.coordinates : Fin
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet self) ≃
+      OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.dimension self)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct : List Bool →
+      OAI.UniqueGamesTheorem.Foundations.Target.Instance
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet self)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.simpleBipartite : (input : List Bool) →
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.translations : ∀ (input : List Bool),
+      OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.coordinates self)
+        (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.computation : Turing.TM2ComputableInPolyTime
+      id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits
+      (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self)
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.finiteAlphabet : OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet
+      (Turing.TM2ComputableAux.tm
+        (Turing.TM2ComputableInPolyTime.toTM2ComputableAux
+          (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.computation self)))
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.completeness : ∀ (input : List Bool),
+      OAI.UniqueGamesTheorem.BinaryLanguage.language input →
+        ∃ labeling,
+          1 - ε ≤
+            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling
+                  (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+                    (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input))) /
+              ↑(List.length
+                  (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+                    (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input)))
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.soundness : ∀ (input : List Bool),
+      ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →
+        ∀
+          (labeling :
+            Fin
+                (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices
+                  (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input)) →
+              Fin (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.alphabet self)),
+          ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling
+                  (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+                    (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input))) /
+              ↑(List.length
+                  (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+                    (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.construct self input))) ≤
+            δ
+constructor:
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction.mk {ε δ : ℝ} (alphabet : ℕ)
+    (alphabetAtLeastTwo : 2 ≤ alphabet) (dimension : ℕ) (dimensionPositive : 1 ≤ dimension)
+    (coordinates : Fin alphabet ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector dimension)
+    (construct : List Bool → OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet)
+    (simpleBipartite :
+      (input : List Bool) → OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite (construct input))
+    (translations :
+      ∀ (input : List Bool),
+        OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance coordinates (construct input))
+    (computation : Turing.TM2ComputableInPolyTime id OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits construct)
+    (finiteAlphabet :
+      OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet
+        (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux computation)))
+    (completeness :
+      ∀ (input : List Bool),
+        OAI.UniqueGamesTheorem.BinaryLanguage.language input →
+          ∃ labeling,
+            1 - ε ≤
+              ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling
+                    (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints (construct input))) /
+                ↑(List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints (construct input))))
+    (soundness :
+      ∀ (input : List Bool),
+        ¬OAI.UniqueGamesTheorem.BinaryLanguage.language input →
+          ∀
+            (labeling :
+              Fin (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices (construct input)) → Fin alphabet),
+            ↑(OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied labeling
+                    (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints (construct input))) /
+                ↑(List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints (construct input))) ≤
+              δ) :
+    OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ
+structure OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite {q : ℕ}
+  (game : OAI.UniqueGamesTheorem.Foundations.Target.Instance q) : Type
+number of parameters: 2
+fields:
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.side : Fin
+        (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices game) →
+      Bool
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.sourceSide : ∀
+      (i : Fin (List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game))),
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.side self
+          (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source
+            (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i]) =
+        false
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.targetSide : ∀
+      (i : Fin (List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game))),
+      OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.side self
+          (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target
+            (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i]) =
+        true
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.endpoints_injective : Function.Injective
+      fun i =>
+      (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source
+          (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i],
+        OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target
+          (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i])
+constructor:
+  OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite.mk {q : ℕ}
+    {game : OAI.UniqueGamesTheorem.Foundations.Target.Instance q}
+    (side : Fin (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices game) → Bool)
+    (sourceSide :
+      ∀ (i : Fin (List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game))),
+        side
+            (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source
+              (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i]) =
+          false)
+    (targetSide :
+      ∀ (i : Fin (List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game))),
+        side
+            (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target
+              (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i]) =
+          true)
+    (endpoints_injective :
+      Function.Injective fun i =>
+        (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source
+            (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i],
+          OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target
+            (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)[i])) :
+    OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.SimpleBipartite game
+structure OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable (alphabet : ℕ) : Type
+number of parameters: 1
+fields:
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images : Vector (Fin alphabet) alphabet
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.inverseImages : Vector (Fin alphabet) alphabet
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.leftInverse : ∀ (label : Fin alphabet),
+      (OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.inverseImages
+            self)[(OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images self)[label]] =
+        label
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.rightInverse : ∀ (label : Fin alphabet),
+      (OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images
+            self)[(OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.inverseImages self)[label]] =
+        label
+constructor:
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.mk {alphabet : ℕ}
+    (images inverseImages : Vector (Fin alphabet) alphabet)
+    (leftInverse : ∀ (label : Fin alphabet), inverseImages[images[label]] = label)
+    (rightInverse : ∀ (label : Fin alphabet), images[inverseImages[label]] = label) :
+    OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable alphabet
+structure OAI.UniqueGamesTheorem.Foundations.Target.Constraint (vertices alphabet : ℕ) : Type
+number of parameters: 2
+fields:
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source : Fin vertices
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target : Fin vertices
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation : OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable
+      alphabet
+constructor:
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint.mk {vertices alphabet : ℕ} (source target : Fin vertices)
+    (permutation : OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable alphabet) :
+    OAI.UniqueGamesTheorem.Foundations.Target.Constraint vertices alphabet
+def OAI.UniqueGamesTheorem.Foundations.Target.Constraint.satisfied : {n q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint n q → (Fin n → Fin q) → Bool :=
+fun {n q} constraint labeling =>
+  decide
+    ((OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images
+          (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation
+            constraint))[labeling (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source constraint)] =
+      labeling (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target constraint))
+structure OAI.UniqueGamesTheorem.Foundations.Target.Instance (alphabet : ℕ) : Type
+number of parameters: 1
+fields:
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices : ℕ
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints : List
+      (OAI.UniqueGamesTheorem.Foundations.Target.Constraint
+        (OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices self) alphabet)
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance.nonempty : OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints
+        self ≠
+      []
+constructor:
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance.mk {alphabet : ℕ} (vertices : ℕ)
+    (constraints : List (OAI.UniqueGamesTheorem.Foundations.Target.Constraint vertices alphabet))
+    (nonempty : constraints ≠ []) : OAI.UniqueGamesTheorem.Foundations.Target.Instance alphabet
+def OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied : {n q : ℕ} →
+  (Fin n → Fin q) → List (OAI.UniqueGamesTheorem.Foundations.Target.Constraint n q) → ℕ :=
+fun {n q} labeling x => List.brecOn x (OAI.UniqueGamesTheorem.Foundations.Target.countSatisfied._f labeling)
+structure OAI.UniqueGamesTheorem.BinaryFormula.Literal : Type
+number of parameters: 0
+fields:
+  OAI.UniqueGamesTheorem.BinaryFormula.Literal.name : ℕ
+  OAI.UniqueGamesTheorem.BinaryFormula.Literal.positive : Bool
+constructor:
+  OAI.UniqueGamesTheorem.BinaryFormula.Literal.mk (name : ℕ) (positive : Bool) :
+    OAI.UniqueGamesTheorem.BinaryFormula.Literal
+def OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval : OAI.UniqueGamesTheorem.BinaryFormula.Literal →
+  (ℕ → Bool) → Bool :=
+fun literal assignment =>
+  if OAI.UniqueGamesTheorem.BinaryFormula.Literal.positive literal = true then
+    assignment (OAI.UniqueGamesTheorem.BinaryFormula.Literal.name literal)
+  else !assignment (OAI.UniqueGamesTheorem.BinaryFormula.Literal.name literal)
+@[reducible] def OAI.UniqueGamesTheorem.BinaryFormula.Clause : Type :=
+Vector OAI.UniqueGamesTheorem.BinaryFormula.Literal 3
+def OAI.UniqueGamesTheorem.BinaryFormula.Clause.eval : OAI.UniqueGamesTheorem.BinaryFormula.Clause →
+  (ℕ → Bool) → Bool :=
+fun clause assignment =>
+  OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval clause[0] assignment ||
+      OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval clause[1] assignment ||
+    OAI.UniqueGamesTheorem.BinaryFormula.Literal.eval clause[2] assignment
+structure OAI.UniqueGamesTheorem.BinaryFormula.Formula : Type
+number of parameters: 0
+fields:
+  OAI.UniqueGamesTheorem.BinaryFormula.Formula.clauses : List OAI.UniqueGamesTheorem.BinaryFormula.Clause
+constructor:
+  OAI.UniqueGamesTheorem.BinaryFormula.Formula.mk (clauses : List OAI.UniqueGamesTheorem.BinaryFormula.Clause) :
+    OAI.UniqueGamesTheorem.BinaryFormula.Formula
+def OAI.UniqueGamesTheorem.BinaryFormula.Formula.Satisfiable : OAI.UniqueGamesTheorem.BinaryFormula.Formula → Prop :=
+fun F =>
+  ∃ assignment,
+    ∀ clause ∈ OAI.UniqueGamesTheorem.BinaryFormula.Formula.clauses F,
+      OAI.UniqueGamesTheorem.BinaryFormula.Clause.eval clause assignment = true
+def OAI.UniqueGamesTheorem.BinaryEncoding.bitsValue : List Bool → ℕ :=
+fun x => List.brecOn x OAI.UniqueGamesTheorem.BinaryEncoding.bitsValue._f
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseFrame : List Bool → Option (List Bool × List Bool) :=
+fun x => List.brecOn x OAI.UniqueGamesTheorem.BinaryEncoding.parseFrame._f
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseName : List Bool → Option (ℕ × List Bool) :=
+fun input => do
+  let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseFrame input
+  match __x with
+    | (digits, rest) =>
+      have name := OAI.UniqueGamesTheorem.BinaryEncoding.bitsValue digits;
+      if digits = Nat.bits name then some (name, rest) else none
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral : List Bool →
+  Option (OAI.UniqueGamesTheorem.BinaryFormula.Literal × List Bool) :=
+fun x =>
+  match x with
+  | sign :: input => do
+    let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseName input
+    match __x with
+      | (name, rest) => pure ({ name := name, positive := sign }, rest)
+  | [] => none
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseClause : List Bool →
+  Option (OAI.UniqueGamesTheorem.BinaryFormula.Clause × List Bool) :=
+fun input => do
+  let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral input
+  match __x with
+    | (a, input) => do
+      let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral input
+      match __x with
+        | (b, input) => do
+          let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseLiteral input
+          match __x with
+            | (c, rest) => pure (#v[a, b, c], rest)
+def OAI.UniqueGamesTheorem.BinaryEncoding.parseClauses : ℕ →
+  List Bool → Option (List OAI.UniqueGamesTheorem.BinaryFormula.Clause × List Bool) :=
+fun x x_1 =>
+  Nat.brecOn (motive := fun x => List Bool → Option (List OAI.UniqueGamesTheorem.BinaryFormula.Clause × List Bool)) x
+    OAI.UniqueGamesTheorem.BinaryEncoding.parseClauses._f x_1
+def OAI.UniqueGamesTheorem.BinaryEncoding.decodeFormula : List Bool →
+  Option OAI.UniqueGamesTheorem.BinaryFormula.Formula :=
+fun input => do
+  let __x ← OAI.UniqueGamesTheorem.BinaryEncoding.parseClauses (List.length input + 1) input
+  match __x with
+    | (clauses, rest) => if rest = [] then some { clauses := clauses } else none
+def OAI.UniqueGamesTheorem.BinaryLanguage.language : List Bool → Prop :=
+fun input =>
+  ∃ formula,
+    OAI.UniqueGamesTheorem.BinaryEncoding.decodeFormula input = some formula ∧
+      OAI.UniqueGamesTheorem.BinaryFormula.Formula.Satisfiable formula
+def OAI.UniqueGamesTheorem.Integration.TranslationTarget.IsTranslationInstance : {q s : ℕ} →
+  Fin q ≃ OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector s →
+    OAI.UniqueGamesTheorem.Foundations.Target.Instance q → Prop :=
+fun {q s} coordinates g =>
+  ∀ constraint ∈ OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints g,
+    ∃ shift,
+      ∀ (label : Fin q),
+        coordinates
+            (OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images
+                (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation constraint))[label] =
+          coordinates label + shift
+def OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWord : ℕ → List Bool :=
+fun n => List.replicate n true ++ [false]
+def OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWords : List ℕ → List Bool :=
+fun x => List.brecOn x OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWords._f
+def OAI.UniqueGamesTheorem.Foundations.Complexity.tableWords : {q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable q → List ℕ :=
+fun {q} table =>
+  List.map Fin.val (Vector.toList (OAI.UniqueGamesTheorem.Foundations.Target.PermutationTable.images table))
+def OAI.UniqueGamesTheorem.Foundations.Complexity.constraintWords : {n q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.Constraint n q → List ℕ :=
+fun {n q} constraint =>
+  [↑(OAI.UniqueGamesTheorem.Foundations.Target.Constraint.source constraint),
+      ↑(OAI.UniqueGamesTheorem.Foundations.Target.Constraint.target constraint)] ++
+    OAI.UniqueGamesTheorem.Foundations.Complexity.tableWords
+      (OAI.UniqueGamesTheorem.Foundations.Target.Constraint.permutation constraint)
+def OAI.UniqueGamesTheorem.Foundations.Complexity.gameWords : {q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance q → List ℕ :=
+fun {q} game =>
+  [OAI.UniqueGamesTheorem.Foundations.Target.Instance.vertices game, q,
+      List.length (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)] ++
+    List.flatMap OAI.UniqueGamesTheorem.Foundations.Complexity.constraintWords
+      (OAI.UniqueGamesTheorem.Foundations.Target.Instance.constraints game)
+def OAI.UniqueGamesTheorem.Foundations.Complexity.gameBits : {q : ℕ} →
+  OAI.UniqueGamesTheorem.Foundations.Target.Instance q → List Bool :=
+fun {q} game =>
+  OAI.UniqueGamesTheorem.Foundations.Complexity.encodeWords
+    (OAI.UniqueGamesTheorem.Foundations.Complexity.gameWords game)
+def OAI.UniqueGamesTheorem.Foundations.Complexity.MachineFiniteAlphabet.FiniteAlphabet : Turing.FinTM2 → Prop :=
+fun M => ∀ (k : Turing.FinTM2.K M), Finite (Turing.FinTM2.Γ M k)
+structure Turing.TM2ComputableInPolyTime {α β αΓ βΓ : Type} (ea : α → List αΓ) (eb : β → List βΓ) (f : α → β) : Type 1
+number of parameters: 7
+parents:
+  Turing.TM2ComputableInPolyTime.toTM2ComputableAux : Turing.TM2ComputableAux αΓ βΓ
+fields:
+  Turing.TM2ComputableAux.tm : Turing.FinTM2
+  Turing.TM2ComputableAux.inputAlphabet : Turing.FinTM2.Γ
+        (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))
+        (Turing.FinTM2.k₀ (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))) ≃
+      αΓ
+  Turing.TM2ComputableAux.outputAlphabet : Turing.FinTM2.Γ
+        (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))
+        (Turing.FinTM2.k₁ (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))) ≃
+      βΓ
+  Turing.TM2ComputableInPolyTime.time : Polynomial ℕ
+  Turing.TM2ComputableInPolyTime.outputsFun : (a : α) →
+      Turing.TM2OutputsInTime (Turing.TM2ComputableAux.tm (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self))
+        (List.map
+          (Equiv.invFun
+            (Turing.TM2ComputableAux.inputAlphabet (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self)))
+          (ea a))
+        (some
+          (List.map
+            (Equiv.invFun
+              (Turing.TM2ComputableAux.outputAlphabet (Turing.TM2ComputableInPolyTime.toTM2ComputableAux self)))
+            (eb (f a))))
+        (Polynomial.eval (List.length (ea a)) (Turing.TM2ComputableInPolyTime.time self))
+constructor:
+  Turing.TM2ComputableInPolyTime.mk {α β αΓ βΓ : Type} {ea : α → List αΓ} {eb : β → List βΓ} {f : α → β}
+    (toTM2ComputableAux : Turing.TM2ComputableAux αΓ βΓ) (time : Polynomial ℕ)
+    (outputsFun :
+      (a : α) →
+        Turing.TM2OutputsInTime (Turing.TM2ComputableAux.tm toTM2ComputableAux)
+          (List.map (Equiv.invFun (Turing.TM2ComputableAux.inputAlphabet toTM2ComputableAux)) (ea a))
+          (some (List.map (Equiv.invFun (Turing.TM2ComputableAux.outputAlphabet toTM2ComputableAux)) (eb (f a))))
+          (Polynomial.eval (List.length (ea a)) time)) :
+    Turing.TM2ComputableInPolyTime ea eb f
+field notation resolution order:
+  Turing.TM2ComputableInPolyTime, Turing.TM2ComputableAux
+structure Turing.FinTM2 : Type 1
+number of parameters: 0
+fields:
+  Turing.FinTM2.K : Type
+  Turing.FinTM2.kDecidableEq : DecidableEq (Turing.FinTM2.K self)
+  Turing.FinTM2.kFin : Fintype (Turing.FinTM2.K self)
+  Turing.FinTM2.k₀ : Turing.FinTM2.K self
+  Turing.FinTM2.k₁ : Turing.FinTM2.K self
+  Turing.FinTM2.Γ : Turing.FinTM2.K self → Type
+  Turing.FinTM2.Λ : Type
+  Turing.FinTM2.main : Turing.FinTM2.Λ self
+  Turing.FinTM2.ΛFin : Fintype (Turing.FinTM2.Λ self)
+  Turing.FinTM2.σ : Type
+  Turing.FinTM2.initialState : Turing.FinTM2.σ self
+  Turing.FinTM2.σFin : Fintype (Turing.FinTM2.σ self)
+  Turing.FinTM2.Γk₀Fin : Fintype (Turing.FinTM2.Γ self (Turing.FinTM2.k₀ self))
+  Turing.FinTM2.m : Turing.FinTM2.Λ self →
+      Turing.TM2.Stmt (Turing.FinTM2.Γ self) (Turing.FinTM2.Λ self) (Turing.FinTM2.σ self)
+constructor:
+  Turing.FinTM2.mk {K : Type} [kDecidableEq : DecidableEq K] [kFin : Fintype K] (k₀ k₁ : K) (Γ : K → Type) (Λ : Type)
+    (main : Λ) [ΛFin : Fintype Λ] (σ : Type) (initialState : σ) [σFin : Fintype σ] [Γk₀Fin : Fintype (Γ k₀)]
+    (m : Λ → Turing.TM2.Stmt Γ Λ σ) : Turing.FinTM2
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/challenge_hash.txt
+c82b5f04d79075ffca1e8048243fc86f256668030173a497a177a981429533a0  ComparatorChallenges/UniqueGamesTheorem.lean
+bff621deccd4007c2b213201d4d97938b095ed0411cfd5fed3f66a65d4358050  ComparatorChallenges/UniqueGamesTheorem.json
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/export.txt
+-rw-r--r-- 1 runner runner 682344979 Dec  8 06:25 circuit_lower.ndjson
+324a6b4bfa1f899f6ddd5bc977a9cd839805d5ce2cfbd6a3f0182b3c12f86e92  circuit_lower.ndjson
+-rw-r--r-- 1 runner runner 2440 Dec  8 06:26 neg.ndjson
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/export_time.txt
+warning: belyi: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/math/lean/.lake/packages/iut' has local changes
+	Command being timed: "lake env /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/lean4export/.lake/build/bin/lean4export OAI.Computability.UniqueGames.Main -- OAI.UniqueGamesTheorem.theorem11"
+	User time (seconds): 34.73
+	System time (seconds): 16.93
+	Percent of CPU this job got: 52%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5493756
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 64489
+	Minor (reclaiming a frame) page faults: 718856
+	Voluntary context switches: 103352
+	Involuntary context switches: 3405
+	Swaps: 0
+	File system inputs: 10020568
+	File system outputs: 1332720
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/leanchecker_fresh.log
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 37:19.84
+	Maximum resident set size (kbytes): 6699424
+exit: 0
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/nanoda_main.log
+Checked 71042 declarations with no errors
+	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-main.json"
+	User time (seconds): 100.29
+	System time (seconds): 0.98
+	Percent of CPU this job got: 178%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:56.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 882464
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 17
+	Minor (reclaiming a frame) page faults: 273844
+	Voluntary context switches: 516
+	Involuntary context switches: 22621
+	Swaps: 0
+	File system inputs: 1330456
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit: 0
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/nanoda_neg.log
+
+thread 'thread_0' (12089) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit: 101
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/nanoda_pp.txt
+theorem OAI.UniqueGamesTheorem.theorem11 (ε δ : Real) (hε : LT.lt (OfNat.ofNat 0) ε)
+  (_hεhalf : LT.lt ε (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (hδ : LT.lt (OfNat.ofNat 0) δ)
+  (_hδhalf : LT.lt δ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :
+  Nonempty (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/openai_commit.txt
+231fff3d84657fd4e36282e32c099d048bbe6b68
+Cleaning up orphan processes

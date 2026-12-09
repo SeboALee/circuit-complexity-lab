@@ -1,0 +1,64 @@
+# Key lines from Actions run 47977117184 (job 147177126081), audit-unique-games.yml, extracted 2026-12-09
+sorry in UniqueGames tree:
+0
+axiom decls in UniqueGames tree:
+0
+native_decide/implemented_by/extern in UniqueGames tree:
+0
+Build completed successfully (9401 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:18:31
+	Maximum resident set size (kbytes): 6537300
+AXIOMS theorem11: [propext, Classical.choice, Quot.sound]
+OAI.UniqueGamesTheorem.theorem11 : ∀ (ε δ : ℝ),
+  0 < ε →
+    ε < 1 / 2 →
+      0 < δ → δ < 1 / 2 → Nonempty (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ)
+structure OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction (ε δ : ℝ) : Type 1
+number of parameters: 2
+### leanchecker --fresh NegImportA (expect non-zero)
+but it is expected to have type
+  False
+exit: 1
+### leanchecker --fresh AuditUGC
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 37:19.84
+	Maximum resident set size (kbytes): 6699424
+exit: 0
+-rw-r--r-- 1 runner runner 682344979 Dec  8 06:25 circuit_lower.ndjson
+324a6b4bfa1f899f6ddd5bc977a9cd839805d5ce2cfbd6a3f0182b3c12f86e92  circuit_lower.ndjson
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38.52
+	Maximum resident set size (kbytes): 5493756
+exit: 0
+Checked 71042 declarations with no errors
+	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-main.json"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:56.72
+	Maximum resident set size (kbytes): 882464
+exit: 0
+--- nanoda pretty-printed statement of theorem11 ---
+theorem OAI.UniqueGamesTheorem.theorem11 (ε δ : Real) (hε : LT.lt (OfNat.ofNat 0) ε)
+  (_hεhalf : LT.lt ε (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (hδ : LT.lt (OfNat.ofNat 0) δ)
+  (_hδhalf : LT.lt δ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :
+  Nonempty (OAI.UniqueGamesTheorem.Explicit.MachineOutputContract.BinaryGapReduction ε δ) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  OPENAI_MATH_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+##[endgroup]
+exit: 101
+
+thread 'thread_0' (12089) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit: 101
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/challenge_hash.txt
+c82b5f04d79075ffca1e8048243fc86f256668030173a497a177a981429533a0  ComparatorChallenges/UniqueGamesTheorem.lean
+bff621deccd4007c2b213201d4d97938b095ed0411cfd5fed3f66a65d4358050  ComparatorChallenges/UniqueGamesTheorem.json
+===== /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/logs/openai_commit.txt
+231fff3d84657fd4e36282e32c099d048bbe6b68

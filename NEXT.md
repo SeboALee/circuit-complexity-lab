@@ -5,14 +5,10 @@
       closure of `ListDistinctExposition.circuit_lower`, run nanoda with permitted axioms
       [propext, Classical.choice, Quot.sound] plus a negative control. Removes the shared-kernel caveat.
 - [x] Edge-function forests audit — COMPLETE 2026-12-07: confirmed (Lean replay + SAT on 72 forests).
-- [~] **Unique Games theorem audit (audits/unique-games-theorem.md) — IN PROGRESS (interactive session
-      2026-12-07 evening). Scheduled run 2026-12-08 05:20 UTC: job still in step 8 (building the 478-file
-      solution, >2 h); job timeout is 355 min (~09:08 UTC) — if it timed out, split build and checks
-      into separate jobs with a cached .lake, do not just rerun.** Statement analysis written; adversarial review running; Actions job
-      `audit-unique-games.yml` (run 47977117184, ~1–3 h) builds, replays (leanchecker --fresh) and runs
-      nanoda. If you are a scheduled run and the job has finished: read its log
-      (`gh run view 47977117184 -R SeboALee/circuit-complexity-lab --log`), record axioms, defs-vs-challenge
-      comparison, leanchecker and nanoda results + controls in the audit file. Do NOT start a duplicate job.
+- [x] Unique Games theorem audit — COMPLETE 2026-12-09 UTC: confirmed as formally stated by Lean kernel
+      (--fresh, 37 min) and nanoda (71,042 decls); defs byte-identical to challenge by diff
+      (audits/unique-games-theorem.md). Optional low-priority follow-up: term-level check of theorem11's
+      type vs the challenge (`set_option pp.all true` or run Comparator at 231fff3) — needs a 2.5 h rebuild.
 - [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
       replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
 
@@ -62,7 +58,7 @@
       validate tooling for linear lower bound work.
 - [~] Tooling validation (2026-12-08): exact B2 sizes of all 3-input functions — SAT and independent
       BFS agree on all 256 (results/b2_size_3input.json). 4-input (222 NPN classes) too slow on the
-      sandbox; running in Actions `sat-sizes-4input.yml`. Next: read its log, compare with Knuth TAOCP 4A
+      sandbox; Actions `sat-sizes-4input.yml` run 47995642595 FINISHED (success, 2026-12-08). Next: read its log, compare with Knuth TAOCP 4A
       §7.1.2 table (look the table up in the book/a citable source — do not use remembered numbers),
       stating the convention (negated literals = size 0 here). Lower bounds rest on uncertified UNSAT.
 - [ ] Track A: read Tell's 2025 lecture 11 open problems in full; pick one algorithmic-

@@ -10,7 +10,8 @@ Lean scope note `lean/docs/102.md`; challenge statement `lean/ComparatorChalleng
 Classical.choice, **"enable_nanoda": false**); solution module `OAI.Computability.UniqueGames.Main`
 (478 files under `lean/OAI/Computability/UniqueGames/`), theorem `OAI.UniqueGamesTheorem.theorem11`.
 Audited at openai/math commit 231fff3 (4 Dec 2026), Lean 4.34.1, Mathlib d13f23b7.
-**Status: in progress (2026-12-07). Not peer review.**
+**Status (2026-12-09 UTC): CONFIRMED as formally stated, by two independent kernels (see §2, §3). Not peer review;
+the mathematics and the statement's adequacy remain for experts.**
 
 ## 0. Prior independent checks found
 - Ariel Elboim (github.com/lgboim/unique-games-short-proof, `lean_check/`), 9 Oct 2026, commit fd4aeeb:
@@ -64,16 +65,66 @@ Audited at openai/math commit 231fff3 (4 Dec 2026), Lean 4.34.1, Mathlib d13f23b
 (haltList strictness, non-constructive existence) added.** Pending: check that the solution's definitions
 equal the challenge's (Comparator did this for Elboim at fd4aeeb; our job prints them at 231fff3).
 
-## 2. Machine checks (running: Actions `audit-unique-games.yml`, run 47977117184, started 2026-12-08 03:13 UTC)
-- Build `OAI.Computability.UniqueGames.Main`; source scan for sorry / axiom / native_decide /
-  implemented_by / extern in the UniqueGames tree.
-- Our own `collectAxioms` + `#check` of theorem11; `#print` of every definition in the challenge, from
-  the solution environment, to compare with the challenge text.
-- `leanchecker --fresh` (full closure) with the planted-false-theorem control.
-- lean4export of theorem11's closure + **nanoda** (second kernel; never run on this result as far as we
-  found), with planted-false-theorem control.
+## 2. Machine checks — Actions run 47977117184 (2026-12-08 03:13–06:27 UTC), all steps success
+Key lines: `results/ugc_run_47977117184_key_lines.txt`; full console log: `results/ugc_run_47977117184_full.log`.
+- Pinned source: openai/math 231fff3d…; challenge file SHA-256 c82b5f04…33a0, config bff621de…8050
+  (re-fetched in this session: identical).
+- Source scan of the 478-file UniqueGames tree: 0 `sorry`, 0 `axiom` declarations, 0
+  `native_decide` / `implemented_by` / `@[extern]`.
+- Build `OAI.Computability.UniqueGames.Main`: success, 9401 jobs, 2 h 18 min, 6.5 GB peak RSS.
+- Our own `collectAxioms`: theorem11 depends on **[propext, Classical.choice, Quot.sound]** only.
+  `#check` statement matches §1.
+- **Lean kernel, `leanchecker --fresh AuditUGC`** (full transitive closure incl. Mathlib and Lean core):
+  exit 0, 37 min 20 s, 6.7 GB. Control: `--fresh` on a module importing a planted false theorem
+  (`NegA.bad : False := True.intro`, added with the kernel skipped) → exit 1, "expected to have type False".
+- **Second kernel, nanoda_lib @7aa17cf (v0.4.33, Rust)** on lean4export @076e8e5's export of theorem11's
+  closure (682,344,979 bytes, SHA-256 324a6b4b…6e92), permitted axioms [propext, Classical.choice,
+  Quot.sound], unpermitted axioms a hard error: **"Checked 71042 declarations with no errors"**, exit 0,
+  57 s (≈1,250 decls/s, in line with the element-distinctness run's ≈1,090/s). nanoda's own pretty-print of
+  theorem11 matches §1 up to binder names: it shows `_hεhalf`/`_hδhalf`, the names used by
+  `exists_binaryGapReduction` — most likely lean4export sharing one copy of two types that differ only in
+  binder names (harmless; binder names are irrelevant to the kernel). Control: export of `NegA.bad` → exit 101,
+  "assertion failed: self.def_eq(u, v)" (same rejection as in the element-distinctness control; the
+  message does not name the declaration, but the control export contains only NegA.bad and its
+  dependencies False / True / True.intro). The control is narrow: it shows nanoda rejects a planted false
+  theorem, not that it checks bodies deep inside a large export; the 71,042 count is not cross-checked
+  against an outside source (unlike element distinctness, where Robin's count matched).
+- **Definitions vs challenge (done 2026-12-09 by source diff, at 231fff3):** the solution re-declares the
+  statement in `OAI/Computability/UniqueGames/Model.lean`. `diff` against the challenge file: lines 1–225
+  (every definition, same `import Mathlib` only) are **byte-identical**; the only difference is that
+  Model.lean omits the `theorem11 … := by sorry` block. theorem11 itself (`Theorem.lean`) has
+  character-identical statement text and is proved by `exists_binaryGapReduction`. Because theorem11 is
+  elaborated with more imports than the challenge, we grepped the tree for global instances or
+  notation on ℝ (`LT`, `LE`, `Div`, `HDiv`, `OfNat`, …): none (one `local notation` unrelated).
+  The job's `#print` of 29 of the challenge's 32 non-theorem constants (plus Mathlib's
+  `TM2ComputableInPolyTime`, `FinTM2`) from the solution environment succeeded (exit 0); not printed:
+  `Integration.BinaryLinear.F2`, `.Vector` (covered by the diff; the printed `IsTranslationInstance` and
+  `BinaryGapReduction` refer to `OAI.UniqueGamesTheorem.Integration.BinaryLinear.Vector` by full name, and
+  Lean forbids duplicate full names). theorem11's constants are the Model.lean ones (no `open` in
+  Theorem.lean; `#check` and nanoda agree). **Not term-compared:** the hidden instance arguments (LT,
+  OfNat, HDiv on ℝ) in theorem11's type; the grep cannot rule out a generic instance among ~340
+  instance-like lines. Residual risk judged very small.
+  This is the check Comparator does mechanically; we did it by diff + grep, which is weaker than a
+  term-level comparison (a term-level `Expr` equality check is a possible follow-up, low priority).
 
-## 3. Significance (for any summary)
+## 3. Verdict (2026-12-09 UTC)
+Adversarial review (separate subagent, 2026-12-09): no fatal issue; fixed a wrong count of printed names,
+softened "identical" (instances not term-compared), added the binder-name note, narrowed the control and
+"first" claims.
+**Confirmed as formally stated**, i.e. `OAI.UniqueGamesTheorem.theorem11` at openai/math 231fff3 is
+accepted by Lean's kernel (fresh full replay, control-validated) and by nanoda (independent Rust kernel,
+control-validated), with only the three standard axioms, and its statement uses definitions byte-identical by source diff to
+the published 239-line challenge (statement instances not term-compared — §2), which §1 reads as NP-hardness of (1 − ε, δ)-Gap-UG on alphabet F₂^s.
+This is the first public second-kernel (non-Lean) check of this result that we found (OpenAI may have
+run one internally): the challenge config
+had nanoda disabled and Elboim's Comparator run (at an older commit, fd4aeeb) used Lean's kernel only.
+**Remaining trust:** Lean elaborator + lean4export produced the data both kernels saw (shared);
+Mathlib's `TM2ComputableInPolyTime` definitions (read in §1, not independently re-derived); our reading of
+the statement (one adversarial review); `Nonempty` allows a non-constructive proof. Formal verification
+says nothing about whether the 239-line statement is the "right" formalization beyond our reading.
+**Not P ≠ NP** (see §4).
+
+## 4. Significance (for any summary)
 If correct, this is a major result in hardness of approximation (UGC open since 2002). It is NOT P ≠ NP:
 it shows Gap-UG is NP-hard, i.e. approximating UG is as hard as NP, with no bearing on whether P = NP.
 Formal verification addresses correctness relative to the statement; acceptance still needs expert

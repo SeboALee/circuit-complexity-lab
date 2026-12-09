@@ -127,3 +127,17 @@
   asked that the size-0 convention be stated (done) and noted UNSAT answers are uncertified.
 - 4-input NPN computation (222 classes) too slow here (one class > 100 s); pushed to Actions
   (`sat-sizes-4input.yml`). This is tooling validation only — no bearing on P vs NP.
+
+## 2026-12-09 UTC (scheduled) — Unique Games audit complete: confirmed by two kernels
+- Read Actions run 47977117184 (all steps success, 3 h 14 min): 0 sorry/axiom/native_decide in the
+  478-file tree; axioms of theorem11 = propext, Classical.choice, Quot.sound; `leanchecker --fresh`
+  full replay exit 0 (37 min), planted-false control rejected; nanoda "Checked 71042 declarations with
+  no errors" on a 682 MB export, planted-false control rejected (exit 101).
+- Definitions vs challenge: solution's Model.lean is byte-identical to the challenge file's lines 1–225
+  (only the `sorry` theorem omitted); theorem11 statement text identical; no global instances/notation
+  on ℝ found. Hidden instance arguments not term-compared (small residual risk, recorded).
+- Adversarial subagent: no fatal issue; fixed a wrong count of printed names, softened "identical",
+  added binder-name note on nanoda's print, narrowed "first second-kernel check" to "first public we found".
+- Verdict: confirmed as formally stated (audits/unique-games-theorem.md). Hardness-of-approximation
+  result; no bearing on P vs NP. Key log lines saved in results/.
+- Noticed: 4-input SAT sizes job 47995642595 finished (success) — not yet read.
