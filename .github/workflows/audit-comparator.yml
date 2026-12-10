@@ -32,6 +32,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - name: Free disk (large projects exhaust the default runner disk)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
       - name: Sandbox prerequisites (bubblewrap, user namespaces)
         run: |
           sudo apt-get update -q >/dev/null && sudo apt-get install -y -q bubblewrap >/dev/null
@@ -73,8 +79,9 @@ jobs:
             /usr/bin/time -v lake --no-cache comparator --config="$c" --paranoid > out.txt 2>&1
             rc=$?
             set -e
-            tail -60 out.txt
+            grep -v "depends on axioms" out.txt | tail -60
             grep -E "Elapsed|Maximum resident" out.txt || true
+            df -h / | tail -1
             echo "RESULT $c exit=$rc okay_line=$(grep -c 'Your solution is okay' out.txt || true)"
             if [ $rc -ne 0 ]; then fails=$((fails+1)); fi
           done
