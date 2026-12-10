@@ -67,6 +67,15 @@ Trusted (explicit hypotheses, marked UNREFEREED in the source):
   comes from nanoda's hard error instead. Workflow fixed (axiom lines now printed first and
   filtered for non-standard axioms) for future runs.
 
+## Step 4b: `lake comparator --paranoid` (run 48450794251, audit-comparator.yml, 2026-12-10)
+Following the author's README: challenge `comparator/ExactMatching/Paper/Challenge.lean` and
+`comparator/comparator.json` copied into the Lean project, then
+`lake --no-cache comparator --config=comparator.json --paranoid` (Lean 4.35.0, bubblewrap sandbox).
+- All 35 theorems: solution states exactly the challenge statements, only standard axioms.
+- Accepted by **six kernels**: Lean paranoid, lean4lean, nanoda, con-leche (44,479 declarations,
+  --verified), con-ron (44,479), Lean default. "Your solution is okay!", 10 min 9 s.
+- This closes the statement-match step at the term level (beyond our reading of the files).
+
 ## Follow-up candidate surfaced by this audit
 - A26 = a claimed Lean-formalized proof of VP ≠ VNP over every field (Valiant's conjecture),
   Nov 23 2026. That would be a far larger claim than anything audited so far. Added to NEXT.md
@@ -74,7 +83,8 @@ Trusted (explicit hypotheses, marked UNREFEREED in the source):
   `Statement.MainTheorem` (definitions of `Computes`, `Beyond`, `hc`, `perm`), and replay.
 
 ## Verdict
-**Confirmed as formally stated** by two kernels (Lean --fresh, nanoda), with controls.
+**Confirmed as formally stated**: our own Lean --fresh and nanoda runs (with controls), and Lean's
+`lake comparator --paranoid` (term-level statement match against the author's challenge, six kernels).
 What that means in plain words:
 - Unconditional and checked: the PIT test is correct and the number of evaluation points obeys
   the stated explicit bounds, **given** the permanent-hardness hypothesis `HypothesisH`;
