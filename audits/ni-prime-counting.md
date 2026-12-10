@@ -43,6 +43,18 @@ In terms of N: 2^(C·b/√log b) = N^{Θ(C/√(log log N))} = **N^{o(1)}**.
   To confirm by machine: our audit module ascribes each endpoint to the Mathlib-only Props
   (`example : ExactPrimeCounting := primeCounting_time`), so a mismatch would fail to elaborate.
 
+## Adversarial review (subagent, 2026-12-10; statements only, no build)
+No flaw found in the specification. Confirmed by reading: FinTM2 has Fintype K, Λ, σ; every stack
+alphabet finite by hypothesis; `TM2.Stmt` is a finite inductive tree, so work per step is bounded by
+a machine constant; `EvalsToInTime` means halting within ≤ t steps, at `haltList` (output stack
+exactly y, other stacks empty, state reset); `timeBound` parses as ⌊C·2^((C·b)/√log₂(b+2))⌋ with
+no division-by-zero edge (b=0 gives log₂ 2 = 1); C is fixed before N; `Nat.bits` LSB-first with
+length `Nat.size N`; prime finding is pinned by the deterministic output (N=0 handled by max N 1);
+Solution's three theorems have exactly the MainResults Props as types; Challenge imports only
+MainResults. Mathlib-version risk: TM files at the pin 0df444a differ from HEAD only in imports and
+proof internals. Low notes: pure existence of M and C (no size bound on either), stale "two
+theorems" comments in engine.lakefile.toml.
+
 ## Literature / why this matters
 - Prior best for exact π(N): Õ(√N) elementary (Hirsch–Kessler–Mendlovic, arXiv:2212.09857);
   analytic N^{1/2+o(1)} (Lagarias–Odlyzko 1987). Meissel–Lehmer N^{2/3}.
