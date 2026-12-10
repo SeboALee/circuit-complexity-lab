@@ -1,0 +1,140 @@
+name: Audit - Ni prime counting/sum/finding (bootstrap build, kernel replay, nanoda)
+
+# Outside replay of github.com/6teamFurina/prime-algorithm v0.1-verified (febd5a5, Lean 4.33.1).
+# Claim: one fixed finite multi-stack Mathlib TM computes the exact prime count / prime sum /
+# a prime in (N, 2N] in floor(C * 2^(C*b/sqrt(log2(b+2)))) steps, b = bit length of N
+# (that is N^{O(1/sqrt(log log N))} = N^{o(1)}).
+# The project is assembled by its own scripts/bootstrap.py (pinned Anthropic ETH engine + Tulsyan bridge
+# + Mathlib 0df444a3), so the generic workflow does not fit. Steps: bootstrap, build the Solution,
+# our audit module (collectAxioms, statement type ascriptions against MainResults' Props),
+# planted-false controls, leanchecker --fresh, lean4export + nanoda with control.
+# Lean 4.33.1 predates `lake comparator`.
+# Owner (Sebo Lee) asked for audits to keep running (2026-12-09).
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
+jobs:
+  ni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /; nproc; free -g
+
+      - name: Fetch project; source scan
+        run: |
+          mkdir work && cd work && git init -q ni && cd ni
+          git remote add origin https://github.com/6teamFurina/prime-algorithm
+          git fetch -q --depth 1 origin "$NI_COMMIT" && git checkout -q FETCH_HEAD
+          echo "checked out: $(git rev-parse HEAD)"
+          sha256sum formal/independent/PrimeIndependent/MainResults.lean formal/independent/PrimeIndependent/Challenge.lean formal/independent/PrimeIndependent/Solution.lean
+          echo "word 'sorry' in formal/ (incl. comments):"; { grep -rnw --include='*.lean' sorry formal || true; } | head -20
+          echo "axiom-like lines in formal/:"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' formal || true; } | head -20
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build nanoda (Rust)
+        run: |
+          cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+          git fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD
+          cargo build --release 2>&1 | tail -1
+
+      - name: Build lean4export v4.33.1
+        run: |
+          cd work && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export
+          git fetch -q --depth 1 origin refs/tags/v4.33.1 || git fetch -q --depth 1 origin refs/heads/master
+          git checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD)"
+          echo "leanprover/lean4:v4.33.1" > lean-toolchain
+          lake build 2>&1 | tail -2; ls .lake/build/bin/
+
+      - name: Bootstrap (project's own script; pinned sources; Mathlib cache)
+        run: |
+          cd work/ni
+          python3 scripts/bootstrap.py --cache 2>&1 | tail -15
+          cat verification/local/bootstrap.json
+
+      - name: Build Solution
+        run: |
+          cd work/ni
+          /usr/bin/time -v ./scripts/unified_lake build PrimeIndependent.Solution 2>&1 | { grep -vE "has local changes" || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30
+
+      - name: Audit module (axioms; statement ascriptions)
+        run: |
+          cd work/ni; E=external/eth-work; O=$E/.lake/build/lib/lean
+          cat > $E/AuditNi.lean <<'EOF'
+          import PrimeIndependent.Solution
+          import PrimeIndependent.MainResults
+          open Lean in
+          #eval show CoreM Unit from do
+            for n in [``PrimeIndependent.primeSum_time, ``PrimeIndependent.primeCounting_time, ``PrimeIndependent.primeFinding_time] do
+              let ax ← collectAxioms n
+              IO.println s!"AXIOMS {n}: {ax.toList}"
+          -- The proved endpoints must have exactly the Mathlib-only specification Props as types.
+          example : PrimeIndependent.ExactPrimeSum := PrimeIndependent.primeSum_time
+          example : PrimeIndependent.ExactPrimeCounting := PrimeIndependent.primeCounting_time
+          example : PrimeIndependent.ExactPrimeFinding := PrimeIndependent.primeFinding_time
+          #check @PrimeIndependent.primeSum_time
+          #check @PrimeIndependent.primeCounting_time
+          #check @PrimeIndependent.primeFinding_time
+          #print PrimeIndependent.ExactPrimeCounting
+          #print PrimeIndependent.timeBound
+          #print PrimeIndependent.Outputs
+          EOF
+          sed -i 's/^          //' $E/AuditNi.lean
+          ./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/AuditNi.olean AuditNi.lean > audit-out.txt 2>&1 || { tail -60 audit-out.txt; exit 1; }
+          cat audit-out.txt | head -120
+
+      - name: Planted-false-theorem controls (leanchecker)
+        run: |
+          cd work/ni; E=external/eth-work
+          printf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > $E/NegA.lean
+          printf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > $E/NegImportA.lean
+          ./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/NegA.olean NegA.lean
+          ./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/NegImportA.olean NegImportA.lean
+          set +e
+          echo "### leanchecker NegImportA (expect 0)"; ./scripts/unified_lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"
+          echo "### leanchecker --fresh NegImportA (expect non-zero)"; ./scripts/unified_lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"
+
+      - name: Lean kernel full-closure replay
+        run: |
+          cd work/ni
+          set +e
+          echo "### leanchecker --fresh AuditNi"
+          /usr/bin/time -v ./scripts/unified_lake env leanchecker --fresh AuditNi 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6
+          echo "exit: ${PIPESTATUS[0]}"
+
+      - name: Export closure; nanoda (expect PASS) and control (expect FAIL)
+        run: |
+          cd work/ni; E=$PWD/external/eth-work
+          X=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export
+          N=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin
+          set +e
+          /usr/bin/time -v ./scripts/unified_lake env $X AuditNi -- PrimeIndependent.primeSum_time PrimeIndependent.primeCounting_time PrimeIndependent.primeFinding_time > $E/main.ndjson 2> export_time.txt
+          echo "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt
+          ./scripts/unified_lake env $X NegA -- NegA.bad > $E/neg.ndjson
+          cd $E; ls -la main.ndjson neg.ndjson; sha256sum main.ndjson
+          for f in main neg; do
+            printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
+            touch pp-$f.txt
+            echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json 2>&1 | grep -E "Checked|error|Error|panicked|assert|Elapsed|Maximum resident" | tail -8; echo "exit: ${PIPESTATUS[0]}"
+          done
+          echo "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq)."
