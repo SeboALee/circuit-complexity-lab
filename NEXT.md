@@ -20,6 +20,13 @@
       ~02:20 UTC for Cruz (2 pass + 4 controls), Goel (1 pass), TC0 public commit cf28672 (closes the
       "authors checked 92cd523, not the public commit" caveat). Read logs; add results to each audit file.
       Only works for Lean >= v4.35.0 projects (not UGC 4.34.1).
+      2026-12-10 05:40 UTC: Cruz + Goel results recorded; TC0 run 48462704157 still in "Configs that must
+      PASS" after 2 h 25 min (earlier TC0 attempt 48451385926 failed with ENOSPC). Next session: read its
+      log and record in audits/tc0-frege.md (check negative controls too).
+- [x] Ni prime counting/sum/finding audit — COMPLETE 2026-12-10: confirmed as formally stated (Lean --fresh
+      27 min + nanoda 80,915 decls, controls rejected, pin check clean). audits/ni-prime-counting.md.
+      Optional hardening for future runs: stop filtering lake's "has local changes" lines in audit workflows
+      (print them instead), and run the pin check after the build, not only after bootstrap.
 - [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
       replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
 

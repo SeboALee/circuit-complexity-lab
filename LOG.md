@@ -163,3 +163,19 @@
 - 2026-12-10 03:40 UTC: Comparator --paranoid: Goel 35/35 okay (6 kernels); Cruz cross + general okay
   (6 kernels), and all 4 negative controls rejected (2 statement mismatch, 2 sorryAx). Ni replay
   (audit-ni-primes.yml) building; TC0 comparator still running.
+
+## 2026-12-10 ~05:15–05:45 UTC (scheduled) — Ni prime-algorithm audit complete
+- Read Ni replay run 48458170817: build 47 min; axioms of the three endpoints = propext,
+  Classical.choice, Quot.sound; endpoint types ascribe to the Mathlib-only MainResults Props;
+  `leanchecker --fresh` exit 0 (27 min), planted-false control rejected; nanoda "Checked 80915
+  declarations with no errors", control rejected (exit 101).
+- Adversarial subagent on the verdict: no fatal issue. Fixed: lean4export tag v4.33.1 does not exist
+  (built master 26cd00e9); kernel replay does not prove cached Mathlib oleans match source (now a stated
+  trust item); step status is weak evidence under `set +e`; wording. It also flagged the workflow's filter
+  of lake "has local changes" lines (its count of 2 hits was the echoed command text, not warnings).
+- Added `audit-ni-pins.yml` (bootstrap only): every checkout at its pin, clean status/diff, matches the
+  manifest; Mathlib TM2/PrimeCounting files hashed. Residual: not re-checked after the build step.
+- Verdict: confirmed as formally stated (N^{o(1)}-time exact prime counting/summing/finding on a finite
+  multi-stack Mathlib TM; existential constant). No bearing on P vs NP.
+- TC0 comparator run 48462704157 still running (2 h 25 min); to read next session.
+
