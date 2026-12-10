@@ -15,6 +15,11 @@
 - [x] Ding 2CNF — triaged, deferred (audits/ding-2cnf-constant-derivatives.md).
 - [x] Cruz NTIME⊊DSPACE audit — COMPLETE 2026-12-10: confirmed as formally stated (Lean --fresh 14 min,
       nanoda 39,117 decls, standard axioms). Optional: run Comparator incl. the author's Wrong controls.
+- [~] NEW TOOL audit-comparator.yml (`lake comparator --paranoid`: statement match + 6 kernels incl. lean4lean,
+      nanoda, con-leche, con-ron; plus negative-control configs that must be rejected). Dispatched 2026-12-10
+      ~02:20 UTC for Cruz (2 pass + 4 controls), Goel (1 pass), TC0 public commit cf28672 (closes the
+      "authors checked 92cd523, not the public commit" caveat). Read logs; add results to each audit file.
+      Only works for Lean >= v4.35.0 projects (not UGC 4.34.1).
 - [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
       replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
 
