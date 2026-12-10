@@ -21,6 +21,11 @@ env:
   LEANCS_COMMIT: cf28672a50f0681bf9e9778ab0750311274ba1e2
   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
 
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
 jobs:
   tc0:
     runs-on: ubuntu-latest

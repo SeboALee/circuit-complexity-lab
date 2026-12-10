@@ -28,6 +28,11 @@ env:
   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
   ROBIN_EXPORT_SHA256: e5390fa99306d47ff6c0849b267ba33d5851fe70d2a7967238ef7074069a7d04
 
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
 jobs:
   nanoda:
     runs-on: ubuntu-latest

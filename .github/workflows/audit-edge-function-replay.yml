@@ -19,6 +19,11 @@ defaults:
 env:
   PROOFS_COMMIT: 4db4bf951404b36631eab8311508cfb712268273
 
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
 jobs:
   replay:
     runs-on: ubuntu-latest

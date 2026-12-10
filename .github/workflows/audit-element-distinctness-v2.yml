@@ -23,6 +23,11 @@ env:
   ROBIN_COMMIT: 0556ffa1e15403dd960057d08a49db176150ed9c
   LISTDISTINCT_SHA256: 12b017a49872e161e1bc8ee3d413411893c20f40716d2ef4cd64cba28caeaa29
 
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
 jobs:
   replay:
     runs-on: ubuntu-latest

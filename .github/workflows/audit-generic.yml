@@ -48,6 +48,11 @@ defaults:
 env:
   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
 
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
 jobs:
   audit:
     runs-on: ubuntu-latest

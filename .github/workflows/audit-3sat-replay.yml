@@ -11,6 +11,11 @@ on:
   push:
     paths: [".github/workflows/audit-3sat-replay.yml"]
 
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
 jobs:
   replay:
     runs-on: ubuntu-latest
