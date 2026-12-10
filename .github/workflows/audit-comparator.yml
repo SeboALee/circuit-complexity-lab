@@ -1,0 +1,100 @@
+name: Audit - lake comparator --paranoid (statement match, 6 kernels, negative controls)
+
+# Runs Lean's built-in `lake comparator` (Lean >= v4.35.0) on a project's own Comparator configs.
+# For each config listed in `configs_pass`, the solution must prove exactly the challenge statements,
+# use only the permitted axioms, and be accepted by Lean's kernel AND every bundled external checker
+# (`--paranoid`: lean4lean, nanoda, con-leche, con-ron, leanchecker-paranoid).
+# Each config in `configs_fail` is a negative control (wrong statement or sorry solution) and must be
+# REJECTED. Comparator builds the solution inside a bubblewrap sandbox.
+# Owner (Sebo Lee) asked for audits to keep running (2026-12-09).
+
+on:
+  workflow_dispatch:
+    inputs:
+      label:       { description: "short label for logs", required: true }
+      repo:        { description: "owner/name of the audited project", required: true }
+      commit:      { description: "full commit SHA", required: true }
+      subdir:      { description: "directory holding the Lake project and configs", required: true, default: "." }
+      prep:        { description: "optional bash run from the repo root before checking (e.g. copy a challenge file in)", required: false, default: "" }
+      configs_pass: { description: "space-separated config paths (relative to subdir) that must PASS", required: true }
+      configs_fail: { description: "space-separated config paths that must FAIL (negative controls)", required: false, default: "" }
+
+defaults:
+  run:
+    shell: bash
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
+jobs:
+  comparator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Sandbox prerequisites (bubblewrap, user namespaces)
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q bubblewrap >/dev/null
+          bwrap --version
+          # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; bubblewrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --ro-bind / / --unshare-all true && echo "bwrap sandbox works"
+
+      - name: Fetch project
+        run: |
+          mkdir work && cd work && git init -q proj && cd proj
+          git remote add origin "https://github.com/${{ inputs.repo }}"
+          git fetch -q --depth 1 origin "${{ inputs.commit }}" && git checkout -q FETCH_HEAD
+          echo "checked out: $(git rev-parse HEAD)"
+          if [ -n "${{ inputs.prep }}" ]; then echo "### prep"; bash -euxc "${{ inputs.prep }}"; fi
+          cd "${{ inputs.subdir }}"; cat lean-toolchain
+          for c in ${{ inputs.configs_pass }} ${{ inputs.configs_fail }}; do echo "### $c"; sha256sum "$c"; cat "$c"; echo; done
+
+      - name: Install Lean toolchain (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Dependencies (Mathlib cache if present)
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"
+          lean --version
+          lake comparator --help 2>&1 | head -40 || true
+          lake exe cache get 2>&1 | tail -2 || echo "no Mathlib cache step"
+
+      - name: Configs that must PASS
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"
+          fails=0
+          for c in ${{ inputs.configs_pass }}; do
+            echo "################ PASS expected: $c"
+            set +e
+            /usr/bin/time -v lake --no-cache comparator --config="$c" --paranoid > out.txt 2>&1
+            rc=$?
+            set -e
+            tail -60 out.txt
+            grep -E "Elapsed|Maximum resident" out.txt || true
+            echo "RESULT $c exit=$rc okay_line=$(grep -c 'Your solution is okay' out.txt || true)"
+            if [ $rc -ne 0 ]; then fails=$((fails+1)); fi
+          done
+          echo "PASS-config failures: $fails"
+          [ $fails -eq 0 ]
+
+      - name: Negative controls that must FAIL
+        if: ${{ inputs.configs_fail != '' }}
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"
+          bad=0
+          for c in ${{ inputs.configs_fail }}; do
+            echo "################ FAIL expected: $c"
+            set +e
+            lake --no-cache comparator --config="$c" --paranoid > out.txt 2>&1
+            rc=$?
+            set -e
+            tail -30 out.txt
+            echo "RESULT $c exit=$rc okay_line=$(grep -c 'Your solution is okay' out.txt || true)"
+            if [ $rc -eq 0 ]; then echo "CONTROL NOT REJECTED: $c"; bad=$((bad+1)); fi
+          done
+          echo "controls accepted (should be 0): $bad"
+          [ $bad -eq 0 ]
