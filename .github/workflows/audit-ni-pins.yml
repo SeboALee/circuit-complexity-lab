@@ -1,0 +1,70 @@
+name: Audit - Ni pins and local changes (bootstrap only, no build)
+
+# Follow-up to audit-ni-primes.yml run 48458170817. That run filtered out lake's
+# "has local changes" warnings (2 hits). This job re-runs only the project's bootstrap and records,
+# for every git checkout under .lake/packages and external/: HEAD commit, `git status --porcelain`,
+# and `git diff --stat` (plus the full diff of any changed .lean file), so we know which checkout
+# differed from its pin and whether any Lean definition was touched. Also hashes Mathlib's
+# Turing TM2 files and Nat.primeCounting file at the checkout actually used.
+# Owner (Sebo Lee) asked for audits to keep running (2026-12-09).
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+
+permissions:
+  contents: read
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Fetch project
+        run: |
+          mkdir work && cd work && git init -q ni && cd ni
+          git remote add origin https://github.com/6teamFurina/prime-algorithm
+          git fetch -q --depth 1 origin "$NI_COMMIT" && git checkout -q FETCH_HEAD
+          echo "checked out: $(git rev-parse HEAD)"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Bootstrap (same command as the replay)
+        run: |
+          cd work/ni
+          python3 scripts/bootstrap.py --cache 2>&1 | grep -v "Downloaded:" | tail -25
+
+      - name: Report every checkout (HEAD, status, diff)
+        run: |
+          cd work/ni
+          set +e
+          echo "### project itself"; git status --porcelain | head -40
+          for d in $(find . -name .git -not -path './.git' -prune 2>/dev/null | sed 's#/.git$##' | sort); do
+            echo "=================== $d"
+            git -C "$d" rev-parse HEAD
+            git -C "$d" remote get-url origin 2>/dev/null
+            echo "--- status"; git -C "$d" status --porcelain | head -40
+            echo "--- diff --stat"; git -C "$d" diff --stat | tail -20
+            echo "--- diff of changed .lean files (first 200 lines)"; git -C "$d" diff -- '*.lean' | head -200
+          done
+          echo "### lake-manifest revs"
+          find . -name lake-manifest.json -not -path '*/.lake/packages/*/.lake/*' | while read m; do echo "== $m"; python3 -c "import json,sys; [print(p.get('name'), p.get('rev')) for p in json.load(open(sys.argv[1])).get('packages',[])]" "$m"; done
+
+      - name: Hash Mathlib files the statements depend on
+        run: |
+          cd work/ni
+          for m in $(find . -path '*packages/mathlib' -type d | sort); do
+            echo "== $m ($(git -C $m rev-parse HEAD))"
+            sha256sum $m/Mathlib/Computability/TuringMachine.lean $m/Mathlib/Computability/TMComputable.lean $m/Mathlib/NumberTheory/PrimeCounting.lean 2>&1
+            git -C $m diff --stat -- Mathlib/Computability Mathlib/NumberTheory/PrimeCounting.lean
+          done
