@@ -13,8 +13,8 @@
 - [x] Goel Exact Matching audit — COMPLETE 2026-12-10: confirmed as formally stated (Lean --fresh + nanoda
       46,287 decls); headline conditional on A26 (VP≠VNP); TM time not formalized.
 - [x] Ding 2CNF — triaged, deferred (audits/ding-2cnf-constant-derivatives.md).
-- [~] Cruz NTIME⊊DSPACE audit (audits/cruz-ntime-dspace.md): statement read + adversarial review DONE;
-      replay dispatched 2026-12-10 ~00:45 UTC (label cruz-ntime-dspace) — read log, record verdict.
+- [x] Cruz NTIME⊊DSPACE audit — COMPLETE 2026-12-10: confirmed as formally stated (Lean --fresh 14 min,
+      nanoda 39,117 decls, standard axioms). Optional: run Comparator incl. the author's Wrong controls.
 - [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
       replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
 

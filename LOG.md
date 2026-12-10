@@ -156,3 +156,5 @@
 - 2026-12-10 01:10 UTC: Goel replay done: --fresh exit 0 (4 m 56 s), nanoda 46,287 decls OK, controls
   rejected. Verdict confirmed-as-stated, conditional headline. Found and fixed a workflow logging gap
   (AXIOMS lines lost to tail -80). Ding 2CNF triaged and deferred.
+- 2026-12-10 02:05 UTC: Cruz replay done: build 30 min, standard axioms for all 11, --fresh exit 0
+  (13 m 52 s), nanoda 39,117 decls OK, controls rejected. Verdict confirmed-as-stated.

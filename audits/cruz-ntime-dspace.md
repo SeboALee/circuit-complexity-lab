@@ -1,6 +1,6 @@
 # Audit: Cruz, NTIME[t] ⊆ DSPACE[t/√log t] and NTIME[n] ⊊ DSPACE[n]
 
-Status: **IN PROGRESS** (statement read done; replay and second kernel running)
+Status: **CONFIRMED AS FORMALLY STATED** (2026-12-10 UTC; two kernels, controls passed)
 
 ## Source
 - Repo: github.com/SeniorMars/ntime.dspace @ f2cdebc43f851c1ed8f9d0d385b44f3b3293e926, subdir `lean`
@@ -54,13 +54,20 @@ included in our replay.
 - The author ships `...Wrong.lean` negative controls (e.g. space bound n/log₂ n in place of
   n/√log n) that Comparator must reject. Good practice.
 
-## Step 4: replay (pending)
-- Workflow `audit-generic.yml`, label `cruz-ntime-dspace`.
-  - First dispatch (run 48441990732) was cancelled by us: its audit imports left out
-    `CountingFinal`, so two theorem names would not resolve. Re-dispatched with imports
-    `NtimeDspace.Cross.Theorem NtimeDspace.Cross.CountingFinal`.
-- Planned: `#print axioms` (collectAxioms) for all 11; `leanchecker --fresh` with planted-false
-  controls; lean4export + nanoda with control.
+## Step 4: replay (run 48442211580, `audit-generic.yml`, ubuntu-latest, 2 cores)
+- First dispatch (run 48441990732) cancelled by us: its audit imports left out `CountingFinal`.
+- `lake build NtimeDspace`: 9,402 jobs, 30 min 13 s, no errors, peak 6.7 GB.
+- Source scan: the word `sorry` appears only in the four challenge files
+  (`NtimeChallenge{Cross,General}{,Wrong}.lean`), which are statement-only by design.
+- `collectAxioms`: all 11 theorems → [propext, Classical.choice, Quot.sound].
+- Controls: `leanchecker NegImportA` exit 0; `leanchecker --fresh NegImportA` exit 1. OK.
+- **`leanchecker --fresh AuditGeneric`** (full closure of all 11, Lean v4.36.0-rc2 kernel):
+  exit 0, 13 min 52 s.
+- **nanoda** @7aa17cf6 on the lean4export (lean4export at tag v4.36.0-rc2) of the 11 theorems:
+  "Checked 39117 declarations with no errors", exit 0, unpermitted axioms a hard error.
+  Control: panic `self.def_eq(u, v)`, exit 101, as expected.
+- Not done: running Comparator ourselves (including the author's `...Wrong` negative controls).
+  Our statement check is by reading the solution files plus the adversarial review below.
 
 ## Literature (searched 2026-12-09)
 - Classical: Hopcroft–Paul–Valiant (JACM 1977) DTIME[t] ⊆ DSPACE[t/log t]; Williams (STOC 2025)
@@ -101,4 +108,17 @@ strong form and worth flagging to an expert; (c) n ≤ 1 edge case absorbed by c
   discharges it (n is trivially space-constructible).
 
 ## Verdict
-Pending.
+**Confirmed as formally stated** by two independent kernels with controls, no non-standard
+axioms. In plain words: in the cslib multitape model, Lean checks that nondeterministic time t
+(t(n) ≥ n) fits in deterministic space O(t/√log t), and that NTIME[n] is strictly smaller than
+DSPACE[n]; also PP-time and BPP-time versions. No errors found.
+
+Caveats for a reader:
+1. This is a formal check, not a refereed paper. The proof builds on the Oct 2026 tensor-network
+   counting algorithms, but those are re-proved inside the Lean closure, not assumed.
+2. The bound in the Lean (t/√log t) is stronger than the 1 Nov draft as cited by Ben Daniel
+   (t(log log t)²/√log t). Cite commit f2cdebc for the bound.
+3. Novelty of NTIME[n] ⊊ DSPACE[n] as a new separation still needs an expert's word; we found no
+   earlier proof in our search.
+4. The inclusion holds for every t ≥ n with no constructibility assumption, which is an unusually
+   strong form (flagged by our reviewer, not an error).
