@@ -144,3 +144,12 @@
 
 ## 2026-12-09 — TC0-Frege audit complete
 - Uezato–Sonoda: 21 theorems standard axioms; leanchecker --fresh pass (42 min); nanoda 76,943 decls pass; controls rejected. Size caveats recorded (width bound only beyond n ~ 2^(2^18) for k=3; L-bound only for sparse CNFs). Stale docstring in Compile/Laws.lean; thm_main vacuous form.
+
+## 2026-12-09 (interactive, late) — Goel + Cruz audits started
+- Goel Exact Matching: statement read. Headline (Cor. 1) is conditional on A26 = Anthropic's VP≠VNP
+  preprint; TM running time not formalized. Verified Goel's copy of A26 is textually identical to
+  anthropics/formal-math vp-vnp/Statement.lean. KI04 Cor 7.4 is proved, not assumed. Replay running.
+- Cruz NTIME[t] ⊆ DSPACE[t/√log t], NTIME[n] ⊊ DSPACE[n]: definitions textbook-faithful; adversarial
+  subagent found no faithfulness flaw. Literature: Ben Daniel arXiv:2611.01884 cites Cruz's 1 Nov
+  draft with an extra (log log t)² factor; the Lean at f2cdebc states the stronger bound. First
+  dispatch cancelled (missing CountingFinal import), re-dispatched.
