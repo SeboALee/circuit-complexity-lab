@@ -1,0 +1,156 @@
+name: Audit - generic Lean replay + second kernel (nanoda)
+
+# Reusable audit of any public Lean 4 + Lake project:
+#   1. fetch REPO at COMMIT, cd SUBDIR; source scan (sorry / axiom / native_decide words);
+#   2. elan toolchain from the project's lean-toolchain; Mathlib cache if Mathlib is a dependency;
+#   3. lake build BUILD_TARGETS;
+#   4. our own collectAxioms on every theorem in THEOREMS, plus #check of each;
+#   5. planted-false-theorem control, then `leanchecker --fresh` on the audit module (full closure);
+#   6. lean4export (tag matching the toolchain, or LEAN4EXPORT_REF) of the theorems' closure and nanoda
+#      (second, independent kernel) with the planted-false-theorem control.
+# The control and method were validated in leanchecker-control.yml (Lean 4.34.1 / 4.35.0) and in the
+# element-distinctness, UGC and TC0-Frege audits. Owner (Sebo Lee) asked for continuous audit runs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "Short audit label (for logs)"
+        required: true
+      repo:
+        description: "GitHub owner/repo"
+        required: true
+      commit:
+        description: "Full commit SHA, or a tag/branch name"
+        required: true
+      subdir:
+        description: "Directory containing lakefile (. for root)"
+        required: true
+        default: "."
+      build_targets:
+        description: "Space-separated lake build targets (modules or libraries)"
+        required: true
+      audit_imports:
+        description: "Space-separated modules the audit file imports"
+        required: true
+      theorems:
+        description: "Space-separated fully qualified theorem names"
+        required: true
+      lean4export_ref:
+        description: "lean4export tag/commit (default: v<toolchain version>)"
+        required: false
+        default: ""
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Inputs; free disk
+        run: |
+          echo "label=${{ inputs.label }} repo=${{ inputs.repo }} commit=${{ inputs.commit }} subdir=${{ inputs.subdir }}"
+          echo "targets=${{ inputs.build_targets }}"; echo "imports=${{ inputs.audit_imports }}"; echo "theorems=${{ inputs.theorems }}"
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /; nproc; free -g
+
+      - name: Fetch project; source scan
+        run: |
+          mkdir work && cd work
+          git init -q proj && cd proj && git remote add origin "https://github.com/${{ inputs.repo }}"
+          git fetch -q --depth 1 origin "${{ inputs.commit }}" && git checkout -q FETCH_HEAD
+          echo "checked out: $(git rev-parse HEAD)"
+          cd "${{ inputs.subdir }}"
+          cat lean-toolchain
+          echo "word 'sorry' (incl. comments) per top dir:"; { grep -rnw --include='*.lean' sorry . || true; } | awk -F/ '{print $2}' | sort | uniq -c
+          echo "lines starting with 'axiom' (may be comments):"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' . || true; } | head -20
+          echo "native_decide / implemented_by / extern:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' . || true; } | head -20
+
+      - name: Install Lean toolchain (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build nanoda (Rust)
+        run: |
+          cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+          git fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD
+          cargo build --release 2>&1 | tail -1
+
+      - name: Build lean4export for this toolchain
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"
+          TC=$(cat lean-toolchain); VER=${TC##*:}
+          REF="${{ inputs.lean4export_ref }}"; [ -z "$REF" ] && REF="refs/tags/$VER"
+          cd "$GITHUB_WORKSPACE/work" && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export
+          git fetch -q --depth 1 origin "$REF" || git fetch -q --depth 1 origin refs/heads/master
+          git checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD) (requested $REF)"
+          echo "$TC" > lean-toolchain
+          lake build 2>&1 | tail -2; ls .lake/build/bin/
+
+      - name: Dependencies and build
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"
+          lean --version
+          if grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi
+          /usr/bin/time -v lake build ${{ inputs.build_targets }} 2>&1 | { grep -vE "has local changes" || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30
+
+      - name: Audit module (our axioms check + statements)
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"
+          O=.lake/build/lib/lean; mkdir -p $O
+          { for m in ${{ inputs.audit_imports }}; do echo "import $m"; done
+            echo "open Lean in"
+            echo "#eval show CoreM Unit from do"
+            echo "  for n in ["
+            first=1; for t in ${{ inputs.theorems }}; do if [ $first = 1 ]; then first=0; echo "    \`\`$t"; else echo "    , \`\`$t"; fi; done
+            echo "  ] do"
+            echo "    let ax ← collectAxioms n"
+            echo "    IO.println s!\"AXIOMS {n}: {ax.toList}\""
+            for t in ${{ inputs.theorems }}; do echo "#check @$t"; done
+          } > AuditGeneric.lean
+          cat AuditGeneric.lean
+          lake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean 2>&1 | { grep -v "has local changes" || true; } | tail -80
+
+      - name: Planted-false-theorem controls (leanchecker)
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"; O=.lake/build/lib/lean
+          printf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > NegA.lean
+          printf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > NegImportA.lean
+          lake env lean -R . -o $O/NegA.olean NegA.lean
+          lake env lean -R . -o $O/NegImportA.olean NegImportA.lean
+          set +e
+          echo "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"
+          echo "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"
+
+      - name: Lean kernel full-closure replay
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"
+          set +e
+          echo "### leanchecker --fresh AuditGeneric"
+          /usr/bin/time -v lake env leanchecker --fresh AuditGeneric 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6
+          echo "exit: ${PIPESTATUS[0]}"
+
+      - name: Export closure; nanoda (expect PASS) and control (expect FAIL)
+        run: |
+          cd work/proj/"${{ inputs.subdir }}"
+          X=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export
+          N=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin
+          set +e
+          /usr/bin/time -v lake env $X AuditGeneric -- ${{ inputs.theorems }} > main.ndjson 2> export_time.txt
+          echo "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt | grep -v -E "Exit status|Page size" || true
+          ls -la main.ndjson; sha256sum main.ndjson
+          lake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson
+          for f in main neg; do
+            printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
+            touch pp-$f.txt
+            echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json 2>&1 | grep -E "Checked|error|Error|panicked|assert|Elapsed|Maximum resident" | tail -8; echo "exit: ${PIPESTATUS[0]}"
+          done
+          echo "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq)."
