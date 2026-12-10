@@ -153,3 +153,6 @@
   subagent found no faithfulness flaw. Literature: Ben Daniel arXiv:2611.01884 cites Cruz's 1 Nov
   draft with an extra (log log t)² factor; the Lean at f2cdebc states the stronger bound. First
   dispatch cancelled (missing CountingFinal import), re-dispatched.
+- 2026-12-10 01:10 UTC: Goel replay done: --fresh exit 0 (4 m 56 s), nanoda 46,287 decls OK, controls
+  rejected. Verdict confirmed-as-stated, conditional headline. Found and fixed a workflow logging gap
+  (AXIOMS lines lost to tail -80). Ding 2CNF triaged and deferred.

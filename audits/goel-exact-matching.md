@@ -1,6 +1,6 @@
 # Audit: Goel, Exact Matching in deterministic time 2^{n^{o(1)}} from permanent lower bounds
 
-Status: **IN PROGRESS** (statement read done; replay run 48441789876 still running)
+Status: **CONFIRMED AS FORMALLY STATED, CONDITIONAL HEADLINE** (2026-12-10 UTC)
 
 ## Source
 - Repo: github.com/david44hello/paper_papadimitriou-yannakakis-1982-exact-matching
@@ -50,9 +50,22 @@ Trusted (explicit hypotheses, marked UNREFEREED in the source):
    informal. That step is routine, but it is a gap between the Lean and the headline.
 3. Remark 1 relies on a quantitative rate that the cited source has not formalized.
 
-## Step 4: replay (pending)
-Run 48441789876 (`audit-generic.yml`): collectAxioms for all 35, `leanchecker --fresh` with
-planted-false controls, lean4export + nanoda with control.
+## Step 4: replay (run 48441789876, `audit-generic.yml`, ubuntu-latest, 2 cores)
+- `lake build ExactMatching`: 2,745 jobs, 3 min 24 s (Mathlib cache), no errors.
+- Statements of all 35 Comparator theorems elaborated (`#check`) against the build.
+- Controls: `leanchecker NegImportA` exit 0 (plain mode does not see the planted theorem one
+  import away, as expected); `leanchecker --fresh NegImportA` exit 1 (rejects it). Control OK.
+- **`leanchecker --fresh AuditGeneric`** (full transitive closure of all 35 theorems, Lean
+  4.35.0 kernel): exit 0, 4 min 56 s.
+- **nanoda** (second, independent kernel, Rust, @7aa17cf6) on the lean4export of the 35
+  theorems: "Checked 46287 declarations with no errors", exit 0, with
+  `unpermitted_axiom_hard_error: true` and permitted axioms propext / Classical.choice /
+  Quot.sound only. So no `sorryAx` and no project axioms anywhere in the closure.
+  Control export: panicked `assertion failed: self.def_eq(u, v)`, exit 101, as expected.
+- Tooling gap found and fixed: our workflow printed the per-theorem `AXIOMS` lines through
+  `tail -80`, and the long `#check` output pushed them out of the log. The axiom guarantee above
+  comes from nanoda's hard error instead. Workflow fixed (axiom lines now printed first and
+  filtered for non-standard axioms) for future runs.
 
 ## Follow-up candidate surfaced by this audit
 - A26 = a claimed Lean-formalized proof of VP ≠ VNP over every field (Valiant's conjecture),
@@ -61,4 +74,14 @@ planted-false controls, lean4export + nanoda with control.
   `Statement.MainTheorem` (definitions of `Computes`, `Beyond`, `hc`, `perm`), and replay.
 
 ## Verdict
-Pending.
+**Confirmed as formally stated** by two kernels (Lean --fresh, nanoda), with controls.
+What that means in plain words:
+- Unconditional and checked: the PIT test is correct and the number of evaluation points obeys
+  the stated explicit bounds, **given** the permanent-hardness hypothesis `HypothesisH`;
+  Kabanets–Impagliazzo Cor. 7.4 and the Pfaffian circuit construction are proved, not assumed.
+- Conditional: the headline (Corollary 1, Exact Matching in deterministic 2^{n^{o(1)}} time)
+  is checked only as `A26_MainTheorem → …`, where A26 is Anthropic's unrefereed VP ≠ VNP claim.
+  The copy of A26's statement is textually identical to the source. Remark 1 depends on an
+  OpenAI rate that the source itself has not formalized.
+- Not formalized: the translation from "this many evaluation points" to a TM running-time bound.
+No errors found.

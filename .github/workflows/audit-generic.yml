@@ -122,7 +122,10 @@ jobs:
             for t in ${{ inputs.theorems }}; do echo "#check @$t"; done
           } > AuditGeneric.lean
           cat AuditGeneric.lean
-          lake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean 2>&1 | { grep -v "has local changes" || true; } | tail -80
+          lake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean > audit-out.txt 2>&1 || { tail -80 audit-out.txt; exit 1; }
+          echo "### AXIOMS (one line per theorem)"; { grep "^AXIOMS" audit-out.txt || true; }
+          echo "### non-standard axioms (expect none):"; { grep "^AXIOMS" audit-out.txt | grep -vE ': \[((propext|Classical.choice|Quot.sound)(, )?)*\]$' || true; }
+          echo "### statements (#check), truncated"; { grep -v "has local changes" audit-out.txt | grep -v "^AXIOMS" || true; } | head -400
 
       - name: Planted-false-theorem controls (leanchecker)
         run: |

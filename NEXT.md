@@ -10,8 +10,9 @@
       (audits/unique-games-theorem.md). Optional low-priority follow-up: term-level check of theorem11's
       type vs the challenge (`set_option pp.all true` or run Comparator at 231fff3) — needs a 2.5 h rebuild.
 - [x] TC0-Frege audit (Uezato–Sonoda) — COMPLETE 2026-12-09: confirmed by Lean --fresh + nanoda (76,943 decls); size caveats.
-- [~] Goel Exact Matching audit (audits/goel-exact-matching.md): statement read + A26 copy check DONE;
-      replay run 48441789876 in progress — read its log, record verdict. Do NOT re-dispatch.
+- [x] Goel Exact Matching audit — COMPLETE 2026-12-10: confirmed as formally stated (Lean --fresh + nanoda
+      46,287 decls); headline conditional on A26 (VP≠VNP); TM time not formalized.
+- [x] Ding 2CNF — triaged, deferred (audits/ding-2cnf-constant-derivatives.md).
 - [~] Cruz NTIME⊊DSPACE audit (audits/cruz-ntime-dspace.md): statement read + adversarial review DONE;
       replay dispatched 2026-12-10 ~00:45 UTC (label cruz-ntime-dspace) — read log, record verdict.
 - [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
