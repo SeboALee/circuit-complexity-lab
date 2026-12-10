@@ -13,7 +13,8 @@ Comparator challenge `comparator/Challenge.lean` (310 lines, 21 theorems) over d
 `TC0SubExp.Defs` + `TC0SubExp.Uniform.Defs` (~4k lines).
 Prior check: authors' own Comparator run (2026-12-04) at **development commit 92cd523, not the public
 commit**; Lean default kernel only; macOS with fake-landrun (no sandbox). No second kernel; no outside replay.
-**Status: in progress (2026-12-09). Not peer review.**
+**Status: audit complete (2026-12-09). Verdict: CONFIRMED as formally stated by two independent kernels
+(Lean `--fresh` and nanoda) at the public commit, with material size caveats (§2). Not peer review.**
 
 ## 1. Statement faithfulness (in progress — main theorem and proof system read)
 - `PTK` (Defs/PTK.lean) is the Buss–Clote threshold sequent calculus: rules ax (A ⇒ A), top, bot
@@ -52,9 +53,20 @@ commit**; Lean default kernel only; macOS with fake-landrun (no sandbox). No sec
   C₀, C(k), the width bound is a purely asymptotic statement with no effect at any physically meaningful n.
   The L-bound helps only for sparse CNFs.
 
-## 3. Machine checks (running: Actions `audit-tc0-frege.yml`, run 48408087181, started 2026-12-09 21:20 UTC)
-Build Challenge + Solution; `collectAxioms` on all 21 Comparator theorems; `leanchecker --fresh` with
-planted-false-theorem control; lean4export + nanoda with control.
+## 3. Machine checks — PASSED (Actions run 48408087181, 2026-12-09, ubuntu-latest, 2 cores)
+- Pinned files: Challenge.lean sha256 443353dc…14d6, Solution.lean a0e9ec1b…8f61, config.json 1e16a9f0…81d5.
+- Source scan: the 2 "axiom" and 1 "native_decide" regex hits are all inside comments/docstrings
+  (Uniform/Cert/Rename.lean:15, Uniform/Compile/TT.lean:9, ArithImpl/CRTTest.lean:7); 17 `sorry` mentions in
+  TC0SubExp/ are comments; 22 in comparator/ are the challenge's intended placeholders.
+- `lake build Challenge Solution`: 9,578 jobs, 1 h 53 min, 6.3 GB.
+- `collectAxioms` on all 21 Comparator theorems: only [propext, Classical.choice, Quot.sound]
+  (cor_derive_unsat: [propext, Quot.sound]).
+- Planted-false-theorem control on v4.35.0: `leanchecker --fresh NegImportA` exit 1 (rejected).
+- `leanchecker --fresh AuditTC0` (full closure incl. Mathlib): exit 0, 42 min, 6.6 GB.
+- lean4export (v4.35.0 tag) of the 21 theorems' closure: 1,080,157,431 bytes, sha256 5a7d20d7…359f.
+- **nanoda @7aa17cf: "Checked 76943 declarations with no errors", exit 0, 3.5 min**; control export of the
+  planted false theorem → panic "assertion failed: self.def_eq(u, v)", exit 101 (rejected).
+This is the first second-kernel and first outside replay of this development that we found.
 
 ## 4. Significance
 Proof complexity: bounded-depth threshold Frege refutations of every unsatisfiable CNF of size

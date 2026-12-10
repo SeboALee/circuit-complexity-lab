@@ -9,10 +9,7 @@
       (--fresh, 37 min) and nanoda (71,042 decls); defs byte-identical to challenge by diff
       (audits/unique-games-theorem.md). Optional low-priority follow-up: term-level check of theorem11's
       type vs the challenge (`set_option pp.all true` or run Comparator at 231fff3) — needs a 2.5 h rebuild.
-- [~] **TC0-Frege audit (Uezato–Sonoda, arXiv:2612.06123) — IN PROGRESS (interactive, 2026-12-09).**
-      Actions job `audit-tc0-frege.yml` (build Challenge+Solution, axioms of 21 theorems, leanchecker --fresh,
-      nanoda + controls). If finished and unrecorded: read its log and write audits/tc0-frege.md. Do not
-      start a duplicate. Statement reading of the main theorem is being done interactively.
+- [x] TC0-Frege audit (Uezato–Sonoda) — COMPLETE 2026-12-09: confirmed by Lean --fresh + nanoda (76,943 decls); size caveats.
 - [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
       replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
 

@@ -141,3 +141,6 @@
 - Verdict: confirmed as formally stated (audits/unique-games-theorem.md). Hardness-of-approximation
   result; no bearing on P vs NP. Key log lines saved in results/.
 - Noticed: 4-input SAT sizes job 47995642595 finished (success) — not yet read.
+
+## 2026-12-09 — TC0-Frege audit complete
+- Uezato–Sonoda: 21 theorems standard axioms; leanchecker --fresh pass (42 min); nanoda 76,943 decls pass; controls rejected. Size caveats recorded (width bound only beyond n ~ 2^(2^18) for k=3; L-bound only for sparse CNFs). Stale docstring in Compile/Laws.lean; thm_main vacuous form.
