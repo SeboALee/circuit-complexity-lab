@@ -69,5 +69,9 @@ Sebo decides.
 3. Apply the ground rules above.
 4. Update `LOG.md`, `NEXT.md`, `DEAD_ENDS.md`/`ideas/` as needed; commit with a
    clear message ending in the session's attribution lines; push to `main`.
+   Commit under Sebo's account (owner's instruction, 2026-12-09): before committing run
+   `git config user.name "Sebo Lee"` and
+   `git config user.email "226401814+SeboALee@users.noreply.github.com"`,
+   and keep the Co-Authored-By: Claude trailer so AI authorship stays visible.
 5. End with a 2–3 sentence plain-English summary for Sebo, including an honest
    status (e.g. "dead end, here's why" or "candidate needs expert review").
