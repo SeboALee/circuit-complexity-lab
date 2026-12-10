@@ -160,3 +160,6 @@
   (13 m 52 s), nanoda 39,117 decls OK, controls rejected. Verdict confirmed-as-stated.
 - 2026-12-10 02:20 UTC: Added audit-comparator.yml (Lean's built-in `lake comparator --paranoid`, bubblewrap
   sandbox, negative-control configs). Dispatched for Cruz, Goel and TC0 (public commit).
+- 2026-12-10 03:40 UTC: Comparator --paranoid: Goel 35/35 okay (6 kernels); Cruz cross + general okay
+  (6 kernels), and all 4 negative controls rejected (2 statement mismatch, 2 sorryAx). Ni replay
+  (audit-ni-primes.yml) building; TC0 comparator still running.

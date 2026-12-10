@@ -66,8 +66,22 @@ included in our replay.
 - **nanoda** @7aa17cf6 on the lean4export (lean4export at tag v4.36.0-rc2) of the 11 theorems:
   "Checked 39117 declarations with no errors", exit 0, unpermitted axioms a hard error.
   Control: panic `self.def_eq(u, v)`, exit 101, as expected.
-- Not done: running Comparator ourselves (including the author's `...Wrong` negative controls).
-  Our statement check is by reading the solution files plus the adversarial review below.
+
+## Step 4b: `lake comparator --paranoid` with negative controls (run 48450790948, 2026-12-10)
+`lake --no-cache comparator --config=<cfg> --paranoid`, Lean v4.36.0-rc2, bubblewrap sandbox.
+- `comparator-cross.json` (3 theorems): **okay**; accepted by Lean paranoid, lean4lean, nanoda,
+  con-leche (36,565 decls, --verified), con-ron (36,565), Lean default. 43 min 25 s.
+- `comparator-general.json` (8 theorems): **okay**; same six kernels (37,458 decls). 13 min 42 s.
+- Negative controls, all **rejected** as required:
+  - `comparator-cross-wrong.json` → "Challenge and solution theorem statement do not match:
+    ntime_subset_dspace_sqrtLog" (challenge has n/log₂ n in place of n/√log n).
+  - `comparator-general-wrong.json` → statement mismatch on `ntime_subset_dspace_sqrtLog_general`.
+  - `comparator-cross-sorry.json`, `comparator-general-sorry.json` → "Illegal axiom detected:
+    sorryAx".
+- So: term-level statement match against the challenge files is now machine-checked by us, and
+  the tool demonstrably rejects a wrong bound and a sorried proof in this setup.
+- Not covered by the configs: the PP/BP-time theorems in `CountingFinal.lean` other than the two
+  in `comparator-general.json` (parity/mod/C=TIME versions); these were not in our scope.
 
 ## Literature (searched 2026-12-09)
 - Classical: Hopcroft–Paul–Valiant (JACM 1977) DTIME[t] ⊆ DSPACE[t/log t]; Williams (STOC 2025)
@@ -108,7 +122,8 @@ strong form and worth flagging to an expert; (c) n ≤ 1 edge case absorbed by c
   discharges it (n is trivially space-constructible).
 
 ## Verdict
-**Confirmed as formally stated** by two independent kernels with controls, no non-standard
+**Confirmed as formally stated** by our --fresh + nanoda replay and by `lake comparator
+--paranoid` (six kernels, statement match, four negative controls rejected); no non-standard
 axioms. In plain words: in the cslib multitape model, Lean checks that nondeterministic time t
 (t(n) ≥ n) fits in deterministic space O(t/√log t), and that NTIME[n] is strictly smaller than
 DSPACE[n]; also PP-time and BPP-time versions. No errors found.
