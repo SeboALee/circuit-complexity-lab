@@ -1,0 +1,61 @@
+name: Audit - VP ⊆ VNP sanity lemma for OpenAI's challenge definitions
+
+# Checks audit-lean/VPsubVNP.lean (VP ⊆ VNP and "≠ ↔ ∃ VNP family outside VP" for the exact
+# definitions of openai/math ComparatorChallenges/VPVNP.lean) against the same Lean + Mathlib pin.
+# Also: a verbatim-copy check of the definitions, and a negative control that must fail.
+on:
+  push:
+    paths: ["audit-lean/**", ".github/workflows/vpvnp-sanity.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OAI_COMMIT: 231fff3d84657fd4e36282e32c099d048bbe6b68
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch openai/math at pin
+        run: |
+          git init -q oai && cd oai && git remote add origin https://github.com/openai/math
+          git fetch -q --depth 1 origin "$OAI_COMMIT" && git checkout -q FETCH_HEAD
+          echo "checked out $(git rev-parse HEAD)"; cat lean/lean-toolchain
+      - name: Verbatim check of copied definitions
+        run: |
+          C=oai/lean/ComparatorChallenges/VPVNP.lean
+          sed -n '/^open scoped Classical/,/^end Computability.VPVNP.Valiant.Project/p' "$C" | sed '$d' > challenge_defs.txt
+          sed -n '/^open scoped Classical/,/^\/-! ## Our lemmas/p' audit-lean/VPsubVNP.lean | sed '$d' > our_defs.txt
+          wc -l challenge_defs.txt our_defs.txt
+          if diff <(sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' challenge_defs.txt) <(sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' our_defs.txt); then echo "DEFS VERBATIM: yes"; else echo "DEFS VERBATIM: NO"; exit 1; fi
+      - name: Install elan; Mathlib cache
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd oai/lean && lean --version && lake exe cache get 2>&1 | tail -3
+      - name: Check sanity lemma (expect success, standard axioms)
+        run: |
+          cp audit-lean/VPsubVNP.lean oai/lean/AuditVPsubVNP.lean
+          cd oai/lean
+          set +e
+          lake env lean AuditVPsubVNP.lean > out.txt 2>&1; rc=$?
+          cat out.txt | grep -v "has local changes"; echo "exit: $rc"
+          exit $rc
+      - name: Negative control (expect failure)
+        run: |
+          cp audit-lean/NegControl.lean oai/lean/AuditNeg.lean
+          cd oai/lean
+          set +e
+          lake env lean AuditNeg.lean 2>&1 | tail -5; rc=${PIPESTATUS[0]}
+          echo "exit: $rc"
+          if [ "$rc" -eq 0 ]; then echo "CONTROL NOT REJECTED"; exit 1; else echo "CONTROL REJECTED (good)"; fi
