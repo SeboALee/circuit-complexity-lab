@@ -40,6 +40,10 @@ on:
         description: "lean4export tag/commit (default: v<toolchain version>)"
         required: false
         default: ""
+      extra_b64:
+        description: "Optional base64 Lean text appended to the audit module (e.g. a renamed copy of the challenge statement plus `example : <copy> := <solution>`, a term-level statement match)"
+        required: false
+        default: ""
 
 defaults:
   run:
@@ -120,6 +124,7 @@ jobs:
             echo "    let ax ← collectAxioms n"
             echo "    IO.println s!\"AXIOMS {n}: {ax.toList}\""
             for t in ${{ inputs.theorems }}; do echo "#check @$t"; done
+            if [ -n "${{ inputs.extra_b64 }}" ]; then echo; echo "-- extra (statement match) --"; echo "${{ inputs.extra_b64 }}" | base64 -d; echo; echo '#eval IO.println "EXTRA STATEMENT CHECK ELABORATED"'; fi
           } > AuditGeneric.lean
           cat AuditGeneric.lean
           lake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean > audit-out.txt 2>&1 || { tail -80 audit-out.txt; exit 1; }
