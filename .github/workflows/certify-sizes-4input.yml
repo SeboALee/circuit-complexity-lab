@@ -1,7 +1,8 @@
 name: Track B tooling - certified exact B2 sizes of 4-input functions (DRUP proofs, own checker)
 
 # Every UNSAT answer behind the 4-input size table gets a DRUP proof from CaDiCaL (via pysat)
-# that is checked by proof_check.py (our independent checker). 24 shards in parallel.
+# that is checked by our own checker: drup_check.c (fast, used for all tasks) after it agrees with
+# proof_check.py on the self-tests below. 24 shards: the 12 heaviest tasks get one shard each.
 # Read results from the logs: lines starting with CERT and SUMMARY.
 on:
   workflow_dispatch:
@@ -42,5 +43,35 @@ jobs:
           assert not check_unsat_proof(cl, adds[len(adds)//2:])[0], "truncated proof accepted"
           print("checker self-test OK")
           EOF
+      - name: Build the C checker and cross-test it with the Python checker
+        run: |
+          gcc -O2 -Wall -o drup_check drup_check.c
+          python3 - <<'EOF'
+          import itertools, random, subprocess
+          from pysat.solvers import Cadical153
+          from proof_check import check_unsat_proof
+          def write(cl, pr):
+              with open("t.cnf", "w") as f:
+                  f.write("p cnf %d %d\n" % (max(abs(l) for c in cl for l in c), len(cl)))
+                  for c in cl: f.write(" ".join(map(str, c)) + " 0\n")
+              with open("t.drup", "w") as f:
+                  for l in pr: f.write(l.strip() + "\n")
+          def c_ok(cl, pr):
+              write(cl, pr); return subprocess.run(["./drup_check", "t.cnf", "t.drup"], capture_output=True).returncode == 0
+          random.seed(11); agree = mism = 0
+          for t in range(150):
+              n = random.randint(20, 60); m = int(n * random.uniform(4.0, 5.5))
+              f = [[random.choice([-1, 1]) * random.randint(1, n) for _ in range(3)] for _ in range(m)]
+              s = Cadical153(bootstrap_with=f, with_proof=True); r = s.solve(); pr = None if r else s.get_proof(); s.delete()
+              if r: continue
+              idx = [i for i, l in enumerate(pr) if not l.startswith("d") and l.strip() != "0"]
+              variants = [pr] + ([pr[:idx[0]] + pr[idx[0] + 1:]] if idx else [])
+              variants.append(["0"])
+              for p in variants:
+                  if c_ok(f, p) == check_unsat_proof(f, p)[0]: agree += 1
+                  else: mism += 1
+          print("C vs Python checker: agree", agree, "mismatch", mism)
+          assert mism == 0
+          EOF
       - name: Certify shard ${{ matrix.shard }}
-        run: python3 certify_sizes.py ${{ matrix.shard }} 24
+        run: python3 certify_sizes.py ${{ matrix.shard }} 24 ./drup_check
