@@ -73,6 +73,9 @@ jobs:
             /usr/lib/jvm /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules || true
           sudo docker system prune --all --force >/dev/null 2>&1 || true
           sudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true
+          # The runner has ~8 GB RAM; big Mathlib files were OOM-killed (exit 143). Add swap on the
+          # (now freed) root disk.
+          sudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true
           df -h / /mnt || true
           df -h /; nproc; free -g
 
@@ -111,7 +114,20 @@ jobs:
           echo "$TC" > lean-toolchain
           lake build 2>&1 | tail -2; ls .lake/build/bin/
 
+      - name: Restore partial build from an earlier run of the same audit (resume)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            work/proj/${{ inputs.subdir }}/.lake/build
+            work/proj/${{ inputs.subdir }}/.lake/packages/*/.lake/build
+            !work/proj/${{ inputs.subdir }}/.lake/packages/mathlib/.lake/build
+          key: audit-${{ inputs.label }}-${{ inputs.commit }}-${{ github.run_id }}
+          restore-keys: audit-${{ inputs.label }}-${{ inputs.commit }}-
+
       - name: Dependencies and build
+        id: build
+        timeout-minutes: 280
+        continue-on-error: true
         run: |
           cd work/proj/"${{ inputs.subdir }}"
           lean --version
@@ -123,6 +139,23 @@ jobs:
           set -e
           { grep -vE "has local changes" build.log || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30
           if [ $rc -ne 0 ]; then echo "### build failed (exit $rc); last lines:"; tail -40 build.log; sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory" | tail -5 || true; exit $rc; fi
+
+      - name: Save build progress (lets a re-dispatch resume a build that did not finish)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            work/proj/${{ inputs.subdir }}/.lake/build
+            work/proj/${{ inputs.subdir }}/.lake/packages/*/.lake/build
+            !work/proj/${{ inputs.subdir }}/.lake/packages/mathlib/.lake/build
+          key: audit-${{ inputs.label }}-${{ inputs.commit }}-${{ github.run_id }}
+
+      - name: Stop here if the build did not finish
+        if: steps.build.outcome != 'success'
+        run: |
+          echo "Build did not finish in this run (outcome: ${{ steps.build.outcome }}). Progress was cached;"
+          echo "re-dispatch the same inputs to resume. Nothing below ran, so this run is NOT a verdict."
+          exit 1
 
       - name: Audit module (our axioms check + statements)
         run: |
