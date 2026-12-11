@@ -41,3 +41,16 @@ P vs NP remains open.
 Become an independent auditor of the 2026 AI-generated circuit lower bound claims,
 starting with item 2. Any audit result (confirmation or found error) is reported to
 Sebo only; he decides whether/how it is shared.
+
+## Triage notes, 2026-12-11 (interactive)
+- Mintpath/p-neq-np-lean (claims 2^Ω(n) circuits for HAM, i.e. P ≠ NP; Zenodo 19103649, Mar 2026):
+  GitHub repo no longer publicly readable (clone asks for credentials). Cannot audit; noted only.
+- Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org 202611.0576, v1):
+  cN√log N wires for a language in E^NP, built on OpenAI's tensor-network counting theorem. No Lean
+  artifact found; outside our Lean-replay pipeline. Wires, not gates.
+- Guo, n² log log n for permanent circuits with valid division (arXiv:2609.29568): main theorem not
+  Lean-formalized; Thm 6.3 conditional on OpenAI's unformalized Prop 7.3. Skip.
+- Context (not our problem): Alpöge (Anthropic) RH/GRH Lean proof, 20 Nov 2026, certified by Lean FRO
+  and Mathlib Initiative. A derivative "standalone edition" by Park Junhu (nllerpark/riemann-hypothesis-grh,
+  d287beb) re-packages it with metaprogrammed `addDecl` endpoints; not audited (not P vs NP, already
+  heavily checked upstream). If ever audited: leanchecker --fresh catches any kernel bypass.
