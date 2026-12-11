@@ -49,8 +49,8 @@ commit**; Lean default kernel only; macOS with fake-landrun (no sandbox). No sec
   public repo exposes a published snapshot (main cf28672 = "Publish 7629f2d"). We audit the public one.
   **Closed 2026-12-10:** our own `lake --no-cache comparator --config=comparator/config.json --paranoid`
   on the public commit cf28672 (run 48462704157, Lean 4.35.0, bubblewrap sandbox) printed "Your solution
-  is okay!": statement match against the authors' challenge, standard axioms, accepted by Lean paranoid,
-  lean4lean, nanoda, con-leche (74,804 decls, --verified), con-ron (74,804) and Lean default. 2 h 49 min.
+  is okay!": statement match against the authors' challenge, standard axioms, accepted by lean4lean, nanoda, con-leche (74,804 decls, --verified), con-ron (74,804) and Lean default
+  (leanchecker-paranoid's line not visible in the log; see §3b, which has the details and caveats). 2 h 49 min.
   (A first attempt, run 48451385926, ran out of runner disk; a tooling problem, fixed.)
 - Paper says depth 4546; the library proves 4544 for the width form (stronger; noted by the authors).
 - **Size caveat (material, like the 3-SAT audit):** the reviewer computed g_k(n)/n: below 1 for all n only
@@ -72,6 +72,32 @@ commit**; Lean default kernel only; macOS with fake-landrun (no sandbox). No sec
 - **nanoda @7aa17cf: "Checked 76943 declarations with no errors", exit 0, 3.5 min**; control export of the
   planted false theorem → panic "assertion failed: self.def_eq(u, v)", exit 101 (rejected).
 This is the first second-kernel and first outside replay of this development that we found.
+
+## 3b. `lake comparator --paranoid` on the public commit (run 48462704157, 2026-12-10, audit-comparator.yml)
+Closes the "authors checked 92cd523, not the public commit" caveat for the statement match.
+- Run ID tied to the log via `gh api repos/SeboALee/circuit-complexity-lab/actions/runs/48462704157/jobs` →
+  job log. Checkout cf28672a50f0681bf9e9778ab0750311274ba1e2 (fetched by full SHA), Lean 4.35.0 (eb6cafb7), bubblewrap sandbox,
+  `lake --no-cache comparator --config=comparator/config.json --paranoid` (config sha256 1e16a9f0…81d5,
+  same file as §3; 21 theorems; permitted axioms propext, Quot.sound, Classical.choice).
+- Result: **"Your solution is okay!"**, exit 0, 2 h 48 min wall clock. So each of the 21 solution theorems
+  has the same statement as the challenge (per Comparator's documented design: it compares the exported
+  declarations, not source text; we did not read Comparator's source), uses only permitted axioms, and was
+  accepted by: lean4lean ("checked 74801 declarations"), nanoda, con-leche ("accepted 74804 declarations
+  (--verified)"), con-ron (same), and Lean's default kernel. The log kept only the last 60 lines, so
+  leanchecker-paranoid's own line is not visible; that it ran and passed is assumed from Comparator's design
+  (the help text only says `--paranoid` also runs it). Five kernels are visible in the log as accepting.
+  The 74801 vs 74804 declaration counts (lean4lean vs con-*) are unexplained, presumably counting conventions.
+- Only the comparator step is sandboxed; the earlier `lake exe cache get` step runs project/Mathlib code
+  on the runner unsandboxed (job token is read-only). Low risk, recorded.
+- `/usr/bin/time` shows ~0% CPU for the 2 h 48 min: the checking ran in sandboxed child processes it did
+  not account; do not read that figure as work done.
+- Earlier attempt (run 48451385926) failed from disk exhaustion (ENOSPC), not a finding; the workflow now
+  frees runner disk first.
+- **No negative control in this run** (configs_fail empty; the project ships no wrong-statement config).
+  Adversarial review (subagent, 2026-12-11): all numbers match the log; no fatal issue; the four
+  should-fix items (assumed checker, design-based claims, sandbox scope, run-ID provenance) are folded in above.
+- Comparator's rejection of wrong statements and `sorry` was shown in our Cruz run 48450790948 (Lean
+  v4.36.0-rc2), not on v4.35.0. Low risk, recorded.
 
 ## 4. Significance
 Proof complexity: bounded-depth threshold Frege refutations of every unsatisfiable CNF of size

@@ -15,7 +15,8 @@
 - [x] Ding 2CNF — triaged, deferred (audits/ding-2cnf-constant-derivatives.md).
 - [x] Cruz NTIME⊊DSPACE audit — COMPLETE 2026-12-10: confirmed as formally stated (Lean --fresh 14 min,
       nanoda 39,117 decls, standard axioms). Optional: run Comparator incl. the author's Wrong controls.
-- [x] NEW TOOL audit-comparator.yml (all three runs read; Cruz, Goel, TC0 okay) (`lake comparator --paranoid`: statement match + 6 kernels incl. lean4lean,
+- [x] DONE 2026-12-11 (TC0 public commit cf28672: "okay", 2 h 48 min; recorded in audits/tc0-frege.md §3b).
+      NEW TOOL audit-comparator.yml (`lake comparator --paranoid`: statement match + 6 kernels incl. lean4lean,
       nanoda, con-leche, con-ron; plus negative-control configs that must be rejected). Dispatched 2026-12-10
       ~02:20 UTC for Cruz (2 pass + 4 controls), Goel (1 pass), TC0 public commit cf28672 (closes the
       "authors checked 92cd523, not the public commit" caveat). Read logs; add results to each audit file.
@@ -27,7 +28,11 @@
       27 min + nanoda 80,915 decls, controls rejected, pin check clean). audits/ni-prime-counting.md.
       Optional hardening for future runs: stop filtering lake's "has local changes" lines in audit workflows
       (print them instead), and run the pin check after the build, not only after bootstrap.
-- [ ] Next audit after that: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
+- [ ] **TOP:** Next audit: pick from the kingy.ai tracker (2026-12-11: fetch of
+      kingy.ai/mathematics-science-breakthrough-tracker/ needs a permission nobody answered in the run; ask
+      Sebo to approve it or paste the list. Leads from search snippets only, unverified: OpenAI "ten
+      advances" incl. permanent arithmetic-formula lower bound ~n^4/log n; Zhou; van Bremen–Pote.)
+      Old text: pick from the kingy.ai tracker a new claim with a Lean artifact and no independent
       replay; reuse leanchecker-control.yml's pattern (fresh replay + planted-false-theorem control).
 
 - [x] Tooling: SAT exact-circuit solver, Lean export, Lean checks via GitHub Actions (2026-12-06)

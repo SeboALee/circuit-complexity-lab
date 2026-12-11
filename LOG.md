@@ -186,3 +186,14 @@
 - 2026-12-11: Tooling validation done: SAT exact sizes for all 222 NPN classes of 4-input functions,
   expanded to 65,536 functions, match the published table (Soeken et al. ISMVL 2017 Table I, from
   Knuth 7.1.2) in every row. Triage: Mintpath repo unavailable; wire-bound and Guo papers lack Lean.
+
+
+## 2026-12-11 ~04:15 UTC (parallel session, run on request; overlaps the entry above) — TC0 comparator on the public commit read
+- Run 48462704157: `lake comparator --paranoid` on shosonoda/lean-cs cf28672 (public main), 21 theorems:
+  "Your solution is okay!", exit 0, 2 h 48 min. lean4lean (74,801 decls), nanoda, con-leche, con-ron
+  (74,804) and Lean's kernel visibly accept; leanchecker-paranoid's line fell outside the 60-line tail.
+  Closes the "authors checked 92cd523, not the public commit" caveat. No negative control in this run.
+- Adversarial subagent: numbers all match; softened claims resting on Comparator's design rather than the
+  log; recorded that `lake exe cache get` runs unsandboxed. Workflow now prints every checker verdict line.
+- Next audit candidate selection blocked: the tracker fetch permission was not answered; did not work around it.
+

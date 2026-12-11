@@ -79,7 +79,8 @@ jobs:
             /usr/bin/time -v lake --no-cache comparator --config="$c" --paranoid > out.txt 2>&1
             rc=$?
             set -e
-            grep -v "depends on axioms" out.txt | tail -60
+            echo "--- every checker verdict line:"; grep -E "kernel|accepts|rejects|leanchecker|checked [0-9]+|accepted [0-9]+" out.txt | grep -v "took" || true
+            echo "--- tail:"; grep -v "depends on axioms" out.txt | tail -60
             grep -E "Elapsed|Maximum resident" out.txt || true
             df -h / | tail -1
             echo "RESULT $c exit=$rc okay_line=$(grep -c 'Your solution is okay' out.txt || true)"
