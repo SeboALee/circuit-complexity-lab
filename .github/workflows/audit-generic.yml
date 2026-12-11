@@ -66,14 +66,14 @@ jobs:
         run: |
           echo "label=${{ inputs.label }} repo=${{ inputs.repo }} commit=${{ inputs.commit }} subdir=${{ inputs.subdir }}"
           echo "targets=${{ inputs.build_targets }}"; echo "imports=${{ inputs.audit_imports }}"; echo "theorems=${{ inputs.theorems }}"
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
-          # Extra swap: big Mathlib-based builds were killed (exit 143) on the 16 GB runner.
-          sudo swapoff -a || true
-          # Put swap on the runner's scratch disk (/mnt) so it does not eat the build disk; size to free space.
+          # Large builds (openai/math) filled the 72 GB root disk and killed the runner (exit 143,
+          # "No space left on device"). Remove preinstalled toolchains we never use.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \
+            /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \
+            /usr/lib/jvm /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules || true
+          sudo docker system prune --all --force >/dev/null 2>&1 || true
+          sudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true
           df -h / /mnt || true
-          SW=/mnt/swapfile2; FREE_G=$(df -BG --output=avail /mnt 2>/dev/null | tail -1 | tr -dc 0-9)
-          if [ -z "$FREE_G" ] || [ "$FREE_G" -lt 14 ]; then SW=/swapfile2; SZ=8; else SZ=$((FREE_G - 4)); [ $SZ -gt 20 ] && SZ=20; fi
-          sudo fallocate -l ${SZ}G $SW && sudo chmod 600 $SW && sudo mkswap $SW >/dev/null && sudo swapon $SW && echo "swap ${SZ}G at $SW" || true
           df -h /; nproc; free -g
 
       - name: Fetch project; source scan
@@ -116,7 +116,7 @@ jobs:
           cd work/proj/"${{ inputs.subdir }}"
           lean --version
           if grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi
-          ( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') $(free -m | awk '/Swap:/{print "swap "$3" MB"}')"; done ) &
+          ( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') disk free $(df -BG --output=avail / | tail -1)"; done ) &
           set +e
           /usr/bin/time -v lake build ${{ inputs.build_targets }} > build.log 2>&1
           rc=$?
