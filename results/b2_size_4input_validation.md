@@ -35,3 +35,7 @@ right; certified UNSAT (DRAT) remains the parked item in NEXT.md.
   versus 434 s in Python). It agreed with the Python checker on 280 random UNSAT instances and
   corrupted-proof variants, and rejects the same negative controls.
 - Re-run with the C checker; the 12 heavy refutations each have their own shard.
+- 2026-12-11, local run (GitHub Actions stopped starting jobs: the account's Actions billing/spending limit
+  was reached): all 1,089 "light" tasks pass with the C checker (results/certify_local/shard_12..23.txt):
+  every SAT upper bound simulated, every UNSAT refutation verified, for all 222 classes except the 12
+  six-gate refutations of the size-7 classes. Those 12 are running locally, one at a time.
