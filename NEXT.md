@@ -74,7 +74,7 @@
       Lean/SAT check of its finite cases — a concrete, useful contribution.
 - [ ] Track B: reproduce a known small gate-elimination case analysis with SAT to
       validate tooling for linear lower bound work.
-- [~] Tooling validation (2026-12-08): exact B2 sizes of all 3-input functions — SAT and independent
+- [x] (DONE 2026-12-11: 4-input table matches Soeken et al. 2017 Table I / Knuth 7.1.2 exactly, results/b2_size_4input_validation.md) Tooling validation (2026-12-08): exact B2 sizes of all 3-input functions — SAT and independent
       BFS agree on all 256 (results/b2_size_3input.json). 4-input (222 NPN classes) too slow on the
       sandbox; Actions `sat-sizes-4input.yml` run 47995642595 FINISHED (success, 2026-12-08). Next: read its log, compare with Knuth TAOCP 4A
       §7.1.2 table (look the table up in the book/a citable source — do not use remembered numbers),

@@ -183,3 +183,6 @@
 ## 2026-12-11 ~04:20 UTC (interactive) — TC0 comparator read
 - Run 48462704157: `lake comparator --paranoid` on TC0-Frege public commit cf28672: okay, six kernels
   (74,804 decls). Closes the "authors checked 92cd523, not the public commit" caveat in audits/tc0-frege.md.
+- 2026-12-11: Tooling validation done: SAT exact sizes for all 222 NPN classes of 4-input functions,
+  expanded to 65,536 functions, match the published table (Soeken et al. ISMVL 2017 Table I, from
+  Knuth 7.1.2) in every row. Triage: Mintpath repo unavailable; wire-bound and Guo papers lack Lean.
