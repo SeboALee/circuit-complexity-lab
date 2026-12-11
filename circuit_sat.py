@@ -14,9 +14,11 @@ import itertools
 from pysat.solvers import Cadical153
 
 
-def min_gates_lower_check(n, f, g):
-    """Return a circuit (list of gates) with exactly g gates computing f, or None if none exists.
-    Each gate: (j, k, table) where table is a 4-tuple t[(a<<1)|b] for inputs (val_j=a, val_k=b)."""
+def build_cnf(n, f, g):
+    """Build the CNF asking for a circuit with exactly g gates computing f.
+    Returns (clauses, sel, ft), or None when the symmetry-breaking rules already rule out
+    every circuit of this shape (a gate other than the last has no possible user).
+    Used by min_gates_lower_check (solve) and by certify_sizes.py (UNSAT proofs)."""
     rows = 2 ** n
     N = n + g
     counter = [0]
@@ -103,6 +105,17 @@ def min_gates_lower_check(n, f, g):
         else:
             return None
 
+    return clauses, sel, ft
+
+
+def min_gates_lower_check(n, f, g):
+    """Return a circuit (list of gates) with exactly g gates computing f, or None if none exists.
+    Each gate: (j, k, table) where table is a 4-tuple t[(a<<1)|b] for inputs (val_j=a, val_k=b)."""
+    built = build_cnf(n, f, g)
+    if built is None:
+        return None
+    clauses, sel, ft = built
+    N = n + g
     with Cadical153(bootstrap_with=clauses) as solver:
         if not solver.solve():
             return None

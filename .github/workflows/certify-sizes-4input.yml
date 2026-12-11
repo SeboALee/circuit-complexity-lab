@@ -1,0 +1,46 @@
+name: Track B tooling - certified exact B2 sizes of 4-input functions (DRUP proofs, own checker)
+
+# Every UNSAT answer behind the 4-input size table gets a DRUP proof from CaDiCaL (via pysat)
+# that is checked by proof_check.py (our independent checker). 24 shards in parallel.
+# Read results from the logs: lines starting with CERT and SUMMARY.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-sat
+      - name: Checker self-test (must accept a real proof, reject three corrupted ones)
+        run: |
+          python3 - <<'EOF'
+          import itertools
+          from pysat.solvers import Cadical153
+          from proof_check import check_unsat_proof
+          def php(p, h):
+              v = lambda i, j: i * h + j + 1
+              cl = [[v(i, j) for j in range(h)] for i in range(p)]
+              for j in range(h):
+                  for a, b in itertools.combinations(range(p), 2):
+                      cl.append([-v(a, j), -v(b, j)])
+              return cl
+          cl = php(6, 5)
+          s = Cadical153(bootstrap_with=cl, with_proof=True); assert not s.solve(); pr = s.get_proof(); s.delete()
+          assert check_unsat_proof(cl, pr)[0], "real proof rejected"
+          assert not check_unsat_proof(cl[1:], pr)[0], "proof accepted for a satisfiable formula"
+          assert not check_unsat_proof(cl, ["0"])[0], "bare empty clause accepted"
+          adds = [l for l in pr if not l.startswith("d")]
+          assert not check_unsat_proof(cl, adds[len(adds)//2:])[0], "truncated proof accepted"
+          print("checker self-test OK")
+          EOF
+      - name: Certify shard ${{ matrix.shard }}
+        run: python3 certify_sizes.py ${{ matrix.shard }} 24
