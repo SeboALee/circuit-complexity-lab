@@ -28,7 +28,12 @@
       27 min + nanoda 80,915 decls, controls rejected, pin check clean). audits/ni-prime-counting.md.
       Optional hardening for future runs: stop filtering lake's "has local changes" lines in audit workflows
       (print them instead), and run the pin check after the build, not only after bootstrap.
-- [ ] **TOP:** Next audit: pick from the kingy.ai tracker (2026-12-11: fetch of
+- [ ] **TOP:** Finish OpenAI VP≠VNP audit (audits/openai-vp-vnp.md): read replay run 48714942440
+      (build, axioms, EXTRA STATEMENT CHECK ELABORATED line, planted-false controls, --fresh, nanoda —
+      note OpenAI's own config sets enable_nanoda: false, so a nanoda failure/timeout there needs care),
+      then verdict + adversarial review of the verdict. VP ⊆ VNP sanity lemma DONE 2026-12-11 (run 48721421034).
+      Also read certification run 48714371766 (4-input DRUP shards) and record in results/.
+- [ ] Next audit after that: pick from the kingy.ai tracker (2026-12-11: fetch of
       kingy.ai/mathematics-science-breakthrough-tracker/ needs a permission nobody answered in the run; ask
       Sebo to approve it or paste the list. Leads from search snippets only, unverified: OpenAI "ten
       advances" incl. permanent arithmetic-formula lower bound ~n^4/log n; Zhou; van Bremen–Pote.)

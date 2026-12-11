@@ -201,3 +201,15 @@
   controls) and certify_sizes.py; dispatched certification of all 4-input class sizes (24 shards).
   Started OpenAI VP≠VNP audit (no independent check listed on the Dec 3 tracker); generic workflow gained a
   term-level statement-match option (renamed challenge copy must accept the proof term).
+
+## 2026-12-11 ~05:15–05:50 UTC (scheduled) — VP≠VNP audit: VP ⊆ VNP lemma machine-checked
+- NEXT.md's top item (pick an audit) was already effectively done by the previous session (OpenAI VP≠VNP);
+  updated NEXT.md so the VP≠VNP audit is the explicit top item.
+- Replay 48714942440 still building at 63 min; certification 48714371766 still running (12/24 shards done).
+- Closed the review's open Low item: `audit-lean/VPsubVNP.lean` proves VP ⊆ VNP and
+  (IsVP ≠ IsVNP) ↔ ∃ VNP family not in VP for the challenge's exact definitions (CI-verified verbatim
+  copy). New workflow `vpvnp-sanity.yml`; run 48721421034 success, standard axioms, control rejected.
+- Adversarial subagent: no Critical/High; copy byte-identical; no trivial route to `≠` in the definitions.
+- Literature: search found press coverage (Nov 24–Dec 1) saying no human has checked either lab's VP≠VNP
+  proof; no independent Lean replay of OpenAI's found in search snippets (not exhaustive).
+- Status: audit in progress; no verdict yet. Nothing here bears on P vs NP directly.

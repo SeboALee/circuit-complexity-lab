@@ -59,7 +59,24 @@ No critical or high findings.
 - Low: VP ⊆ VNP not formalized here; the paper's border-complexity lower bound (Thm 1.1,
   exp(Ω((log n)^{5/4}))) is **not** covered by the Lean statement, which is exact circuits only.
 
+## Step 3b: VP ⊆ VNP machine-checked for the challenge definitions (2026-12-11)
+`audit-lean/VPsubVNP.lean` copies the challenge definitions verbatim (namespace `AuditVPVNP`) and proves
+`vp_le_vnp : IsVP p → IsVNP p` and `ne_iff_exists : (IsVP ≠ IsVNP) ↔ ∃ p, IsVNP p ∧ ¬ IsVP p`, for any
+field, any σ and any Fintype instances (so it covers σ = fun n => Fin n × Bool).
+- Actions run 48721421034 (`vpvnp-sanity.yml`, Lean v4.34.1 + openai/math's Mathlib pin at 231fff3d):
+  "DEFS VERBATIM: yes" (CI diff of the definitions block against the pinned challenge file);
+  both lemmas elaborate, axioms [propext, Classical.choice, Quot.sound], no sorry; negative control
+  (`2 + 2 = 5`) rejected. First attempt 48719997103 died of runner ENOSPC in `cache get` (tooling).
+- Consequence: the challenge's `≠` is exactly "some VNP family over Fin n × Bool is not in VP".
+- Adversarial subagent (did not write the file): copy byte-identical (36 lines); statements correct and
+  apply to the challenge's instance; no definitional route to a trivial `≠` found (identity of formal
+  polynomials, eventual bounds, 0/1 substitution, verifier degree bounded). Its suggestions taken:
+  fail CI on sorry. Not taken (Low): stating the lemmas about OpenAI's constants directly instead of a copy.
+- Residual: the lemmas are about a textual copy, linked to OpenAI's constants by the CI diff, not by a
+  term-level identity. The pending replay's term-level match covers the copy-vs-solution link.
+
 ## Step 4: replay (pending)
+Run 48714942440 dispatched 2026-12-11 04:40 UTC; at 05:43 UTC still in "Dependencies and build" (63 min).
 `audit-generic.yml` with the new `extra_b64` input (the renamed-copy statement match), plus axioms,
 planted-false controls, `leanchecker --fresh`, lean4export + nanoda with control.
 
