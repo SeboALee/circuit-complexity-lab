@@ -1,0 +1,51 @@
+# Audit: OpenAI, "VP and VNP are different" (23 Nov 2026)
+
+Status: **IN PROGRESS** (statement read done; outside replay dispatched 2026-12-11)
+
+## Why this one
+letsdatascience.com's tracker (statuses checked 3 Dec 2026) lists OpenAI's VP ≠ VNP as
+"Formalized by the authors" with **no independent check listed**. VP vs VNP is the algebraic analogue
+of P vs NP (Valiant 1979), so it is the closest of the November claims to our project.
+
+## Source
+- github.com/openai/math @ 231fff3d84657fd4e36282e32c099d048bbe6b68 (main, 4 Dec 2026), `lean/`,
+  Lean v4.34.1 (no `lake comparator`; OpenAI ships a standalone-Comparator config
+  `ComparatorChallenges/VPVNP.json` with `enable_nanoda: false`).
+- Paper: `preprints/VP-and-VNP-are-different-November-23-2026/`.
+- Solution: `OAI.Computability.VPVNP.Standalone.vp_ne_vnp` in `OAI/Computability/VPVNP/ClassSeparation.lean`;
+  the VPVNP directory has 3,137 files.
+
+## Step 1: exact statement (challenge `ComparatorChallenges/VPVNP.lean`, imports Mathlib only)
+For every field F (any universe), with variables `Fin n × Bool` (2n variables at index n):
+`(IsVP : Family F (fun n => Fin n × Bool) → Prop) ≠ IsVNP`.
+- `Computes s p`: a straight-line program of s gates, each `a + b`, `a - b` or `a * b` of earlier gates,
+  variables or field constants, whose output (a gate, variable or constant) **equals p as a polynomial**
+  (`MvPolynomial`), not merely as a function. Constants from F are free.
+- `PFamily p`: number of variables and total degree of p n are polynomially bounded (for n ≥ N).
+- `IsVP p`: PFamily p and polynomial-size circuits for every n.
+- `IsVNP p`: PFamily p and p n = Σ over Boolean y of g n(x, y) for a VP family g with polynomially many
+  witness variables.
+
+## Step 2: reading of the definitions
+- These are the textbook definitions (Valiant 1979; Bürgisser, "Completeness and Reduction in
+  Algebraic Complexity Theory", 2000): exact polynomial identity, field constants free, polynomial degree
+  and arity bounds, VNP as exponential Boolean sums of VP. No intermediate-degree restriction on gates,
+  which matches the usual definition (it can be removed by homogenisation).
+- Form of the claim: inequality of the two predicates. With these definitions VP ⊆ VNP holds (take no
+  witness variables), so "≠" means some VNP family is not in VP. We have not machine-checked VP ⊆ VNP
+  for these definitions; the "≠" statement as written is what is proved.
+- "Over every field" includes finite fields; over finite fields the identity-vs-function distinction
+  matters and the statement uses identity (correct for VP/VNP).
+- Fixed variable type `Fin n × Bool`: a family indexed this way; any standard VNP-complete family
+  (e.g. permanent) can be padded into it, so this does not weaken the claim in an important way.
+- Not yet checked: that `OAI.Computability.VPVNP.Valiant.Project` (the solution's own copy of the
+  definitions) matches the challenge. Our replay checks this at the term level: the challenge text,
+  copied verbatim into namespace `AuditCopy`, must accept OpenAI's proof term by `exact` (definitional
+  unfolding). A mismatch would fail to elaborate.
+
+## Step 4: replay (pending)
+`audit-generic.yml` with the new `extra_b64` input (the renamed-copy statement match), plus axioms,
+planted-false controls, `leanchecker --fresh`, lean4export + nanoda with control.
+
+## Verdict
+Pending.

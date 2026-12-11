@@ -197,3 +197,7 @@
   log; recorded that `lake exe cache get` runs unsandboxed. Workflow now prints every checker verdict line.
 - Next audit candidate selection blocked: the tracker fetch permission was not answered; did not work around it.
 
+- 2026-12-11 ~05:40 UTC: Wrote proof_check.py (independent DRUP checker; self-tests incl. 3 corrupted-proof
+  controls) and certify_sizes.py; dispatched certification of all 4-input class sizes (24 shards).
+  Started OpenAI VP≠VNP audit (no independent check listed on the Dec 3 tracker); generic workflow gained a
+  term-level statement-match option (renamed challenge copy must accept the proof term).
