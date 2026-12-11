@@ -222,3 +222,6 @@
   symmetry-breaking rules, argued sound and cross-checked on all smaller classes. Reviewer pass running.
 - 2026-12-11 18:20 UTC: Sebo: no charges, ever. Added the money rule to CLAUDE.md (Actions limit stays $0,
   free minutes only, estimate before dispatch, queue big runs until the monthly reset).
+- 2026-12-11 ~19:30 UTC (local compute only): Certified MOD3 exact sizes for n=3,4 (match Knuth, TAOCP 4 F6
+  ex. 480); n=5 r=1 refutations up to g=7 verified, g=8 running. ideas/04-mod3-exact-sizes.md. n=6 r≠0
+  (open per Knuth/Kulikov) judged out of reach for our encoding.

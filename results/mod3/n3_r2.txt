@@ -1,0 +1,6 @@
+CERT 3 2 4 SAT True 0 0.0
+  circuit: [(0, 1, (0, 1, 1, 1)), (2, 3, (0, 1, 0, 0)), (0, 4, (0, 1, 1, 0)), (1, 5, (0, 1, 1, 0))]
+CERT 3 2 1 UNSAT-STRONG True 53 0.0 (solve 0.0)
+CERT 3 2 2 UNSAT-STRONG True 226 0.0 (solve 0.0)
+CERT 3 2 3 UNSAT-STRONG True 573 0.0 (solve 0.0)
+SUMMARY n=3 r=2 claimed=4 OK
