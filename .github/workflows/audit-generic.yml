@@ -67,6 +67,9 @@ jobs:
           echo "label=${{ inputs.label }} repo=${{ inputs.repo }} commit=${{ inputs.commit }} subdir=${{ inputs.subdir }}"
           echo "targets=${{ inputs.build_targets }}"; echo "imports=${{ inputs.audit_imports }}"; echo "theorems=${{ inputs.theorems }}"
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          # Extra swap: big Mathlib-based builds were killed (exit 143) on the 16 GB runner.
+          sudo swapoff -a || true
+          sudo fallocate -l 24G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 >/dev/null && sudo swapon /swapfile2 || true
           df -h /; nproc; free -g
 
       - name: Fetch project; source scan
@@ -109,7 +112,13 @@ jobs:
           cd work/proj/"${{ inputs.subdir }}"
           lean --version
           if grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi
-          /usr/bin/time -v lake build ${{ inputs.build_targets }} 2>&1 | { grep -vE "has local changes" || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30
+          ( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') $(free -m | awk '/Swap:/{print "swap "$3" MB"}')"; done ) &
+          set +e
+          /usr/bin/time -v lake build ${{ inputs.build_targets }} > build.log 2>&1
+          rc=$?
+          set -e
+          { grep -vE "has local changes" build.log || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30
+          if [ $rc -ne 0 ]; then echo "### build failed (exit $rc); last lines:"; tail -40 build.log; sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory" | tail -5 || true; exit $rc; fi
 
       - name: Audit module (our axioms check + statements)
         run: |
