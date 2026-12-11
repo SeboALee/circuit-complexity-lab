@@ -37,6 +37,15 @@ proofs with gaps are worth nothing and are the main failure mode to guard agains
 7. **Dead ends are results.** Log every rejected approach and why in `DEAD_ENDS.md`
    so no future session repeats it.
 
+## Money rule (owner's instruction, 2026-12-11)
+Sebo does not want to be charged anything. The GitHub Actions spending limit stays at $0: only the free
+monthly minutes (2,000 Linux minutes on the free plan, reset each billing cycle) may be used.
+- Before dispatching any workflow, estimate its minutes (jobs x expected duration). No matrix of many
+  long jobs. Prefer doing work in the session workspace when it fits.
+- If GitHub refuses to start jobs ("spending limit"), the free minutes are used up: do not retry, do not
+  suggest raising the limit; queue the run in NEXT.md for after the monthly reset and do local work.
+- Never sign up for, enable or suggest any paid service.
+
 ## Research program (two tracks)
 **Track A — the main problem.** Pick one approach at a time from `NEXT.md`,
 barrier-check it, literature-check it, then push it as far as it honestly goes.

@@ -220,3 +220,5 @@
 - 2026-12-11 ~13:00 UTC: Certified all 222 4-input NPN class sizes (1,101 tasks, 0 failures) with our own DRUP
   checkers; the 12 heavy refutations became feasible (seconds instead of >1 h) with two extra
   symmetry-breaking rules, argued sound and cross-checked on all smaller classes. Reviewer pass running.
+- 2026-12-11 18:20 UTC: Sebo: no charges, ever. Added the money rule to CLAUDE.md (Actions limit stays $0,
+  free minutes only, estimate before dispatch, queue big runs until the monthly reset).
