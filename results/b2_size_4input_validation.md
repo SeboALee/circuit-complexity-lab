@@ -25,3 +25,13 @@ Knuth, TAOCP Vol. 4A §7.1.2. We checked against that published table, not remem
 Caveat: the lower bounds rest on UNSAT answers from CaDiCaL without proof certificates. The
 exact match with an independently computed published table is strong evidence the encoding is
 right; certified UNSAT (DRAT) remains the parked item in NEXT.md.
+
+## Certification (in progress, 2026-12-11)
+- Run 48714371766 (Python checker `proof_check.py`): 600 checks, all passed; 108 of 222 classes fully
+  certified (every smaller gate count refuted by a checked DRUP proof, upper bound simulated), 0 failures.
+  The 12 size-7 classes' 6-gate refutations did not finish within the 6-hour job limit, which blocked the
+  remaining classes on those shards.
+- New: `drup_check.c`, our own C forward-RUP checker (about 40x faster: a 200,016-lemma proof in 10.7 s
+  versus 434 s in Python). It agreed with the Python checker on 280 random UNSAT instances and
+  corrupted-proof variants, and rejects the same negative controls.
+- Re-run with the C checker; the 12 heavy refutations each have their own shard.
