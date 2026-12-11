@@ -15,7 +15,7 @@
 - [x] Ding 2CNF — triaged, deferred (audits/ding-2cnf-constant-derivatives.md).
 - [x] Cruz NTIME⊊DSPACE audit — COMPLETE 2026-12-10: confirmed as formally stated (Lean --fresh 14 min,
       nanoda 39,117 decls, standard axioms). Optional: run Comparator incl. the author's Wrong controls.
-- [~] NEW TOOL audit-comparator.yml (`lake comparator --paranoid`: statement match + 6 kernels incl. lean4lean,
+- [x] NEW TOOL audit-comparator.yml (all three runs read; Cruz, Goel, TC0 okay) (`lake comparator --paranoid`: statement match + 6 kernels incl. lean4lean,
       nanoda, con-leche, con-ron; plus negative-control configs that must be rejected). Dispatched 2026-12-10
       ~02:20 UTC for Cruz (2 pass + 4 controls), Goel (1 pass), TC0 public commit cf28672 (closes the
       "authors checked 92cd523, not the public commit" caveat). Read logs; add results to each audit file.
@@ -41,7 +41,7 @@
 - [x] Track A: pick the most promising approach from the survey (likely hardness
       magnification or Williams' paradigm); write `ideas/02-*.md` with full
       barrier check before any attempt.
-- [~] **TOP PRIORITY (see audits/element-distinctness-superlinear.md):** Audit the superlinear element-distinctness bound. Statement-faithfulness step DONE 2026-12-06. Kernel replay: run 1 partial, v2 with controls pending (see below).
+- [x] (DONE 2026-12-07: confirmed by two kernels, see audit file) Audit the superlinear element-distinctness bound.
       Fetch OpenAI's "matrix multiplication exponent is nine-fourths" preprint (Thm 2.2;
       github.com/openai/math), Daniel Weis's Nov 25 note, and rille111/matmul-9-4-listdistinct.
       Goal: independently check the tensor-network → Boolean-circuit translation (2n + 4s
@@ -57,7 +57,7 @@
       (NegControlImport: plain pass, --fresh FAIL; NegControl FAIL), fresh exit, time, AXIOMS lines,
       package state. If a control file failed to elaborate (Lean API names), fix and rerun.
       Then update audit §3 verdict + adversarial review of the new verdict.
-- [ ] (old, done for 3-SAT) When both replays finish: read logs (`gh run view <id> --log`), record axioms, leanchecker
+- [x] (old, done for 3-SAT) When both replays finish: read logs (`gh run view <id> --log`), record axioms, leanchecker
       results, any failures in the audit files. A failure of `--fresh` because the flag is
       unsupported is a tooling issue, not a finding — then try lean4checker instead.
 - [ ] Next audit candidates (from kingy.ai tracker, Dec 2026), pick by: has Lean artifact,

@@ -47,6 +47,11 @@ commit**; Lean default kernel only; macOS with fake-landrun (no sandbox). No sec
   comment). Apparently a stale docstring; the axiom check below is authoritative.
 - **Public vs checked commit:** the authors' Comparator record names development commit 92cd523, while the
   public repo exposes a published snapshot (main cf28672 = "Publish 7629f2d"). We audit the public one.
+  **Closed 2026-12-10:** our own `lake --no-cache comparator --config=comparator/config.json --paranoid`
+  on the public commit cf28672 (run 48462704157, Lean 4.35.0, bubblewrap sandbox) printed "Your solution
+  is okay!": statement match against the authors' challenge, standard axioms, accepted by Lean paranoid,
+  lean4lean, nanoda, con-leche (74,804 decls, --verified), con-ron (74,804) and Lean default. 2 h 49 min.
+  (A first attempt, run 48451385926, ran out of runner disk; a tooling problem, fixed.)
 - Paper says depth 4546; the library proves 4544 for the width form (stronger; noted by the authors).
 - **Size caveat (material, like the 3-SAT audit):** the reviewer computed g_k(n)/n: below 1 for all n only
   when k = 2; for k = 3 only once n + 16 > 2^(2^18); for k = 4 for no ℓ_n ≤ 80. With unknown constants

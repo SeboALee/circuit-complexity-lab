@@ -179,3 +179,7 @@
   multi-stack Mathlib TM; existential constant). No bearing on P vs NP.
 - TC0 comparator run 48462704157 still running (2 h 25 min); to read next session.
 
+
+## 2026-12-11 ~04:20 UTC (interactive) — TC0 comparator read
+- Run 48462704157: `lake comparator --paranoid` on TC0-Frege public commit cf28672: okay, six kernels
+  (74,804 decls). Closes the "authors checked 92cd523, not the public commit" caveat in audits/tc0-frege.md.
