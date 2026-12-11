@@ -217,3 +217,6 @@
   `lake update` patch step; fix prepared). GitHub Actions now refuses to start jobs (billing/spending limit);
   told Sebo. Certification: 1,089/1,101 tasks verified locally with the new C checker; the 12 six-gate
   refutations for size-7 classes are running locally (first one >1 h so far).
+- 2026-12-11 ~13:00 UTC: Certified all 222 4-input NPN class sizes (1,101 tasks, 0 failures) with our own DRUP
+  checkers; the 12 heavy refutations became feasible (seconds instead of >1 h) with two extra
+  symmetry-breaking rules, argued sound and cross-checked on all smaller classes. Reviewer pass running.

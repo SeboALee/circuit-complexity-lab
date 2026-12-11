@@ -94,6 +94,6 @@
 - [x] First adversarial review pass on whatever is in `ideas/` so far.
 
 ## Parked (old circuit-table plan; tooling for Track B if needed)
-- [ ] Independent RUP/DRUP proof checker (`proof_check.py`) for SAT lower bounds.
+- [x] Independent RUP/DRUP proof checkers (`proof_check.py`, `drup_check.c`) — done 2026-12-11.
 - [ ] Second, independently written SAT encoding; cross-check results.
 - [ ] Exact sizes of all 3- and 4-input functions vs Knuth TAOCP 4A §7.1.2.

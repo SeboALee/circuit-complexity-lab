@@ -1,0 +1,3 @@
+shard 7/24: 1 tasks, checker /tmp/drup_check
+CERT 5774 6 UNSAT-STRONG True 133731 6.8 (solve 2.9)
+SUMMARY shard 7: 1 tasks, 0 failures []

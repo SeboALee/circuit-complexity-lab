@@ -64,7 +64,7 @@ def task_list(sizes):
     return tasks
 
 
-def run_task(class_rep, gates, kind, checker):
+def run_task(class_rep, gates, kind, checker, strong_symmetry=False):
     tt = truth_table(class_rep)
     start = time.time()
     if kind == "TRIVIAL":
@@ -76,7 +76,7 @@ def run_task(class_rep, gates, kind, checker):
         ok = circuit is not None and evaluate(4, circuit) == tt and not trivial_size0(4, tt)
         print("CERT %d %d SAT %s 0 %.1f" % (class_rep, gates, ok, time.time() - start), flush=True)
         return ok
-    built = build_cnf(4, tt, gates)
+    built = build_cnf(4, tt, gates, strong_symmetry)
     if built is None:
         print("CERT %d %d EMPTY-SHAPE True 0 0.0" % (class_rep, gates), flush=True)
         return True
@@ -91,7 +91,8 @@ def run_task(class_rep, gates, kind, checker):
     solve_seconds = time.time() - start
     ok, message = check_proof(clauses, proof, checker)
     lemmas = sum(1 for line in proof if not line.startswith("d"))
-    print("CERT %d %d UNSAT %s %d %.1f (solve %.1f)" % (class_rep, gates, ok, lemmas, time.time() - start, solve_seconds), flush=True)
+    label = "UNSAT-STRONG" if strong_symmetry else "UNSAT"
+    print("CERT %d %d %s %s %d %.1f (solve %.1f)" % (class_rep, gates, label, ok, lemmas, time.time() - start, solve_seconds), flush=True)
     if not ok:
         print("  FAILED: " + message, flush=True)
     return ok
@@ -112,7 +113,10 @@ def main():
     else:
         mine = light[shard - len(heavy)::num_shards - len(heavy)]
     print("shard %d/%d: %d tasks, checker %s" % (shard, num_shards, len(mine), checker), flush=True)
-    failures = [t for t in mine if not run_task(t[0], t[1], t[2], checker)]
+    # Heavy tasks use the stronger symmetry rules (A) and (B) of circuit_sat.build_cnf: without them a
+    # single 6-gate refutation ran for over an hour; with them it takes seconds. The rules are justified
+    # in build_cnf's docstring and cross-checked on every class of size <= 6 (same sizes either way).
+    failures = [t for t in mine if not run_task(t[0], t[1], t[2], checker, strong_symmetry=(t in heavy))]
     print("SUMMARY shard %d: %d tasks, %d failures %s" % (shard, len(mine), len(failures), failures), flush=True)
     sys.exit(1 if failures else 0)
 

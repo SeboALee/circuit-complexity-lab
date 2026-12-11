@@ -39,3 +39,16 @@ right; certified UNSAT (DRAT) remains the parked item in NEXT.md.
   was reached): all 1,089 "light" tasks pass with the C checker (results/certify_local/shard_12..23.txt):
   every SAT upper bound simulated, every UNSAT refutation verified, for all 222 classes except the 12
   six-gate refutations of the size-7 classes. Those 12 are running locally, one at a time.
+- 2026-12-11: the 12 heavy refutations (no 6-gate circuit for each size-7 class) are **verified**, using two
+  extra symmetry-breaking rules (normal gates; greedy gate order), argued sound in `circuit_sat.build_cnf`'s
+  docstring and cross-checked (identical minimum sizes with and without them on all 256 3-input functions
+  and all 208 4-input classes of size 1..6). With the rules each refutation takes ~3 s to solve and ~5 s to
+  check (proofs of 134k-169k lemmas); without them one ran for over an hour without finishing.
+  Results: results/certify_local/shard_0..11.txt.
+
+## Status: all 222 NPN classes certified
+Every class: upper bound by a simulated circuit; lower bound by DRUP proofs, checked by our own checker,
+for every smaller gate count (1,101 tasks, 0 failures). Trust base: the CNF encoding and its
+symmetry-breaking rules (circuit_sat.py), drup_check.c / proof_check.py, Python. The SAT solver is no
+longer trusted. The table equals Knuth's (via Soeken et al. 2017), so this also independently confirms
+the published 4-input table. Adversarial review of the symmetry rules: pending.
