@@ -213,3 +213,7 @@
 - Literature: search found press coverage (Nov 24–Dec 1) saying no human has checked either lab's VP≠VNP
   proof; no independent Lean replay of OpenAI's found in search snippets (not exhaustive).
 - Status: audit in progress; no verdict yet. Nothing here bears on P vs NP directly.
+- 2026-12-11 ~12:15 UTC: VP≠VNP replay attempts failed for tooling reasons (disk, memory, then missing
+  `lake update` patch step; fix prepared). GitHub Actions now refuses to start jobs (billing/spending limit);
+  told Sebo. Certification: 1,089/1,101 tasks verified locally with the new C checker; the 12 six-gate
+  refutations for size-7 classes are running locally (first one >1 h so far).

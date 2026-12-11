@@ -40,6 +40,10 @@ on:
         description: "lean4export tag/commit (default: v<toolchain version>)"
         required: false
         default: ""
+      pre_build:
+        description: "Optional command run in the Lake project before building, e.g. 'lake update' when the project applies dependency patches in a post_update hook (openai/math). The manifest diff is printed afterwards."
+        required: false
+        default: ""
       extra_b64:
         description: "Optional base64 Lean text appended to the audit module (e.g. a renamed copy of the challenge statement plus `example : <copy> := <solution>`, a term-level statement match)"
         required: false
@@ -131,6 +135,12 @@ jobs:
         run: |
           cd work/proj/"${{ inputs.subdir }}"
           lean --version
+          if [ -n "${{ inputs.pre_build }}" ]; then
+            cp lake-manifest.json /tmp/manifest.before
+            echo "### pre_build: ${{ inputs.pre_build }}"; bash -c "${{ inputs.pre_build }}" 2>&1 | tail -40
+            echo "### lake-manifest.json changes after pre_build (expect none for a pinned project):"
+            diff /tmp/manifest.before lake-manifest.json && echo "(no changes)"
+          fi
           if grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi
           ( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') disk free $(df -BG --output=avail / | tail -1)"; done ) &
           set +e

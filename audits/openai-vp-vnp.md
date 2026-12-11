@@ -80,5 +80,17 @@ Run 48714942440 dispatched 2026-12-11 04:40 UTC; at 05:43 UTC still in "Dependen
 `audit-generic.yml` with the new `extra_b64` input (the renamed-copy statement match), plus axioms,
 planted-false controls, `leanchecker --fresh`, lean4export + nanoda with control.
 
+## Replay attempts (2026-12-11), all tooling failures, no finding
+1. Run 48714942440: runner killed (exit 143) after ~76 min; annotation: no space left on device.
+2. Runs 48725612479, 48726980520: swap file attempts filled the disk again; runner died.
+3. Run 48729287901: after aggressive disk cleanup, killed (143) at ~175 min with ~8 GB RAM in use and no
+   swap (likely out of memory).
+4. Run 48754776213 (16 GB swap, resumable cache): the build **ran to an error**: 26 "bad import" errors
+   cascading from `error: no such file or directory`. Cause: openai/math applies compatibility patches to
+   ~28 pinned dependencies in a `post_update` hook, so its README says to run `lake update` first; our
+   workflow ran only `lake build`, i.e. unpatched dependencies. Our setup error, not OpenAI's.
+- Fix prepared: `pre_build: lake update` input (prints any lake-manifest.json drift). Not yet re-run:
+  GitHub Actions stopped starting jobs (account billing/spending limit). Needs Sebo to decide.
+
 ## Verdict
-Pending.
+Pending (statement read and adversarial review done; replay blocked on CI billing).
