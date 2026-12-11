@@ -43,6 +43,22 @@ For every field F (any universe), with variables `Fin n × Bool` (2n variables a
   copied verbatim into namespace `AuditCopy`, must accept OpenAI's proof term by `exact` (definitional
   unfolding). A mismatch would fail to elaborate.
 
+## Adversarial review (subagent, 2026-12-11; source reading only)
+No critical or high findings.
+- `Computes`: gate i may only use `available i.val` (strictly earlier gates, line 17), so no self- or
+  forward reference; s counts +, −, × gates; constants are arbitrary field elements (standard).
+- `IsVNP` requires `IsVP g`, which includes PFamily g (verifier degree and arity bounded). The
+  substitution keeps x formal and puts 0/1 in witness variables, summing over all 2^|W| assignments.
+  `Fintype` is a subsingleton, so the existential instance cannot shrink the card.
+- VP ⊆ VNP holds informally for these definitions (W = Empty, g = rename Sum.inl), so "≠" is equivalent
+  to "some VNP family is not in VP"; fixing variables to `Fin n × Bool` loses nothing (embed perm_{⌊√(n/2)⌋}).
+- The solution's `Valiant/ProjectModel.lean` lines 16-48 match the challenge character for character
+  (one extra unused variable binder). No axiom/sorry/native_decide/extern/custom syntax in VPVNP/.
+- Compared with Anthropic's Statement.lean: only polynomial-factor differences (subtraction, counting
+  inputs as gates); neither is weaker in substance.
+- Low: VP ⊆ VNP not formalized here; the paper's border-complexity lower bound (Thm 1.1,
+  exp(Ω((log n)^{5/4}))) is **not** covered by the Lean statement, which is exact circuits only.
+
 ## Step 4: replay (pending)
 `audit-generic.yml` with the new `extra_b64` input (the renamed-copy statement match), plus axioms,
 planted-false controls, `leanchecker --fresh`, lean4export + nanoda with control.
