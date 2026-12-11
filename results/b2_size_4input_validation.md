@@ -51,4 +51,13 @@ Every class: upper bound by a simulated circuit; lower bound by DRUP proofs, che
 for every smaller gate count (1,101 tasks, 0 failures). Trust base: the CNF encoding and its
 symmetry-breaking rules (circuit_sat.py), drup_check.c / proof_check.py, Python. The SAT solver is no
 longer trusted. The table equals Knuth's (via Soeken et al. 2017), so this also independently confirms
-the published 4-input table. Adversarial review of the symmetry rules: pending.
+the published 4-input table. Adversarial review of the symmetry rules (subagent, 2026-12-11): **no soundness flaw found.** It checked
+each restriction by argument (distinct predecessors, non-degenerate tables, output last with free output
+negation, all gates used, rule (A) via increasing-order normalisation, rule (B) greedy order in the new
+numbering, and that checking every g < s separately suffices). Computationally: an independent brute-force
+enumeration of B2 circuits matches our SAT sizes on all 256 3-input functions with and without the strong
+rules, and the set of functions satisfiable with exactly g gates (n = 3, g = 1..5) is identical with and
+without the strong rules (1,280 instances). Residual notes: the strong rules are tested only up to g = 5
+(n = 3) and a 40-function 4-input sample; at g = 6, n = 4 they rest on the written argument. Row indexing
+(bit t of a row = input t) is shared by the encoding, the simulator check of every upper-bound circuit,
+and the truth tables, and the final table matches Knuth's.
