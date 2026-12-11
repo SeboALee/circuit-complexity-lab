@@ -69,7 +69,11 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           # Extra swap: big Mathlib-based builds were killed (exit 143) on the 16 GB runner.
           sudo swapoff -a || true
-          sudo fallocate -l 24G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 >/dev/null && sudo swapon /swapfile2 || true
+          # Put swap on the runner's scratch disk (/mnt) so it does not eat the build disk; size to free space.
+          df -h / /mnt || true
+          SW=/mnt/swapfile2; FREE_G=$(df -BG --output=avail /mnt 2>/dev/null | tail -1 | tr -dc 0-9)
+          if [ -z "$FREE_G" ] || [ "$FREE_G" -lt 14 ]; then SW=/swapfile2; SZ=8; else SZ=$((FREE_G - 4)); [ $SZ -gt 20 ] && SZ=20; fi
+          sudo fallocate -l ${SZ}G $SW && sudo chmod 600 $SW && sudo mkswap $SW >/dev/null && sudo swapon $SW && echo "swap ${SZ}G at $SW" || true
           df -h /; nproc; free -g
 
       - name: Fetch project; source scan
