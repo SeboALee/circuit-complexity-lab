@@ -31,8 +31,10 @@ settling n = 6, r ≠ 0 (search 2026-12-11; not exhaustive).
 ## Results so far (results/mod3/)
 - n = 3, 4: all six values certified (upper bound circuits simulated; every smaller gate count refuted
   with a checked DRUP proof). They match Knuth's table.
-- n = 5, r = 1 (claimed 9): refutations for g = 1..7 verified. g = 7 took 151 s to solve and 2.46M
-  proof lemmas (~10 min to check). g = 8 running.
+- n = 5, r = 1 (claimed 9): upper bound (9-gate circuit) verified; refutations for g = 1..7 verified
+  (g = 7: 151 s to solve, 2.46M proof lemmas, ~10 min to check). g = 8 NOT done: the background run was
+  stopped while the session sat idle (background jobs do not survive a long pause here). It needs one
+  uninterrupted run of roughly an hour or more; queue for a long interactive session.
 - n = 5, r = 0, 2 (claimed 10) need g = 9 refutations: expected to be about 10x harder again; may not fit
   the 8 GB workspace with pysat (proofs are held in memory).
 

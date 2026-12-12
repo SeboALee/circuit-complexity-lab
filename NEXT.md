@@ -89,8 +89,10 @@
       sandbox; Actions `sat-sizes-4input.yml` run 47995642595 FINISHED (success, 2026-12-08). Next: read its log, compare with Knuth TAOCP 4A
       §7.1.2 table (look the table up in the book/a citable source — do not use remembered numbers),
       stating the convention (negated literals = size 0 here). Lower bounds rest on uncertified UNSAT.
-- [ ] Track A: read Tell's 2025 lecture 11 open problems in full; pick one algorithmic-
-      method target; literature-check recent attacks on it; write `ideas/03-*.md`.
+- [~] Track A: Tell lecture 11 open problems listed in ideas/05-tell-open-problems.md; tentative pick OP2
+      (LTF∘LTF / MAJ∘MAJ CAPP). Next: full barrier check + literature check vs the 2026 counting algorithms.
+- [~] MOD3 exact sizes (ideas/04): n=3,4 certified; n=5 r=1 needs the g=8 refutation (~1 h+, uninterrupted);
+      n=5 r=0,2 need g=9 (probably beyond 8 GB with pysat). Local compute only.
 - [x] First adversarial review pass on whatever is in `ideas/` so far.
 
 ## Parked (old circuit-table plan; tooling for Track B if needed)

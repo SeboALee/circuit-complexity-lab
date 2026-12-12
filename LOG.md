@@ -225,3 +225,5 @@
 - 2026-12-11 ~19:30 UTC (local compute only): Certified MOD3 exact sizes for n=3,4 (match Knuth, TAOCP 4 F6
   ex. 480); n=5 r=1 refutations up to g=7 verified, g=8 running. ideas/04-mod3-exact-sizes.md. n=6 r≠0
   (open per Knuth/Kulikov) judged out of reach for our encoding.
+- 2026-12-12: MOD3 n=5 r=1: refutations g≤7 certified; g=8 run was killed during an idle pause (background
+  jobs don't survive). Track A: Tell lecture 11 open problems recorded (ideas/05); tentative pick OP2.
