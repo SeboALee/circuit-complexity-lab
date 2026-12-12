@@ -28,11 +28,18 @@
       27 min + nanoda 80,915 decls, controls rejected, pin check clean). audits/ni-prime-counting.md.
       Optional hardening for future runs: stop filtering lake's "has local changes" lines in audit workflows
       (print them instead), and run the pin check after the build, not only after bootstrap.
-- [ ] **TOP:** Finish OpenAI VP≠VNP audit (audits/openai-vp-vnp.md): read replay run 48714942440
+- [ ] **BLOCKED until the monthly Actions reset (free minutes used up; money rule: do not retry):** Finish OpenAI VP≠VNP audit (audits/openai-vp-vnp.md): read replay run 48714942440
       (build, axioms, EXTRA STATEMENT CHECK ELABORATED line, planted-false controls, --fresh, nanoda —
       note OpenAI's own config sets enable_nanoda: false, so a nanoda failure/timeout there needs care),
       then verdict + adversarial review of the verdict. VP ⊆ VNP sanity lemma DONE 2026-12-11 (run 48721421034).
-      Also read certification run 48714371766 (4-input DRUP shards) and record in results/.
+      Also read certification run 48714371766 (4-input DRUP shards) and record in results/ (superseded: all 222
+      classes certified locally 2026-12-11). When minutes are back: re-dispatch audit-generic.yml with
+      pre_build: lake update (16 GB swap); budget estimate: one job of ~3–4 h ≈ 200–250 of the 2,000 minutes.
+- [ ] **TOP (local reading only):** Track B triage of Nag, ECCC TR26-167 (near-cubic wire lower bounds for
+      SYM∘THR / THR∘THR; LLM-style; Goldreich comment doubts novelty vs Chen–Tal–Wang TR26-039). Step 1: exact
+      statement; how it relates to Chen–Tal–Wang (bounds are incomparable: gates vs wires, average-case);
+      inspect github.com/devnag/near-cubic-wires (Lean claimed): sorry/axioms/definitions vs paper, by reading.
+      Lean replay only after the Actions reset. See ideas/06.
 - [ ] Next audit after that: pick from the kingy.ai tracker (2026-12-11: fetch of
       kingy.ai/mathematics-science-breakthrough-tracker/ needs a permission nobody answered in the run; ask
       Sebo to approve it or paste the list. Leads from search snippets only, unverified: OpenAI "ten
@@ -89,8 +96,9 @@
       sandbox; Actions `sat-sizes-4input.yml` run 47995642595 FINISHED (success, 2026-12-08). Next: read its log, compare with Knuth TAOCP 4A
       §7.1.2 table (look the table up in the book/a citable source — do not use remembered numbers),
       stating the convention (negated literals = size 0 here). Lower bounds rest on uncertified UNSAT.
-- [~] Track A: Tell lecture 11 open problems listed in ideas/05-tell-open-problems.md; tentative pick OP2
-      (LTF∘LTF / MAJ∘MAJ CAPP). Next: full barrier check + literature check vs the 2026 counting algorithms.
+- [x] Track A: Tell OP2 (E^NP vs THR∘THR) barrier + literature check DONE 2026-12-11 (ideas/06): route already
+      executed by Chen–Tal–Wang 2026 (n^{2.5−ε} gates); deprioritized. Next Track A pick: re-read ideas/05
+      (OP1 SYM circuits, OP3 Karp–Lipton) and choose; unread lead arXiv:2612.00720 (fetch permission needed).
 - [~] MOD3 exact sizes (ideas/04): n=3,4 certified; n=5 r=1 needs the g=8 refutation (~1 h+, uninterrupted);
       n=5 r=0,2 need g=9 (probably beyond 8 GB with pysat). Local compute only.
 - [x] First adversarial review pass on whatever is in `ideas/` so far.

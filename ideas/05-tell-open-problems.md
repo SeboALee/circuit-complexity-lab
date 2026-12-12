@@ -23,3 +23,7 @@ avoid relativization and natural proofs in its known instances (Williams ACC low
 not known to block it; but each new instance must be argued, not assumed.
 Next step: literature check whether the 2026 counting algorithms already give MAJ∘MAJ CAPP speedups (likely
 already explored by the authors of those preprints). Expected outcome: known or blocked; record either way.
+
+**Update 2026-12-11:** done in ideas/06. The Chen–Williams sentence above is misquoted (their CCC 2019 abstract
+says a *non-trivial* 1/poly-error CAPP for MAJ∘MAJ gives NEXP ⊄ THR∘THR). The route was executed by
+Chen–Tal–Wang 2026 (E^NP needs n^{2.5−ε} THR∘THR gates). OP2 deprioritized for Track A.

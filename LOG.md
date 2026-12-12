@@ -227,3 +227,16 @@
   (open per Knuth/Kulikov) judged out of reach for our encoding.
 - 2026-12-12: MOD3 n=5 r=1: refutations g≤7 certified; g=8 run was killed during an idle pause (background
   jobs don't survive). Track A: Tell lecture 11 open problems recorded (ideas/05); tentative pick OP2.
+
+## 2026-12-11 (scheduled) — Track A: barrier + literature check of Tell OP2 (THR∘THR); VP≠VNP blocked
+- Top item (VP≠VNP replay) needs GitHub Actions; jobs are refused since the free minutes ran out. Per the
+  money rule: no retry, no dispatch; marked blocked in NEXT.md with a minutes estimate for after the reset.
+- Did the next workable item: ideas/06. Found Chen–Tal–Wang (ECCC TR26-039, 2026): E^NP needs n^{2.5−ε}-size
+  THR∘THR via a CAPP-type algorithm for XOR of two THR∘THR circuits + Williams' method — the exact route we
+  were considering, done by experts. Also Chen–Williams CCC 2019 (quoted correctly; ideas/05 had misquoted it),
+  Chen 2018 (arXiv:1805.10698), Nag TR26-167 (near-cubic wires; expert comment doubts it), Reitwießner TR26-330.
+  arXiv:2612.00720 not read (fetch permission unanswered; not worked around).
+- Adversarial subagent: no Critical; 2 High (relativization reasoning wrong; Williams 2013 equivalence is with
+  P-natural properties, for NEXP) and 3 Medium (wires vs gates incomparable, etc.) — all fixed in ideas/06.
+- Decision: OP2 deprioritized for Track A (not a dead end: no barrier kills it, but no angle for us).
+  New top local item: Track B triage of Nag TR26-167. No Lean added; no CI used.
