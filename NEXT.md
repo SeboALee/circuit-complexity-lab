@@ -35,11 +35,13 @@
       Also read certification run 48714371766 (4-input DRUP shards) and record in results/ (superseded: all 222
       classes certified locally 2026-12-11). When minutes are back: re-dispatch audit-generic.yml with
       pre_build: lake update (16 GB swap); budget estimate: one job of ~3–4 h ≈ 200–250 of the 2,000 minutes.
-- [ ] **TOP (local reading only):** Track B triage of Nag, ECCC TR26-167 (near-cubic wire lower bounds for
-      SYM∘THR / THR∘THR; LLM-style; Goldreich comment doubts novelty vs Chen–Tal–Wang TR26-039). Step 1: exact
-      statement; how it relates to Chen–Tal–Wang (bounds are incomparable: gates vs wires, average-case);
-      inspect github.com/devnag/near-cubic-wires (Lean claimed): sorry/axioms/definitions vs paper, by reading.
-      Lean replay only after the Actions reset. See ideas/06.
+- [x] Nag TR26-167 triage DONE 2026-12-12 (audits/nag-near-cubic-wires.md): Lean artifact (devnag/near-cubic-wires
+      a17f32b) proves only the fixed-advantage version, conditional on 9 assumed published results; needs ≥96 GB RAM,
+      so **Lean replay is infeasible for us even after the Actions reset — do not queue it**. Definitions read as
+      faithful; H4 (expander) and H5 (Rosser–Schoenfeld) pass numeric transcription checks. Optional low-priority
+      reading: compare the H8 binding (CLW20 Thm 1.13, "Informal" in source) with CLW20 Thm 4.6.
+- [ ] **TOP:** Track A: re-read ideas/05 (OP1 SYM circuits, OP3 Karp–Lipton) and pick the next approach; barrier +
+      literature check first (ideas/07). Local only.
 - [ ] Next audit after that: pick from the kingy.ai tracker (2026-12-11: fetch of
       kingy.ai/mathematics-science-breakthrough-tracker/ needs a permission nobody answered in the run; ask
       Sebo to approve it or paste the list. Leads from search snippets only, unverified: OpenAI "ten

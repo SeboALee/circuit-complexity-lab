@@ -240,3 +240,17 @@
   P-natural properties, for NEXP) and 3 Medium (wires vs gates incomparable, etc.) — all fixed in ideas/06.
 - Decision: OP2 deprioritized for Track A (not a dead end: no barrier kills it, but no angle for us).
   New top local item: Track B triage of Nag TR26-167. No Lean added; no CI used.
+
+## 2026-12-12 ~21:20 UTC (scheduled) — Track B triage of Nag TR26-167 (near-cubic wire bounds)
+- Top item. Cloned github.com/devnag/near-cubic-wires at a17f32b; read README, Challenge/Check, Statement.lean
+  (model, Theorem 2.5, several bindings), paper v3 §1. ECCC page not read (fetch permission unanswered; not
+  worked around).
+- Findings: the Lean theorem is the fixed-advantage version only (n³/log⁵ SYM∘THR, n³/log⁹ THR∘THR wires), and is
+  conditional: nine published results (CTW26, CW19, Williams14, HLW06, RS62, MW20, CLW20 ×3) are hypotheses; four
+  carry author corrections/derivations. Grep of 8,565 files: no axioms/native_decide/unsafe; only intentional sorry.
+  Circuit model, wire count, agreement and E^NP model read as faithful (by hand). Build needs ≥96 GB RAM, 66 GB
+  disk → replay infeasible on free runners, ever; recorded so it is not queued.
+- Numeric transcription checks (audits/nag-scripts/check_hlw_rs.py): HLW06 λ(G_n) ≤ 5√2 for n=2..45 (max 6.388);
+  RS62 (3.14) holds on [563, 2·10⁶] (min margin 0.62). Evidence, not certificates.
+- Adversarial subagent: no Critical; High (H8 binding misdescribed) and Mediums fixed in the audit file.
+- Status: triage complete, no verdict; no bearing on P vs NP. No Lean added; no CI used.

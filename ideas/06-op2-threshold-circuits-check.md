@@ -78,7 +78,7 @@ for XOR of two THR∘THR, then Williams) was carried out by Chen–Tal–Wang in
 or to polynomial size is an expert open problem. We have no new algorithmic idea; a 40-minute-session program
 would only re-derive known work. Deprioritized for Track A. Not added to DEAD_ENDS (no barrier kills it).
 
-Concrete spin-off (Track B, rule-compliant): **audit Nag TR26-167** — an AI-style claim with a claimed Lean
+Concrete spin-off (Track B, rule-compliant; triage done 2026-12-12, see audits/nag-near-cubic-wires.md): **audit Nag TR26-167** — an AI-style claim with a claimed Lean
 artifact and an expert's public doubt. Step 1 (statement read + Lean repo inspection) needs only reading; the
 Lean replay needs Actions minutes (after the monthly reset).
 
