@@ -43,3 +43,12 @@ Proving 13 means refuting g = 12 with 6 inputs. From the growth seen at n = 5 (a
 gate), our current encoding cannot do this here. It would need a much stronger encoding (e.g. exploiting
 the full symmetry of f, or the DAG-topology enumeration of Haaswijk et al.) and a solver writing proofs to
 disk. Parked; do not start without a new idea for the encoding.
+
+## 2026-12-13: g = 8 attempt and a tooling fix
+- pysat's CaDiCaL writes the proof as **binary DRAT** to an unlinked temp file and flushes it only in
+  get_proof(), which then loads the whole proof into Python. For g = 8 the binary proof passed 2.8 GB after
+  ~1.5 h of solving (still growing ~11 MB/min), so get_proof() would very likely exhaust the 8 GB workspace.
+- New `--stream` mode in certify_symmetric.py: flush, copy the trace by file descriptor, convert with the new
+  streaming `drat_bin2text.c`, check with drup_check. Validated on n = 5, r = 1, g = 4, 5, 6: verified, with
+  lemma counts identical to the old path (8,733 / 29,410 / 195,287).
+- Use `--stream` for any further g = 8 / 9 run. A g = 8 solve needs well over 1.5 h uninterrupted.

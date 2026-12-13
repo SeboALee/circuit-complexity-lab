@@ -13,10 +13,13 @@ Method, per (n, r):
     symmetry rules, argued sound in its docstring and reviewed) is UNSAT, and the DRUP proof passes
     our own checker drup_check.c.
 
-Usage: python3 certify_symmetric.py N R CLAIMED [DRUP_CHECKER] [--lower-only G]
+Usage: python3 certify_symmetric.py N R CLAIMED [DRUP_CHECKER] [--lower-only G] [--stream]
+  --stream: copy the solver's proof file to disk instead of loading it into Python (big proofs).
 Output lines: CERT n r g kind verified lemmas seconds
 """
 
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -49,7 +52,34 @@ def write_and_check(clauses, proof, checker, tag):
     return result.returncode == 0, result.stdout.strip()
 
 
-def certify(n, r, claimed, checker, only_gates=None):
+def stream_and_check(solver, clauses, checker, tag, converter="/tmp/drat_bin2text"):
+    """Like write_and_check, but copies the solver's proof file to disk without loading it into
+    Python (needed for multi-GB proofs, 2026-12-13). Call after solve() and before delete()."""
+    num_vars = max(abs(lit) for clause in clauses for lit in clause)
+    cnf_path = "/tmp/sym_%s.cnf" % tag
+    proof_path = "/tmp/sym_%s.drup" % tag
+    with open(cnf_path, "w") as handle:
+        handle.write("p cnf %d %d\n" % (num_vars, len(clauses)))
+        for clause in clauses:
+            handle.write(" ".join(str(lit) for lit in clause) + " 0\n")
+    import pysolvers  # pysat's C extension (top-level module)
+    pysolvers.flushpr(solver.prfp)          # pysat buffers the binary DRAT trace until flushed
+    binary_path = proof_path + ".bin"
+    shutil.copyfile("/proc/self/fd/%d" % solver.prfile.fileno(), binary_path)
+    conv = subprocess.run([converter, binary_path, proof_path], capture_output=True, text=True)
+    os.remove(binary_path)
+    if conv.returncode != 0:
+        return False, "converter: " + conv.stderr.strip(), 0
+    lemmas = 0
+    with open(proof_path, "rb") as handle:
+        for line in handle:
+            if not line.startswith(b"d"):
+                lemmas += 1
+    result = subprocess.run([checker, cnf_path, proof_path], capture_output=True, text=True)
+    return result.returncode == 0, result.stdout.strip(), lemmas
+
+
+def certify(n, r, claimed, checker, only_gates=None, stream=False):
     tt = mod3_table(n, r)
     tag = "%d_%d" % (n, r)
     all_ok = True
@@ -76,15 +106,21 @@ def certify(n, r, claimed, checker, only_gates=None):
         clauses = built[0]
         solver = Cadical153(bootstrap_with=clauses, with_proof=True)
         satisfiable = solver.solve()
-        proof = None if satisfiable else solver.get_proof()
+        streamed = None
+        if not satisfiable and stream:
+            streamed = stream_and_check(solver, clauses, checker, tag)
+        proof = None if (satisfiable or stream) else solver.get_proof()
         solver.delete()
         solve_seconds = time.time() - start
         if satisfiable:
             print("CERT %d %d %d SAT-UNEXPECTED False 0 %.1f" % (n, r, gates, solve_seconds), flush=True)
             all_ok = False
             continue
-        ok, message = write_and_check(clauses, proof, checker, tag)
-        lemmas = sum(1 for line in proof if not line.startswith("d"))
+        if streamed is not None:
+            ok, message, lemmas = streamed
+        else:
+            ok, message = write_and_check(clauses, proof, checker, tag)
+            lemmas = sum(1 for line in proof if not line.startswith("d"))
         print("CERT %d %d %d UNSAT-STRONG %s %d %.1f (solve %.1f)" % (n, r, gates, ok, lemmas, time.time() - start, solve_seconds), flush=True)
         if not ok:
             print("  FAILED: " + message, flush=True)
@@ -98,6 +134,6 @@ if __name__ == "__main__":
     only = None
     if "--lower-only" in sys.argv:
         only = int(sys.argv[sys.argv.index("--lower-only") + 1])
-    ok = certify(n, r, claimed, checker, only)
+    ok = certify(n, r, claimed, checker, only, stream="--stream" in sys.argv)
     print("SUMMARY n=%d r=%d claimed=%d %s" % (n, r, claimed, "OK" if ok else "FAILED"), flush=True)
     sys.exit(0 if ok else 1)
