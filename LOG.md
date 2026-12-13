@@ -254,3 +254,15 @@
   RS62 (3.14) holds on [563, 2·10⁶] (min margin 0.62). Evidence, not certificates.
 - Adversarial subagent: no Critical; High (H8 binding misdescribed) and Mediums fixed in the audit file.
 - Status: triage complete, no verdict; no bearing on P vs NP. No Lean added; no CI used.
+
+## 2026-12-13 (interactive, on Sebo's "do it all") — Track A OP3 check; ECCC page read; MOD3 g=8 started
+- Sebo asked to run everything queued. VP≠VNP replay still needs Actions minutes → not dispatched (money rule).
+- Fetches: ECCC TR26-167 page read (Goldreich comment + author reply now in audits/nag-near-cubic-wires.md §6b).
+  kingy.ai tracker, arXiv:2612.00720 and ECCC TR23-038 blocked again (permission prompts timed out); not worked
+  around.
+- Track A: OP3 (NP ⊂ P/poly ⇒ PH ⊂ i.o.-P^NP/n ⇔ P^NP ⊄ SIZE[n^k] ∀k, CMMW19) — ideas/07. Found Hirsch–Volkovich
+  "The Ultimate Karp-Lipton Collapse" (arXiv:2611.16096, Nov 2026): NP ⊆ P/poly ⇒ PH = OM; "Fixed-polynomial lower
+  bounds for OM remain open." Deprioritized (expert frontier, no finite sub-question for us).
+- Adversarial subagent on ideas/07: no Critical; 2 High (natural-proofs paragraph wrong — RR does apply for
+  "every k"; barrier wording) and 4 Medium fixed. Algebrization unchecked: blocking if OP3 is resumed.
+- MOD3 n=5 r=1 g=8 refutation started locally (certify_symmetric.py --lower-only 8); result to be added when done.

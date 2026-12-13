@@ -40,8 +40,13 @@
       so **Lean replay is infeasible for us even after the Actions reset — do not queue it**. Definitions read as
       faithful; H4 (expander) and H5 (Rosser–Schoenfeld) pass numeric transcription checks. Optional low-priority
       reading: compare the H8 binding (CLW20 Thm 1.13, "Informal" in source) with CLW20 Thm 4.6.
-- [ ] **TOP:** Track A: re-read ideas/05 (OP1 SYM circuits, OP3 Karp–Lipton) and pick the next approach; barrier +
-      literature check first (ideas/07). Local only.
+- [x] Track A OP3 (Karp–Lipton for P^NP) barrier + literature check DONE 2026-12-13 (ideas/07): deprioritized —
+      Hirsch–Volkovich arXiv:2611.16096 (Nov 2026) is the frontier; "lower bounds for OM remain open".
+- [ ] **TOP:** Track B: pick the next audit from the kingy.ai tracker. Fetch blocked again 2026-12-13 (permission
+      prompt timed out). Needs Sebo to approve that fetch or paste the list. If still blocked, do the item below.
+- [ ] Track A: Tell OP1 (NP problem hard for constant-depth linear-size SYM circuits): barrier + literature check
+      (ideas/08). Local only. Unread leads: ECCC TR23-038 (Ilango–Li–Williams) and arXiv:2612.00720 — both
+      fetches blocked 2026-12-13 by unanswered permission prompts.
 - [ ] Next audit after that: pick from the kingy.ai tracker (2026-12-11: fetch of
       kingy.ai/mathematics-science-breakthrough-tracker/ needs a permission nobody answered in the run; ask
       Sebo to approve it or paste the list. Leads from search snippets only, unverified: OpenAI "ten

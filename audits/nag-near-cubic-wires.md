@@ -10,8 +10,7 @@ numeric sanity checks of assumed hypotheses, adversarial review. Nothing was bui
   `Makefile`, `Statement.lean` (circuit model, E^NP model, Theorem 2.5, HLW06, RS62, CLW20 Thm 1.13 bindings),
   `SourceMapping/7-refuter.md` (first 80 lines), `paper/paper_v3.tex` (abstract, §1.1, §1.2 relation to CTW,
   §1.3 comparison).
-- The ECCC page itself was **not** read this session (fetch needed a permission nobody answered; not worked
-  around). Goldreich's comment is known to us only from an earlier session's notes (ideas/06), not re-checked.
+- The ECCC page was read on 2026-12-13 (see §6b).
 
 ## 1. Exact statements
 Paper v3 headline (Theorem "main, compact form"; paper_v3.tex lines 167–176): for every fixed c > 0 there is
@@ -99,6 +98,18 @@ with Kane–Williams (n^{5/2}/polylog wires, explicit linear-time function). So 
 gate bound; Goldreich's doubt (as recorded earlier) is about how much is new, which the paper partly concedes.
 Whether the wire-touching analysis is correct is the real question, and the Lean artifact would answer it only
 modulo H1–H9 and only if it builds.
+
+## 6b. ECCC page (read 2026-12-13, stored copy of that date)
+- TR26-167 submitted 6 Sep 2026; Revision #1 accepted 25 Sep 2026 (rewritten for readability, credits
+  Chen–Tal–Wang, links the Lean repo).
+- Comment #1, Oded Goldreich, 9 Sep 2026 ("Concerns about this TR"), paraphrased: readers raised two concerns
+  he finds correct — the text seems entirely LLM-generated and is very hard to read (ECCC will not allow this in
+  future); and the core result seems to reinterpret Chen–Tal–Wang (random restriction + CAPP algorithm for
+  Williams's approach) counting wires instead of gates, without saying so in the abstract/intro.
+- Comment #2, Dev Nag, 27 Sep 2026: accepts both points; v2 (Zenodo, 15 Sep) credits CTW in abstract/intro and
+  adds §1.2; announces the Lean proof; announces a companion paper claiming n^{7/2}/polylog wires (and
+  n^{5/2}/polylog gates) for E^NP, Lean "in progress". Not examined by us.
+- Our reading of v3 §1.2 agrees: the paper now concedes the architecture is CTW's.
 
 ## 7. Literature / prior audits
 Two web searches (2026-12-12) found only the ECCC page and related papers (CTW TR26-039, Chen arXiv:1805.10698,
