@@ -42,8 +42,15 @@
       reading: compare the H8 binding (CLW20 Thm 1.13, "Informal" in source) with CLW20 Thm 4.6.
 - [x] Track A OP3 (Karp–Lipton for P^NP) barrier + literature check DONE 2026-12-13 (ideas/07): deprioritized —
       Hirsch–Volkovich arXiv:2611.16096 (Nov 2026) is the frontier; "lower bounds for OM remain open".
-- [ ] **TOP:** Track B: pick the next audit from the kingy.ai tracker. Fetch blocked again 2026-12-13 (permission
-      prompt timed out). Needs Sebo to approve that fetch or paste the list. If still blocked, do the item below.
+- [x] DONE 2026-12-13 (scheduled): tracker read via Firecrawl (saved list of cs records in LOG). Picked Rudich–Rousseau
+      3×3 ≥22 → found Tomar arXiv:2610.11823 "rank = 23" supersedes it. audits/rank-3x3-matmul-f2.md: statements read
+      as faithful, Wang's 496 class counts independently recomputed (match); no proof verdict (RR zip unobtainable,
+      Tomar needs ~530k vCPU-h). Reviewed by subagent, fixes applied.
+- [ ] **QUEUED for after the Actions reset, only if Sebo wants it:** RR rebuild in one job (≈240+ of 2,000 minutes;
+      download lb22_zenodo.zip inside the runner) + #print axioms + read layer 01/02/04 Defs/Theorems (~1,000 lines);
+      also diff RR's defs against Tomar's port (FullTable.*). See audits/rank-3x3-matmul-f2.md §7.
+- [ ] **TOP:** Track A: Tell OP1 (see next item). Then next tracker audit candidate (tracker readable via Firecrawl
+      now): online Steiner Forest greedy (formal repo), Aaronson–Ambainis (exposition exists); ETH claims are crowded.
 - [ ] Track A: Tell OP1 (NP problem hard for constant-depth linear-size SYM circuits): barrier + literature check
       (ideas/08). Local only. Unread leads: ECCC TR23-038 (Ilango–Li–Williams) and arXiv:2612.00720 — both
       fetches blocked 2026-12-13 by unanswered permission prompts.

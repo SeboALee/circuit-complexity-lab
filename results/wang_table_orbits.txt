@@ -1,0 +1,39 @@
+# wang_orbits.c output, 2026-12-13 (scheduled run, session sandbox, cc -O2)
+## main (transvections both sides + transpose)
+generators used: 13 (left+right transvections + transpose)
+subspaces enumerated: 8283458
+  dim 0: 1 subspaces
+  dim 1: 511 subspaces
+  dim 2: 43435 subspaces
+  dim 3: 788035 subspaces
+  dim 4: 3309747 subspaces
+  dim 5: 3309747 subspaces
+  dim 6: 788035 subspaces
+  dim 7: 43435 subspaces
+  dim 8: 511 subspaces
+  dim 9: 1 subspaces
+orbits by dimension (dim 9 .. 0): 1 3 14 68 162 162 68 14 3 1
+total orbits: 496
+
+real	0m44.025s
+user	0m43.773s
+sys	0m0.112s
+## control (no transpose)
+generators used: 12 (control: no transpose)
+subspaces enumerated: 8283458
+  dim 0: 1 subspaces
+  dim 1: 511 subspaces
+  dim 2: 43435 subspaces
+  dim 3: 788035 subspaces
+  dim 4: 3309747 subspaces
+  dim 5: 3309747 subspaces
+  dim 6: 788035 subspaces
+  dim 7: 43435 subspaces
+  dim 8: 511 subspaces
+  dim 9: 1 subspaces
+orbits by dimension (dim 9 .. 0): 1 3 17 95 239 239 95 17 3 1
+total orbits: 710
+
+real	0m41.048s
+user	0m40.837s
+sys	0m0.075s

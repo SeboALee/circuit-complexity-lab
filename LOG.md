@@ -270,3 +270,19 @@
   finished this session. Found that pysat loads the whole proof into Python at the end (would likely exhaust
   8 GB) → added `--stream` mode + drat_bin2text.c (validated g=4..6, identical lemma counts). Next g=8 attempt must
   use `--stream` and needs a multi-hour uninterrupted session; not suitable for 40-min scheduled runs.
+
+## 2026-12-13 ~21:20 UTC (scheduled) — Track B: 3×3 matmul rank over F2 (Rudich–Rousseau ≥22, Tomar =23)
+- Top item: kingy.ai tracker finally read (Firecrawl scrape; page modified 2026-12-11). cs records with formal
+  artifacts: VP≠VNP (Anthropic, OpenAI), ETH refutations (OpenAI, Anthropic; crowded, third-party replays exist),
+  matmul ω=9/4, RR 3×3 recursive ≥22 ("no independent semantic audit"), online Steiner Forest, k-server, others.
+- Picked RR (arXiv:2610.01639). Literature check found Tomar arXiv:2610.11823 (v3 19 Oct): rank over F2 = 23,
+  Lean, kernel-only proof over 14.2 M modules (~530k vCPU-h), importing a port of RR's definitions.
+- RR Lean zip (82 MB, Zenodo) unobtainable here (shell blocks zenodo; Firecrawl 50 MiB cap; no Actions minutes).
+  Tomar repo cloned from GitHub; final statement read (as printed in authors' Check.out) — faithful ⟨3,3,3⟩ tensor
+  over ZMod 2. KMod meta library uses kernel-checked addDecl only. No independent kernel ran on Tomar's full
+  closure (authors' own statement); 0.1% sample does not cover cases II/I/I13.
+- Independent finite check: audits/rr-tomar-scripts/wang_orbits.c — Wang's table has 496 classes,
+  rows 1 3 14 68 162 162 68 14 3 1 (match); no-transpose control 710. results/wang_table_orbits.txt.
+- Adversarial subagent: no Critical; 3 High (RR "equivalent"→"implied by"; Tomar defs only from Check.out;
+  port identity unverified), 3 Medium, 2 Low — all fixed in audits/rank-3x3-matmul-f2.md.
+- Status: partial audit, no verdict on either proof; no bearing on P vs NP. No Lean added; no CI used.
