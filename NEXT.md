@@ -106,7 +106,7 @@
 - [x] Track A: Tell OP2 (E^NP vs THR∘THR) barrier + literature check DONE 2026-12-11 (ideas/06): route already
       executed by Chen–Tal–Wang 2026 (n^{2.5−ε} gates); deprioritized. Next Track A pick: re-read ideas/05
       (OP1 SYM circuits, OP3 Karp–Lipton) and choose; unread lead arXiv:2612.00720 (fetch permission needed).
-- [~] MOD3 exact sizes (ideas/04): n=3,4 certified; n=5 r=1 needs the g=8 refutation (~1 h+, uninterrupted);
+- [~] MOD3 exact sizes (ideas/04): n=3,4 certified; n=5 r=1 needs the g=8 refutation (>2 h solve, proof >3.5 GB; use --stream; only in a long interactive session);
       n=5 r=0,2 need g=9 (probably beyond 8 GB with pysat). Local compute only.
 - [x] First adversarial review pass on whatever is in `ideas/` so far.
 

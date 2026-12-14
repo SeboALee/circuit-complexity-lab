@@ -266,3 +266,7 @@
 - Adversarial subagent on ideas/07: no Critical; 2 High (natural-proofs paragraph wrong — RR does apply for
   "every k"; barrier wording) and 4 Medium fixed. Algebrization unchecked: blocking if OP3 is resumed.
 - MOD3 n=5 r=1 g=8 refutation started locally (certify_symmetric.py --lower-only 8); result to be added when done.
+- 2026-12-13 later: MOD3 g=8 solve still running after 2 h 07 min (binary DRAT proof 3.45 GB, growing); not
+  finished this session. Found that pysat loads the whole proof into Python at the end (would likely exhaust
+  8 GB) → added `--stream` mode + drat_bin2text.c (validated g=4..6, identical lemma counts). Next g=8 attempt must
+  use `--stream` and needs a multi-hour uninterrupted session; not suitable for 40-min scheduled runs.
