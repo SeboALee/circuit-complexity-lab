@@ -286,3 +286,18 @@
 - Adversarial subagent: no Critical; 3 High (RR "equivalent"→"implied by"; Tomar defs only from Check.out;
   port identity unverified), 3 Medium, 2 Low — all fixed in audits/rank-3x3-matmul-f2.md.
 - Status: partial audit, no verdict on either proof; no bearing on P vs NP. No Lean added; no CI used.
+
+## 2026-12-14 ~21:20 UTC (scheduled) — Track A: barrier + literature check of Tell OP1 (SYM circuits)
+- Top item. Re-read Tell lecture 11 PDF (Firecrawl): exact OP1 wording recorded; "size" ambiguous (wires vs gates).
+- Observation L1 (elementary): any symmetric function of k bits has a B2 circuit of ≤ 11k + 5 gates (adders + mux
+  tree; DKKY IPL 2010 has 4.5n + o(n)), so SYM circuits with w wires have ≤ 16w-gate B2 circuits. Finite check
+  sym_to_b2.py: exhaustive evaluation, all symmetric functions k ≤ 7, 200 random for k = 8..14, all pass
+  (results/sym_to_b2_check.txt). Consequence: OP1-NP (wires) is a special case of "NP needs ω(n) B2 gates".
+- Literature: Tamaki ECCC TR16-100 (depth-2, O(n²/log^b n) SYM+THR gates vs E^NP — gates reading, depth 2 known);
+  Bhattacharjee preprints.org Nov 2026 (E^NP superlinear wires incl. symmetric gates, via OAI26; unaudited);
+  Pago arXiv:2604.04760 (different "symmetric" notion, irrelevant); Sakai et al. JCSS 2019 and CGPT FOCS 2006 only
+  as summaries/excerpts (unverified). ECCC TR23-038 not pursued (not relevant to OP1 after all).
+- Adversarial subagent: no Critical; 1 High (L1 proof ignored half adders — bound still holds, proof fixed),
+  5 Medium (Valiant type mismatch, outdated best-B2 bound, relativization paragraph backwards, barrier check
+  incomplete, loose count) and 5 Low — all fixed in ideas/08.
+- Status: deprioritized; barrier check incomplete. No bearing on P vs NP. No Lean added; no CI used.

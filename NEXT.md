@@ -49,11 +49,15 @@
 - [ ] **QUEUED for after the Actions reset, only if Sebo wants it:** RR rebuild in one job (≈240+ of 2,000 minutes;
       download lb22_zenodo.zip inside the runner) + #print axioms + read layer 01/02/04 Defs/Theorems (~1,000 lines);
       also diff RR's defs against Tomar's port (FullTable.*). See audits/rank-3x3-matmul-f2.md §7.
-- [ ] **TOP:** Track A: Tell OP1 (see next item). Then next tracker audit candidate (tracker readable via Firecrawl
-      now): online Steiner Forest greedy (formal repo), Aaronson–Ambainis (exposition exists); ETH claims are crowded.
-- [ ] Track A: Tell OP1 (NP problem hard for constant-depth linear-size SYM circuits): barrier + literature check
-      (ideas/08). Local only. Unread leads: ECCC TR23-038 (Ilango–Li–Williams) and arXiv:2612.00720 — both
-      fetches blocked 2026-12-13 by unanswered permission prompts.
+- [x] Track A Tell OP1 (SYM circuits) barrier + literature check DONE 2026-12-14 (ideas/08): deprioritized. Lemma L1
+      (SYM circuit, w wires → B2 circuit ≤ 16w gates; finite check sym_to_b2.py) puts OP1-NP inside the superlinear
+      B2 lower bound problem. Barrier check incomplete (algebrization, natural proofs, Wilson oracle unverified).
+- [ ] **TOP:** next tracker audit candidate: online Steiner Forest greedy (formal repo), Aaronson–Ambainis
+      (exposition exists); ETH claims are crowded.
+- [ ] Low priority Track B triage: Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org,
+      5 Nov 2026, AI-assisted, not peer reviewed): E^NP > cN√log N wires for circuits with large/weighted
+      symmetric/threshold gates; rests on OAI26 Thm D.1. Unweighted-SYM part follows from OAI26 Cor 1.4 by L1
+      (ideas/08). Before resuming OP1: read Sakai–Seto–Tamaki–Teruyama JCSS 2019 and Tamaki TR16-100 in full.
 - [ ] Next audit after that: pick from the kingy.ai tracker (2026-12-11: fetch of
       kingy.ai/mathematics-science-breakthrough-tracker/ needs a permission nobody answered in the run; ask
       Sebo to approve it or paste the list. Leads from search snippets only, unverified: OpenAI "ten

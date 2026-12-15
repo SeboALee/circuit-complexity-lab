@@ -1,0 +1,15 @@
+k=1: all 4 symmetric functions OK, max gates 5 <= 16
+k=2: all 8 symmetric functions OK, max gates 13 <= 27
+k=3: all 16 symmetric functions OK, max gates 16 <= 38
+k=4: all 32 symmetric functions OK, max gates 32 <= 49
+k=5: all 64 symmetric functions OK, max gates 35 <= 60
+k=6: all 128 symmetric functions OK, max gates 40 <= 71
+k=7: all 256 symmetric functions OK, max gates 43 <= 82
+k=8: 200 random symmetric functions OK, max gates 73 <= 93
+k=9: 200 random symmetric functions OK, max gates 76 <= 104
+k=10: 200 random symmetric functions OK, max gates 81 <= 115
+k=11: 200 random symmetric functions OK, max gates 84 <= 126
+k=12: 200 random symmetric functions OK, max gates 91 <= 137
+k=13: 200 random symmetric functions OK, max gates 94 <= 148
+k=14: 200 random symmetric functions OK, max gates 99 <= 159
+ALL CHECKS PASSED
