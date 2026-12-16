@@ -287,7 +287,7 @@
   port identity unverified), 3 Medium, 2 Low — all fixed in audits/rank-3x3-matmul-f2.md.
 - Status: partial audit, no verdict on either proof; no bearing on P vs NP. No Lean added; no CI used.
 
-## 2026-12-14 ~21:20 UTC (scheduled) — Track A: barrier + literature check of Tell OP1 (SYM circuits)
+## 2026-12-15 ~05:20 UTC (scheduled; 2026-12-14 evening Pacific) — Track A: barrier + literature check of Tell OP1 (SYM circuits)
 - Top item. Re-read Tell lecture 11 PDF (Firecrawl): exact OP1 wording recorded; "size" ambiguous (wires vs gates).
 - Observation L1 (elementary): any symmetric function of k bits has a B2 circuit of ≤ 11k + 5 gates (adders + mux
   tree; DKKY IPL 2010 has 4.5n + o(n)), so SYM circuits with w wires have ≤ 16w-gate B2 circuits. Finite check
@@ -301,3 +301,17 @@
   5 Medium (Valiant type mismatch, outdated best-B2 bound, relativization paragraph backwards, barrier check
   incomplete, loose count) and 5 Low — all fixed in ideas/08.
 - Status: deprioritized; barrier check incomplete. No bearing on P vs NP. No Lean added; no CI used.
+
+## 2026-12-15 evening Pacific / 2026-12-16 ~04:00 UTC (Sebo asked to run now) — Track B: online Steiner Forest audit
+- Note on timestamps: earlier LOG headers labelled "~21:20 UTC" were really ~05:20 UTC the next day (the schedule fires
+  at ~9:17 pm Pacific). Commits are now made with TZ=America/Los_Angeles so their dates match Sebo's calendar.
+- Repo visibility: GitHub API reports this repo as **public** (not private, as the brief says). Flagged to Sebo;
+  not changed. Consequence: standard Actions minutes are not billed.
+- Top item: tracker read again (Firecrawl, page modified 2026-12-11). Picked Gholami–Hajiaghayi–Hajiaghayi–Jabbarzade,
+  arXiv:2610.40569, Lean repo igholami/online-steiner-forest-lean @ 3849d04 (tracker: "not rebuilt or semantically
+  certified"). Read Main.lean and all definitions in the statement's closure; statements faithful for positive
+  costs and deterministic state-based tie rules (audits/online-steiner-forest-greedy.md). Source grep clean.
+- Replay dispatched once: audit-generic.yml run 49712894857 (one job, est. 1–2 h). Result next session.
+- Literature: search found no independent assessment (snippets only; not exhaustive).
+- Adversarial subagent: no Critical/High; 2 Medium (positive-cost scope, tie-rule overclaim), 7 Low — fixed.
+- Status: audit in progress, no verdict. Not related to P vs NP.
