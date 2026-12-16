@@ -82,5 +82,8 @@ Sebo decides.
    `git config user.name "Sebo Lee"` and
    `git config user.email "226401814+SeboALee@users.noreply.github.com"`,
    and keep the Co-Authored-By: Claude trailer so AI authorship stays visible.
+   Commit with Sebo's local time zone so commits land on the right day of his GitHub contribution graph
+   (owner's request, 2026-12-15): `TZ=America/Los_Angeles git commit ...`. Use the real current time; never
+   backdate or fake commit dates.
 5. End with a 2–3 sentence plain-English summary for Sebo, including an honest
    status (e.g. "dead end, here's why" or "candidate needs expert review").
