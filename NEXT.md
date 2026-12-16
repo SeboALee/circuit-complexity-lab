@@ -52,9 +52,9 @@
 - [x] Track A Tell OP1 (SYM circuits) barrier + literature check DONE 2026-12-14 (ideas/08): deprioritized. Lemma L1
       (SYM circuit, w wires → B2 circuit ≤ 16w gates; finite check sym_to_b2.py) puts OP1-NP inside the superlinear
       B2 lower bound problem. Barrier check incomplete (algebrization, natural proofs, Wilson oracle unverified).
-- [ ] **TOP:** Online Steiner Forest audit (audits/online-steiner-forest-greedy.md): read run 49712894857 log
-      (build, axioms, controls, --fresh, nanoda), add `#check @lower_bound` pp.explicit check, verdict + review.
-- [ ] Then: Aaronson–Ambainis (Lean artifact physical-superintelligence/aaronson-ambainis; exposition exists).
+- [x] Online Steiner Forest audit COMPLETE 2026-12-16 UTC: confirmed as formally stated (runs 49712894857, 49725448757;
+      term-level explicit-instance check). Optional: fix audit-generic.yml cache-save path ('./' pattern rejected).
+- [ ] **TOP:** Aaronson–Ambainis (Lean artifact physical-superintelligence/aaronson-ambainis; exposition exists).
 - [ ] Low priority Track B triage: Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org,
       5 Nov 2026, AI-assisted, not peer reviewed): E^NP > cN√log N wires for circuits with large/weighted
       symmetric/threshold gates; rests on OAI26 Thm D.1. Unweighted-SYM part follows from OAI26 Cor 1.4 by L1

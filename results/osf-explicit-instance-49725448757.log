@@ -1,0 +1,355 @@
+﻿2026-12-16T05:19:22.7689261Z Current runner version: '2.338.2'
+2026-12-16T05:19:22.7716456Z ##[group]Runner Image Provisioner
+2026-12-16T05:19:22.7717346Z Hosted Compute Agent
+2026-12-16T05:19:22.7717941Z Version: 20261111.635
+2026-12-16T05:19:22.7718674Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T05:19:22.7719393Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T05:19:22.7720149Z Worker ID: {4c1c8a2e-3eb4-492f-baa8-7f894798a245}
+2026-12-16T05:19:22.7720866Z Region: eastus
+2026-12-16T05:19:22.7721396Z Cloud: Azure
+2026-12-16T05:19:22.7722300Z ##[endgroup]
+2026-12-16T05:19:22.7723863Z ##[group]Operating System
+2026-12-16T05:19:22.7724549Z Ubuntu
+2026-12-16T05:19:22.7725172Z 26.04.1
+2026-12-16T05:19:22.7725684Z LTS
+2026-12-16T05:19:22.7726283Z ##[endgroup]
+2026-12-16T05:19:22.7726923Z ##[group]Runner Image
+2026-12-16T05:19:22.7727557Z Image: ubuntu-26.04
+2026-12-16T05:19:22.7728191Z Version: 20261129.15.1
+2026-12-16T05:19:22.7729419Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T05:19:22.7731055Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T05:19:22.7732384Z ##[endgroup]
+2026-12-16T05:19:22.7733587Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T05:19:22.7735789Z Contents: read
+2026-12-16T05:19:22.7736431Z Metadata: read
+2026-12-16T05:19:22.7737027Z ##[endgroup]
+2026-12-16T05:19:22.7739332Z Secret source: Actions
+2026-12-16T05:19:22.7740289Z Cache mode: write
+2026-12-16T05:19:22.7741417Z Prepare workflow directory
+2026-12-16T05:19:22.8166742Z Prepare all required actions
+2026-12-16T05:19:22.8215789Z Getting action download info
+2026-12-16T05:19:23.0827920Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-16T05:19:23.2917077Z Complete job name: audit
+2026-12-16T05:19:23.3938077Z ##[group]Run echo "label=osf-explicit-instance repo=igholami/online-steiner-forest-lean commit=3849d0427d3599cd310be751401b9df1ae940f20 subdir=."
+2026-12-16T05:19:23.3939975Z [36;1mecho "label=osf-explicit-instance repo=igholami/online-steiner-forest-lean commit=3849d0427d3599cd310be751401b9df1ae940f20 subdir=."[0m
+2026-12-16T05:19:23.3942059Z [36;1mecho "targets=OnlineSteinerForest.Main"; echo "imports=OnlineSteinerForest.Main"; echo "theorems=OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound"[0m
+2026-12-16T05:19:23.3943658Z [36;1m# Large builds (openai/math) filled the 72 GB root disk and killed the runner (exit 143,[0m
+2026-12-16T05:19:23.3944682Z [36;1m# "No space left on device"). Remove preinstalled toolchains we never use.[0m
+2026-12-16T05:19:23.3945825Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \[0m
+2026-12-16T05:19:23.3947136Z [36;1m  /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \[0m
+2026-12-16T05:19:23.3948283Z [36;1m  /usr/lib/jvm /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules || true[0m
+2026-12-16T05:19:23.3949262Z [36;1msudo docker system prune --all --force >/dev/null 2>&1 || true[0m
+2026-12-16T05:19:23.3950168Z [36;1msudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true[0m
+2026-12-16T05:19:23.3951167Z [36;1m# The runner has ~8 GB RAM; big Mathlib files were OOM-killed (exit 143). Add swap on the[0m
+2026-12-16T05:19:23.3952100Z [36;1m# (now freed) root disk.[0m
+2026-12-16T05:19:23.3953236Z [36;1msudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true[0m
+2026-12-16T05:19:23.3954391Z [36;1mdf -h / /mnt || true[0m
+2026-12-16T05:19:23.3954901Z [36;1mdf -h /; nproc; free -g[0m
+2026-12-16T05:19:23.3992575Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:19:23.3993670Z env:
+2026-12-16T05:19:23.3994205Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:19:23.3994831Z ##[endgroup]
+2026-12-16T05:19:23.4128434Z label=osf-explicit-instance repo=igholami/online-steiner-forest-lean commit=3849d0427d3599cd310be751401b9df1ae940f20 subdir=.
+2026-12-16T05:19:23.4129944Z targets=OnlineSteinerForest.Main
+2026-12-16T05:19:23.4130500Z imports=OnlineSteinerForest.Main
+2026-12-16T05:19:23.4131258Z theorems=OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound
+2026-12-16T05:21:33.4398284Z swap 16G on
+2026-12-16T05:21:33.4417865Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-16T05:21:33.4418531Z /dev/root       145G   32G  113G  23% /
+2026-12-16T05:21:33.4419121Z /dev/root       145G   32G  113G  23% /
+2026-12-16T05:21:33.4433352Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-16T05:21:33.4433974Z /dev/root       145G   32G  113G  23% /
+2026-12-16T05:21:33.4461606Z 4
+2026-12-16T05:21:33.4479026Z                total        used        free      shared  buff/cache   available
+2026-12-16T05:21:33.4479938Z Mem:              15           0          13           0           1          14
+2026-12-16T05:21:33.4480454Z Swap:             15           0          15
+2026-12-16T05:21:33.4637856Z ##[group]Run mkdir work && cd work
+2026-12-16T05:21:33.4638307Z [36;1mmkdir work && cd work[0m
+2026-12-16T05:21:33.4639200Z [36;1mgit init -q proj && cd proj && git remote add origin "https://github.com/igholami/online-steiner-forest-lean"[0m
+2026-12-16T05:21:33.4640254Z [36;1mgit fetch -q --depth 1 origin "3849d0427d3599cd310be751401b9df1ae940f20" && git checkout -q FETCH_HEAD[0m
+2026-12-16T05:21:33.4641078Z [36;1mecho "checked out: $(git rev-parse HEAD)"[0m
+2026-12-16T05:21:33.4641474Z [36;1mcd "."[0m
+2026-12-16T05:21:33.4642056Z [36;1mcat lean-toolchain[0m
+2026-12-16T05:21:33.4643005Z [36;1mecho "word 'sorry' (incl. comments) per top dir:"; { grep -rnw --include='*.lean' sorry . || true; } | awk -F/ '{print $2}' | sort | uniq -c[0m
+2026-12-16T05:21:33.4644603Z [36;1mecho "lines starting with 'axiom' (may be comments):"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' . || true; } | head -20[0m
+2026-12-16T05:21:33.4646231Z [36;1mecho "native_decide / implemented_by / extern:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' . || true; } | head -20[0m
+2026-12-16T05:21:33.4695561Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:21:33.4696168Z env:
+2026-12-16T05:21:33.4696643Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:21:33.4697234Z ##[endgroup]
+2026-12-16T05:21:33.7594630Z checked out: 3849d0427d3599cd310be751401b9df1ae940f20
+2026-12-16T05:21:33.7618614Z leanprover/lean4:v4.34.0
+2026-12-16T05:21:33.7623397Z word 'sorry' (incl. comments) per top dir:
+2026-12-16T05:21:33.7716761Z lines starting with 'axiom' (may be comments):
+2026-12-16T05:21:33.7788743Z native_decide / implemented_by / extern:
+2026-12-16T05:21:33.7911292Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+2026-12-16T05:21:33.7912597Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2026-12-16T05:21:33.7913278Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2026-12-16T05:21:33.7913641Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-16T05:21:33.7946115Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:21:33.7946480Z env:
+2026-12-16T05:21:33.7946742Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:21:33.7947070Z ##[endgroup]
+2026-12-16T05:21:33.8456624Z info: downloading installer
+2026-12-16T05:21:34.0047068Z ##[group]Run cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+2026-12-16T05:21:34.0047918Z [36;1mcd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib[0m
+2026-12-16T05:21:34.0048566Z [36;1mgit fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD[0m
+2026-12-16T05:21:34.0049015Z [36;1mcargo build --release 2>&1 | tail -1[0m
+2026-12-16T05:21:34.0084399Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:21:34.0085140Z env:
+2026-12-16T05:21:34.0085418Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:21:34.0085758Z ##[endgroup]
+2026-12-16T05:21:58.3964156Z     Finished `release` profile [optimized] target(s) in 24.11s
+2026-12-16T05:21:58.4007327Z ##[group]Run cd work/proj/"."
+2026-12-16T05:21:58.4007679Z [36;1mcd work/proj/"."[0m
+2026-12-16T05:21:58.4007971Z [36;1mTC=$(cat lean-toolchain); VER=${TC##*:}[0m
+2026-12-16T05:21:58.4008335Z [36;1mREF=""; [ -z "$REF" ] && REF="refs/tags/$VER"[0m
+2026-12-16T05:21:58.4009038Z [36;1mcd "$GITHUB_WORKSPACE/work" && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export[0m
+2026-12-16T05:21:58.4009859Z [36;1mgit fetch -q --depth 1 origin "$REF" || git fetch -q --depth 1 origin refs/heads/master[0m
+2026-12-16T05:21:58.4010484Z [36;1mgit checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD) (requested $REF)"[0m
+2026-12-16T05:21:58.4010962Z [36;1mecho "$TC" > lean-toolchain[0m
+2026-12-16T05:21:58.4011292Z [36;1mlake build 2>&1 | tail -2; ls .lake/build/bin/[0m
+2026-12-16T05:21:58.4043839Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:21:58.4044218Z env:
+2026-12-16T05:21:58.4044536Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:21:58.4044897Z ##[endgroup]
+2026-12-16T05:21:58.5909340Z lean4export 076e8e57707e813375e8f9da8bf989799ace9680 (requested refs/tags/v4.34.0)
+2026-12-16T05:22:14.8702341Z ✔ [6/6] Built lean4export:exe (992ms)
+2026-12-16T05:22:14.8702799Z Build completed successfully (6 jobs).
+2026-12-16T05:22:14.8703216Z lean4export
+2026-12-16T05:22:14.8703430Z lean4export.hash
+2026-12-16T05:22:14.8703649Z lean4export.rsp
+2026-12-16T05:22:14.8703878Z lean4export.trace
+2026-12-16T05:22:14.9116844Z ##[group]Run actions/cache/restore@v4
+2026-12-16T05:22:14.9117336Z with:
+2026-12-16T05:22:14.9117845Z   path: work/proj/./.lake/build
+work/proj/./.lake/packages/*/.lake/build
+!work/proj/./.lake/packages/mathlib/.lake/build
+
+2026-12-16T05:22:14.9119059Z   key: audit-osf-explicit-instance-3849d0427d3599cd310be751401b9df1ae940f20-49725448757
+2026-12-16T05:22:14.9119740Z   restore-keys: audit-osf-explicit-instance-3849d0427d3599cd310be751401b9df1ae940f20-
+2026-12-16T05:22:14.9120203Z   enableCrossOsArchive: false
+2026-12-16T05:22:14.9120461Z   fail-on-cache-miss: false
+2026-12-16T05:22:14.9120699Z   lookup-only: false
+2026-12-16T05:22:14.9120928Z env:
+2026-12-16T05:22:14.9121202Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:22:14.9121516Z ##[endgroup]
+2026-12-16T05:22:16.9902377Z (node:2804) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T05:22:16.9903404Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T05:22:17.0635898Z Cache not found for input keys: audit-osf-explicit-instance-3849d0427d3599cd310be751401b9df1ae940f20-49725448757, audit-osf-explicit-instance-3849d0427d3599cd310be751401b9df1ae940f20-
+2026-12-16T05:22:17.0751025Z ##[group]Run cd work/proj/"."
+2026-12-16T05:22:17.0751349Z [36;1mcd work/proj/"."[0m
+2026-12-16T05:22:17.0751599Z [36;1mlean --version[0m
+2026-12-16T05:22:17.0751833Z [36;1mif [ -n "" ]; then[0m
+2026-12-16T05:22:17.0752510Z [36;1m  cp lake-manifest.json /tmp/manifest.before[0m
+2026-12-16T05:22:17.0752888Z [36;1m  echo "### pre_build: "; bash -c "" 2>&1 | tail -40[0m
+2026-12-16T05:22:17.0753420Z [36;1m  echo "### lake-manifest.json changes after pre_build (expect none for a pinned project):"[0m
+2026-12-16T05:22:17.0754034Z [36;1m  diff /tmp/manifest.before lake-manifest.json && echo "(no changes)"[0m
+2026-12-16T05:22:17.0754429Z [36;1mfi[0m
+2026-12-16T05:22:17.0754899Z [36;1mif grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi[0m
+2026-12-16T05:22:17.0755849Z [36;1m( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') disk free $(df -BG --output=avail / | tail -1)"; done ) &[0m
+2026-12-16T05:22:17.0756688Z [36;1mset +e[0m
+2026-12-16T05:22:17.0757029Z [36;1m/usr/bin/time -v lake build OnlineSteinerForest.Main > build.log 2>&1[0m
+2026-12-16T05:22:17.0757422Z [36;1mrc=$?[0m
+2026-12-16T05:22:17.0757620Z [36;1mset -e[0m
+2026-12-16T05:22:17.0758194Z [36;1m{ grep -vE "has local changes" build.log || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30[0m
+2026-12-16T05:22:17.0759289Z [36;1mif [ $rc -ne 0 ]; then echo "### build failed (exit $rc); last lines:"; tail -40 build.log; sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory" | tail -5 || true; exit $rc; fi[0m
+2026-12-16T05:22:17.0791086Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:22:17.0791444Z env:
+2026-12-16T05:22:17.0791705Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:22:17.0792268Z ##[endgroup]
+2026-12-16T05:22:17.1304604Z Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+2026-12-16T05:23:38.8590460Z Decompressed 8908 file(s)
+2026-12-16T05:23:38.8591066Z Already decompressed 8908 file(s)
+2026-12-16T05:28:38.9035964Z [mem 05:28] used 1664 MB of 15983 disk free  101G
+2026-12-16T05:29:03.0650990Z Build completed successfully (3322 jobs).
+2026-12-16T05:29:03.0656014Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:24.19
+2026-12-16T05:29:03.0656452Z 	Maximum resident set size (kbytes): 3361524
+2026-12-16T05:29:08.0789635Z ##[group]Run actions/cache/save@v4
+2026-12-16T05:29:08.0789938Z with:
+2026-12-16T05:29:08.0790408Z   path: work/proj/./.lake/build
+work/proj/./.lake/packages/*/.lake/build
+!work/proj/./.lake/packages/mathlib/.lake/build
+
+2026-12-16T05:29:08.0791147Z   key: audit-osf-explicit-instance-3849d0427d3599cd310be751401b9df1ae940f20-49725448757
+2026-12-16T05:29:08.0791644Z   enableCrossOsArchive: false
+2026-12-16T05:29:08.0792095Z env:
+2026-12-16T05:29:08.0792357Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:29:08.0792718Z ##[endgroup]
+2026-12-16T05:29:08.1895919Z (node:7938) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T05:29:08.1897184Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T05:29:08.2097520Z [warning]Invalid pattern 'work/proj/./.lake/build'. Relative pathing '.' and '..' is not allowed.
+2026-12-16T05:29:08.2121595Z ##[warning]Cache save failed.
+2026-12-16T05:29:08.2293836Z ##[group]Run cd work/proj/"."
+2026-12-16T05:29:08.2294429Z [36;1mcd work/proj/"."[0m
+2026-12-16T05:29:08.2294914Z [36;1mO=.lake/build/lib/lean; mkdir -p $O[0m
+2026-12-16T05:29:08.2295609Z [36;1m{ for m in OnlineSteinerForest.Main; do echo "import $m"; done[0m
+2026-12-16T05:29:08.2296274Z [36;1m  echo "open Lean in"[0m
+2026-12-16T05:29:08.2296768Z [36;1m  echo "#eval show CoreM Unit from do"[0m
+2026-12-16T05:29:08.2297285Z [36;1m  echo "  for n in ["[0m
+2026-12-16T05:29:08.2298503Z [36;1m  first=1; for t in OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound; do if [ $first = 1 ]; then first=0; echo "    \`\`$t"; else echo "    , \`\`$t"; fi; done[0m
+2026-12-16T05:29:08.2299771Z [36;1m  echo "  ] do"[0m
+2026-12-16T05:29:08.2300240Z [36;1m  echo "    let ax ← collectAxioms n"[0m
+2026-12-16T05:29:08.2300860Z [36;1m  echo "    IO.println s!\"AXIOMS {n}: {ax.toList}\""[0m
+2026-12-16T05:29:08.2302218Z [36;1m  for t in OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound; do echo "#check @$t"; done[0m
+2026-12-16T05:29:08.2515971Z [36;1m  if [ -n "LS0gVGVybS1sZXZlbCBjaGVjayB0aGF0IHRoZSBQYXRoU2VsZWN0aW9uIGluc3RhbmNlIGluc2lkZSBncmVlZHlDb3N0IGlzIHRoZSBib3VuZCBgc2VsZWN0aW9uYAotLSAobm90IHRoZSBnbG9iYWwgcHJpb3JpdHktMTAwIGNhbm9uaWNhbFBhdGhTZWxlY3Rpb24pLiBJZiB0aGUgaW5zdGFuY2UgaW4gdGhlIGF1dGhvcnMnIHN0YXRlbWVudHMKLS0gd2VyZSB0aGUgZ2xvYmFsIG9uZSwgdGhlc2UgYGV4YW1wbGVgLXN0eWxlIGNvcGllcyB3aXRoIGFuIGV4cGxpY2l0IGBAZ3JlZWR5Q29zdCBzZWxlY3Rpb25gIHdvdWxkCi0tIGZhaWwgdG8gdHlwZWNoZWNrIChhIGJvdW5kIHZhcmlhYmxlIGlzIG5vdCBkZWZlcSB0byBhIGZpeGVkIGNvbnN0YW50KS4Kb3BlbiBPbmxpbmVTdGVpbmVyRm9yZXN0IGluCnRoZW9yZW0gQXVkaXRPU0YubG93ZXJfZXhwbGljaXQgOgogICAg4oiDIGPigoAgOiDihJ0sIDAgPCBj4oKAIOKIpyDiiIAgSyA6IOKElSwKICAgICAg4oiDIChuIDog4oSVKSAoRyA6IFNpbXBsZUdyYXBoIChGaW4gbikpIChjIDogU3ltMiAoRmluIG4pIOKGkiDihJ0pCiAgICAgICAgKHJlcXVlc3RzIDogTGlzdCAoRmluIG4gw5cgRmluIG4pKQogICAgICAgIChmZWFzaWJsZSA6IOKIgCBxIOKIiCByZXF1ZXN0cywgRy5SZWFjaGFibGUgcS4xIHEuMiksCiAgICAgICAgKOKIgCBlIOKIiCBHLmVkZ2VTZXQsIDAgPCBjIGUpIOKIpyBtYXggSyAzIOKJpCByZXF1ZXN0cy5sZW5ndGgg4oinCiAgICAgICAgMCA8IG9wdGltdW0gRyBjIHJlcXVlc3RzIGZlYXNpYmxlIOKIpwogICAgICAgIOKIgCBzZWxlY3Rpb24gOiBQYXRoU2VsZWN0aW9uLnswfSwKICAgICAgICAgIGPigoAgKiBvcHRpbXVtIEcgYyByZXF1ZXN0cyBmZWFzaWJsZSAqIFJlYWwubG9nIHJlcXVlc3RzLmxlbmd0aCAqCiAgICAgICAgICAgIFJlYWwubG9nIChSZWFsLmxvZyByZXF1ZXN0cy5sZW5ndGgpIOKJpAogICAgICAgICAgICAgIEBncmVlZHlDb3N0IHNlbGVjdGlvbiAoRmluIG4pIF8gXyBHIGMgcmVxdWVzdHMgZmVhc2libGUgOj0KICBPbmxpbmVTdGVpbmVyRm9yZXN0Lmxvd2VyX2JvdW5kCgpvcGVuIE9ubGluZVN0ZWluZXJGb3Jlc3QgaW4KdGhlb3JlbSBBdWRpdE9TRi51cHBlcl9leHBsaWNpdCA6CiAgICDiiIMgQyA6IOKEnSwgMCA8IEMg4oinIOKIgCAoc2VsZWN0aW9uIDogUGF0aFNlbGVjdGlvbi57MH0pIChuIDog4oSVKSAoRyA6IFNpbXBsZUdyYXBoIChGaW4gbikpCiAgICAgIChjIDogU3ltMiAoRmluIG4pIOKGkiDihJ0pIChyZXF1ZXN0cyA6IExpc3QgKEZpbiBuIMOXIEZpbiBuKSkKICAgICAgKGZlYXNpYmxlIDog4oiAIHEg4oiIIHJlcXVlc3RzLCBHLlJlYWNoYWJsZSBxLjEgcS4yKSwKICAgICAgKOKIgCBlIOKIiCBHLmVkZ2VTZXQsIDAgPCBjIGUpIOKGkiAxIOKJpCByZXF1ZXN0cy5sZW5ndGgg4oaSCiAgICAgIEBncmVlZHlDb3N0IHNlbGVjdGlvbiAoRmluIG4pIF8gXyBHIGMgcmVxdWVzdHMgZmVhc2libGUg4omkCiAgICAgICAgQyAqIG9wdGltdW0gRyBjIHJlcXVlc3RzIGZlYXNpYmxlICogUmVhbC5sb2cgKDIgKiByZXF1ZXN0cy5sZW5ndGgpICoKICAgICAgICAgIFJlYWwubG9nIChSZWFsLmxvZyAoNCAqIHJlcXVlc3RzLmxlbmd0aCkpIDo9CiAgT25saW5lU3RlaW5lckZvcmVzdC51cHBlcl9ib3VuZAoKI3ByaW50IGF4aW9tcyBBdWRpdE9TRi5sb3dlcl9leHBsaWNpdAojcHJpbnQgYXhpb21zIEF1ZGl0T1NGLnVwcGVyX2V4cGxpY2l0Cg==" ]; then echo; echo "-- extra (statement match) --"; echo "LS0gVGVybS1sZXZlbCBjaGVjayB0aGF0IHRoZSBQYXRoU2VsZWN0aW9uIGluc3RhbmNlIGluc2lkZSBncmVlZHlDb3N0IGlzIHRoZSBib3VuZCBgc2VsZWN0aW9uYAotLSAobm90IHRoZSBnbG9iYWwgcHJpb3JpdHktMTAwIGNhbm9uaWNhbFBhdGhTZWxlY3Rpb24pLiBJZiB0aGUgaW5zdGFuY2UgaW4gdGhlIGF1dGhvcnMnIHN0YXRlbWVudHMKLS0gd2VyZSB0aGUgZ2xvYmFsIG9uZSwgdGhlc2UgYGV4YW1wbGVgLXN0eWxlIGNvcGllcyB3aXRoIGFuIGV4cGxpY2l0IGBAZ3JlZWR5Q29zdCBzZWxlY3Rpb25gIHdvdWxkCi0tIGZhaWwgdG8gdHlwZWNoZWNrIChhIGJvdW5kIHZhcmlhYmxlIGlzIG5vdCBkZWZlcSB0byBhIGZpeGVkIGNvbnN0YW50KS4Kb3BlbiBPbmxpbmVTdGVpbmVyRm9yZXN0IGluCnRoZW9yZW0gQXVkaXRPU0YubG93ZXJfZXhwbGljaXQgOgogICAg4oiDIGPigoAgOiDihJ0sIDAgPCBj4oKAIOKIpyDiiIAgSyA6IOKElSwKICAgICAg4oiDIChuIDog4oSVKSAoRyA6IFNpbXBsZUdyYXBoIChGaW4gbikpIChjIDogU3ltMiAoRmluIG4pIOKGkiDihJ0pCiAgICAgICAgKHJlcXVlc3RzIDogTGlzdCAoRmluIG4gw5cgRmluIG4pKQogICAgICAgIChmZWFzaWJsZSA6IOKIgCBxIOKIiCByZXF1ZXN0cywgRy5SZWFjaGFibGUgcS4xIHEuMiksCiAgICAgICAgKOKIgCBlIOKIiCBHLmVkZ2VTZXQsIDAgPCBjIGUpIOKIpyBtYXggSyAzIOKJpCByZXF1ZXN0cy5sZW5ndGgg4oinCiAgICAgICAgMCA8IG9wdGltdW0gRyBjIHJlcXVlc3RzIGZlYXNpYmxlIOKIpwogICAgICAgIOKIgCBzZWxlY3Rpb24gOiBQYXRoU2VsZWN0aW9uLnswfSwKICAgICAgICAgIGPigoAgKiBvcHRpbXVtIEcgYyByZXF1ZXN0cyBmZWFzaWJsZSAqIFJlYWwubG9nIHJlcXVlc3RzLmxlbmd0aCAqCiAgICAgICAgICAgIFJlYWwubG9nIChSZWFsLmxvZyByZXF1ZXN0cy5sZW5ndGgpIOKJpAogICAgICAgICAgICAgIEBncmVlZHlDb3N0IHNlbGVjdGlvbiAoRmluIG4pIF8gXyBHIGMgcmVxdWVzdHMgZmVhc2libGUgOj0KICBPbmxpbmVTdGVpbmVyRm9yZXN0Lmxvd2VyX2JvdW5kCgpvcGVuIE9ubGluZVN0ZWluZXJGb3Jlc3QgaW4KdGhlb3JlbSBBdWRpdE9TRi51cHBlcl9leHBsaWNpdCA6CiAgICDiiIMgQyA6IOKEnSwgMCA8IEMg4oinIOKIgCAoc2VsZWN0aW9uIDogUGF0aFNlbGVjdGlvbi57MH0pIChuIDog4oSVKSAoRyA6IFNpbXBsZUdyYXBoIChGaW4gbikpCiAgICAgIChjIDogU3ltMiAoRmluIG4pIOKGkiDihJ0pIChyZXF1ZXN0cyA6IExpc3QgKEZpbiBuIMOXIEZpbiBuKSkKICAgICAgKGZlYXNpYmxlIDog4oiAIHEg4oiIIHJlcXVlc3RzLCBHLlJlYWNoYWJsZSBxLjEgcS4yKSwKICAgICAgKOKIgCBlIOKIiCBHLmVkZ2VTZXQsIDAgPCBjIGUpIOKGkiAxIOKJpCByZXF1ZXN0cy5sZW5ndGgg4oaSCiAgICAgIEBncmVlZHlDb3N0IHNlbGVjdGlvbiAoRmluIG4pIF8gXyBHIGMgcmVxdWVzdHMgZmVhc2libGUg4omkCiAgICAgICAgQyAqIG9wdGltdW0gRyBjIHJlcXVlc3RzIGZlYXNpYmxlICogUmVhbC5sb2cgKDIgKiByZXF1ZXN0cy5sZW5ndGgpICoKICAgICAgICAgIFJlYWwubG9nIChSZWFsLmxvZyAoNCAqIHJlcXVlc3RzLmxlbmd0aCkpIDo9CiAgT25saW5lU3RlaW5lckZvcmVzdC51cHBlcl9ib3VuZAoKI3ByaW50IGF4aW9tcyBBdWRpdE9TRi5sb3dlcl9leHBsaWNpdAojcHJpbnQgYXhpb21zIEF1ZGl0T1NGLnVwcGVyX2V4cGxpY2l0Cg==" | base64 -d; echo; echo '#eval IO.println "EXTRA STATEMENT CHECK ELABORATED"'; fi[0m
+2026-12-16T05:29:08.2672547Z [36;1m} > AuditGeneric.lean[0m
+2026-12-16T05:29:08.2672837Z [36;1mcat AuditGeneric.lean[0m
+2026-12-16T05:29:08.2673789Z [36;1mlake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean > audit-out.txt 2>&1 || { tail -80 audit-out.txt; exit 1; }[0m
+2026-12-16T05:29:08.2674562Z [36;1mecho "### AXIOMS (one line per theorem)"; { grep "^AXIOMS" audit-out.txt || true; }[0m
+2026-12-16T05:29:08.2675721Z [36;1mecho "### non-standard axioms (expect none):"; { grep "^AXIOMS" audit-out.txt | grep -vE ': \[((propext|Classical.choice|Quot.sound)(, )?)*\]$' || true; }[0m
+2026-12-16T05:29:08.2677393Z [36;1mecho "### statements (#check), truncated"; { grep -v "has local changes" audit-out.txt | grep -v "^AXIOMS" || true; } | head -400[0m
+2026-12-16T05:29:08.2770758Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:29:08.2771192Z env:
+2026-12-16T05:29:08.2771474Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:29:08.2771811Z ##[endgroup]
+2026-12-16T05:29:08.2939069Z import OnlineSteinerForest.Main
+2026-12-16T05:29:08.2939604Z open Lean in
+2026-12-16T05:29:08.2939995Z #eval show CoreM Unit from do
+2026-12-16T05:29:08.2940438Z   for n in [
+2026-12-16T05:29:08.2940844Z     ``OnlineSteinerForest.upper_bound
+2026-12-16T05:29:08.2941368Z     , ``OnlineSteinerForest.lower_bound
+2026-12-16T05:29:08.2942058Z   ] do
+2026-12-16T05:29:08.2942693Z     let ax ← collectAxioms n
+2026-12-16T05:29:08.2943201Z     IO.println s!"AXIOMS {n}: {ax.toList}"
+2026-12-16T05:29:08.2943755Z #check @OnlineSteinerForest.upper_bound
+2026-12-16T05:29:08.2944333Z #check @OnlineSteinerForest.lower_bound
+2026-12-16T05:29:08.2944685Z 
+2026-12-16T05:29:08.2944875Z -- extra (statement match) --
+2026-12-16T05:29:08.2945679Z -- Term-level check that the PathSelection instance inside greedyCost is the bound `selection`
+2026-12-16T05:29:08.2946732Z -- (not the global priority-100 canonicalPathSelection). If the instance in the authors' statements
+2026-12-16T05:29:08.2947615Z -- were the global one, these `example`-style copies with an explicit `@greedyCost selection` would
+2026-12-16T05:29:08.2948194Z -- fail to typecheck (a bound variable is not defeq to a fixed constant).
+2026-12-16T05:29:08.2948866Z open OnlineSteinerForest in
+2026-12-16T05:29:08.2949620Z theorem AuditOSF.lower_explicit :
+2026-12-16T05:29:08.2953470Z     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ K : ℕ,
+2026-12-16T05:29:08.2954211Z       ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (c : Sym2 (Fin n) → ℝ)
+2026-12-16T05:29:08.2954920Z         (requests : List (Fin n × Fin n))
+2026-12-16T05:29:08.2955648Z         (feasible : ∀ q ∈ requests, G.Reachable q.1 q.2),
+2026-12-16T05:29:08.2956441Z         (∀ e ∈ G.edgeSet, 0 < c e) ∧ max K 3 ≤ requests.length ∧
+2026-12-16T05:29:08.2957070Z         0 < optimum G c requests feasible ∧
+2026-12-16T05:29:08.2957657Z         ∀ selection : PathSelection.{0},
+2026-12-16T05:29:08.2958124Z           c₀ * optimum G c requests feasible * Real.log requests.length *
+2026-12-16T05:29:08.2958553Z             Real.log (Real.log requests.length) ≤
+2026-12-16T05:29:08.2959050Z               @greedyCost selection (Fin n) _ _ G c requests feasible :=
+2026-12-16T05:29:08.2959435Z   OnlineSteinerForest.lower_bound
+2026-12-16T05:29:08.2959618Z 
+2026-12-16T05:29:08.2959743Z open OnlineSteinerForest in
+2026-12-16T05:29:08.2960124Z theorem AuditOSF.upper_explicit :
+2026-12-16T05:29:08.2960762Z     ∃ C : ℝ, 0 < C ∧ ∀ (selection : PathSelection.{0}) (n : ℕ) (G : SimpleGraph (Fin n))
+2026-12-16T05:29:08.2961317Z       (c : Sym2 (Fin n) → ℝ) (requests : List (Fin n × Fin n))
+2026-12-16T05:29:08.2961819Z       (feasible : ∀ q ∈ requests, G.Reachable q.1 q.2),
+2026-12-16T05:29:08.2962455Z       (∀ e ∈ G.edgeSet, 0 < c e) → 1 ≤ requests.length →
+2026-12-16T05:29:08.2962871Z       @greedyCost selection (Fin n) _ _ G c requests feasible ≤
+2026-12-16T05:29:08.2963710Z         C * optimum G c requests feasible * Real.log (2 * requests.length) *
+2026-12-16T05:29:08.2964130Z           Real.log (Real.log (4 * requests.length)) :=
+2026-12-16T05:29:08.2964455Z   OnlineSteinerForest.upper_bound
+2026-12-16T05:29:08.2964638Z 
+2026-12-16T05:29:08.2964745Z #print axioms AuditOSF.lower_explicit
+2026-12-16T05:29:08.2965035Z #print axioms AuditOSF.upper_explicit
+2026-12-16T05:29:08.2965223Z 
+2026-12-16T05:29:08.2965426Z #eval IO.println "EXTRA STATEMENT CHECK ELABORATED"
+2026-12-16T05:29:11.1331273Z ### AXIOMS (one line per theorem)
+2026-12-16T05:29:11.1346592Z AXIOMS OnlineSteinerForest.upper_bound: [propext, Classical.choice, Quot.sound]
+2026-12-16T05:29:11.1347305Z AXIOMS OnlineSteinerForest.lower_bound: [propext, Classical.choice, Quot.sound]
+2026-12-16T05:29:11.1348495Z ### non-standard axioms (expect none):
+2026-12-16T05:29:11.1366609Z ### statements (#check), truncated
+2026-12-16T05:29:11.1398724Z OnlineSteinerForest.upper_bound : ∃ C,
+2026-12-16T05:29:11.1399260Z   0 < C ∧
+2026-12-16T05:29:11.1399943Z     ∀ (selection : OnlineSteinerForest.PathSelection) (n : ℕ) (G : SimpleGraph (Fin n)) (c : Sym2 (Fin n) → ℝ)
+2026-12-16T05:29:11.1401034Z       (requests : List (Fin n × Fin n)) (feasible : ∀ q ∈ requests, G.Reachable q.1 q.2),
+2026-12-16T05:29:11.1401756Z       (∀ e ∈ G.edgeSet, 0 < c e) →
+2026-12-16T05:29:11.1402412Z         1 ≤ requests.length →
+2026-12-16T05:29:11.1403011Z           OnlineSteinerForest.greedyCost G c requests feasible ≤
+2026-12-16T05:29:11.1404030Z             C * OnlineSteinerForest.optimum G c requests feasible * Real.log (2 * ↑requests.length) *
+2026-12-16T05:29:11.1405146Z               Real.log (Real.log (4 * ↑requests.length))
+2026-12-16T05:29:11.1405717Z OnlineSteinerForest.lower_bound : ∃ c₀,
+2026-12-16T05:29:11.1406021Z   0 < c₀ ∧
+2026-12-16T05:29:11.1406229Z     ∀ (K : ℕ),
+2026-12-16T05:29:11.1406450Z       ∃ n G c requests,
+2026-12-16T05:29:11.1406766Z         ∃ (feasible : ∀ q ∈ requests, G.Reachable q.1 q.2),
+2026-12-16T05:29:11.1407150Z           (∀ e ∈ G.edgeSet, 0 < c e) ∧
+2026-12-16T05:29:11.1407830Z             max K 3 ≤ requests.length ∧
+2026-12-16T05:29:11.1408467Z               0 < OnlineSteinerForest.optimum G c requests feasible ∧
+2026-12-16T05:29:11.1409300Z                 ∀ (selection : OnlineSteinerForest.PathSelection),
+2026-12-16T05:29:11.1410390Z                   c₀ * OnlineSteinerForest.optimum G c requests feasible * Real.log ↑requests.length *
+2026-12-16T05:29:11.1411705Z                       Real.log (Real.log ↑requests.length) ≤
+2026-12-16T05:29:11.1412624Z                     OnlineSteinerForest.greedyCost G c requests feasible
+2026-12-16T05:29:11.1413240Z 'AuditOSF.lower_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-16T05:29:11.1413846Z 'AuditOSF.upper_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-16T05:29:11.1414317Z EXTRA STATEMENT CHECK ELABORATED
+2026-12-16T05:29:11.1449738Z ##[group]Run cd work/proj/"."; O=.lake/build/lib/lean
+2026-12-16T05:29:11.1450162Z [36;1mcd work/proj/"."; O=.lake/build/lib/lean[0m
+2026-12-16T05:29:11.1451160Z [36;1mprintf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > NegA.lean[0m
+2026-12-16T05:29:11.1452612Z [36;1mprintf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > NegImportA.lean[0m
+2026-12-16T05:29:11.1453112Z [36;1mlake env lean -R . -o $O/NegA.olean NegA.lean[0m
+2026-12-16T05:29:11.1453510Z [36;1mlake env lean -R . -o $O/NegImportA.olean NegImportA.lean[0m
+2026-12-16T05:29:11.1453858Z [36;1mset +e[0m
+2026-12-16T05:29:11.1454362Z [36;1mecho "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-16T05:29:11.1455338Z [36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-16T05:29:11.1486742Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:29:11.1487085Z env:
+2026-12-16T05:29:11.1487344Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:29:11.1487673Z ##[endgroup]
+2026-12-16T05:29:14.8863477Z ### leanchecker NegImportA (expect 0)
+2026-12-16T05:29:22.0984624Z exit: 0
+2026-12-16T05:29:22.0984985Z ### leanchecker --fresh NegImportA (expect non-zero)
+2026-12-16T05:30:49.3154941Z but it is expected to have type
+2026-12-16T05:30:49.3156212Z   False
+2026-12-16T05:30:49.3207828Z exit: 1
+2026-12-16T05:30:49.3241833Z ##[group]Run cd work/proj/"."
+2026-12-16T05:30:49.3243107Z [36;1mcd work/proj/"."[0m
+2026-12-16T05:30:49.3243349Z [36;1mset +e[0m
+2026-12-16T05:30:49.3243607Z [36;1mecho "### leanchecker --fresh AuditGeneric"[0m
+2026-12-16T05:30:49.3244382Z [36;1m/usr/bin/time -v lake env leanchecker --fresh AuditGeneric 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6[0m
+2026-12-16T05:30:49.3245153Z [36;1mecho "exit: ${PIPESTATUS[0]}"[0m
+2026-12-16T05:30:49.3275910Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:30:49.3276258Z env:
+2026-12-16T05:30:49.3276513Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:30:49.3276829Z ##[endgroup]
+2026-12-16T05:30:49.3330252Z ### leanchecker --fresh AuditGeneric
+2026-12-16T05:37:40.3440069Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:51.00
+2026-12-16T05:37:40.3440693Z 	Maximum resident set size (kbytes): 3379740
+2026-12-16T05:37:40.3441251Z exit: 0
+2026-12-16T05:37:40.3475132Z ##[group]Run cd work/proj/"."
+2026-12-16T05:37:40.3475458Z [36;1mcd work/proj/"."[0m
+2026-12-16T05:37:40.3475804Z [36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+2026-12-16T05:37:40.3476272Z [36;1mN=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin[0m
+2026-12-16T05:37:40.3476644Z [36;1mset +e[0m
+2026-12-16T05:37:40.3477244Z [36;1m/usr/bin/time -v lake env $X AuditGeneric -- OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound > main.ndjson 2> export_time.txt[0m
+2026-12-16T05:37:40.3478260Z [36;1mecho "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt | grep -v -E "Exit status|Page size" || true[0m
+2026-12-16T05:37:40.3478913Z [36;1mls -la main.ndjson; sha256sum main.ndjson[0m
+2026-12-16T05:37:40.3479306Z [36;1mlake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson[0m
+2026-12-16T05:37:40.3479671Z [36;1mfor f in main neg; do[0m
+2026-12-16T05:37:40.3481065Z [36;1m  printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json[0m
+2026-12-16T05:37:40.3482792Z [36;1m  touch pp-$f.txt[0m
+2026-12-16T05:37:40.3483478Z [36;1m  echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json 2>&1 | grep -E "Checked|error|Error|panicked|assert|Elapsed|Maximum resident" | tail -8; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-16T05:37:40.3484179Z [36;1mdone[0m
+2026-12-16T05:37:40.3484645Z [36;1mecho "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq)."[0m
+2026-12-16T05:37:40.3516324Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T05:37:40.3516665Z env:
+2026-12-16T05:37:40.3516933Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-16T05:37:40.3517253Z ##[endgroup]
+2026-12-16T05:37:57.3154278Z export exit: 0
+2026-12-16T05:37:57.3169653Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.95
+2026-12-16T05:37:57.3170063Z 	Maximum resident set size (kbytes): 3508356
+2026-12-16T05:37:57.3212086Z 	Signals delivered: 0
+2026-12-16T05:37:57.3302562Z -rw-r--r-- 1 runner runner 297079893 Dec 16 05:37 main.ndjson
+2026-12-16T05:37:57.5483580Z 13c7fdd05582fde98d9a19a48d4a21ca9a8999137cc0def1f5e109134bdb0a4b  main.ndjson
+2026-12-16T05:37:59.2931401Z -rw-r--r-- 1 runner runner 2440 Dec 16 05:37 neg.ndjson
+2026-12-16T05:37:59.2968893Z ### nanoda main
+2026-12-16T05:38:14.0564026Z Checked 46966 declarations with no errors
+2026-12-16T05:38:14.0564860Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.75
+2026-12-16T05:38:14.0565670Z 	Maximum resident set size (kbytes): 333096
+2026-12-16T05:38:14.0570166Z exit: 0
+2026-12-16T05:38:14.0603242Z ### nanoda neg
+2026-12-16T05:38:14.0641254Z thread 'thread_0' (8537) panicked at src/tc.rs:1006:71:
+2026-12-16T05:38:14.0642314Z assertion failed: self.def_eq(u, v)
+2026-12-16T05:38:14.0643122Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+2026-12-16T05:38:14.0643768Z 	Maximum resident set size (kbytes): 3136
+2026-12-16T05:38:14.0648734Z exit: 101
+2026-12-16T05:38:14.0649709Z EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq).
+2026-12-16T05:38:14.0762916Z Cleaning up orphan processes
+2026-12-16T05:38:14.1120772Z Terminate orphan process: pid (3346) (bash)
+2026-12-16T05:38:14.1182530Z Terminate orphan process: pid (8368) (sleep)
+2026-12-16T05:38:14.1328024Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

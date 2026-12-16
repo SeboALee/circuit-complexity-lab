@@ -315,3 +315,16 @@
 - Literature: search found no independent assessment (snippets only; not exhaustive).
 - Adversarial subagent: no Critical/High; 2 Medium (positive-cost scope, tie-rule overclaim), 7 Low — fixed.
 - Status: audit in progress, no verdict. Not related to P vs NP.
+
+## 2026-12-15 ~21:17 Pacific / 2026-12-16 ~05:17 UTC (scheduled) — Track B: online Steiner Forest audit COMPLETE
+- Top item. Read replay run 49712894857 (success, 18 min): build 3322 jobs, our axioms check standard on both theorems,
+  planted-false control behaves (--fresh exit 1), `leanchecker --fresh` exit 0, nanoda 46,966 decls no errors, nanoda
+  control exit 101. Log saved to results/osf-replay-49712894857.log.
+- Instance question: a global `canonicalPathSelection` instance exists, so we checked at term level that greedyCost in
+  both Main.lean statements uses the quantified `selection`: audits/osf/explicit_instance_check.lean (explicit
+  `@greedyCost selection`, proved by the authors' theorems) via audit-generic.yml extra_b64, run 49725448757: elaborated,
+  standard axioms, --fresh exit 0, replay repeated identically. Public repo, so the ~40 min of runner time were not billed.
+- Adversarial subagent on the verdict: no Critical/High; 3 Medium (wrong graph-vs-metric claim in §3, "compiled by us"
+  inference, build-time code trust unrecorded) and 7 Low. All fixed.
+- Verdict: confirmed as formally stated (positive costs, deterministic state-based tie rules, graph model; the paper's
+  proof was not read). No Lean added to lean/. Not related to P vs NP.
