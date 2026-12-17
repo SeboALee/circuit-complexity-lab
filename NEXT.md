@@ -54,7 +54,7 @@
       B2 lower bound problem. Barrier check incomplete (algebrization, natural proofs, Wilson oracle unverified).
 - [x] Online Steiner Forest audit COMPLETE 2026-12-16 UTC: confirmed as formally stated (runs 49712894857, 49725448757;
       term-level explicit-instance check). Optional: fix audit-generic.yml cache-save path ('./' pattern rejected).
-- [ ] **TOP:** Read AA coverage rerun (audit-generic.yml, dispatched 2026-12-17 ~05:55 UTC, same inputs as run
+- [ ] **TOP:** Read AA coverage rerun (audit-generic.yml, run 49986834996, dispatched 2026-12-17 05:49 UTC, same inputs as run
       49983196645): check the new "COVER" lines (each ≥ 1) and nanoda count. If coverage is 0, nanoda never checked the
       project theorems → lean4export ignores names; then fix the export step and re-assess the nanoda claims of EARLIER
       audits (OSF 46,966 decls, ED, UGC, TC0, Goel, Cruz, Ni). Update audits/aaronson-ambainis.md §5a/§6.
