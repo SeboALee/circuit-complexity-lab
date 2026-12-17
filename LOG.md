@@ -328,3 +328,16 @@
   inference, build-time code trust unrecorded) and 7 Low. All fixed.
 - Verdict: confirmed as formally stated (positive costs, deterministic state-based tie rules, graph model; the paper's
   proof was not read). No Lean added to lean/. Not related to P vs NP.
+
+## 2026-12-16 ~21:20 Pacific / 2026-12-17 ~05:20 UTC (scheduled) — Track B: Aaronson–Ambainis Lean audit
+- Top item. Repo physical-superintelligence/aaronson-ambainis @ 2a6ceae (Lean/Mathlib v4.33.0) cloned; Conjecture.lean,
+  Main.lean, README, problem_statement read. Conjecture 6 wording verified from arXiv:0911.0996v3 PDF (Firecrawl).
+- Literature: expert follow-ups already public (exposition arXiv:2611.11626; short proof arXiv:2611.12795), snippets only.
+- Our term-level check audits/aa/statement_check.lean (own restatement, independent bit flip) closed by
+  `aaronson_ambainis`. Replay audit-generic.yml run 49983196645 (one job ~25 min, public repo): build ok, four theorems
+  standard axioms, check elaborated, controls behave, `leanchecker --fresh` exit 0 (15m51s), nanoda "46962 decls ok".
+- Adversarial subagent 1 (statement): no Critical; wording-unverified High fixed; check only partly independent (noted).
+- Adversarial subagent 2 (verdict): Critical — nanoda decl count (46,962) almost equal to the unrelated OSF audit
+  (46,966), export coverage never shown → nanoda not counted; verdict is one-kernel. Added export coverage lines to
+  audit-generic.yml and dispatched a rerun (result next session). This may affect earlier audits' nanoda claims.
+- Verdict: confirmed as formally stated (Lean kernel); no mathematical check by us. Not related to P vs NP.

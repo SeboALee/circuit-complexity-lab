@@ -1,0 +1,362 @@
+﻿2026-12-17T05:23:03.2426364Z Current runner version: '2.338.2'
+2026-12-17T05:23:03.2443524Z ##[group]Runner Image Provisioner
+2026-12-17T05:23:03.2444026Z Hosted Compute Agent
+2026-12-17T05:23:03.2444461Z Version: 20261111.635
+2026-12-17T05:23:03.2444815Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-17T05:23:03.2445244Z Build Date: 2026-11-11T01:49:01Z
+2026-12-17T05:23:03.2445666Z Worker ID: {1b5fd96d-fbda-4637-91f6-32d1a9808c25}
+2026-12-17T05:23:03.2446048Z Region: westus3
+2026-12-17T05:23:03.2446428Z Cloud: Azure
+2026-12-17T05:23:03.2446944Z ##[endgroup]
+2026-12-17T05:23:03.2447770Z ##[group]Operating System
+2026-12-17T05:23:03.2448125Z Ubuntu
+2026-12-17T05:23:03.2448421Z 26.04.1
+2026-12-17T05:23:03.2448779Z LTS
+2026-12-17T05:23:03.2449074Z ##[endgroup]
+2026-12-17T05:23:03.2449377Z ##[group]Runner Image
+2026-12-17T05:23:03.2449789Z Image: ubuntu-26.04
+2026-12-17T05:23:03.2450114Z Version: 20261129.15.1
+2026-12-17T05:23:03.2450862Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-17T05:23:03.2451644Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-17T05:23:03.2452222Z ##[endgroup]
+2026-12-17T05:23:03.2452809Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T05:23:03.2454155Z Contents: read
+2026-12-17T05:23:03.2454482Z Metadata: read
+2026-12-17T05:23:03.2454849Z ##[endgroup]
+2026-12-17T05:23:03.2456040Z Secret source: Actions
+2026-12-17T05:23:03.2456644Z Cache mode: write
+2026-12-17T05:23:03.2457363Z Prepare workflow directory
+2026-12-17T05:23:03.2694985Z Prepare all required actions
+2026-12-17T05:23:03.2724387Z Getting action download info
+2026-12-17T05:23:03.6411420Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-17T05:23:03.8762717Z Complete job name: audit
+2026-12-17T05:23:03.9264191Z ##[group]Run echo "label=aa repo=physical-superintelligence/aaronson-ambainis commit=2a6ceaef872ae993708950f951989134084b851a subdir=."
+2026-12-17T05:23:03.9265108Z [36;1mecho "label=aa repo=physical-superintelligence/aaronson-ambainis commit=2a6ceaef872ae993708950f951989134084b851a subdir=."[0m
+2026-12-17T05:23:03.9266357Z [36;1mecho "targets=AaronsonAmbainis"; echo "imports=AaronsonAmbainis"; echo "theorems=AaronsonAmbainis.aaronson_ambainis AaronsonAmbainis.aaronson_ambainis_explicit AaronsonAmbainis.aaronson_ambainis_pm AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound"[0m
+2026-12-17T05:23:03.9267583Z [36;1m# Large builds (openai/math) filled the 72 GB root disk and killed the runner (exit 143,[0m
+2026-12-17T05:23:03.9268129Z [36;1m# "No space left on device"). Remove preinstalled toolchains we never use.[0m
+2026-12-17T05:23:03.9268727Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \[0m
+2026-12-17T05:23:03.9269403Z [36;1m  /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \[0m
+2026-12-17T05:23:03.9269998Z [36;1m  /usr/lib/jvm /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules || true[0m
+2026-12-17T05:23:03.9270511Z [36;1msudo docker system prune --all --force >/dev/null 2>&1 || true[0m
+2026-12-17T05:23:03.9270971Z [36;1msudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true[0m
+2026-12-17T05:23:03.9271492Z [36;1m# The runner has ~8 GB RAM; big Mathlib files were OOM-killed (exit 143). Add swap on the[0m
+2026-12-17T05:23:03.9271932Z [36;1m# (now freed) root disk.[0m
+2026-12-17T05:23:03.9272521Z [36;1msudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true[0m
+2026-12-17T05:23:03.9273120Z [36;1mdf -h / /mnt || true[0m
+2026-12-17T05:23:03.9273389Z [36;1mdf -h /; nproc; free -g[0m
+2026-12-17T05:23:03.9302306Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:23:03.9302751Z env:
+2026-12-17T05:23:03.9303020Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:23:03.9303349Z ##[endgroup]
+2026-12-17T05:23:03.9387968Z label=aa repo=physical-superintelligence/aaronson-ambainis commit=2a6ceaef872ae993708950f951989134084b851a subdir=.
+2026-12-17T05:23:03.9388566Z targets=AaronsonAmbainis
+2026-12-17T05:23:03.9388828Z imports=AaronsonAmbainis
+2026-12-17T05:23:03.9389522Z theorems=AaronsonAmbainis.aaronson_ambainis AaronsonAmbainis.aaronson_ambainis_explicit AaronsonAmbainis.aaronson_ambainis_pm AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound
+2026-12-17T05:25:30.6385145Z swap 16G on
+2026-12-17T05:25:30.6480237Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-17T05:25:30.6480594Z /dev/root       145G   32G  113G  23% /
+2026-12-17T05:25:30.6480851Z /dev/root       145G   32G  113G  23% /
+2026-12-17T05:25:30.6491105Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-17T05:25:30.6491472Z /dev/root       145G   32G  113G  23% /
+2026-12-17T05:25:30.6513452Z 4
+2026-12-17T05:25:30.6527768Z                total        used        free      shared  buff/cache   available
+2026-12-17T05:25:30.6528178Z Mem:              15           0          13           0           1          14
+2026-12-17T05:25:30.6528495Z Swap:             15           0          15
+2026-12-17T05:25:30.6603690Z ##[group]Run mkdir work && cd work
+2026-12-17T05:25:30.6603901Z [36;1mmkdir work && cd work[0m
+2026-12-17T05:25:30.6604339Z [36;1mgit init -q proj && cd proj && git remote add origin "https://github.com/physical-superintelligence/aaronson-ambainis"[0m
+2026-12-17T05:25:30.6604802Z [36;1mgit fetch -q --depth 1 origin "2a6ceaef872ae993708950f951989134084b851a" && git checkout -q FETCH_HEAD[0m
+2026-12-17T05:25:30.6605109Z [36;1mecho "checked out: $(git rev-parse HEAD)"[0m
+2026-12-17T05:25:30.6605299Z [36;1mcd "."[0m
+2026-12-17T05:25:30.6605432Z [36;1mcat lean-toolchain[0m
+2026-12-17T05:25:30.6605747Z [36;1mecho "word 'sorry' (incl. comments) per top dir:"; { grep -rnw --include='*.lean' sorry . || true; } | awk -F/ '{print $2}' | sort | uniq -c[0m
+2026-12-17T05:25:30.6606247Z [36;1mecho "lines starting with 'axiom' (may be comments):"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' . || true; } | head -20[0m
+2026-12-17T05:25:30.6607002Z [36;1mecho "native_decide / implemented_by / extern:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' . || true; } | head -20[0m
+2026-12-17T05:25:30.6633414Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:25:30.6633605Z env:
+2026-12-17T05:25:30.6633761Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:25:30.6633951Z ##[endgroup]
+2026-12-17T05:25:31.3548548Z checked out: 2a6ceaef872ae993708950f951989134084b851a
+2026-12-17T05:25:31.3573829Z leanprover/lean4:v4.33.0
+2026-12-17T05:25:31.3579001Z word 'sorry' (incl. comments) per top dir:
+2026-12-17T05:25:31.3627950Z       4 AaronsonAmbainis
+2026-12-17T05:25:31.3628442Z       3 verification
+2026-12-17T05:25:31.3632597Z lines starting with 'axiom' (may be comments):
+2026-12-17T05:25:31.3742340Z ./verification/control/Ctl/Axiom/Top.lean:3:axiom Ctl.extra : (2 : Nat) + 2 = 4 ∧ True
+2026-12-17T05:25:31.3742711Z native_decide / implemented_by / extern:
+2026-12-17T05:25:31.3767939Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+2026-12-17T05:25:31.3768410Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2026-12-17T05:25:31.3768721Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2026-12-17T05:25:31.3768913Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-17T05:25:31.3795621Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:25:31.3795809Z env:
+2026-12-17T05:25:31.3795964Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:25:31.3796181Z ##[endgroup]
+2026-12-17T05:25:31.4517884Z info: downloading installer
+2026-12-17T05:25:31.8520615Z ##[group]Run cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+2026-12-17T05:25:31.8521252Z [36;1mcd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib[0m
+2026-12-17T05:25:31.8521592Z [36;1mgit fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD[0m
+2026-12-17T05:25:31.8521833Z [36;1mcargo build --release 2>&1 | tail -1[0m
+2026-12-17T05:25:31.8549269Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:25:31.8549461Z env:
+2026-12-17T05:25:31.8549609Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:25:31.8549789Z ##[endgroup]
+2026-12-17T05:25:50.1523824Z     Finished `release` profile [optimized] target(s) in 17.69s
+2026-12-17T05:25:50.1624581Z ##[group]Run cd work/proj/"."
+2026-12-17T05:25:50.1624794Z [36;1mcd work/proj/"."[0m
+2026-12-17T05:25:50.1624969Z [36;1mTC=$(cat lean-toolchain); VER=${TC##*:}[0m
+2026-12-17T05:25:50.1625182Z [36;1mREF=""; [ -z "$REF" ] && REF="refs/tags/$VER"[0m
+2026-12-17T05:25:50.1625577Z [36;1mcd "$GITHUB_WORKSPACE/work" && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export[0m
+2026-12-17T05:25:50.1626034Z [36;1mgit fetch -q --depth 1 origin "$REF" || git fetch -q --depth 1 origin refs/heads/master[0m
+2026-12-17T05:25:50.1626390Z [36;1mgit checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD) (requested $REF)"[0m
+2026-12-17T05:25:50.1626869Z [36;1mecho "$TC" > lean-toolchain[0m
+2026-12-17T05:25:50.1627069Z [36;1mlake build 2>&1 | tail -2; ls .lake/build/bin/[0m
+2026-12-17T05:25:50.1654660Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:25:50.1654860Z env:
+2026-12-17T05:25:50.1655048Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:25:50.1655252Z ##[endgroup]
+2026-12-17T05:25:50.5777375Z lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659 (requested refs/tags/v4.33.0)
+2026-12-17T05:26:08.7633244Z ✔ [6/6] Built lean4export:exe (728ms)
+2026-12-17T05:26:08.7633886Z Build completed successfully (6 jobs).
+2026-12-17T05:26:08.7664212Z lean4export
+2026-12-17T05:26:08.7664439Z lean4export.hash
+2026-12-17T05:26:08.7664637Z lean4export.rsp
+2026-12-17T05:26:08.7664827Z lean4export.trace
+2026-12-17T05:26:08.7863052Z ##[group]Run actions/cache/restore@v4
+2026-12-17T05:26:08.7863258Z with:
+2026-12-17T05:26:08.7863531Z   path: work/proj/./.lake/build
+work/proj/./.lake/packages/*/.lake/build
+!work/proj/./.lake/packages/mathlib/.lake/build
+
+2026-12-17T05:26:08.7863882Z   key: audit-aa-2a6ceaef872ae993708950f951989134084b851a-49983196645
+2026-12-17T05:26:08.7864139Z   restore-keys: audit-aa-2a6ceaef872ae993708950f951989134084b851a-
+2026-12-17T05:26:08.7864350Z   enableCrossOsArchive: false
+2026-12-17T05:26:08.7864499Z   fail-on-cache-miss: false
+2026-12-17T05:26:08.7864641Z   lookup-only: false
+2026-12-17T05:26:08.7864789Z env:
+2026-12-17T05:26:08.7864944Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:26:08.7865124Z ##[endgroup]
+2026-12-17T05:26:09.0667281Z (node:2585) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-17T05:26:09.0667807Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-17T05:26:09.3299500Z Cache not found for input keys: audit-aa-2a6ceaef872ae993708950f951989134084b851a-49983196645, audit-aa-2a6ceaef872ae993708950f951989134084b851a-
+2026-12-17T05:26:09.3505251Z ##[group]Run cd work/proj/"."
+2026-12-17T05:26:09.3505527Z [36;1mcd work/proj/"."[0m
+2026-12-17T05:26:09.3505751Z [36;1mlean --version[0m
+2026-12-17T05:26:09.3505965Z [36;1mif [ -n "" ]; then[0m
+2026-12-17T05:26:09.3506180Z [36;1m  cp lake-manifest.json /tmp/manifest.before[0m
+2026-12-17T05:26:09.3506408Z [36;1m  echo "### pre_build: "; bash -c "" 2>&1 | tail -40[0m
+2026-12-17T05:26:09.3506893Z [36;1m  echo "### lake-manifest.json changes after pre_build (expect none for a pinned project):"[0m
+2026-12-17T05:26:09.3507227Z [36;1m  diff /tmp/manifest.before lake-manifest.json && echo "(no changes)"[0m
+2026-12-17T05:26:09.3507626Z [36;1mfi[0m
+2026-12-17T05:26:09.3507898Z [36;1mif grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi[0m
+2026-12-17T05:26:09.3508435Z [36;1m( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') disk free $(df -BG --output=avail / | tail -1)"; done ) &[0m
+2026-12-17T05:26:09.3508785Z [36;1mset +e[0m
+2026-12-17T05:26:09.3508964Z [36;1m/usr/bin/time -v lake build AaronsonAmbainis > build.log 2>&1[0m
+2026-12-17T05:26:09.3509203Z [36;1mrc=$?[0m
+2026-12-17T05:26:09.3509319Z [36;1mset -e[0m
+2026-12-17T05:26:09.3509639Z [36;1m{ grep -vE "has local changes" build.log || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30[0m
+2026-12-17T05:26:09.3510266Z [36;1mif [ $rc -ne 0 ]; then echo "### build failed (exit $rc); last lines:"; tail -40 build.log; sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory" | tail -5 || true; exit $rc; fi[0m
+2026-12-17T05:26:09.3537688Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:26:09.3537877Z env:
+2026-12-17T05:26:09.3538035Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:26:09.3538223Z ##[endgroup]
+2026-12-17T05:26:09.4430337Z Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+2026-12-17T05:27:26.1700574Z Decompressed 8690 file(s)
+2026-12-17T05:27:26.1700804Z Already decompressed 8690 file(s)
+2026-12-17T05:29:19.4334494Z Build completed successfully (8790 jobs).
+2026-12-17T05:29:19.4336040Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:53.24
+2026-12-17T05:29:19.4336276Z 	Maximum resident set size (kbytes): 7264252
+2026-12-17T05:29:24.4395193Z ##[group]Run actions/cache/save@v4
+2026-12-17T05:29:24.4395352Z with:
+2026-12-17T05:29:24.4395603Z   path: work/proj/./.lake/build
+work/proj/./.lake/packages/*/.lake/build
+!work/proj/./.lake/packages/mathlib/.lake/build
+
+2026-12-17T05:29:24.4395941Z   key: audit-aa-2a6ceaef872ae993708950f951989134084b851a-49983196645
+2026-12-17T05:29:24.4396148Z   enableCrossOsArchive: false
+2026-12-17T05:29:24.4396281Z env:
+2026-12-17T05:29:24.4396425Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:29:24.4396597Z ##[endgroup]
+2026-12-17T05:29:24.5061107Z (node:3961) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-17T05:29:24.5061593Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-17T05:29:24.5172680Z [warning]Invalid pattern 'work/proj/./.lake/build'. Relative pathing '.' and '..' is not allowed.
+2026-12-17T05:29:24.5188919Z ##[warning]Cache save failed.
+2026-12-17T05:29:24.5284889Z ##[group]Run cd work/proj/"."
+2026-12-17T05:29:24.5285087Z [36;1mcd work/proj/"."[0m
+2026-12-17T05:29:24.5285239Z [36;1mO=.lake/build/lib/lean; mkdir -p $O[0m
+2026-12-17T05:29:24.5285429Z [36;1m{ for m in AaronsonAmbainis; do echo "import $m"; done[0m
+2026-12-17T05:29:24.5285621Z [36;1m  echo "open Lean in"[0m
+2026-12-17T05:29:24.5285771Z [36;1m  echo "#eval show CoreM Unit from do"[0m
+2026-12-17T05:29:24.5285926Z [36;1m  echo "  for n in ["[0m
+2026-12-17T05:29:24.5286455Z [36;1m  first=1; for t in AaronsonAmbainis.aaronson_ambainis AaronsonAmbainis.aaronson_ambainis_explicit AaronsonAmbainis.aaronson_ambainis_pm AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound; do if [ $first = 1 ]; then first=0; echo "    \`\`$t"; else echo "    , \`\`$t"; fi; done[0m
+2026-12-17T05:29:24.5287229Z [36;1m  echo "  ] do"[0m
+2026-12-17T05:29:24.5287378Z [36;1m  echo "    let ax ← collectAxioms n"[0m
+2026-12-17T05:29:24.5287592Z [36;1m  echo "    IO.println s!\"AXIOMS {n}: {ax.toList}\""[0m
+2026-12-17T05:29:24.5288062Z [36;1m  for t in AaronsonAmbainis.aaronson_ambainis AaronsonAmbainis.aaronson_ambainis_explicit AaronsonAmbainis.aaronson_ambainis_pm AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound; do echo "#check @$t"; done[0m
+2026-12-17T05:29:24.5361762Z [36;1m  if [ -n "LS0gQXVkaXQgKGNpcmN1aXQtY29tcGxleGl0eS1sYWIpOiBvdXIgb3duIHRyYW5zY3JpcHRpb24gb2YgQWFyb25zb27igJNBbWJhaW5pcyBDb25qZWN0dXJlIDYKLS0gKGFyWGl2OjA5MTEuMDk5NnYzKSwgd3JpdHRlbiBmcm9tIHRoZSBwcmludGVkIGNvbmplY3R1cmUgd2l0aCBvdXIgb3duIGhlbHBlciBkZWZpbml0aW9ucywKLS0gdGhlbiBjbG9zZWQgYnkgdGhlIGF1dGhvcnMnIHRoZW9yZW0uIElmIHRoZSBhdXRob3JzJyBgUHJpbnRlZENvbmplY3R1cmVgIGRpZmZlcmVkIGZyb20gb3VyCi0tIHJlYWRpbmcgKG90aGVyIGN1YmUgZW5jb2RpbmcsIG90aGVyIGZsaXAsIG90aGVyIG5vcm1hbGlzYXRpb24gb2YgdmFyaWFuY2UvaW5mbHVlbmNlLCBvdGhlcgotLSBib3VuZCksIGBleGFjdGAgYmVsb3cgd291bGQgZmFpbCB0byB0eXBlY2hlY2suCm5hbWVzcGFjZSBBdWRpdEFBCgovLS0gcCBldmFsdWF0ZWQgYXQgdGhlIDAvMSBwb2ludCBYICh0cnVlID0gMSwgZmFsc2UgPSAwKS4gLS8Kbm9uY29tcHV0YWJsZSBkZWYgZXYwMSB7TiA6IOKElX0gKHAgOiBNdlBvbHlub21pYWwgKEZpbiBOKSDihJ0pIChYIDogRmluIE4g4oaSIEJvb2wpIDog4oSdIDo9CiAgTXZQb2x5bm9taWFsLmV2YWwgKGZ1biBpID0+IGlmIFggaSB0aGVuICgxIDog4oSdKSBlbHNlIDApIHAKCi8tLSBVbmlmb3JtIGV4cGVjdGF0aW9uIG92ZXIgezAsMX1eTi4gLS8Kbm9uY29tcHV0YWJsZSBkZWYgRTAxIHtOIDog4oSVfSAoZyA6IChGaW4gTiDihpIgQm9vbCkg4oaSIOKEnSkgOiDihJ0gOj0KICAo4oiRIFggOiBGaW4gTiDihpIgQm9vbCwgZyBYKSAvIDIgXiBOCgovLS0gQml0IGZsaXAsIHdyaXR0ZW4gaW5kZXBlbmRlbnRseSBvZiBgRnVuY3Rpb24udXBkYXRlYC4gLS8KZGVmIGZsaXBCaXQge04gOiDihJV9IChYIDogRmluIE4g4oaSIEJvb2wpIChpIDogRmluIE4pIDogRmluIE4g4oaSIEJvb2wgOj0KICBmdW4gayA9PiBpZiBrID0gaSB0aGVuICFYIGkgZWxzZSBYIGsKCnRoZW9yZW0gZmxpcEJpdF9lcSB7TiA6IOKElX0gKFggOiBGaW4gTiDihpIgQm9vbCkgKGkgOiBGaW4gTikgOgogICAgZmxpcEJpdCBYIGkgPSBGdW5jdGlvbi51cGRhdGUgWCBpICghWCBpKSA6PSBieQogIGZ1bmV4dCBrCiAgZXhhY3QgKEZ1bmN0aW9uLnVwZGF0ZV9hcHBseSBYIGkgKCFYIGkpIGspLnN5bW0KCi8tLSBWYXJbcF0gPSBFWyhwIC0gRSBwKV4yXS4gLS8Kbm9uY29tcHV0YWJsZSBkZWYgdmFyMDEge04gOiDihJV9IChwIDogTXZQb2x5bm9taWFsIChGaW4gTikg4oSdKSA6IOKEnSA6PQogIEUwMSAoZnVuIFggPT4gKGV2MDEgcCBYIC0gRTAxIChmdW4gWSA9PiBldjAxIHAgWSkpIF4gMikKCi8tLSBJbmZfaVtwXSA9IEVbKHAoWCkgLSBwKFheaSkpXjJdIChBYXJvbnNvbuKAk0FtYmFpbmlzIG5vcm1hbGlzYXRpb24sIG5vIGZhY3RvciAxLzQpLiAtLwpub25jb21wdXRhYmxlIGRlZiBpbmYwMSB7TiA6IOKElX0gKHAgOiBNdlBvbHlub21pYWwgKEZpbiBOKSDihJ0pIChpIDogRmluIE4pIDog4oSdIDo9CiAgRTAxIChmdW4gWCA9PiAoZXYwMSBwIFggLSBldjAxIHAgKGZsaXBCaXQgWCBpKSkgXiAyKQoKdGhlb3JlbSBjb25qNl9leHA3IDoKICAgIOKIgCAoTiBkIDog4oSVKSAocCA6IE12UG9seW5vbWlhbCAoRmluIE4pIOKEnSksIHAudG90YWxEZWdyZWUg4omkIGQg4oaSCiAgICAgICjiiIAgWCwgZXYwMSBwIFgg4oiIIFNldC5JY2MgKDAgOiDihJ0pIDEpIOKGkgogICAgICDiiIAgzrUgOiDihJ0sIDAgPCDOtSDihpIgzrUg4omkIHZhcjAxIHAg4oaSCiAgICAgIOKIgyBpIDogRmluIE4sICjOtSAvIChkIDog4oSdKSkgXiA3IOKJpCBpbmYwMSBwIGkgOj0gYnkKICBpbnRybyBOIGQgcCBoZCBoYiDOtSBozrUgaHYKICBvYnRhaW4g4p+oaSwgaGnin6kgOj0gQWFyb25zb25BbWJhaW5pcy5hYXJvbnNvbl9hbWJhaW5pcyBOIGQgcCBoZCAoZnVuIFggPT4gaGIgWCkgzrUgaM61IGh2CiAgcmVmaW5lIOKfqGksID9f4p+pCiAgdW5mb2xkIGluZjAxCiAgc2ltcCBvbmx5IFtmbGlwQml0X2VxXQogIGV4YWN0IGhpCgplbmQgQXVkaXRBQQoKI3ByaW50IGF4aW9tcyBBdWRpdEFBLmNvbmo2X2V4cDcK" ]; then echo; echo "-- extra (statement match) --"; echo "LS0gQXVkaXQgKGNpcmN1aXQtY29tcGxleGl0eS1sYWIpOiBvdXIgb3duIHRyYW5zY3JpcHRpb24gb2YgQWFyb25zb27igJNBbWJhaW5pcyBDb25qZWN0dXJlIDYKLS0gKGFyWGl2OjA5MTEuMDk5NnYzKSwgd3JpdHRlbiBmcm9tIHRoZSBwcmludGVkIGNvbmplY3R1cmUgd2l0aCBvdXIgb3duIGhlbHBlciBkZWZpbml0aW9ucywKLS0gdGhlbiBjbG9zZWQgYnkgdGhlIGF1dGhvcnMnIHRoZW9yZW0uIElmIHRoZSBhdXRob3JzJyBgUHJpbnRlZENvbmplY3R1cmVgIGRpZmZlcmVkIGZyb20gb3VyCi0tIHJlYWRpbmcgKG90aGVyIGN1YmUgZW5jb2RpbmcsIG90aGVyIGZsaXAsIG90aGVyIG5vcm1hbGlzYXRpb24gb2YgdmFyaWFuY2UvaW5mbHVlbmNlLCBvdGhlcgotLSBib3VuZCksIGBleGFjdGAgYmVsb3cgd291bGQgZmFpbCB0byB0eXBlY2hlY2suCm5hbWVzcGFjZSBBdWRpdEFBCgovLS0gcCBldmFsdWF0ZWQgYXQgdGhlIDAvMSBwb2ludCBYICh0cnVlID0gMSwgZmFsc2UgPSAwKS4gLS8Kbm9uY29tcHV0YWJsZSBkZWYgZXYwMSB7TiA6IOKElX0gKHAgOiBNdlBvbHlub21pYWwgKEZpbiBOKSDihJ0pIChYIDogRmluIE4g4oaSIEJvb2wpIDog4oSdIDo9CiAgTXZQb2x5bm9taWFsLmV2YWwgKGZ1biBpID0+IGlmIFggaSB0aGVuICgxIDog4oSdKSBlbHNlIDApIHAKCi8tLSBVbmlmb3JtIGV4cGVjdGF0aW9uIG92ZXIgezAsMX1eTi4gLS8Kbm9uY29tcHV0YWJsZSBkZWYgRTAxIHtOIDog4oSVfSAoZyA6IChGaW4gTiDihpIgQm9vbCkg4oaSIOKEnSkgOiDihJ0gOj0KICAo4oiRIFggOiBGaW4gTiDihpIgQm9vbCwgZyBYKSAvIDIgXiBOCgovLS0gQml0IGZsaXAsIHdyaXR0ZW4gaW5kZXBlbmRlbnRseSBvZiBgRnVuY3Rpb24udXBkYXRlYC4gLS8KZGVmIGZsaXBCaXQge04gOiDihJV9IChYIDogRmluIE4g4oaSIEJvb2wpIChpIDogRmluIE4pIDogRmluIE4g4oaSIEJvb2wgOj0KICBmdW4gayA9PiBpZiBrID0gaSB0aGVuICFYIGkgZWxzZSBYIGsKCnRoZW9yZW0gZmxpcEJpdF9lcSB7TiA6IOKElX0gKFggOiBGaW4gTiDihpIgQm9vbCkgKGkgOiBGaW4gTikgOgogICAgZmxpcEJpdCBYIGkgPSBGdW5jdGlvbi51cGRhdGUgWCBpICghWCBpKSA6PSBieQogIGZ1bmV4dCBrCiAgZXhhY3QgKEZ1bmN0aW9uLnVwZGF0ZV9hcHBseSBYIGkgKCFYIGkpIGspLnN5bW0KCi8tLSBWYXJbcF0gPSBFWyhwIC0gRSBwKV4yXS4gLS8Kbm9uY29tcHV0YWJsZSBkZWYgdmFyMDEge04gOiDihJV9IChwIDogTXZQb2x5bm9taWFsIChGaW4gTikg4oSdKSA6IOKEnSA6PQogIEUwMSAoZnVuIFggPT4gKGV2MDEgcCBYIC0gRTAxIChmdW4gWSA9PiBldjAxIHAgWSkpIF4gMikKCi8tLSBJbmZfaVtwXSA9IEVbKHAoWCkgLSBwKFheaSkpXjJdIChBYXJvbnNvbuKAk0FtYmFpbmlzIG5vcm1hbGlzYXRpb24sIG5vIGZhY3RvciAxLzQpLiAtLwpub25jb21wdXRhYmxlIGRlZiBpbmYwMSB7TiA6IOKElX0gKHAgOiBNdlBvbHlub21pYWwgKEZpbiBOKSDihJ0pIChpIDogRmluIE4pIDog4oSdIDo9CiAgRTAxIChmdW4gWCA9PiAoZXYwMSBwIFggLSBldjAxIHAgKGZsaXBCaXQgWCBpKSkgXiAyKQoKdGhlb3JlbSBjb25qNl9leHA3IDoKICAgIOKIgCAoTiBkIDog4oSVKSAocCA6IE12UG9seW5vbWlhbCAoRmluIE4pIOKEnSksIHAudG90YWxEZWdyZWUg4omkIGQg4oaSCiAgICAgICjiiIAgWCwgZXYwMSBwIFgg4oiIIFNldC5JY2MgKDAgOiDihJ0pIDEpIOKGkgogICAgICDiiIAgzrUgOiDihJ0sIDAgPCDOtSDihpIgzrUg4omkIHZhcjAxIHAg4oaSCiAgICAgIOKIgyBpIDogRmluIE4sICjOtSAvIChkIDog4oSdKSkgXiA3IOKJpCBpbmYwMSBwIGkgOj0gYnkKICBpbnRybyBOIGQgcCBoZCBoYiDOtSBozrUgaHYKICBvYnRhaW4g4p+oaSwgaGnin6kgOj0gQWFyb25zb25BbWJhaW5pcy5hYXJvbnNvbl9hbWJhaW5pcyBOIGQgcCBoZCAoZnVuIFggPT4gaGIgWCkgzrUgaM61IGh2CiAgcmVmaW5lIOKfqGksID9f4p+pCiAgdW5mb2xkIGluZjAxCiAgc2ltcCBvbmx5IFtmbGlwQml0X2VxXQogIGV4YWN0IGhpCgplbmQgQXVkaXRBQQoKI3ByaW50IGF4aW9tcyBBdWRpdEFBLmNvbmo2X2V4cDcK" | base64 -d; echo; echo '#eval IO.println "EXTRA STATEMENT CHECK ELABORATED"'; fi[0m
+2026-12-17T05:29:24.5438082Z [36;1m} > AuditGeneric.lean[0m
+2026-12-17T05:29:24.5438217Z [36;1mcat AuditGeneric.lean[0m
+2026-12-17T05:29:24.5438499Z [36;1mlake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean > audit-out.txt 2>&1 || { tail -80 audit-out.txt; exit 1; }[0m
+2026-12-17T05:29:24.5438861Z [36;1mecho "### AXIOMS (one line per theorem)"; { grep "^AXIOMS" audit-out.txt || true; }[0m
+2026-12-17T05:29:24.5439260Z [36;1mecho "### non-standard axioms (expect none):"; { grep "^AXIOMS" audit-out.txt | grep -vE ': \[((propext|Classical.choice|Quot.sound)(, )?)*\]$' || true; }[0m
+2026-12-17T05:29:24.5439727Z [36;1mecho "### statements (#check), truncated"; { grep -v "has local changes" audit-out.txt | grep -v "^AXIOMS" || true; } | head -400[0m
+2026-12-17T05:29:24.5521698Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:29:24.5521873Z env:
+2026-12-17T05:29:24.5522017Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:29:24.5522190Z ##[endgroup]
+2026-12-17T05:29:24.5634231Z import AaronsonAmbainis
+2026-12-17T05:29:24.5635357Z open Lean in
+2026-12-17T05:29:24.5635609Z #eval show CoreM Unit from do
+2026-12-17T05:29:24.5635998Z   for n in [
+2026-12-17T05:29:24.5636195Z     ``AaronsonAmbainis.aaronson_ambainis
+2026-12-17T05:29:24.5636466Z     , ``AaronsonAmbainis.aaronson_ambainis_explicit
+2026-12-17T05:29:24.5636974Z     , ``AaronsonAmbainis.aaronson_ambainis_pm
+2026-12-17T05:29:24.5637368Z     , ``AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound
+2026-12-17T05:29:24.5637637Z   ] do
+2026-12-17T05:29:24.5638099Z     let ax ← collectAxioms n
+2026-12-17T05:29:24.5638320Z     IO.println s!"AXIOMS {n}: {ax.toList}"
+2026-12-17T05:29:24.5638573Z #check @AaronsonAmbainis.aaronson_ambainis
+2026-12-17T05:29:24.5638845Z #check @AaronsonAmbainis.aaronson_ambainis_explicit
+2026-12-17T05:29:24.5639139Z #check @AaronsonAmbainis.aaronson_ambainis_pm
+2026-12-17T05:29:24.5639440Z #check @AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound
+2026-12-17T05:29:24.5639655Z 
+2026-12-17T05:29:24.5639752Z -- extra (statement match) --
+2026-12-17T05:29:24.5640306Z -- Audit (circuit-complexity-lab): our own transcription of Aaronson–Ambainis Conjecture 6
+2026-12-17T05:29:24.5640632Z -- (arXiv:0911.0996v3), written from the printed conjecture with our own helper definitions,
+2026-12-17T05:29:24.5640941Z -- then closed by the authors' theorem. If the authors' `PrintedConjecture` differed from our
+2026-12-17T05:29:24.5641361Z -- reading (other cube encoding, other flip, other normalisation of variance/influence, other
+2026-12-17T05:29:24.5641613Z -- bound), `exact` below would fail to typecheck.
+2026-12-17T05:29:24.5641783Z namespace AuditAA
+2026-12-17T05:29:24.5641850Z 
+2026-12-17T05:29:24.5641943Z /-- p evaluated at the 0/1 point X (true = 1, false = 0). -/
+2026-12-17T05:29:24.5642239Z noncomputable def ev01 {N : ℕ} (p : MvPolynomial (Fin N) ℝ) (X : Fin N → Bool) : ℝ :=
+2026-12-17T05:29:24.5642520Z   MvPolynomial.eval (fun i => if X i then (1 : ℝ) else 0) p
+2026-12-17T05:29:24.5642652Z 
+2026-12-17T05:29:24.5642711Z /-- Uniform expectation over {0,1}^N. -/
+2026-12-17T05:29:24.5642930Z noncomputable def E01 {N : ℕ} (g : (Fin N → Bool) → ℝ) : ℝ :=
+2026-12-17T05:29:24.5643180Z   (∑ X : Fin N → Bool, g X) / 2 ^ N
+2026-12-17T05:29:24.5643275Z 
+2026-12-17T05:29:24.5643363Z /-- Bit flip, written independently of `Function.update`. -/
+2026-12-17T05:29:24.5643603Z def flipBit {N : ℕ} (X : Fin N → Bool) (i : Fin N) : Fin N → Bool :=
+2026-12-17T05:29:24.5643796Z   fun k => if k = i then !X i else X k
+2026-12-17T05:29:24.5643887Z 
+2026-12-17T05:29:24.5643996Z theorem flipBit_eq {N : ℕ} (X : Fin N → Bool) (i : Fin N) :
+2026-12-17T05:29:24.5644187Z     flipBit X i = Function.update X i (!X i) := by
+2026-12-17T05:29:24.5644342Z   funext k
+2026-12-17T05:29:24.5644464Z   exact (Function.update_apply X i (!X i) k).symm
+2026-12-17T05:29:24.5644578Z 
+2026-12-17T05:29:24.5644647Z /-- Var[p] = E[(p - E p)^2]. -/
+2026-12-17T05:29:24.5644858Z noncomputable def var01 {N : ℕ} (p : MvPolynomial (Fin N) ℝ) : ℝ :=
+2026-12-17T05:29:24.5645071Z   E01 (fun X => (ev01 p X - E01 (fun Y => ev01 p Y)) ^ 2)
+2026-12-17T05:29:24.5645185Z 
+2026-12-17T05:29:24.5645354Z /-- Inf_i[p] = E[(p(X) - p(X^i))^2] (Aaronson–Ambainis normalisation, no factor 1/4). -/
+2026-12-17T05:29:24.5645661Z noncomputable def inf01 {N : ℕ} (p : MvPolynomial (Fin N) ℝ) (i : Fin N) : ℝ :=
+2026-12-17T05:29:24.5645886Z   E01 (fun X => (ev01 p X - ev01 p (flipBit X i)) ^ 2)
+2026-12-17T05:29:24.5646009Z 
+2026-12-17T05:29:24.5646058Z theorem conj6_exp7 :
+2026-12-17T05:29:24.5646246Z     ∀ (N d : ℕ) (p : MvPolynomial (Fin N) ℝ), p.totalDegree ≤ d →
+2026-12-17T05:29:24.5646455Z       (∀ X, ev01 p X ∈ Set.Icc (0 : ℝ) 1) →
+2026-12-17T05:29:24.5646636Z       ∀ ε : ℝ, 0 < ε → ε ≤ var01 p →
+2026-12-17T05:29:24.5647090Z       ∃ i : Fin N, (ε / (d : ℝ)) ^ 7 ≤ inf01 p i := by
+2026-12-17T05:29:24.5647266Z   intro N d p hd hb ε hε hv
+2026-12-17T05:29:24.5663501Z   obtain ⟨i, hi⟩ := AaronsonAmbainis.aaronson_ambainis N d p hd (fun X => hb X) ε hε hv
+2026-12-17T05:29:24.5663962Z   refine ⟨i, ?_⟩
+2026-12-17T05:29:24.5664139Z   unfold inf01
+2026-12-17T05:29:24.5664323Z   simp only [flipBit_eq]
+2026-12-17T05:29:24.5664466Z   exact hi
+2026-12-17T05:29:24.5664681Z 
+2026-12-17T05:29:24.5664726Z end AuditAA
+2026-12-17T05:29:24.5664789Z 
+2026-12-17T05:29:24.5664849Z #print axioms AuditAA.conj6_exp7
+2026-12-17T05:29:24.5664948Z 
+2026-12-17T05:29:24.5665024Z #eval IO.println "EXTRA STATEMENT CHECK ELABORATED"
+2026-12-17T05:29:28.4877102Z ### AXIOMS (one line per theorem)
+2026-12-17T05:29:28.4899472Z AXIOMS AaronsonAmbainis.aaronson_ambainis: [propext, Classical.choice, Quot.sound]
+2026-12-17T05:29:28.4900028Z AXIOMS AaronsonAmbainis.aaronson_ambainis_explicit: [propext, Classical.choice, Quot.sound]
+2026-12-17T05:29:28.4900548Z AXIOMS AaronsonAmbainis.aaronson_ambainis_pm: [propext, Classical.choice, Quot.sound]
+2026-12-17T05:29:28.4901075Z AXIOMS AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound: [propext, Classical.choice, Quot.sound]
+2026-12-17T05:29:28.4901489Z ### non-standard axioms (expect none):
+2026-12-17T05:29:28.4906279Z ### statements (#check), truncated
+2026-12-17T05:29:28.4937551Z AaronsonAmbainis.aaronson_ambainis : AaronsonAmbainis.PrintedConjecture
+2026-12-17T05:29:28.4938034Z AaronsonAmbainis.aaronson_ambainis_explicit : AaronsonAmbainis.ExplicitBound
+2026-12-17T05:29:28.4938476Z AaronsonAmbainis.aaronson_ambainis_pm : AaronsonAmbainis.ExplicitBoundPM
+2026-12-17T05:29:28.4939185Z AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound : AaronsonAmbainis.FbsDegreeBound →
+2026-12-17T05:29:28.4939910Z   AaronsonAmbainis.ExplicitBoundImproved
+2026-12-17T05:29:28.4940258Z 'AuditAA.conj6_exp7' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-17T05:29:28.4940604Z EXTRA STATEMENT CHECK ELABORATED
+2026-12-17T05:29:28.4968512Z ##[group]Run cd work/proj/"."; O=.lake/build/lib/lean
+2026-12-17T05:29:28.4968746Z [36;1mcd work/proj/"."; O=.lake/build/lib/lean[0m
+2026-12-17T05:29:28.4969276Z [36;1mprintf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > NegA.lean[0m
+2026-12-17T05:29:28.4969850Z [36;1mprintf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > NegImportA.lean[0m
+2026-12-17T05:29:28.4970116Z [36;1mlake env lean -R . -o $O/NegA.olean NegA.lean[0m
+2026-12-17T05:29:28.4970330Z [36;1mlake env lean -R . -o $O/NegImportA.olean NegImportA.lean[0m
+2026-12-17T05:29:28.4970530Z [36;1mset +e[0m
+2026-12-17T05:29:28.4970788Z [36;1mecho "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-17T05:29:28.4971285Z [36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-17T05:29:28.4995662Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:29:28.4995840Z env:
+2026-12-17T05:29:28.4995991Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:29:28.4996164Z ##[endgroup]
+2026-12-17T05:29:31.2464665Z ### leanchecker NegImportA (expect 0)
+2026-12-17T05:29:36.8500358Z exit: 0
+2026-12-17T05:29:36.8500595Z ### leanchecker --fresh NegImportA (expect non-zero)
+2026-12-17T05:30:32.0651683Z but it is expected to have type
+2026-12-17T05:30:32.0651902Z   False
+2026-12-17T05:30:32.0686460Z exit: 1
+2026-12-17T05:30:32.0722418Z ##[group]Run cd work/proj/"."
+2026-12-17T05:30:32.0722690Z [36;1mcd work/proj/"."[0m
+2026-12-17T05:30:32.0722891Z [36;1mset +e[0m
+2026-12-17T05:30:32.0723111Z [36;1mecho "### leanchecker --fresh AuditGeneric"[0m
+2026-12-17T05:30:32.0723740Z [36;1m/usr/bin/time -v lake env leanchecker --fresh AuditGeneric 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6[0m
+2026-12-17T05:30:32.0724354Z [36;1mecho "exit: ${PIPESTATUS[0]}"[0m
+2026-12-17T05:30:32.0757578Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:30:32.0757873Z env:
+2026-12-17T05:30:32.0758101Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:30:32.0758378Z ##[endgroup]
+2026-12-17T05:30:32.0805110Z ### leanchecker --fresh AuditGeneric
+2026-12-17T05:46:22.6698628Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:50.58
+2026-12-17T05:46:22.6698974Z 	Maximum resident set size (kbytes): 8520452
+2026-12-17T05:46:22.6704927Z exit: 0
+2026-12-17T05:46:22.6729356Z ##[group]Run cd work/proj/"."
+2026-12-17T05:46:22.6729545Z [36;1mcd work/proj/"."[0m
+2026-12-17T05:46:22.6729731Z [36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+2026-12-17T05:46:22.6729978Z [36;1mN=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin[0m
+2026-12-17T05:46:22.6730163Z [36;1mset +e[0m
+2026-12-17T05:46:22.6730653Z [36;1m/usr/bin/time -v lake env $X AuditGeneric -- AaronsonAmbainis.aaronson_ambainis AaronsonAmbainis.aaronson_ambainis_explicit AaronsonAmbainis.aaronson_ambainis_pm AaronsonAmbainis.aaronson_ambainis_of_fbsDegreeBound > main.ndjson 2> export_time.txt[0m
+2026-12-17T05:46:22.6731338Z [36;1mecho "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt | grep -v -E "Exit status|Page size" || true[0m
+2026-12-17T05:46:22.6731677Z [36;1mls -la main.ndjson; sha256sum main.ndjson[0m
+2026-12-17T05:46:22.6731886Z [36;1mlake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson[0m
+2026-12-17T05:46:22.6732242Z [36;1mfor f in main neg; do[0m
+2026-12-17T05:46:22.6732919Z [36;1m  printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json[0m
+2026-12-17T05:46:22.6733601Z [36;1m  touch pp-$f.txt[0m
+2026-12-17T05:46:22.6734004Z [36;1m  echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json 2>&1 | grep -E "Checked|error|Error|panicked|assert|Elapsed|Maximum resident" | tail -8; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-17T05:46:22.6734419Z [36;1mdone[0m
+2026-12-17T05:46:22.6734753Z [36;1mecho "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq)."[0m
+2026-12-17T05:46:22.6760126Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T05:46:22.6760436Z env:
+2026-12-17T05:46:22.6760641Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-17T05:46:22.6760868Z ##[endgroup]
+2026-12-17T05:46:34.4673740Z export exit: 0
+2026-12-17T05:46:34.4685282Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.78
+2026-12-17T05:46:34.4685598Z 	Maximum resident set size (kbytes): 7194624
+2026-12-17T05:46:34.4712884Z 	Signals delivered: 0
+2026-12-17T05:46:34.4743730Z -rw-r--r-- 1 runner runner 292160047 Dec 17 05:46 main.ndjson
+2026-12-17T05:46:34.6268022Z 7d4c706444f679254f379e475b1b159b74e90e768d669690a641916a7ec2e3a6  main.ndjson
+2026-12-17T05:46:36.0227631Z -rw-r--r-- 1 runner runner 2440 Dec 17 05:46 neg.ndjson
+2026-12-17T05:46:36.0299476Z ### nanoda main
+2026-12-17T05:46:44.3049715Z Checked 46962 declarations with no errors
+2026-12-17T05:46:44.3050063Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.27
+2026-12-17T05:46:44.3050342Z 	Maximum resident set size (kbytes): 330476
+2026-12-17T05:46:44.3054092Z exit: 0
+2026-12-17T05:46:44.3079670Z ### nanoda neg
+2026-12-17T05:46:44.3104358Z thread 'thread_0' (4712) panicked at src/tc.rs:1006:71:
+2026-12-17T05:46:44.3104757Z assertion failed: self.def_eq(u, v)
+2026-12-17T05:46:44.3105067Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+2026-12-17T05:46:44.3105385Z 	Maximum resident set size (kbytes): 3212
+2026-12-17T05:46:44.3109006Z exit: 101
+2026-12-17T05:46:44.3109492Z EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq).
+2026-12-17T05:46:44.3170462Z Cleaning up orphan processes
+2026-12-17T05:46:44.3403060Z Terminate orphan process: pid (3095) (bash)
+2026-12-17T05:46:44.3435998Z Terminate orphan process: pid (4553) (sleep)
+2026-12-17T05:46:44.3515095Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

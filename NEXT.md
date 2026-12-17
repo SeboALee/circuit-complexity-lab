@@ -54,7 +54,12 @@
       B2 lower bound problem. Barrier check incomplete (algebrization, natural proofs, Wilson oracle unverified).
 - [x] Online Steiner Forest audit COMPLETE 2026-12-16 UTC: confirmed as formally stated (runs 49712894857, 49725448757;
       term-level explicit-instance check). Optional: fix audit-generic.yml cache-save path ('./' pattern rejected).
-- [ ] **TOP:** Aaronson–Ambainis (Lean artifact physical-superintelligence/aaronson-ambainis; exposition exists).
+- [ ] **TOP:** Read AA coverage rerun (audit-generic.yml, dispatched 2026-12-17 ~05:55 UTC, same inputs as run
+      49983196645): check the new "COVER" lines (each ≥ 1) and nanoda count. If coverage is 0, nanoda never checked the
+      project theorems → lean4export ignores names; then fix the export step and re-assess the nanoda claims of EARLIER
+      audits (OSF 46,966 decls, ED, UGC, TC0, Goel, Cruz, Ni). Update audits/aaronson-ambainis.md §5a/§6.
+- [x] Aaronson–Ambainis audit DONE 2026-12-17 UTC: confirmed as formally stated by `leanchecker --fresh` (run
+      49983196645), statement check vs arXiv wording; nanoda coverage in doubt (audits/aaronson-ambainis.md §5a).
 - [ ] Low priority Track B triage: Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org,
       5 Nov 2026, AI-assisted, not peer reviewed): E^NP > cN√log N wires for circuits with large/weighted
       symmetric/threshold gates; rests on OAI26 Thm D.1. Unweighted-SYM part follows from OAI26 Cor 1.4 by L1

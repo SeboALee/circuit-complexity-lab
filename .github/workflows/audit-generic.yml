@@ -216,6 +216,12 @@ jobs:
           /usr/bin/time -v lake env $X AuditGeneric -- ${{ inputs.theorems }} > main.ndjson 2> export_time.txt
           echo "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt | grep -v -E "Exit status|Page size" || true
           ls -la main.ndjson; sha256sum main.ndjson
+          # Coverage check (added 2026-12-17 after a reviewer noted near-identical decl counts across audits):
+          # the export must contain each requested theorem's last name component and the project namespace.
+          echo "### export coverage (each count must be >= 1)"
+          for t in ${{ inputs.theorems }}; do echo "COVER ${t##*.}: $(grep -c "\"${t##*.}\"" main.ndjson)"; done
+          for t in ${{ inputs.theorems }}; do echo "COVER ns ${t%%.*}: $(grep -c "\"${t%%.*}\"" main.ndjson)"; break; done
+          echo "lines in export: $(wc -l < main.ndjson)"
           lake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson
           for f in main neg; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
