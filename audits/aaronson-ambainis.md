@@ -1,8 +1,10 @@
 # Audit: Lean formalization of a proof of the Aaronson–Ambainis conjecture (Turturean / PSI)
 
 Status: **Verdict: CONFIRMED as formally stated by the Lean kernel (`leanchecker --fresh`), standard axioms,
-term-level statement check against the arXiv wording. Second-kernel (nanoda) coverage UNVERIFIED — see §5a; a rerun
-with an export coverage check was dispatched 2026-12-17.** See §6 for scope. Not related to P vs NP directly (quantum vs classical query complexity).
+term-level statement check against the arXiv wording. Second kernel (nanoda, 46,962 declarations, no errors): the
+2026-12-17 rerun shows the project's names in the export nanoda checked (name strings only); a record-level check
+that the four theorems themselves were exported is pending (§5a), so nanoda is supporting, not yet full, evidence.**
+See §6 for scope. Not related to P vs NP directly (quantum vs classical query complexity).
 
 ## 1. Claim
 - Paper: D. Turturean (PSI), "A proof of the Aaronson–Ambainis conjecture", arXiv:2611.09773 (title/abstract seen in
@@ -68,21 +70,46 @@ time is not billed). Log: results/aa-replay-49983196645.log.
   otherwise. nanoda on the planted-false export: panic, exit 101 (rejected, as expected).
   (The nanoda export is meant to cover the four theorems, not our AuditAA check; the latter is covered by leanchecker only.)
 
-## 5a. Open problem with the nanoda evidence (verdict reviewer, Critical)
-nanoda checked 46,962 declarations from a 292 MB export here, and 46,966 from a 297 MB export in the unrelated
-Online Steiner Forest audit (results/osf-replay-49712894857.log). Two very different projects giving closures within
-4 declarations of each other is implausible; possible causes: lean4export ignoring the names after `--`, nanoda's
-count meaning something else, or a mostly shared base. The log never shows the AaronsonAmbainis declarations inside
-main.ndjson. Until that is shown, the nanoda result is NOT counted as evidence for this audit (and the same doubt
-applies to earlier audits' nanoda results, see NEXT.md). audit-generic.yml now prints per-theorem coverage counts
-of the export; rerun dispatched (see LOG).
+## 5a. nanoda coverage (verdict reviewer raised it as Critical; resolved 2026-12-17 Pacific)
+Concern: nanoda checked 46,962 declarations here and 46,966 in the unrelated Online Steiner Forest audit; the first
+log never showed the AaronsonAmbainis declarations inside main.ndjson.
+Rerun: audit-generic.yml run 49986834996 (same inputs, one job, 34 min, success; log
+results/aa-coverage-49986834996.log). Findings, read by us in the log:
+- The export is byte-identical to the first run: main.ndjson 292,160,047 bytes, sha256 7d4c7064…e2a6 in both runs.
+  So the coverage lines below describe the same file nanoda checked in run 49983196645 (and again here).
+- Coverage (`grep -c '"<last name component>"' main.ndjson`, exact quoted string): aaronson_ambainis 1,
+  aaronson_ambainis_explicit 1, aaronson_ambainis_pm 1, aaronson_ambainis_of_fbsDegreeBound 1; the string
+  "AaronsonAmbainis" 48 times (names are interned per (prefix, string), and private names repeat module prefixes,
+  so many entries are expected). 5,414,185 lines.
+- nanoda main: "Checked 46962 declarations with no errors", exit 0; nanoda negative control: panic in def_eq, exit 101.
+- What this does and does not show (adversarial review, H1/L2): the name-string count is 1 whether the string is a
+  theorem's own name or only the prefix of a helper such as `aaronson_ambainis.proof_1` (names are stored once
+  each), and the grep matched only the last component. So it separates "project absent from the export" (the
+  original worry; ruled out) from "project present", but NOT "the four theorems checked" from "only helpers
+  exported". nanoda's "Checked N declarations" does not itself list the roots either. A record-level check
+  (tools/export_coverage.py: resolves name ids to full names and requires a thm/def record for each requested
+  theorem; tested on a synthetic export incl. the helper-only case) is now in audit-generic.yml; it has not yet
+  run on this export.
+- Near-equal counts (46,962 vs OSF 46,966; M1): different file hashes are expected anyway because the requested
+  theorems differ, so they do not by themselves rule out a mostly constant export. Better evidence that counts track
+  the requested closure: across our audits nanoda counts range from 39,117 to 80,915. Both AA and OSF closures are
+  presumably dominated by similar Mathlib material (OSF used lean4export v4.34.0, AA v4.33.0); we offer no further
+  explanation of the near-equality.
+- Whole module vs closure (L1): if lean4export exported more than the closure, more would be checked, not less, so
+  this does not weaken coverage; 46,962 is far below all of Mathlib, so a closure is the likelier reading.
+Residual caveats: (1) record-level coverage pending (above); (2) lean4export is trusted; (3) both kernels consume
+the same elaborated declarations; (4) our AuditAA statement check is covered by leanchecker only, not nanoda.
+Earlier audits (OSF, ED, UGC, TC0, Goel, Cruz, Ni; M2): their exports were never coverage-checked and some used
+other workflows; their second-kernel (nanoda) coverage is UNVERIFIED and they should be read as one-kernel results
+plus an unverified nanoda pass until rechecked.
 
 ## 6. Verdict
-**CONFIRMED as formally stated (2026-12-16 Pacific / 12-17 UTC), one kernel.** The four theorems of Main.lean at
+**CONFIRMED as formally stated (2026-12-16 Pacific / 12-17 UTC), Lean kernel; nanoda supporting (updated 12-17 Pacific).** The four theorems of Main.lean at
 commit 2a6ceae, and our check, typecheck in the Lean kernel replayed from an empty environment
 (`leanchecker --fresh`, which re-checks the downloaded Mathlib oleans' declarations but not that they match
 Mathlib's source; our control shows `--fresh` rejects a bad declaration in an imported module) using only the
-standard axioms. The nanoda second-kernel result is pending a coverage check (§5a), and `aaronson_ambainis` proves our own transcription of Aaronson–Ambainis
+standard axioms. nanoda checked the export without errors, and the project's names are in it, but record-level coverage of the four
+theorems is pending (§5a); our AuditAA check is leanchecker-only. `aaronson_ambainis` proves our own transcription of Aaronson–Ambainis
 Conjecture 6 (arXiv:0911.0996v3 wording, verified) with exponent 7: Inf_i[p] ≥ (ε/d)^7.
 Scope: (1) a statement about the formal objects (MvPolynomial over ℝ, total degree, uniform sums over Fin N → Bool),
 which we and the reviewer read as a faithful, slightly stronger form of the printed conjecture; (2) the
@@ -113,3 +140,10 @@ with the OSF audit (§5a; verdict downgraded to one kernel, rerun dispatched). H
 overclaim (shared oleans, lean4export trusted, our check only in leanchecker) → reworded. Medium — `--fresh` scope
 vs Mathlib cache, control only covers imported modules → stated in §6. Low — Mathlib version/manifest rev and the
 identity of the 4 `sorry` hits come from our local clone, not the CI log; "8.5 GB" = 8,520,452 KB.
+
+Third subagent (coverage rerun, §5a), 2026-12-17 Pacific: no Critical; all quoted numbers match the logs. High —
+(H1) a name-string count does not show the theorem record was exported (helper prefixes); (H2) Status line dropped
+that caveat → both fixed: wording downgraded, record-level checker tools/export_coverage.py added to the workflow.
+Medium — (M1) "coincidence" argument weak (hash difference expected; lean4export versions differ) → reworded;
+(M2) earlier audits' nanoda results overstated → now "coverage unverified". Low — whole-module vs closure, nanoda
+count lists no roots, AuditAA leanchecker-only → all added.

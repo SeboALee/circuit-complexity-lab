@@ -54,10 +54,14 @@
       B2 lower bound problem. Barrier check incomplete (algebrization, natural proofs, Wilson oracle unverified).
 - [x] Online Steiner Forest audit COMPLETE 2026-12-16 UTC: confirmed as formally stated (runs 49712894857, 49725448757;
       term-level explicit-instance check). Optional: fix audit-generic.yml cache-save path ('./' pattern rejected).
-- [ ] **TOP:** Read AA coverage rerun (audit-generic.yml, run 49986834996, dispatched 2026-12-17 05:49 UTC, same inputs as run
-      49983196645): check the new "COVER" lines (each ≥ 1) and nanoda count. If coverage is 0, nanoda never checked the
-      project theorems → lean4export ignores names; then fix the export step and re-assess the nanoda claims of EARLIER
-      audits (OSF 46,966 decls, ED, UGC, TC0, Goel, Cruz, Ni). Update audits/aaronson-ambainis.md §5a/§6.
+- [x] AA coverage rerun 49986834996 read 2026-12-17 Pacific: COVER lines all ≥ 1 (names present), export byte-identical
+      to the first run, nanoda 46,962 ok. Reviewer: name strings don't prove the theorem records were exported →
+      added tools/export_coverage.py (record-level) to audit-generic.yml.
+- [ ] **TOP:** Read record-level rerun of AA (audit-generic.yml, same inputs, dispatched 2026-12-17 Pacific — run id in
+      LOG): lines "RECORD <name>: thm" for all four theorems and "RECORD coverage: OK". If OK, upgrade
+      audits/aaronson-ambainis.md Status/§5a/§6 to two kernels (shared inputs). If MISSING, nanoda did not check the
+      theorems: say so and investigate lean4export's handling of names after `--`. Then (low priority, ~20–35 min
+      each, public repo so not billed) consider rerunning earlier audits whose nanoda coverage is unverified.
 - [x] Aaronson–Ambainis audit DONE 2026-12-17 UTC: confirmed as formally stated by `leanchecker --fresh` (run
       49983196645), statement check vs arXiv wording; nanoda coverage in doubt (audits/aaronson-ambainis.md §5a).
 - [ ] Low priority Track B triage: Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org,

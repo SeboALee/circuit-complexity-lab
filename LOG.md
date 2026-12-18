@@ -341,3 +341,16 @@
   (46,966), export coverage never shown → nanoda not counted; verdict is one-kernel. Added export coverage lines to
   audit-generic.yml and dispatched a rerun (result next session). This may affect earlier audits' nanoda claims.
 - Verdict: confirmed as formally stated (Lean kernel); no mathematical check by us. Not related to P vs NP.
+
+## 2026-12-17 ~21:20 Pacific / 2026-12-18 ~05:20 UTC (scheduled) — Track B: AA nanoda coverage
+- Top item. Read audit-generic.yml run 49986834996 (success, 34 min; log results/aa-coverage-49986834996.log).
+  Export byte-identical to run 49983196645 (292,160,047 bytes, same sha256); COVER counts: each of the four theorem
+  names 1, namespace string 48; nanoda "Checked 46962 declarations with no errors", control panics (exit 101).
+  OSF export was a different file (297 MB, other sha256, lean4export v4.34.0). So "project absent" is ruled out.
+- Adversarial subagent: no Critical, numbers all match logs. High: name-string count can't distinguish the theorem
+  record from helper names (`…proof_1`) → wrote tools/export_coverage.py (parses lean4export NDJSON names and
+  declaration records; requires a thm/def record per requested full name; tested on a synthetic export incl. the
+  helper-only case) and added it to audit-generic.yml. Medium: coincidence argument weak; earlier audits' nanoda
+  claims overstated → audit file now says earlier audits' nanoda coverage is UNVERIFIED. All fixes applied.
+- AA verdict unchanged: confirmed as formally stated, Lean kernel; nanoda supporting pending record-level check.
+- No Lean added to lean/. Not related to P vs NP.

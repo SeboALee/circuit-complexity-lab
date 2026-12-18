@@ -83,6 +83,12 @@ jobs:
           df -h / /mnt || true
           df -h /; nproc; free -g
 
+      - name: Our tools (record-level export coverage check, tools/export_coverage.py)
+        uses: actions/checkout@v4
+        with:
+          path: lab
+          sparse-checkout: tools
+
       - name: Fetch project; source scan
         run: |
           mkdir work && cd work
@@ -222,6 +228,9 @@ jobs:
           for t in ${{ inputs.theorems }}; do echo "COVER ${t##*.}: $(grep -c "\"${t##*.}\"" main.ndjson)"; done
           for t in ${{ inputs.theorems }}; do echo "COVER ns ${t%%.*}: $(grep -c "\"${t%%.*}\"" main.ndjson)"; break; done
           echo "lines in export: $(wc -l < main.ndjson)"
+          # Record-level check (added 2026-12-17, reviewer H1): each requested full name must carry a thm/def
+          # record in the export, not merely appear as a name string (e.g. as prefix of Foo.bar.proof_1).
+          python3 $GITHUB_WORKSPACE/lab/tools/export_coverage.py main.ndjson ${{ inputs.theorems }}; echo "record check exit: $?"
           lake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson
           for f in main neg; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
