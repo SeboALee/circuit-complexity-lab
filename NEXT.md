@@ -57,8 +57,8 @@
 - [x] AA coverage rerun 49986834996 read 2026-12-17 Pacific: COVER lines all ≥ 1 (names present), export byte-identical
       to the first run, nanoda 46,962 ok. Reviewer: name strings don't prove the theorem records were exported →
       added tools/export_coverage.py (record-level) to audit-generic.yml.
-- [ ] **TOP:** Read record-level rerun of AA (audit-generic.yml, same inputs, dispatched 2026-12-17 Pacific — run id in
-      LOG): lines "RECORD <name>: thm" for all four theorems and "RECORD coverage: OK". If OK, upgrade
+- [ ] **TOP:** Read record-level rerun of AA (audit-generic.yml, same inputs, run 50232077780, dispatched
+      2026-12-18 05:25 UTC): lines "RECORD <name>: thm" for all four theorems and "RECORD coverage: OK". If OK, upgrade
       audits/aaronson-ambainis.md Status/§5a/§6 to two kernels (shared inputs). If MISSING, nanoda did not check the
       theorems: say so and investigate lean4export's handling of names after `--`. Then (low priority, ~20–35 min
       each, public repo so not billed) consider rerunning earlier audits whose nanoda coverage is unverified.

@@ -352,5 +352,7 @@
   declaration records; requires a thm/def record per requested full name; tested on a synthetic export incl. the
   helper-only case) and added it to audit-generic.yml. Medium: coincidence argument weak; earlier audits' nanoda
   claims overstated → audit file now says earlier audits' nanoda coverage is UNVERIFIED. All fixes applied.
+- Dispatched once: audit-generic.yml run 50232077780 (same AA inputs, one job ~35 min, public repo so not billed);
+  result next session.
 - AA verdict unchanged: confirmed as formally stated, Lean kernel; nanoda supporting pending record-level check.
 - No Lean added to lean/. Not related to P vs NP.
