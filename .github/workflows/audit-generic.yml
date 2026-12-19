@@ -232,9 +232,17 @@ jobs:
           # record in the export, not merely appear as a name string (e.g. as prefix of Foo.bar.proof_1).
           python3 $GITHUB_WORKSPACE/lab/tools/export_coverage.py main.ndjson ${{ inputs.theorems }}; echo "record check exit: $?"
           lake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson
-          for f in main neg; do
+          # Targeted mutation control (added 2026-12-18): first requested theorem gets the second one's proof term,
+          # one line changed in the audited export; nanoda must reject it. Skipped if fewer than 2 theorems.
+          set -- ${{ inputs.theorems }}
+          FILES="main neg"
+          if [ $# -ge 2 ]; then
+            python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$1" "$2"; echo "mutate exit: $?"
+            [ -s mut.ndjson ] && FILES="main neg mut"
+          else echo "MUTATE skipped: fewer than 2 theorems"; fi
+          for f in $FILES; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
             touch pp-$f.txt
             echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json 2>&1 | grep -E "Checked|error|Error|panicked|assert|Elapsed|Maximum resident" | tail -8; echo "exit: ${PIPESTATUS[0]}"
           done
-          echo "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq)."
+          echo "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero."
