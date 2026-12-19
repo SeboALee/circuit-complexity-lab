@@ -1,9 +1,11 @@
 # Audit: Lean formalization of a proof of the Aaronson–Ambainis conjecture (Turturean / PSI)
 
 Status: **Verdict: CONFIRMED as formally stated by the Lean kernel (`leanchecker --fresh`), standard axioms,
-term-level statement check against the arXiv wording. Second kernel (nanoda, 46,962 declarations, no errors): the
-2026-12-17 rerun shows the project's names in the export nanoda checked (name strings only); a record-level check
-that the four theorems themselves were exported is pending (§5a), so nanoda is supporting, not yet full, evidence.**
+term-level statement check against the arXiv wording. Second kernel: nanoda checked the export without errors
+(46,962 declarations), and a record-level check (run 50232077780, 2026-12-18) shows all four theorems are `thm`
+records in that export, with the record count equal to nanoda's count (§5a). Whether nanoda actually checks the
+target records awaits a targeted mutation control (run 50448531627, PENDING); until then nanoda is a pass with
+record-level coverage, not a confirmed second kernel (shared elaborated inputs; lean4export trusted).**
 See §6 for scope. Not related to P vs NP directly (quantum vs classical query complexity).
 
 ## 1. Claim
@@ -97,19 +99,46 @@ results/aa-coverage-49986834996.log). Findings, read by us in the log:
   explanation of the near-equality.
 - Whole module vs closure (L1): if lean4export exported more than the closure, more would be checked, not less, so
   this does not weaken coverage; 46,962 is far below all of Mathlib, so a closure is the likelier reading.
-Residual caveats: (1) record-level coverage pending (above); (2) lean4export is trusted; (3) both kernels consume
+Record-level rerun (2026-12-18): audit-generic.yml run 50232077780 (same inputs, one job, 32 min, success; log
+results/aa-record-50232077780.log). Read by us in the log:
+- Export again byte-identical (292,160,047 bytes, sha256 7d4c7064…e2a6), so this is the same file nanoda checked in
+  runs 49983196645 and 49986834996.
+- tools/export_coverage.py: "RECORD scan: 287090 names, 46962 declaration records"; "RECORD
+  AaronsonAmbainis.aaronson_ambainis: thm", same for _explicit, _pm, _of_fbsDegreeBound; "RECORD coverage: OK", exit 0.
+  Each requested full name carries exactly one `thm` record (no duplicate, no def).
+- nanoda main: "Checked 46962 declarations with no errors", exit 0 (12.5 s wall, 2 threads, 332,576 KiB ≈ 325 MiB max RSS); control panic
+  in def_eq, exit 101. The tool's record count (thm/def/axiom/opaque/quot records plus each inductive type, ctor and
+  rec) equals nanoda's count exactly: consistent with nanoda loading every declaration record; it does not show each was checked.
+- What this still does not show: that nanoda type-checked each target record's value against its type (rather than,
+  say, skipping it). nanoda's speed (8–15 s for ~47k declarations across our runs) is not by itself evidence either
+  way. The NegA control is a separate tiny file. So a targeted mutation control was added: tools/mutate_export.py
+  replaces aaronson_ambainis's proof term id with aaronson_ambainis_explicit's (one line changed, types differ);
+  nanoda must reject. Run 50448531627 (2026-12-19 UTC, ~37 min, success; log results/aa-mutate-50448531627.log):
+  export byte-identical again (same sha256), RECORD coverage OK, nanoda main "Checked 46962 declarations with no
+  errors" exit 0, NegA control def_eq panic exit 101. Mutation: "MUTATE AaronsonAmbainis.aaronson_ambainis: line
+  5396445, value 5062781 -> 5067637 (donor …_explicit); types 5062761 vs 5067519"; nanoda mut exit 101 but the panic
+  is in the PARSER (src/parser.rs:591, "(idx as usize) < self.dag.exprs.len()"): the donor's proof-term id is defined
+  later in the file than the target record, so nanoda rejected an ill-formed file, not an ill-typed theorem.
+  **Mutation control INCONCLUSIVE** (exactly the reviewer's H3a prediction). Fix: mutate_export.py now refuses a donor
+  defined after the target and checks levelParams; the workflow retries with target/donor swapped (target
+  _explicit, donor aaronson_ambainis, whose record precedes it), keeps the panic message (`grep -A2`), and prints loud
+  verdict lines. Rerun: see LOG/NEXT (PENDING).
+  Earlier note, still relevant for reading the rerun: Reviewer caveats for reading it: the rejection must be a def_eq/type
+  mismatch, not a missing-id or universe-parameter crash; the two statements (exponent 7 vs explicit
+  c·ε^{5/2}/d⁶ real-power bound) are different propositions, not definitionally equal by unfolding.
+Residual caveats: (1) record-level coverage DONE (above); targeted mutation control pending; (2) lean4export is trusted; (3) both kernels consume
 the same elaborated declarations; (4) our AuditAA statement check is covered by leanchecker only, not nanoda.
 Earlier audits (OSF, ED, UGC, TC0, Goel, Cruz, Ni; M2): their exports were never coverage-checked and some used
 other workflows; their second-kernel (nanoda) coverage is UNVERIFIED and they should be read as one-kernel results
 plus an unverified nanoda pass until rechecked.
 
 ## 6. Verdict
-**CONFIRMED as formally stated (2026-12-16 Pacific / 12-17 UTC), Lean kernel; nanoda supporting (updated 12-17 Pacific).** The four theorems of Main.lean at
+**CONFIRMED as formally stated (2026-12-16 Pacific / 12-17 UTC), Lean kernel; nanoda pass with record-level coverage, mutation control pending (updated 2026-12-18 Pacific).** The four theorems of Main.lean at
 commit 2a6ceae, and our check, typecheck in the Lean kernel replayed from an empty environment
 (`leanchecker --fresh`, which re-checks the downloaded Mathlib oleans' declarations but not that they match
 Mathlib's source; our control shows `--fresh` rejects a bad declaration in an imported module) using only the
-standard axioms. nanoda checked the export without errors, and the project's names are in it, but record-level coverage of the four
-theorems is pending (§5a); our AuditAA check is leanchecker-only. `aaronson_ambainis` proves our own transcription of Aaronson–Ambainis
+standard axioms. nanoda checked the export without errors, and all four theorems are `thm` records in it (record-level
+check, §5a); targeted mutation control pending; our AuditAA check is leanchecker-only. `aaronson_ambainis` proves our own transcription of Aaronson–Ambainis
 Conjecture 6 (arXiv:0911.0996v3 wording, verified) with exponent 7: Inf_i[p] ≥ (ε/d)^7.
 Scope: (1) a statement about the formal objects (MvPolynomial over ℝ, total degree, uniform sums over Fin N → Bool),
 which we and the reviewer read as a faithful, slightly stronger form of the printed conjecture; (2) the

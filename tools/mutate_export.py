@@ -48,13 +48,20 @@ def main():
         if nm not in recs:
             print(f"MUTATE error: no thm record for {nm}"); sys.exit(2)
     tln, t = recs[target]
-    _, d = recs[donor]
+    dln, d = recs[donor]
+    # Reviewer H3 (2026-12-18): avoid rejections for unrelated reasons.
+    if dln > tln:
+        print(f"MUTATE error: donor record (line {dln + 1}) after target (line {tln + 1}); its proof term may be "
+              "undefined at the target. Swap target and donor."); sys.exit(2)
+    if t.get("levelParams") != d.get("levelParams"):
+        print("MUTATE error: different levelParams; rejection could be a universe error, not a type mismatch")
+        sys.exit(2)
     if t["type"] == d["type"]:
         print("MUTATE error: same type id; mutation would not be detectable"); sys.exit(2)
     if t["value"] == d["value"]:
         print("MUTATE error: same value id"); sys.exit(2)
     print(f"MUTATE {target}: line {tln + 1}, value {t['value']} -> {d['value']} (donor {donor}); "
-          f"types {t['type']} vs {d['type']}")
+          f"types {t['type']} vs {d['type']}; donor line {dln + 1}")
     changed = 0
     with open(src) as f, open(dst, "w") as g:
         for ln, line in enumerate(f):
@@ -65,7 +72,10 @@ def main():
                 changed += 1
             else:
                 g.write(line)
-    print(f"MUTATE written: {dst}, lines changed: {changed}")
+    with open(src) as f, open(dst) as g:
+        diff = sum(1 for a, b in zip(f, g) if a != b)
+    print(f"MUTATE written: {dst}, lines changed: {changed}, lines differing on re-read: {diff}")
+    changed = changed if diff == 1 else 0
     sys.exit(0 if changed == 1 else 2)
 
 if __name__ == "__main__":

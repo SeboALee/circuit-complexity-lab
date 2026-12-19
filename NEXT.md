@@ -57,11 +57,16 @@
 - [x] AA coverage rerun 49986834996 read 2026-12-17 Pacific: COVER lines all ≥ 1 (names present), export byte-identical
       to the first run, nanoda 46,962 ok. Reviewer: name strings don't prove the theorem records were exported →
       added tools/export_coverage.py (record-level) to audit-generic.yml.
-- [ ] **TOP:** Read record-level rerun of AA (audit-generic.yml, same inputs, run 50232077780, dispatched
-      2026-12-18 05:25 UTC): lines "RECORD <name>: thm" for all four theorems and "RECORD coverage: OK". If OK, upgrade
-      audits/aaronson-ambainis.md Status/§5a/§6 to two kernels (shared inputs). If MISSING, nanoda did not check the
-      theorems: say so and investigate lean4export's handling of names after `--`. Then (low priority, ~20–35 min
-      each, public repo so not billed) consider rerunning earlier audits whose nanoda coverage is unverified.
+- [x] AA record-level rerun 50232077780 read 2026-12-18 Pacific: "RECORD coverage: OK" (all four `thm` records), record
+      count 46,962 = nanoda's count. Reviewer: still doesn't show nanoda checks the target values → added
+      tools/mutate_export.py (targeted mutation control) to audit-generic.yml.
+- [ ] **TOP:** Read AA mutation-control run 50448531627 (dispatched 2026-12-19 05:23 UTC, workflow at d61191e, i.e. the
+      first version of the mutation step, without the later hardening): "MUTATE ..." line (target line, donor; the
+      first version did not check line order or levelParams), "### nanoda mut" must be non-zero AND the panic must be a
+      def_eq/type-check site (tc.rs), not a missing-id/parse crash. If good, upgrade audits/aaronson-ambainis.md to
+      "two kernels (shared inputs)". If the crash site is unclear, rerun once with the hardened workflow (loud verdict
+      lines, `grep -A2`). Then (low priority, ~35 min each, public repo so not billed) rerun earlier audits (OSF first,
+      then ED, UGC, TC0, Goel, Cruz, Ni) through audit-generic.yml to get record-level + mutation coverage for nanoda.
 - [x] Aaronson–Ambainis audit DONE 2026-12-17 UTC: confirmed as formally stated by `leanchecker --fresh` (run
       49983196645), statement check vs arXiv wording; nanoda coverage in doubt (audits/aaronson-ambainis.md §5a).
 - [ ] Low priority Track B triage: Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org,
