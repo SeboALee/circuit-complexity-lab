@@ -113,7 +113,7 @@ results/aa-record-50232077780.log). Read by us in the log:
   say, skipping it). nanoda's speed (8–15 s for ~47k declarations across our runs) is not by itself evidence either
   way. The NegA control is a separate tiny file. So a targeted mutation control was added: tools/mutate_export.py
   replaces aaronson_ambainis's proof term id with aaronson_ambainis_explicit's (one line changed, types differ);
-  nanoda must reject. Run 50448531627 (2026-12-19 UTC, ~37 min, success; log results/aa-mutate-50448531627.log):
+  nanoda must reject. Run 50448531627 (2026-12-19 UTC, 32 min, success; log results/aa-mutate-50448531627.log):
   export byte-identical again (same sha256), RECORD coverage OK, nanoda main "Checked 46962 declarations with no
   errors" exit 0, NegA control def_eq panic exit 101. Mutation: "MUTATE AaronsonAmbainis.aaronson_ambainis: line
   5396445, value 5062781 -> 5067637 (donor …_explicit); types 5062761 vs 5067519"; nanoda mut exit 101 but the panic
@@ -122,7 +122,7 @@ results/aa-record-50232077780.log). Read by us in the log:
   **Mutation control INCONCLUSIVE** (exactly the reviewer's H3a prediction). Fix: mutate_export.py now refuses a donor
   defined after the target and checks levelParams; the workflow retries with target/donor swapped (target
   _explicit, donor aaronson_ambainis, whose record precedes it), keeps the panic message (`grep -A2`), and prints loud
-  verdict lines. Rerun: see LOG/NEXT (PENDING).
+  verdict lines. Rerun with hardened workflow: run 50451762586 (PENDING).
   Earlier note, still relevant for reading the rerun: Reviewer caveats for reading it: the rejection must be a def_eq/type
   mismatch, not a missing-id or universe-parameter crash; the two statements (exponent 7 vs explicit
   c·ε^{5/2}/d⁶ real-power bound) are different propositions, not definitionally equal by unfolding.

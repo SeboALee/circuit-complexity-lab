@@ -60,13 +60,17 @@
 - [x] AA record-level rerun 50232077780 read 2026-12-18 Pacific: "RECORD coverage: OK" (all four `thm` records), record
       count 46,962 = nanoda's count. Reviewer: still doesn't show nanoda checks the target values → added
       tools/mutate_export.py (targeted mutation control) to audit-generic.yml.
-- [ ] **TOP:** Read AA mutation-control run 50448531627 (dispatched 2026-12-19 05:23 UTC, workflow at d61191e, i.e. the
-      first version of the mutation step, without the later hardening): "MUTATE ..." line (target line, donor; the
-      first version did not check line order or levelParams), "### nanoda mut" must be non-zero AND the panic must be a
-      def_eq/type-check site (tc.rs), not a missing-id/parse crash. If good, upgrade audits/aaronson-ambainis.md to
-      "two kernels (shared inputs)". If the crash site is unclear, rerun once with the hardened workflow (loud verdict
-      lines, `grep -A2`). Then (low priority, ~35 min each, public repo so not billed) rerun earlier audits (OSF first,
-      then ED, UGC, TC0, Goel, Cruz, Ni) through audit-generic.yml to get record-level + mutation coverage for nanoda.
+- [x] AA mutation-control run 50448531627 read 2026-12-18 Pacific: INCONCLUSIVE — nanoda rejected in the parser
+      (donor proof-term id defined after the target record), not in the type checker. Tool + workflow hardened (c5beaec).
+- [ ] **TOP:** Read AA mutation-control rerun 50451762586 (hardened workflow c5beaec, dispatched 2026-12-19 05:59 UTC):
+      expect "MUTATE error: donor ... after target" for the first order, then "MUTATE AaronsonAmbainis.aaronson_ambainis_explicit
+      ... donor line < target line", "lines differing on re-read: 1", "### nanoda mut" non-zero with the panic in
+      src/tc.rs (def_eq / type check), NOT src/parser.rs, and the line "MUTATION CONTROL rejected". Also
+      "NANODA MAIN FAILED"/"ACCEPTED (bad)" must be absent. If good: upgrade audits/aaronson-ambainis.md to two kernels
+      (shared inputs), with an adversarial review of that upgrade. If the panic is elsewhere, record and investigate
+      (do not dispatch more than once per session). Then (low priority, ~35 min each, public repo so not billed) rerun
+      earlier audits (OSF first, then ED, UGC, TC0, Goel, Cruz, Ni) through audit-generic.yml for record-level +
+      mutation coverage of nanoda.
 - [x] Aaronson–Ambainis audit DONE 2026-12-17 UTC: confirmed as formally stated by `leanchecker --fresh` (run
       49983196645), statement check vs arXiv wording; nanoda coverage in doubt (audits/aaronson-ambainis.md §5a).
 - [ ] Low priority Track B triage: Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org,

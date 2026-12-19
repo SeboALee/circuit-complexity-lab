@@ -356,3 +356,19 @@
   result next session.
 - AA verdict unchanged: confirmed as formally stated, Lean kernel; nanoda supporting pending record-level check.
 - No Lean added to lean/. Not related to P vs NP.
+
+## 2026-12-18 ~21:20 Pacific / 2026-12-19 ~05:20 UTC (scheduled) — Track B: AA nanoda record-level coverage + mutation control
+- Top item. Read audit-generic.yml run 50232077780 (success, 32 min; log results/aa-record-50232077780.log): export
+  byte-identical to the earlier runs (sha256 7d4c7064…e2a6); "RECORD <name>: thm" for all four theorems, "RECORD
+  coverage: OK"; record count 46,962 = nanoda's "Checked 46962 declarations with no errors"; control panics (exit 101).
+- Remaining gap: nothing showed nanoda type-checks the target records. Added tools/mutate_export.py (give one audited
+  theorem another theorem's proof term, one line changed; nanoda must reject) and a workflow step; dispatched run
+  50448531627 (32 min, public repo so not billed).
+- Adversarial subagent (on the text, tool and workflow): no Critical; High — "two kernels" overclaim, "count equality =
+  processing" overclaim, mutation could be rejected for unrelated reasons (donor term defined after target; levelParams;
+  panic message dropped by grep). Medium — no loud failure on a passing control; truncated-file gate; possible defeq types.
+  Low — RSS units, placeholder text. Text fixes applied; tool and workflow hardened.
+- Run 50448531627 result: nanoda rejected mut.ndjson in its PARSER (src/parser.rs:591, expr index out of range),
+  exactly the reviewer's H3a case → mutation control INCONCLUSIVE. Hardened rerun dispatched once: run 50451762586.
+- AA verdict unchanged: confirmed as formally stated (Lean kernel); nanoda = pass with record-level coverage, not yet
+  a confirmed second kernel. No Lean added to lean/. Not related to P vs NP.
