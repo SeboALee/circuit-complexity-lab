@@ -244,9 +244,11 @@ jobs:
           else echo "MUTATE skipped: fewer than 2 theorems"; fi
           for f in $FILES; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
+            # 2026-12-19 reviewer: for the mutation run use 1 thread + backtrace so the failing caller is visible.
+            if [ "$f" = mut ]; then sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-mut.json; export RUST_BACKTRACE=1; else unset RUST_BACKTRACE; fi
             touch pp-$f.txt
             echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?
-            grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"
+            grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; [ "$f" = mut ] && grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30 || true; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"
             eval "RC_$f=$rc"
           done
           # Loud verdicts (reviewer M2, 2026-12-18): main must pass, controls must be rejected.

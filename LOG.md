@@ -372,3 +372,17 @@
   exactly the reviewer's H3a case → mutation control INCONCLUSIVE. Hardened rerun dispatched once: run 50451762586.
 - AA verdict unchanged: confirmed as formally stated (Lean kernel); nanoda = pass with record-level coverage, not yet
   a confirmed second kernel. No Lean added to lean/. Not related to P vs NP.
+
+## 2026-12-19 ~21:20 Pacific / 2026-12-20 ~05:20 UTC (scheduled) — Track B: AA nanoda mutation control read
+- Top item. Read audit-generic.yml run 50451762586 (success; job 28 min 31 s; log results/aa-mutation-50451762586.log).
+  Export byte-identical (sha256 7d4c7064…e2a6); RECORD coverage OK. First ordering refused as designed (donor after
+  target); swapped: `aaronson_ambainis_explicit` given `aaronson_ambainis`'s proof term, 1 line differing. nanoda main
+  "Checked 46962 declarations with no errors" exit 0; NegA control and mutant both panic at src/tc.rs:1006:71
+  "assertion failed: self.def_eq(u, v)" exit 101 — type checker, not parser. Checked in nanoda source @7aa17cf:
+  line 1006 is assert_def_eq; callers are the declaration value-vs-type check and inference arg checks.
+- AA audit upgraded: two kernels with shared inputs (nanoda mutation-tested on `_explicit`; other three theorems by the
+  shared code path). lean4export trusted; no backtrace, so the failing declaration is not named.
+- Adversarial subagent: no Critical; High — timing argument invalid (threads continue after a panic), run duration
+  misquoted; Medium — "second kernel" scope, nanoda can unfold theorem values (caveat real), §6 date retroactive; Low —
+  single run, thread not tied to declaration. All fixed. Workflow: mut nanoda run now 1 thread + RUST_BACKTRACE=1.
+- No dispatch this session; no Lean added to lean/. Not related to P vs NP.

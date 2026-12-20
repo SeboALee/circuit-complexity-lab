@@ -62,15 +62,16 @@
       tools/mutate_export.py (targeted mutation control) to audit-generic.yml.
 - [x] AA mutation-control run 50448531627 read 2026-12-18 Pacific: INCONCLUSIVE — nanoda rejected in the parser
       (donor proof-term id defined after the target record), not in the type checker. Tool + workflow hardened (c5beaec).
-- [ ] **TOP:** Read AA mutation-control rerun 50451762586 (hardened workflow c5beaec, dispatched 2026-12-19 05:59 UTC):
-      expect "MUTATE error: donor ... after target" for the first order, then "MUTATE AaronsonAmbainis.aaronson_ambainis_explicit
-      ... donor line < target line", "lines differing on re-read: 1", "### nanoda mut" non-zero with the panic in
-      src/tc.rs (def_eq / type check), NOT src/parser.rs, and the line "MUTATION CONTROL rejected". Also
-      "NANODA MAIN FAILED"/"ACCEPTED (bad)" must be absent. If good: upgrade audits/aaronson-ambainis.md to two kernels
-      (shared inputs), with an adversarial review of that upgrade. If the panic is elsewhere, record and investigate
-      (do not dispatch more than once per session). Then (low priority, ~35 min each, public repo so not billed) rerun
-      earlier audits (OSF first, then ED, UGC, TC0, Goel, Cruz, Ni) through audit-generic.yml for record-level +
-      mutation coverage of nanoda.
+- [x] AA mutation-control rerun 50451762586 read 2026-12-19 Pacific: nanoda rejected the one-line mutation of
+      `aaronson_ambainis_explicit`'s proof term in its type checker (src/tc.rs:1006 assert_def_eq), main passed, controls
+      behave → audits/aaronson-ambainis.md upgraded to two kernels with shared inputs (mutation on `_explicit` only).
+      Reviewer fixes applied; workflow now runs the mut check with 1 thread + RUST_BACKTRACE=1.
+- [ ] **TOP (low priority, ~35 min runner time each, public repo so not billed; dispatch at most once per session):**
+      rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda — OSF first (inputs in
+      audits/online-steiner-forest-greedy.md / LOG 2026-12-16), then ED, UGC, TC0, Goel, Cruz, Ni. Read the new backtrace
+      lines: the failing caller should be tc.rs:92 (declaration value vs type). Optional tool extension: let
+      mutate_export.py take any earlier no-levelParams Mathlib theorem as donor, so the headline theorem itself can be
+      mutated (for AA: `aaronson_ambainis`).
 - [x] Aaronson–Ambainis audit DONE 2026-12-17 UTC: confirmed as formally stated by `leanchecker --fresh` (run
       49983196645), statement check vs arXiv wording; nanoda coverage in doubt (audits/aaronson-ambainis.md §5a).
 - [ ] Low priority Track B triage: Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org,

@@ -2,10 +2,11 @@
 
 Status: **Verdict: CONFIRMED as formally stated by the Lean kernel (`leanchecker --fresh`), standard axioms,
 term-level statement check against the arXiv wording. Second kernel: nanoda checked the export without errors
-(46,962 declarations), and a record-level check (run 50232077780, 2026-12-18) shows all four theorems are `thm`
-records in that export, with the record count equal to nanoda's count (§5a). Whether nanoda actually checks the
-target records awaits a targeted mutation control (run 50448531627, PENDING); until then nanoda is a pass with
-record-level coverage, not a confirmed second kernel (shared elaborated inputs; lean4export trusted).**
+(46,962 declarations); all four theorems are `thm` records in that export (run 50232077780); and a targeted mutation
+control (run 50451762586, 2026-12-19 UTC) shows nanoda rejects, in its type checker (`assertion failed:
+self.def_eq(u, v)`, src/tc.rs), the same export with only `aaronson_ambainis_explicit`'s proof term swapped (§5a).
+So nanoda is a second kernel with SHARED inputs (mutation-tested on `_explicit`; the other three theorems by the shared code path, src/tc.rs:88-92) (same elaborated declarations via lean4export,
+which is trusted); the mutation was applied to `_explicit`, not to the headline `aaronson_ambainis` (see §5a caveats).**
 See §6 for scope. Not related to P vs NP directly (quantum vs classical query complexity).
 
 ## 1. Claim
@@ -122,23 +123,51 @@ results/aa-record-50232077780.log). Read by us in the log:
   **Mutation control INCONCLUSIVE** (exactly the reviewer's H3a prediction). Fix: mutate_export.py now refuses a donor
   defined after the target and checks levelParams; the workflow retries with target/donor swapped (target
   _explicit, donor aaronson_ambainis, whose record precedes it), keeps the panic message (`grep -A2`), and prints loud
-  verdict lines. Rerun with hardened workflow: run 50451762586 (PENDING).
-  Earlier note, still relevant for reading the rerun: Reviewer caveats for reading it: the rejection must be a def_eq/type
-  mismatch, not a missing-id or universe-parameter crash; the two statements (exponent 7 vs explicit
-  c·ε^{5/2}/d⁶ real-power bound) are different propositions, not definitionally equal by unfolding.
-Residual caveats: (1) record-level coverage DONE (above); targeted mutation control pending; (2) lean4export is trusted; (3) both kernels consume
+  verdict lines. Rerun with hardened workflow: run 50451762586.
+- **Run 50451762586 (2026-12-19 UTC, job 28 min 31 s per log timestamps (28 min 41 s in the run summary incl. queue), success; log results/aa-mutation-50451762586.log), read 2026-12-19
+  Pacific.** Export byte-identical again (292,160,047 bytes, sha256 7d4c7064…e2a6, 5,414,185 lines); RECORD coverage OK
+  (all four `thm`). First ordering refused as designed ("MUTATE error: donor record (line 5401515) after target (line
+  5396445)"). Swapped ordering: "MUTATE AaronsonAmbainis.aaronson_ambainis_explicit: line 5401515, value 5067637 ->
+  5062781 (donor AaronsonAmbainis.aaronson_ambainis); types 5067519 vs 5062761; donor line 5396445"; "lines changed: 1,
+  lines differing on re-read: 1". nanoda main "Checked 46962 declarations with no errors" exit 0 (12 s); NegA control
+  panic at src/tc.rs:1006:71 "assertion failed: self.def_eq(u, v)" exit 101; **nanoda mut: same panic site,
+  src/tc.rs:1006:71 "assertion failed: self.def_eq(u, v)", exit 101** (wall 11.9 s; not informative: with 2 threads the other thread keeps checking until join,
+  tc.rs:155-183. A parse error is ruled out by the panic site, and the earlier parser failure died at 3.29 s). "MUTATION CONTROL rejected"; "NANODA MAIN FAILED" and "ACCEPTED (bad)" absent.
+- Panic site, checked in nanoda source at the pinned commit 7aa17cf (fetched this session): src/tc.rs:1006 is
+  `pub fn assert_def_eq(&mut self, u, v) { assert!(self.def_eq(u, v)) }`. Its callers in src/tc.rs are the
+  declaration check (line 92: inferred type of a definition/theorem/opaque value vs its declared type) and argument /
+  let-binder type checks in inference (lines 607, 718); the rest are in src/quot.rs (Quot setup, unaffected by the
+  change). All are type-checker assertions, not parser errors. The log has no backtrace, so WHICH caller and which
+  declaration failed is not shown.
+- Reading: the two files differ in exactly one line (the target's `value` field), main passes and mut fails a
+  def_eq assertion. The only change is that `_explicit`'s value now proves `aaronson_ambainis`'s statement (types are
+  different propositions: exponent-7 bound vs explicit c·ε^{5/2}/d⁶ bound). So nanoda type-checks `_explicit`'s value
+  against its type, or at least some check that depends on that value. Inference: since one code path processes every
+  `thm` record, the other three theorems are checked the same way, but no mutation was applied to them, so for
+  `aaronson_ambainis`, `_pm` and `_of_fbsDegreeBound` this is inference, not a direct control.
+- Caveats on this control: (a) no backtrace / declaration name; nanoda CAN unfold theorem values (tc.rs:1193 get_applied_def with an
+  Opaque hint; env.rs:324), so failure inside a declaration that uses `_explicit` is not excluded; it would still mean the changed value was examined by the
+  type checker; (b) lean4export is still trusted to produce faithful records; (c) both kernels see the same
+  elaborated terms; (d) only one mutation, on one theorem, in a single run (deterministic check; main passed in four runs). The donor
+  record precedes the target, so the donor proof does not reference `_explicit` (no circular mutant). Next dispatch:
+  RUST_BACKTRACE=1 and one nanoda thread for the mut run, and a mutation of the headline theorem with an earlier donor.
+- Adversarial review of this upgrade (subagent, 2026-12-19 Pacific): no Critical; High: timing argument invalid,
+  duration misquoted; Medium: scope of "second kernel", caveat (a) real, §6 date retroactive; Low: single run, thread
+  not tied to a declaration, donor-not-dependency. All fixed above/in §6. Reviewer confirmed every `thm` record goes
+  through tc.rs:88-92 and check_all_declars skips none.
+Residual caveats: (1) record-level coverage DONE; targeted mutation control DONE for `_explicit` only (above); (2) lean4export is trusted; (3) both kernels consume
 the same elaborated declarations; (4) our AuditAA statement check is covered by leanchecker only, not nanoda.
 Earlier audits (OSF, ED, UGC, TC0, Goel, Cruz, Ni; M2): their exports were never coverage-checked and some used
 other workflows; their second-kernel (nanoda) coverage is UNVERIFIED and they should be read as one-kernel results
 plus an unverified nanoda pass until rechecked.
 
 ## 6. Verdict
-**CONFIRMED as formally stated (2026-12-16 Pacific / 12-17 UTC), Lean kernel; nanoda pass with record-level coverage, mutation control pending (updated 2026-12-18 Pacific).** The four theorems of Main.lean at
+**CONFIRMED as formally stated 2026-12-16 Pacific / 12-17 UTC (Lean kernel, `leanchecker --fresh`); second kernel (nanoda, shared inputs) established 2026-12-19 Pacific: record-level coverage + targeted mutation control on `_explicit`; the other three theorems by the shared code path.** The four theorems of Main.lean at
 commit 2a6ceae, and our check, typecheck in the Lean kernel replayed from an empty environment
 (`leanchecker --fresh`, which re-checks the downloaded Mathlib oleans' declarations but not that they match
 Mathlib's source; our control shows `--fresh` rejects a bad declaration in an imported module) using only the
 standard axioms. nanoda checked the export without errors, and all four theorems are `thm` records in it (record-level
-check, §5a); targeted mutation control pending; our AuditAA check is leanchecker-only. `aaronson_ambainis` proves our own transcription of Aaronson–Ambainis
+check, §5a); nanoda rejected a one-line mutation of `_explicit`'s proof term in its type checker (§5a); our AuditAA check is leanchecker-only. `aaronson_ambainis` proves our own transcription of Aaronson–Ambainis
 Conjecture 6 (arXiv:0911.0996v3 wording, verified) with exponent 7: Inf_i[p] ≥ (ε/d)^7.
 Scope: (1) a statement about the formal objects (MvPolynomial over ℝ, total degree, uniform sums over Fin N → Bool),
 which we and the reviewer read as a faithful, slightly stronger form of the printed conjecture; (2) the
