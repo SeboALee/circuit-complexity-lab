@@ -2,6 +2,11 @@
 """Targeted mutation control for a lean4export NDJSON file (format v3.1.0, lean4export format_ndjson.md).
 
 Usage: mutate_export.py IN.ndjson OUT.ndjson Target.Name Donor.Name
+       mutate_export.py IN.ndjson OUT.ndjson Target.Name auto
+
+With Donor.Name = "auto" (added 2026-12-20) the donor is the nearest thm record BEFORE the target that has the
+same levelParams and a different type and value id (typically a Mathlib or project lemma), so the target can be
+mutated even when it is the only or the earliest audited theorem.
 
 Writes OUT = IN with exactly one line changed: the "thm" record of Target.Name gets the "value" (proof term id)
 of the "thm" record of Donor.Name. The two theorems must have different "type" ids. A sound checker that really
@@ -14,9 +19,12 @@ file. This control targets the audited theorem inside the audited export.
 """
 import json, sys
 
-def scan(path, wanted):
+def scan(path, wanted, auto_for=None):
+    """Return {name: (line, thm)} for wanted names. If auto_for is a target name, also return under key
+    "auto" every earlier-line thm candidate as a list [(line, name, thm)] (records before the target only)."""
     names = {0: ""}
     recs = {}  # full name -> (line number, thm dict)
+    cands = []
     with open(path) as f:
         for ln, line in enumerate(f):
             s = line.strip()
@@ -33,17 +41,38 @@ def scan(path, wanted):
                 continue
             if "thm" in o:
                 nm = names.get(o["thm"]["name"])
+                if auto_for is not None and auto_for not in recs and nm != auto_for:
+                    cands.append((ln, nm, o["thm"]))
                 if nm in wanted:
                     if nm in recs:
                         print(f"MUTATE error: two thm records for {nm}"); sys.exit(2)
                     recs[nm] = (ln, o["thm"])
+    if auto_for is not None:
+        recs["auto"] = cands
     return recs
 
 def main():
     src, dst, target, donor = sys.argv[1:5]
     if target == donor:
         print("MUTATE error: target == donor"); sys.exit(2)
-    recs = scan(src, {target, donor})
+    if donor == "auto":
+        recs = scan(src, {target}, auto_for=target)
+        if target not in recs:
+            print(f"MUTATE error: no thm record for {target}"); sys.exit(2)
+        t = recs[target][1]
+        pick = None
+        for ln, nm, d in reversed(recs["auto"]):
+            if nm is None or "?" in nm.split("."):
+                continue  # reviewer 2026-12-20: unresolved name -> log would be wrong; skip
+            if d.get("levelParams") == t.get("levelParams") and d["type"] != t["type"] and d["value"] != t["value"]:
+                pick = (ln, nm, d); break
+        if pick is None:
+            print("MUTATE error: auto found no earlier thm with same levelParams and different type"); sys.exit(2)
+        donor = pick[1]
+        recs[donor] = (pick[0], pick[2])
+        print(f"MUTATE auto donor: {donor} (line {pick[0] + 1})")
+    else:
+        recs = scan(src, {target, donor})
     for nm in (target, donor):
         if nm not in recs:
             print(f"MUTATE error: no thm record for {nm}"); sys.exit(2)

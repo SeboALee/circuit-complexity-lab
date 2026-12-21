@@ -386,3 +386,20 @@
   misquoted; Medium — "second kernel" scope, nanoda can unfold theorem values (caveat real), §6 date retroactive; Low —
   single run, thread not tied to declaration. All fixed. Workflow: mut nanoda run now 1 thread + RUST_BACKTRACE=1.
 - No dispatch this session; no Lean added to lean/. Not related to P vs NP.
+
+## 2026-12-20 ~21:21 Pacific / 2026-12-21 ~05:21 UTC (scheduled) — Track B: OSF nanoda coverage rerun
+- Top non-blocked item (OpenAI VP≠VNP still blocked on the Actions reset; RR rebuild waits for Sebo). Dispatched once:
+  audit-generic.yml run 50734639256 with the 2026-12-16 OSF inputs (one job, 16 min, public repo so not billed).
+  Log: results/osf-coverage-50734639256.log.
+- Result: 3322 jobs, standard axioms, --fresh exit 0, controls behave; export byte-identical to 2026-12-16 (sha256
+  13c7fdd0…0a4b); RECORD coverage OK (46,966 records = nanoda's count); nanoda main passes; mutation of `lower_bound`
+  (last export line) with `upper_bound`'s proof → panic tc.rs:1006 def_eq, exit 101. audits/online-steiner-forest-greedy.md
+  §4a: OSF nanoda claim now verified with record-level + mutation coverage (shared inputs, lean4export trusted).
+- Tool: mutate_export.py `auto` donor (nearest earlier thm, same levelParams, different type) + workflow "muta" step
+  so the headline theorem itself gets mutated. Synthetic tests pass. Reviewer 1 (tool): no Critical; High — non-zero exit
+  ≠ pass; Medium — defeq-donor false alarm, silent skip; Low — None names. Fixed: verdict wording, "NOT RUN" line,
+  unresolved names skipped; defeq risk documented in NEXT.
+- Reviewer 2 (§4a vs log): all numbers match; High — "no infer frame in backtrace" invalid under LTO inlining →
+  replaced by the argument that the donor term already type-checked, so only the tc.rs:92 comparison can fail;
+  Medium — ordering assumption (IndexMap = file order) now stated; Lows fixed.
+- No Lean added to lean/. Not related to P vs NP.

@@ -92,6 +92,35 @@ Saved copy of the log: results/osf-replay-49712894857.log.
   axioms a hard error: "Checked 46966 declarations with no errors", exit 0. Control (NegA.bad) export: nanoda
   panics (assertion def_eq), exit 101, as expected.
 
+## 4a. nanoda coverage rerun (run 50734639256, created 05:21:50 UTC, job log 05:22–05:37 UTC 2026-12-21, one job, success; added 2026-12-20 Pacific)
+Context: after 2026-12-17 the AA audit showed that "nanoda passed" alone does not prove nanoda checked the audited
+records, so the nanoda claim above was UNVERIFIED until this rerun. Same inputs as run 49712894857 (no extra_b64).
+Log: results/osf-coverage-50734639256.log.
+- Replay repeated: checked out 3849d04, 3322 jobs, both theorems [propext, Classical.choice, Quot.sound], --fresh control
+  exit 1, `leanchecker --fresh AuditGeneric` exit 0 (5 min 29 s).
+- Export **byte-identical** to the 2026-12-16 export (297,079,893 bytes, sha256 13c7fdd0…0a4b), 5,500,654 lines.
+- Record-level coverage (tools/export_coverage.py): "RECORD OnlineSteinerForest.upper_bound: thm",
+  "RECORD OnlineSteinerForest.lower_bound: thm", "RECORD coverage: OK"; 46,966 declaration records = nanoda's
+  "Checked 46966 declarations with no errors" (exit 0).
+- Targeted mutation (tools/mutate_export.py): first ordering refused as designed (donor after target); swapped:
+  `lower_bound` (line 5,500,654) given `upper_bound`'s proof term (value 5163881 → 4921815), 1 line differing.
+  nanoda (1 thread, RUST_BACKTRACE=1): panic at src/tc.rs:1006:71 "assertion failed: self.def_eq(u, v)", exit 101.
+  Why this is the value-vs-type check (our reasoning, revised after review): the donor value is a closed term that
+  nanoda already accepted as `upper_bound`'s proof in the main run, with the same (empty) levelParams (the tool
+  requires equal levelParams), and every declaration it uses comes earlier in the file. So `infer(val)` should succeed
+  (giving `upper_bound`'s type), and the failure is the comparison at tc.rs:92 (`assert_def_eq(inferred_type, ty)`;
+  line 1006 is the body of assert_def_eq). The backtrace is weak support only: it was grep-filtered, and nanoda is
+  built with LTO and no debug info, so inlined functions (possibly including `infer`) leave no frame. Its only
+  `nanoda_lib` frame is `<nanoda_lib::util::ExportFile>::check_declar`.
+  Ordering: with 1 thread nanoda checks declarations serially in its IndexMap order, which we assume is file order
+  (parser insertion order, not verified in the source). The only changed record is `lower_bound`, the last line of the
+  export, and every other record passed in the main run. So no later declaration could have unfolded the mutated proof.
+- Scope: mutation-tested on `lower_bound` only; `upper_bound` is covered by the same code path (and by its record
+  being present and counted), not by its own mutation. The headline-mutation step (auto donor, added this session)
+  was not in this run. Shared inputs remain: both kernels read oleans built by the same `lake build`, and
+  lean4export is trusted.
+- Consequence: the "nanoda second kernel" claim for OSF is now **verified with record-level and mutation coverage**.
+
 ## 4b. Which tie rule does greedyCost use? (explicit-instance check)
 There is a global instance `canonicalPathSelection` (priority 100, Graph/Paths.lean:45). Both Main.lean statements
 bind `selection` and then `letI : PathSelection := selection` before `greedyCost`. In Lean 4 local instances are

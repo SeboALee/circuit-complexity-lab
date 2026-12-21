@@ -242,17 +242,26 @@ jobs:
             echo "mutate exit: $rc"
             if [ $rc -eq 0 ] && [ "$(wc -l < mut.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="main neg mut"; fi
           else echo "MUTATE skipped: fewer than 2 theorems"; fi
+          # Headline mutation (added 2026-12-20): first requested theorem gets the proof term of the nearest EARLIER
+          # thm record with the same levelParams and a different type (often a Mathlib lemma), so the headline
+          # theorem itself is mutation-tested even when it is the earliest or only audited theorem.
+          python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson muta.ndjson "$1" auto; rc=$?
+          echo "mutate auto exit: $rc"
+          if [ $rc -eq 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="$FILES muta"; fi
           for f in $FILES; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
             # 2026-12-19 reviewer: for the mutation run use 1 thread + backtrace so the failing caller is visible.
-            if [ "$f" = mut ]; then sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-mut.json; export RUST_BACKTRACE=1; else unset RUST_BACKTRACE; fi
+            case $f in mut|muta) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac
             touch pp-$f.txt
             echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?
-            grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; [ "$f" = mut ] && grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30 || true; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"
+            grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; case $f in mut|muta) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"
             eval "RC_$f=$rc"
           done
           # Loud verdicts (reviewer M2, 2026-12-18): main must pass, controls must be rejected.
           [ "$RC_main" = 0 ] || echo "NANODA MAIN FAILED"
           [ "$RC_neg" != 0 ] || echo "NEGATIVE CONTROL ACCEPTED (bad)"
           if [ -n "${RC_mut+x}" ]; then [ "$RC_mut" != 0 ] && echo "MUTATION CONTROL rejected (good; check panic site is def_eq/type check)" || echo "MUTATION CONTROL ACCEPTED (bad)"; fi
+          # Reviewer 2026-12-20: a non-zero exit alone is NOT a pass (OOM, stack overflow, a later declaration
+          # unfolding the target's proof...). Count it only if the backtrace shows the value-vs-type def_eq check.
+          if [ -n "${RC_muta+x}" ]; then [ "$RC_muta" != 0 ] && echo "HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the value-vs-type def_eq check)" || echo "HEADLINE MUTATION CONTROL ACCEPTED (bad, or donor type defeq to target: retry with another donor)"; else echo "HEADLINE MUTATION CONTROL NOT RUN"; fi
           echo "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero."

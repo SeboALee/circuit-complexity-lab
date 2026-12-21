@@ -66,12 +66,16 @@
       `aaronson_ambainis_explicit`'s proof term in its type checker (src/tc.rs:1006 assert_def_eq), main passed, controls
       behave → audits/aaronson-ambainis.md upgraded to two kernels with shared inputs (mutation on `_explicit` only).
       Reviewer fixes applied; workflow now runs the mut check with 1 thread + RUST_BACKTRACE=1.
-- [ ] **TOP (low priority, ~35 min runner time each, public repo so not billed; dispatch at most once per session):**
-      rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda — OSF first (inputs in
-      audits/online-steiner-forest-greedy.md / LOG 2026-12-16), then ED, UGC, TC0, Goel, Cruz, Ni. Read the new backtrace
-      lines: the failing caller should be tc.rs:92 (declaration value vs type). Optional tool extension: let
-      mutate_export.py take any earlier no-levelParams Mathlib theorem as donor, so the headline theorem itself can be
-      mutated (for AA: `aaronson_ambainis`).
+- [x] OSF nanoda coverage rerun DONE 2026-12-20 Pacific (run 50734639256): export byte-identical, RECORD coverage OK,
+      mutation of `lower_bound` (last export line) rejected in check_declar (tc.rs:92 path) → audits/online-steiner-forest-greedy.md §4a.
+      Tool extension DONE: mutate_export.py `auto` donor + workflow "muta" step on the first theorem (headline), reviewed.
+- [ ] **TOP (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
+      rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda — next ED, then UGC,
+      TC0, Goel, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
+      audit-generic.yml's inputs fit before dispatching. Read the new "HEADLINE MUTATION CONTROL" line: count it only if
+      the backtrace shows check_declar without an infer frame and the target is late in the export (else a later
+      declaration may have unfolded it). If it is ACCEPTED, the donor type may be defeq to the target's: retry with
+      another donor, not a finding. Optionally rerun AA once so `aaronson_ambainis` itself gets the headline mutation.
 - [x] Aaronson–Ambainis audit DONE 2026-12-17 UTC: confirmed as formally stated by `leanchecker --fresh` (run
       49983196645), statement check vs arXiv wording; nanoda coverage in doubt (audits/aaronson-ambainis.md §5a).
 - [ ] Low priority Track B triage: Bhattacharjee, "Superlinear Wire Lower Bounds Toward P Versus NP" (preprints.org,

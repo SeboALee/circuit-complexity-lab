@@ -1,0 +1,464 @@
+﻿2026-12-21T05:22:07.5712405Z Current runner version: '2.338.2'
+2026-12-21T05:22:07.5748650Z ##[group]Runner Image Provisioner
+2026-12-21T05:22:07.5749346Z Hosted Compute Agent
+2026-12-21T05:22:07.5749753Z Version: 20261207.648
+2026-12-21T05:22:07.5750238Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T05:22:07.5750746Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T05:22:07.5751212Z Worker ID: {106a435a-c2c2-4749-ad57-f2b4565fcaec}
+2026-12-21T05:22:07.5751748Z Region: us-west-2
+2026-12-21T05:22:07.5752141Z Cloud: AWS
+2026-12-21T05:22:07.5752520Z ##[endgroup]
+2026-12-21T05:22:07.5753396Z ##[group]Operating System
+2026-12-21T05:22:07.5753825Z Ubuntu
+2026-12-21T05:22:07.5754463Z 26.04.1
+2026-12-21T05:22:07.5754842Z LTS
+2026-12-21T05:22:07.5755192Z ##[endgroup]
+2026-12-21T05:22:07.5755682Z ##[group]Runner Image
+2026-12-21T05:22:07.5756121Z Image: ubuntu-26.04
+2026-12-21T05:22:07.5756533Z Version: 20261214.36.1
+2026-12-21T05:22:07.5757430Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-21T05:22:07.5758501Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-21T05:22:07.5759195Z ##[endgroup]
+2026-12-21T05:22:07.5760073Z ##[group]GITHUB_TOKEN Permissions
+2026-12-21T05:22:07.5761781Z Contents: read
+2026-12-21T05:22:07.5762212Z Metadata: read
+2026-12-21T05:22:07.5762602Z ##[endgroup]
+2026-12-21T05:22:07.5764046Z Secret source: Actions
+2026-12-21T05:22:07.5764950Z Cache mode: write
+2026-12-21T05:22:07.5765559Z Prepare workflow directory
+2026-12-21T05:22:07.6033236Z Prepare all required actions
+2026-12-21T05:22:07.6068652Z Getting action download info
+2026-12-21T05:22:08.0236140Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-21T05:22:08.6945754Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-21T05:22:08.9232544Z Complete job name: audit
+2026-12-21T05:22:08.9956532Z ##[group]Run echo "label=osf-coverage repo=igholami/online-steiner-forest-lean commit=3849d0427d3599cd310be751401b9df1ae940f20 subdir=."
+2026-12-21T05:22:08.9959553Z [36;1mecho "label=osf-coverage repo=igholami/online-steiner-forest-lean commit=3849d0427d3599cd310be751401b9df1ae940f20 subdir=."[0m
+2026-12-21T05:22:08.9962981Z [36;1mecho "targets=OnlineSteinerForest.Main"; echo "imports=OnlineSteinerForest.Main"; echo "theorems=OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound"[0m
+2026-12-21T05:22:08.9966038Z [36;1m# Large builds (openai/math) filled the 72 GB root disk and killed the runner (exit 143,[0m
+2026-12-21T05:22:08.9967982Z [36;1m# "No space left on device"). Remove preinstalled toolchains we never use.[0m
+2026-12-21T05:22:08.9969970Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \[0m
+2026-12-21T05:22:08.9972241Z [36;1m  /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \[0m
+2026-12-21T05:22:08.9974356Z [36;1m  /usr/lib/jvm /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules || true[0m
+2026-12-21T05:22:08.9976117Z [36;1msudo docker system prune --all --force >/dev/null 2>&1 || true[0m
+2026-12-21T05:22:08.9977623Z [36;1msudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true[0m
+2026-12-21T05:22:08.9979395Z [36;1m# The runner has ~8 GB RAM; big Mathlib files were OOM-killed (exit 143). Add swap on the[0m
+2026-12-21T05:22:08.9981147Z [36;1m# (now freed) root disk.[0m
+2026-12-21T05:22:08.9983291Z [36;1msudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true[0m
+2026-12-21T05:22:08.9985520Z [36;1mdf -h / /mnt || true[0m
+2026-12-21T05:22:08.9986410Z [36;1mdf -h /; nproc; free -g[0m
+2026-12-21T05:22:09.1505302Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:22:09.1506670Z env:
+2026-12-21T05:22:09.1507689Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:22:09.1508992Z ##[endgroup]
+2026-12-21T05:22:09.1625383Z label=osf-coverage repo=igholami/online-steiner-forest-lean commit=3849d0427d3599cd310be751401b9df1ae940f20 subdir=.
+2026-12-21T05:22:09.1627687Z targets=OnlineSteinerForest.Main
+2026-12-21T05:22:09.1629034Z imports=OnlineSteinerForest.Main
+2026-12-21T05:22:09.1630556Z theorems=OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound
+2026-12-21T05:23:56.9369992Z swap 16G on
+2026-12-21T05:23:56.9376721Z Filesystem            Size  Used Avail Use% Mounted on
+2026-12-21T05:23:56.9377435Z /dev/mapper/cow-root  145G   32G  113G  23% /
+2026-12-21T05:23:56.9377878Z /dev/mapper/cow-root  145G   32G  113G  23% /
+2026-12-21T05:23:56.9383979Z Filesystem            Size  Used Avail Use% Mounted on
+2026-12-21T05:23:56.9385004Z /dev/mapper/cow-root  145G   32G  113G  23% /
+2026-12-21T05:23:56.9413437Z 4
+2026-12-21T05:23:56.9759235Z                total        used        free      shared  buff/cache   available
+2026-12-21T05:23:56.9759837Z Mem:              15           1          12           0           2          14
+2026-12-21T05:23:56.9760484Z Swap:             15           0          15
+2026-12-21T05:23:56.9916551Z ##[group]Run actions/checkout@v4
+2026-12-21T05:23:56.9916935Z with:
+2026-12-21T05:23:56.9917181Z   path: lab
+2026-12-21T05:23:56.9917417Z   sparse-checkout: tools
+2026-12-21T05:23:56.9917720Z   repository: SeboALee/circuit-complexity-lab
+2026-12-21T05:23:56.9919593Z   token: ***
+2026-12-21T05:23:56.9919838Z   ssh-strict: true
+2026-12-21T05:23:56.9920056Z   ssh-user: git
+2026-12-21T05:23:56.9920448Z   persist-credentials: true
+2026-12-21T05:23:56.9920732Z   clean: true
+2026-12-21T05:23:56.9920961Z   sparse-checkout-cone-mode: true
+2026-12-21T05:23:56.9921251Z   fetch-depth: 1
+2026-12-21T05:23:56.9921471Z   fetch-tags: false
+2026-12-21T05:23:56.9921695Z   show-progress: true
+2026-12-21T05:23:56.9921943Z   lfs: false
+2026-12-21T05:23:56.9922174Z   submodules: false
+2026-12-21T05:23:56.9922421Z   set-safe-directory: true
+2026-12-21T05:23:56.9922691Z   allow-unsafe-pr-checkout: false
+2026-12-21T05:23:56.9922971Z env:
+2026-12-21T05:23:56.9923317Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:23:56.9923640Z ##[endgroup]
+2026-12-21T05:23:57.0630631Z Syncing repository: SeboALee/circuit-complexity-lab
+2026-12-21T05:23:57.0631741Z ##[group]Getting Git version info
+2026-12-21T05:23:57.0632249Z Working directory is '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab'
+2026-12-21T05:23:57.0640404Z [command]/usr/bin/git version
+2026-12-21T05:23:57.0672766Z git version 2.56.1
+2026-12-21T05:23:57.0689122Z ##[endgroup]
+2026-12-21T05:23:57.0698956Z Temporarily overriding HOME='/home/runner/work/_temp/b671ee03-d73f-46ac-a1f5-ebcbe46199a3' before making global git config changes
+2026-12-21T05:23:57.0699629Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T05:23:57.0702532Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-21T05:23:57.0765491Z ##[group]Initializing the repository
+2026-12-21T05:23:57.0769617Z [command]/usr/bin/git init /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-21T05:23:57.1511226Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-21T05:23:57.1511986Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-21T05:23:57.1512456Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-21T05:23:57.1513133Z hint: call:
+2026-12-21T05:23:57.1513436Z hint:
+2026-12-21T05:23:57.1513771Z hint: 	git config --global init.defaultBranch <name>
+2026-12-21T05:23:57.1514106Z hint:
+2026-12-21T05:23:57.1514723Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-21T05:23:57.1515382Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-21T05:23:57.1515790Z hint:
+2026-12-21T05:23:57.1516023Z hint: 	git branch -m <name>
+2026-12-21T05:23:57.1516468Z hint:
+2026-12-21T05:23:57.1516806Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-21T05:23:57.1529066Z Initialized empty Git repository in /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab/.git/
+2026-12-21T05:23:57.1536186Z [command]/usr/bin/git remote add origin https://github.com/SeboALee/circuit-complexity-lab
+2026-12-21T05:23:57.1582193Z ##[endgroup]
+2026-12-21T05:23:57.1582739Z ##[group]Disabling automatic garbage collection
+2026-12-21T05:23:57.1584608Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-21T05:23:57.1605638Z ##[endgroup]
+2026-12-21T05:23:57.1606155Z ##[group]Setting up auth
+2026-12-21T05:23:57.1609616Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T05:23:57.1630360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T05:23:57.4145577Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T05:23:57.4169221Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T05:23:57.4339495Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T05:23:57.4361505Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T05:23:57.4531748Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-21T05:23:57.4556697Z ##[endgroup]
+2026-12-21T05:23:57.4557267Z ##[group]Fetching the repository
+2026-12-21T05:23:57.4563194Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +dc17804445833d6ccc31a096cae6960a4b1db3f0:refs/remotes/origin/main
+2026-12-21T05:23:57.7517023Z From https://github.com/SeboALee/circuit-complexity-lab
+2026-12-21T05:23:57.7517705Z  * [new ref]         dc17804445833d6ccc31a096cae6960a4b1db3f0 -> origin/main
+2026-12-21T05:23:57.7527558Z ##[endgroup]
+2026-12-21T05:23:57.7527969Z ##[group]Determining the checkout info
+2026-12-21T05:23:57.7528390Z ##[endgroup]
+2026-12-21T05:23:57.7528773Z ##[group]Setting up sparse checkout
+2026-12-21T05:23:57.7530281Z [command]/usr/bin/git sparse-checkout set tools
+2026-12-21T05:23:57.7579530Z ##[endgroup]
+2026-12-21T05:23:57.7580025Z ##[group]Checking out the ref
+2026-12-21T05:23:57.7584334Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-21T05:23:57.9989402Z Switched to a new branch 'main'
+2026-12-21T05:23:57.9997404Z branch 'main' set up to track 'origin/main'.
+2026-12-21T05:23:58.0003457Z ##[endgroup]
+2026-12-21T05:23:58.0081198Z [command]/usr/bin/git log -1 --format=%H
+2026-12-21T05:23:58.0099671Z dc17804445833d6ccc31a096cae6960a4b1db3f0
+2026-12-21T05:23:58.0186465Z ##[group]Run mkdir work && cd work
+2026-12-21T05:23:58.0186774Z [36;1mmkdir work && cd work[0m
+2026-12-21T05:23:58.0187247Z [36;1mgit init -q proj && cd proj && git remote add origin "https://github.com/igholami/online-steiner-forest-lean"[0m
+2026-12-21T05:23:58.0187905Z [36;1mgit fetch -q --depth 1 origin "3849d0427d3599cd310be751401b9df1ae940f20" && git checkout -q FETCH_HEAD[0m
+2026-12-21T05:23:58.0188325Z [36;1mecho "checked out: $(git rev-parse HEAD)"[0m
+2026-12-21T05:23:58.0188616Z [36;1mcd "."[0m
+2026-12-21T05:23:58.0188844Z [36;1mcat lean-toolchain[0m
+2026-12-21T05:23:58.0189292Z [36;1mecho "word 'sorry' (incl. comments) per top dir:"; { grep -rnw --include='*.lean' sorry . || true; } | awk -F/ '{print $2}' | sort | uniq -c[0m
+2026-12-21T05:23:58.0189973Z [36;1mecho "lines starting with 'axiom' (may be comments):"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' . || true; } | head -20[0m
+2026-12-21T05:23:58.0190845Z [36;1mecho "native_decide / implemented_by / extern:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' . || true; } | head -20[0m
+2026-12-21T05:23:58.0219220Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:23:58.0219584Z env:
+2026-12-21T05:23:58.0219913Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:23:58.0220191Z ##[endgroup]
+2026-12-21T05:23:58.4537204Z checked out: 3849d0427d3599cd310be751401b9df1ae940f20
+2026-12-21T05:23:58.4554334Z leanprover/lean4:v4.34.0
+2026-12-21T05:23:58.4557494Z word 'sorry' (incl. comments) per top dir:
+2026-12-21T05:23:58.4606305Z lines starting with 'axiom' (may be comments):
+2026-12-21T05:23:58.4641772Z native_decide / implemented_by / extern:
+2026-12-21T05:23:58.4718087Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+2026-12-21T05:23:58.4718705Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2026-12-21T05:23:58.4719191Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2026-12-21T05:23:58.4719502Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-21T05:23:58.4745515Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:23:58.4745892Z env:
+2026-12-21T05:23:58.4746155Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:23:58.4746432Z ##[endgroup]
+2026-12-21T05:23:58.5263610Z info: downloading installer
+2026-12-21T05:23:58.7887103Z ##[group]Run cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+2026-12-21T05:23:58.7887690Z [36;1mcd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib[0m
+2026-12-21T05:23:58.7888171Z [36;1mgit fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD[0m
+2026-12-21T05:23:58.7888562Z [36;1mcargo build --release 2>&1 | tail -1[0m
+2026-12-21T05:23:58.7917254Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:23:58.7917583Z env:
+2026-12-21T05:23:58.7917912Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:23:58.7918203Z ##[endgroup]
+2026-12-21T05:24:21.2720281Z     Finished `release` profile [optimized] target(s) in 21.70s
+2026-12-21T05:24:21.2752852Z ##[group]Run cd work/proj/"."
+2026-12-21T05:24:21.2753176Z [36;1mcd work/proj/"."[0m
+2026-12-21T05:24:21.2753453Z [36;1mTC=$(cat lean-toolchain); VER=${TC##*:}[0m
+2026-12-21T05:24:21.2753765Z [36;1mREF=""; [ -z "$REF" ] && REF="refs/tags/$VER"[0m
+2026-12-21T05:24:21.2754530Z [36;1mcd "$GITHUB_WORKSPACE/work" && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export[0m
+2026-12-21T05:24:21.2755151Z [36;1mgit fetch -q --depth 1 origin "$REF" || git fetch -q --depth 1 origin refs/heads/master[0m
+2026-12-21T05:24:21.2755639Z [36;1mgit checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD) (requested $REF)"[0m
+2026-12-21T05:24:21.2756037Z [36;1mecho "$TC" > lean-toolchain[0m
+2026-12-21T05:24:21.2756325Z [36;1mlake build 2>&1 | tail -2; ls .lake/build/bin/[0m
+2026-12-21T05:24:21.2783682Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:24:21.2784030Z env:
+2026-12-21T05:24:21.2784676Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:24:21.2784980Z ##[endgroup]
+2026-12-21T05:24:21.6261919Z lean4export 076e8e57707e813375e8f9da8bf989799ace9680 (requested refs/tags/v4.34.0)
+2026-12-21T05:24:35.4448369Z ✔ [6/6] Built lean4export:exe (711ms)
+2026-12-21T05:24:35.4449085Z Build completed successfully (6 jobs).
+2026-12-21T05:24:35.4475993Z lean4export
+2026-12-21T05:24:35.4476347Z lean4export.hash
+2026-12-21T05:24:35.4476650Z lean4export.rsp
+2026-12-21T05:24:35.4481124Z lean4export.trace
+2026-12-21T05:24:35.4636268Z ##[group]Run actions/cache/restore@v4
+2026-12-21T05:24:35.4636551Z with:
+2026-12-21T05:24:35.4636956Z   path: work/proj/./.lake/build
+work/proj/./.lake/packages/*/.lake/build
+!work/proj/./.lake/packages/mathlib/.lake/build
+
+2026-12-21T05:24:35.4637645Z   key: audit-osf-coverage-3849d0427d3599cd310be751401b9df1ae940f20-50734639256
+2026-12-21T05:24:35.4638090Z   restore-keys: audit-osf-coverage-3849d0427d3599cd310be751401b9df1ae940f20-
+2026-12-21T05:24:35.4638507Z   enableCrossOsArchive: false
+2026-12-21T05:24:35.4638754Z   fail-on-cache-miss: false
+2026-12-21T05:24:35.4639027Z   lookup-only: false
+2026-12-21T05:24:35.4639252Z env:
+2026-12-21T05:24:35.4639484Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:24:35.4639788Z ##[endgroup]
+2026-12-21T05:24:35.5426279Z (node:2873) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-21T05:24:35.5426939Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-21T05:24:35.7795441Z Cache not found for input keys: audit-osf-coverage-3849d0427d3599cd310be751401b9df1ae940f20-50734639256, audit-osf-coverage-3849d0427d3599cd310be751401b9df1ae940f20-
+2026-12-21T05:24:35.7973096Z ##[group]Run cd work/proj/"."
+2026-12-21T05:24:35.7973405Z [36;1mcd work/proj/"."[0m
+2026-12-21T05:24:35.7973662Z [36;1mlean --version[0m
+2026-12-21T05:24:35.7973924Z [36;1mif [ -n "" ]; then[0m
+2026-12-21T05:24:35.7974498Z [36;1m  cp lake-manifest.json /tmp/manifest.before[0m
+2026-12-21T05:24:35.7974855Z [36;1m  echo "### pre_build: "; bash -c "" 2>&1 | tail -40[0m
+2026-12-21T05:24:35.7975281Z [36;1m  echo "### lake-manifest.json changes after pre_build (expect none for a pinned project):"[0m
+2026-12-21T05:24:35.7975751Z [36;1m  diff /tmp/manifest.before lake-manifest.json && echo "(no changes)"[0m
+2026-12-21T05:24:35.7976081Z [36;1mfi[0m
+2026-12-21T05:24:35.7976475Z [36;1mif grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi[0m
+2026-12-21T05:24:35.7977246Z [36;1m( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') disk free $(df -BG --output=avail / | tail -1)"; done ) &[0m
+2026-12-21T05:24:35.7977751Z [36;1mset +e[0m
+2026-12-21T05:24:35.7978063Z [36;1m/usr/bin/time -v lake build OnlineSteinerForest.Main > build.log 2>&1[0m
+2026-12-21T05:24:35.7978406Z [36;1mrc=$?[0m
+2026-12-21T05:24:35.7978625Z [36;1mset -e[0m
+2026-12-21T05:24:35.7979061Z [36;1m{ grep -vE "has local changes" build.log || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30[0m
+2026-12-21T05:24:35.7979806Z [36;1mif [ $rc -ne 0 ]; then echo "### build failed (exit $rc); last lines:"; tail -40 build.log; sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory" | tail -5 || true; exit $rc; fi[0m
+2026-12-21T05:24:35.8008071Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:24:35.8008509Z env:
+2026-12-21T05:24:35.8008772Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:24:35.8009067Z ##[endgroup]
+2026-12-21T05:24:35.8407990Z Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+2026-12-21T05:25:54.4101957Z Decompressed 8908 file(s)
+2026-12-21T05:25:54.4102459Z Already decompressed 8908 file(s)
+2026-12-21T05:29:22.2981073Z Build completed successfully (3322 jobs).
+2026-12-21T05:29:22.2981714Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:27.87
+2026-12-21T05:29:22.2982107Z 	Maximum resident set size (kbytes): 3361104
+2026-12-21T05:29:27.3050043Z ##[group]Run actions/cache/save@v4
+2026-12-21T05:29:27.3050323Z with:
+2026-12-21T05:29:27.3050720Z   path: work/proj/./.lake/build
+work/proj/./.lake/packages/*/.lake/build
+!work/proj/./.lake/packages/mathlib/.lake/build
+
+2026-12-21T05:29:27.3051300Z   key: audit-osf-coverage-3849d0427d3599cd310be751401b9df1ae940f20-50734639256
+2026-12-21T05:29:27.3051810Z   enableCrossOsArchive: false
+2026-12-21T05:29:27.3052078Z env:
+2026-12-21T05:29:27.3052342Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:29:27.3052732Z ##[endgroup]
+2026-12-21T05:29:27.4497001Z (node:7953) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-21T05:29:27.4497674Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-21T05:29:27.4646435Z [warning]Invalid pattern 'work/proj/./.lake/build'. Relative pathing '.' and '..' is not allowed.
+2026-12-21T05:29:27.4663347Z ##[warning]Cache save failed.
+2026-12-21T05:29:27.4748103Z ##[group]Run cd work/proj/"."
+2026-12-21T05:29:27.4748441Z [36;1mcd work/proj/"."[0m
+2026-12-21T05:29:27.4748691Z [36;1mO=.lake/build/lib/lean; mkdir -p $O[0m
+2026-12-21T05:29:27.4749097Z [36;1m{ for m in OnlineSteinerForest.Main; do echo "import $m"; done[0m
+2026-12-21T05:29:27.4749424Z [36;1m  echo "open Lean in"[0m
+2026-12-21T05:29:27.4749691Z [36;1m  echo "#eval show CoreM Unit from do"[0m
+2026-12-21T05:29:27.4749962Z [36;1m  echo "  for n in ["[0m
+2026-12-21T05:29:27.4750469Z [36;1m  first=1; for t in OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound; do if [ $first = 1 ]; then first=0; echo "    \`\`$t"; else echo "    , \`\`$t"; fi; done[0m
+2026-12-21T05:29:27.4751042Z [36;1m  echo "  ] do"[0m
+2026-12-21T05:29:27.4751306Z [36;1m  echo "    let ax ← collectAxioms n"[0m
+2026-12-21T05:29:27.4751651Z [36;1m  echo "    IO.println s!\"AXIOMS {n}: {ax.toList}\""[0m
+2026-12-21T05:29:27.4752143Z [36;1m  for t in OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound; do echo "#check @$t"; done[0m
+2026-12-21T05:29:27.4752831Z [36;1m  if [ -n "" ]; then echo; echo "-- extra (statement match) --"; echo "" | base64 -d; echo; echo '#eval IO.println "EXTRA STATEMENT CHECK ELABORATED"'; fi[0m
+2026-12-21T05:29:27.4753297Z [36;1m} > AuditGeneric.lean[0m
+2026-12-21T05:29:27.4753531Z [36;1mcat AuditGeneric.lean[0m
+2026-12-21T05:29:27.4754032Z [36;1mlake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean > audit-out.txt 2>&1 || { tail -80 audit-out.txt; exit 1; }[0m
+2026-12-21T05:29:27.4754758Z [36;1mecho "### AXIOMS (one line per theorem)"; { grep "^AXIOMS" audit-out.txt || true; }[0m
+2026-12-21T05:29:27.4755408Z [36;1mecho "### non-standard axioms (expect none):"; { grep "^AXIOMS" audit-out.txt | grep -vE ': \[((propext|Classical.choice|Quot.sound)(, )?)*\]$' || true; }[0m
+2026-12-21T05:29:27.4756076Z [36;1mecho "### statements (#check), truncated"; { grep -v "has local changes" audit-out.txt | grep -v "^AXIOMS" || true; } | head -400[0m
+2026-12-21T05:29:27.4832994Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:29:27.4833311Z env:
+2026-12-21T05:29:27.4833643Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:29:27.4833939Z ##[endgroup]
+2026-12-21T05:29:27.4924921Z import OnlineSteinerForest.Main
+2026-12-21T05:29:27.4925521Z open Lean in
+2026-12-21T05:29:27.4925818Z #eval show CoreM Unit from do
+2026-12-21T05:29:27.4926299Z   for n in [
+2026-12-21T05:29:27.4926577Z     ``OnlineSteinerForest.upper_bound
+2026-12-21T05:29:27.4927136Z     , ``OnlineSteinerForest.lower_bound
+2026-12-21T05:29:27.4927404Z   ] do
+2026-12-21T05:29:27.4927876Z     let ax ← collectAxioms n
+2026-12-21T05:29:27.4928145Z     IO.println s!"AXIOMS {n}: {ax.toList}"
+2026-12-21T05:29:27.4928427Z #check @OnlineSteinerForest.upper_bound
+2026-12-21T05:29:27.4928684Z #check @OnlineSteinerForest.lower_bound
+2026-12-21T05:29:29.4704104Z ### AXIOMS (one line per theorem)
+2026-12-21T05:29:29.4715104Z AXIOMS OnlineSteinerForest.upper_bound: [propext, Classical.choice, Quot.sound]
+2026-12-21T05:29:29.4715717Z AXIOMS OnlineSteinerForest.lower_bound: [propext, Classical.choice, Quot.sound]
+2026-12-21T05:29:29.4716987Z ### non-standard axioms (expect none):
+2026-12-21T05:29:29.4730046Z ### statements (#check), truncated
+2026-12-21T05:29:29.4751704Z OnlineSteinerForest.upper_bound : ∃ C,
+2026-12-21T05:29:29.4752367Z   0 < C ∧
+2026-12-21T05:29:29.4755977Z     ∀ (selection : OnlineSteinerForest.PathSelection) (n : ℕ) (G : SimpleGraph (Fin n)) (c : Sym2 (Fin n) → ℝ)
+2026-12-21T05:29:29.4756954Z       (requests : List (Fin n × Fin n)) (feasible : ∀ q ∈ requests, G.Reachable q.1 q.2),
+2026-12-21T05:29:29.4757362Z       (∀ e ∈ G.edgeSet, 0 < c e) →
+2026-12-21T05:29:29.4757716Z         1 ≤ requests.length →
+2026-12-21T05:29:29.4758032Z           OnlineSteinerForest.greedyCost G c requests feasible ≤
+2026-12-21T05:29:29.4758511Z             C * OnlineSteinerForest.optimum G c requests feasible * Real.log (2 * ↑requests.length) *
+2026-12-21T05:29:29.4759110Z               Real.log (Real.log (4 * ↑requests.length))
+2026-12-21T05:29:29.4759607Z OnlineSteinerForest.lower_bound : ∃ c₀,
+2026-12-21T05:29:29.4759886Z   0 < c₀ ∧
+2026-12-21T05:29:29.4760095Z     ∀ (K : ℕ),
+2026-12-21T05:29:29.4760466Z       ∃ n G c requests,
+2026-12-21T05:29:29.4760778Z         ∃ (feasible : ∀ q ∈ requests, G.Reachable q.1 q.2),
+2026-12-21T05:29:29.4761104Z           (∀ e ∈ G.edgeSet, 0 < c e) ∧
+2026-12-21T05:29:29.4761412Z             max K 3 ≤ requests.length ∧
+2026-12-21T05:29:29.4761743Z               0 < OnlineSteinerForest.optimum G c requests feasible ∧
+2026-12-21T05:29:29.4762189Z                 ∀ (selection : OnlineSteinerForest.PathSelection),
+2026-12-21T05:29:29.4762671Z                   c₀ * OnlineSteinerForest.optimum G c requests feasible * Real.log ↑requests.length *
+2026-12-21T05:29:29.4763145Z                       Real.log (Real.log ↑requests.length) ≤
+2026-12-21T05:29:29.4763487Z                     OnlineSteinerForest.greedyCost G c requests feasible
+2026-12-21T05:29:29.4788425Z ##[group]Run cd work/proj/"."; O=.lake/build/lib/lean
+2026-12-21T05:29:29.4788788Z [36;1mcd work/proj/"."; O=.lake/build/lib/lean[0m
+2026-12-21T05:29:29.4789522Z [36;1mprintf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > NegA.lean[0m
+2026-12-21T05:29:29.4790375Z [36;1mprintf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > NegImportA.lean[0m
+2026-12-21T05:29:29.4790810Z [36;1mlake env lean -R . -o $O/NegA.olean NegA.lean[0m
+2026-12-21T05:29:29.4791165Z [36;1mlake env lean -R . -o $O/NegImportA.olean NegImportA.lean[0m
+2026-12-21T05:29:29.4791479Z [36;1mset +e[0m
+2026-12-21T05:29:29.4791876Z [36;1mecho "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-21T05:29:29.4792643Z [36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-21T05:29:29.4821027Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:29:29.4821343Z env:
+2026-12-21T05:29:29.4821634Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:29:29.4821952Z ##[endgroup]
+2026-12-21T05:29:32.6620806Z ### leanchecker NegImportA (expect 0)
+2026-12-21T05:29:35.7238294Z exit: 0
+2026-12-21T05:29:35.7238684Z ### leanchecker --fresh NegImportA (expect non-zero)
+2026-12-21T05:30:42.5596143Z but it is expected to have type
+2026-12-21T05:30:42.5596524Z   False
+2026-12-21T05:30:42.5620513Z exit: 1
+2026-12-21T05:30:42.5660716Z ##[group]Run cd work/proj/"."
+2026-12-21T05:30:42.5661117Z [36;1mcd work/proj/"."[0m
+2026-12-21T05:30:42.5661447Z [36;1mset +e[0m
+2026-12-21T05:30:42.5661831Z [36;1mecho "### leanchecker --fresh AuditGeneric"[0m
+2026-12-21T05:30:42.5662738Z [36;1m/usr/bin/time -v lake env leanchecker --fresh AuditGeneric 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6[0m
+2026-12-21T05:30:42.5663564Z [36;1mecho "exit: ${PIPESTATUS[0]}"[0m
+2026-12-21T05:30:42.5701836Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:30:42.5702375Z env:
+2026-12-21T05:30:42.5702727Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:30:42.5703117Z ##[endgroup]
+2026-12-21T05:30:42.5759797Z ### leanchecker --fresh AuditGeneric
+2026-12-21T05:36:11.1989519Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:28.62
+2026-12-21T05:36:11.1992105Z 	Maximum resident set size (kbytes): 3380188
+2026-12-21T05:36:11.1993399Z exit: 0
+2026-12-21T05:36:11.2023842Z ##[group]Run cd work/proj/"."
+2026-12-21T05:36:11.2024915Z [36;1mcd work/proj/"."[0m
+2026-12-21T05:36:11.2025293Z [36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+2026-12-21T05:36:11.2025693Z [36;1mN=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin[0m
+2026-12-21T05:36:11.2026003Z [36;1mset +e[0m
+2026-12-21T05:36:11.2026544Z [36;1m/usr/bin/time -v lake env $X AuditGeneric -- OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound > main.ndjson 2> export_time.txt[0m
+2026-12-21T05:36:11.2027291Z [36;1mecho "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt | grep -v -E "Exit status|Page size" || true[0m
+2026-12-21T05:36:11.2027855Z [36;1mls -la main.ndjson; sha256sum main.ndjson[0m
+2026-12-21T05:36:11.2028278Z [36;1m# Coverage check (added 2026-12-17 after a reviewer noted near-identical decl counts across audits):[0m
+2026-12-21T05:36:11.2028928Z [36;1m# the export must contain each requested theorem's last name component and the project namespace.[0m
+2026-12-21T05:36:11.2029363Z [36;1mecho "### export coverage (each count must be >= 1)"[0m
+2026-12-21T05:36:11.2029886Z [36;1mfor t in OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound; do echo "COVER ${t##*.}: $(grep -c "\"${t##*.}\"" main.ndjson)"; done[0m
+2026-12-21T05:36:11.2030629Z [36;1mfor t in OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound; do echo "COVER ns ${t%%.*}: $(grep -c "\"${t%%.*}\"" main.ndjson)"; break; done[0m
+2026-12-21T05:36:11.2031165Z [36;1mecho "lines in export: $(wc -l < main.ndjson)"[0m
+2026-12-21T05:36:11.2031604Z [36;1m# Record-level check (added 2026-12-17, reviewer H1): each requested full name must carry a thm/def[0m
+2026-12-21T05:36:11.2032115Z [36;1m# record in the export, not merely appear as a name string (e.g. as prefix of Foo.bar.proof_1).[0m
+2026-12-21T05:36:11.2032790Z [36;1mpython3 $GITHUB_WORKSPACE/lab/tools/export_coverage.py main.ndjson OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound; echo "record check exit: $?"[0m
+2026-12-21T05:36:11.2033426Z [36;1mlake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson[0m
+2026-12-21T05:36:11.2033892Z [36;1m# Targeted mutation control (added 2026-12-18): first requested theorem gets the second one's proof term,[0m
+2026-12-21T05:36:11.2034638Z [36;1m# one line changed in the audited export; nanoda must reject it. Skipped if fewer than 2 theorems.[0m
+2026-12-21T05:36:11.2035123Z [36;1mset -- OnlineSteinerForest.upper_bound OnlineSteinerForest.lower_bound[0m
+2026-12-21T05:36:11.2035768Z [36;1mFILES="main neg"[0m
+2026-12-21T05:36:11.2036032Z [36;1mif [ $# -ge 2 ]; then[0m
+2026-12-21T05:36:11.2036408Z [36;1m  python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$1" "$2"; rc=$?[0m
+2026-12-21T05:36:11.2037134Z [36;1m  if [ $rc -ne 0 ]; then python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$2" "$1"; rc=$?; fi[0m
+2026-12-21T05:36:11.2037594Z [36;1m  echo "mutate exit: $rc"[0m
+2026-12-21T05:36:11.2037968Z [36;1m  if [ $rc -eq 0 ] && [ "$(wc -l < mut.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="main neg mut"; fi[0m
+2026-12-21T05:36:11.2038388Z [36;1melse echo "MUTATE skipped: fewer than 2 theorems"; fi[0m
+2026-12-21T05:36:11.2038695Z [36;1mfor f in $FILES; do[0m
+2026-12-21T05:36:11.2039644Z [36;1m  printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json[0m
+2026-12-21T05:36:11.2040888Z [36;1m  # 2026-12-19 reviewer: for the mutation run use 1 thread + backtrace so the failing caller is visible.[0m
+2026-12-21T05:36:11.2041730Z [36;1m  if [ "$f" = mut ]; then sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-mut.json; export RUST_BACKTRACE=1; else unset RUST_BACKTRACE; fi[0m
+2026-12-21T05:36:11.2042199Z [36;1m  touch pp-$f.txt[0m
+2026-12-21T05:36:11.2042577Z [36;1m  echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?[0m
+2026-12-21T05:36:11.2043347Z [36;1m  grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; [ "$f" = mut ] && grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30 || true; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"[0m
+2026-12-21T05:36:11.2044021Z [36;1m  eval "RC_$f=$rc"[0m
+2026-12-21T05:36:11.2044409Z [36;1mdone[0m
+2026-12-21T05:36:11.2044753Z [36;1m# Loud verdicts (reviewer M2, 2026-12-18): main must pass, controls must be rejected.[0m
+2026-12-21T05:36:11.2045140Z [36;1m[ "$RC_main" = 0 ] || echo "NANODA MAIN FAILED"[0m
+2026-12-21T05:36:11.2045487Z [36;1m[ "$RC_neg" != 0 ] || echo "NEGATIVE CONTROL ACCEPTED (bad)"[0m
+2026-12-21T05:36:11.2046072Z [36;1mif [ -n "${RC_mut+x}" ]; then [ "$RC_mut" != 0 ] && echo "MUTATION CONTROL rejected (good; check panic site is def_eq/type check)" || echo "MUTATION CONTROL ACCEPTED (bad)"; fi[0m
+2026-12-21T05:36:11.2046853Z [36;1mecho "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero."[0m
+2026-12-21T05:36:11.2074765Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T05:36:11.2075159Z env:
+2026-12-21T05:36:11.2075474Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-21T05:36:11.2075773Z ##[endgroup]
+2026-12-21T05:36:24.0939546Z export exit: 0
+2026-12-21T05:36:24.0946002Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.88
+2026-12-21T05:36:24.0946456Z 	Maximum resident set size (kbytes): 3507616
+2026-12-21T05:36:24.0978248Z 	Signals delivered: 0
+2026-12-21T05:36:24.1049516Z -rw-r--r-- 1 runner runner 297079893 Dec 21 05:36 main.ndjson
+2026-12-21T05:36:24.2976283Z 13c7fdd05582fde98d9a19a48d4a21ca9a8999137cc0def1f5e109134bdb0a4b  main.ndjson
+2026-12-21T05:36:24.2979996Z ### export coverage (each count must be >= 1)
+2026-12-21T05:36:24.4420082Z COVER upper_bound: 1
+2026-12-21T05:36:24.5860644Z COVER lower_bound: 1
+2026-12-21T05:36:24.6992646Z COVER ns OnlineSteinerForest: 191
+2026-12-21T05:36:24.7375831Z lines in export: 5500654
+2026-12-21T05:36:31.3440538Z RECORD scan: 289996 names, 46966 declaration records
+2026-12-21T05:36:31.3441280Z RECORD OnlineSteinerForest.upper_bound: thm
+2026-12-21T05:36:31.3441602Z RECORD OnlineSteinerForest.lower_bound: thm
+2026-12-21T05:36:31.3441908Z RECORD coverage: OK
+2026-12-21T05:36:31.3542382Z record check exit: 0
+2026-12-21T05:36:32.6806918Z -rw-r--r-- 1 runner runner 2440 Dec 21 05:36 neg.ndjson
+2026-12-21T05:36:38.8897149Z MUTATE error: donor record (line 5500654) after target (line 5249314); its proof term may be undefined at the target. Swap target and donor.
+2026-12-21T05:36:46.1297297Z MUTATE OnlineSteinerForest.lower_bound: line 5500654, value 5163881 -> 4921815 (donor OnlineSteinerForest.upper_bound); types 5162187 vs 4921773; donor line 5249314
+2026-12-21T05:36:46.1299244Z MUTATE written: mut.ndjson, lines changed: 1, lines differing on re-read: 1
+2026-12-21T05:36:46.1333710Z mutate exit: 0
+2026-12-21T05:36:46.2081313Z ### nanoda main
+2026-12-21T05:36:56.9191853Z Checked 46966 declarations with no errors
+2026-12-21T05:36:56.9192700Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-main.json"
+2026-12-21T05:36:56.9193247Z 	User time (seconds): 18.91
+2026-12-21T05:36:56.9201201Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.70
+2026-12-21T05:36:56.9201664Z 	Maximum resident set size (kbytes): 333100
+2026-12-21T05:36:56.9201999Z exit: 0
+2026-12-21T05:36:56.9223737Z ### nanoda neg
+2026-12-21T05:36:56.9263279Z thread 'thread_0' (8533) panicked at src/tc.rs:1006:71:
+2026-12-21T05:36:56.9264330Z assertion failed: self.def_eq(u, v)
+2026-12-21T05:36:56.9265102Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21T05:36:56.9265582Z Command exited with non-zero status 101
+2026-12-21T05:36:56.9285763Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+2026-12-21T05:36:56.9286175Z 	Maximum resident set size (kbytes): 3220
+2026-12-21T05:36:56.9286455Z exit: 101
+2026-12-21T05:36:56.9314660Z ### nanoda mut
+2026-12-21T05:37:16.2875610Z thread 'thread_0' (8544) panicked at src/tc.rs:1006:71:
+2026-12-21T05:37:16.2876190Z assertion failed: self.def_eq(u, v)
+2026-12-21T05:37:16.2876452Z stack backtrace:
+2026-12-21T05:37:16.2884385Z    0: __rustc::rust_begin_unwind
+2026-12-21T05:37:16.2898246Z thread 'thread_0' (8544) panicked at src/tc.rs:1006:71:
+2026-12-21T05:37:16.2898891Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-21T05:37:16.2908554Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:19.35
+2026-12-21T05:37:16.2909080Z 	Maximum resident set size (kbytes): 320244
+2026-12-21T05:37:16.2909381Z exit: 101
+2026-12-21T05:37:16.2909717Z MUTATION CONTROL rejected (good; check panic site is def_eq/type check)
+2026-12-21T05:37:16.2910289Z EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero.
+2026-12-21T05:37:16.2989738Z Post job cleanup.
+2026-12-21T05:37:16.3669266Z [command]/usr/bin/git version
+2026-12-21T05:37:16.3699021Z git version 2.56.1
+2026-12-21T05:37:16.3727893Z Temporarily overriding HOME='/home/runner/work/_temp/bfbee37e-f438-403d-9c37-999b84166d28' before making global git config changes
+2026-12-21T05:37:16.3728636Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T05:37:16.3732425Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-21T05:37:16.3763326Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T05:37:16.3787214Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T05:37:16.3990630Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T05:37:16.4011221Z http.https://github.com/.extraheader
+2026-12-21T05:37:16.4020642Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-21T05:37:16.4042609Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T05:37:16.4247607Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T05:37:16.4278400Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T05:37:16.4566633Z Cleaning up orphan processes
+2026-12-21T05:37:16.4916106Z Terminate orphan process: pid (3423) (bash)
+2026-12-21T05:37:16.4947691Z Terminate orphan process: pid (8385) (sleep)
+2026-12-21T05:37:16.5008495Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
