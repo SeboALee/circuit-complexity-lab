@@ -127,3 +127,37 @@ and lean4export that produced the data (a kernel check of the export still valid
 contains), Mathlib cache, Robin's source file for the Boolean corollary (statement checked in §2).
 Still needed: human expert review of the mathematics. Scope unchanged (n = 2w·2^w; σ non-explicit;
 element distinctness is in P).
+
+## nanoda coverage rerun (2026-12-21 Pacific / 2026-12-22 UTC, run 50980391477) — record-level + mutation controls
+Why: after the AA/OSF audits (Dec 17–20) the lab's standard is that a nanoda pass counts only with record-level
+coverage and a targeted mutation control; the 2026-12-07 nanoda pass above predates both. Workflow
+`audit-element-distinctness-nanoda-v2.yml` (same pins as v1; audit-generic.yml does not fit because Robin's file is
+copied into openai/math). One job, ~30 min, public repo. Full log: `results/ed-coverage-50980391477.log`.
+- Rebuild + export again **byte-identical to Robin's published export** (sha256 e5390fa9…7d04), 8,751,417 lines.
+- `tools/export_coverage.py`: 45,579 declaration records; "RECORD <name>: thm" for all five exported names
+  (`circuit_lower`, `manyList_unfolded`, `manyList_full_unfolded`, `upper`, `tagged_hard`); "RECORD coverage: OK".
+  Record count 45,579 = nanoda's "Checked 45579 declarations with no errors" (main, exit 0, 24 s).
+- Negative control `NegA.bad : False`: panic src/tc.rs:1006:71 "assertion failed: self.def_eq(u, v)", exit 101.
+- Pair mutation: `circuit_lower` → donor `tagged_hard` was refused by the tool (donor record after target), so the
+  swap ran: **`tagged_hard`** (line 8,751,417, the LAST line of the export) given `circuit_lower`'s proof term, one
+  line differing. nanoda (1 thread, RUST_BACKTRACE=1): panic tc.rs:1006:71 def_eq, frame 3
+  `ExportFile::check_declar`, exit 101. Since nothing follows that record, the rejection is of `tagged_hard` itself.
+- Headline mutation (`auto` donor): **`circuit_lower`** (line 8,739,404) given the proof term of
+  `ListDistinctExposition.circuit_dnet` (line 8,738,462) → same panic site, frame 3 `check_declar` (grep-filtered
+  backtrace of a release/LTO build), exit 101. **Attribution to `circuit_lower`'s own record is NOT yet shown.**
+  ~12,000 export lines follow it (incl. `tagged_hard`); a later declaration whose check reduces a term with
+  `circuit_lower` as major premise (e.g. a recursor on its `Nat.le` proof) could delta-unfold the mutated proof and
+  fail at the same tc.rs:1006 site — proof irrelevance does not cover that (reviewer 2026-12-21, High). Also assumed,
+  not verified: 1-thread check order = file order (IndexMap). Pending: rerun with `muta` truncated right after the
+  target line (export is topologically ordered), which must still be rejected.
+- The two mutants use different donors and targets, so they are separate tests.
+- Single run; the in-run "GATE" lines were added after dispatch (commit 837f9eb, after dispatch; not in this run's workflow).
+
+**Effect on the verdict:** unchanged in substance ("confirmed as formally stated by two kernel implementations"),
+now with record-level coverage for all five exported theorems and a clean mutation control on `tagged_hard` (last
+export record, so the rejection is of that record — the OSF standard). This shows nanoda does check theorem values
+in this export. The headline `circuit_lower` mutant was rejected, but attribution to its own record is pending the
+truncated rerun; `manyList_unfolded`, `manyList_full_unfolded`, `upper` have record coverage only. Panic site
+equality, not type-id inequality, is the evidence that the donor types differ in fact. Shared inputs remain: the same elaborated declarations via lean4export
+(trusted), Mathlib cache, Robin's source file. Still needs human expert review of the mathematics; element
+distinctness is in P, so no bearing on P ≠ NP.

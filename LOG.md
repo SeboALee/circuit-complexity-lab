@@ -403,3 +403,21 @@
   replaced by the argument that the donor term already type-checked, so only the tc.rs:92 comparison can fail;
   Medium — ordering assumption (IndexMap = file order) now stated; Lows fixed.
 - No Lean added to lean/. Not related to P vs NP.
+
+## 2026-12-21 ~21:21 Pacific / 2026-12-22 ~05:21 UTC (scheduled) — Track B: ED nanoda coverage rerun
+- Top non-blocked item (ED next in the coverage reruns). audit-generic.yml does not fit ED (Robin's file is copied into
+  openai/math), so wrote audit-element-distinctness-nanoda-v2.yml: v1's pins + export_coverage.py + pair and `auto`
+  mutation controls. Dispatched once: run 50980391477 (one job, ~30 min, public repo so not billed). Log:
+  results/ed-coverage-50980391477.log.
+- Result: export byte-identical to Robin's (e5390fa9…7d04); RECORD coverage OK for all five names, 45,579 records =
+  nanoda "Checked 45579 declarations with no errors"; NegA rejected (tc.rs:1006 def_eq, exit 101). Pair mutation ran
+  swapped (`tagged_hard`, the last export line, given `circuit_lower`'s proof) → rejected at tc.rs:1006, clean.
+  Headline `auto` mutation (`circuit_lower` given `circuit_dnet`'s proof) → rejected at the same site.
+- Reviewer 1 (workflow, during the run): no Critical; High — no gating, swapped pair mutates the donor, defeq donors /
+  no timeout. Fixed after dispatch (GATE block, 30-min cap, anchored grep; commit 837f9eb).
+- Reviewer 2 (audit text vs log): all numbers match; High — my proof-irrelevance argument for attributing the headline
+  rejection to `circuit_lower` is unsound (a later declaration could delta-unfold the mutated proof, e.g. a recursor on
+  its Nat.le proof). Text corrected: headline attribution pending; workflow now adds `mutt` (muta truncated after the
+  target line) for the next run. Medium/Low fixes applied (scope: 2 of 5 theorems mutation-tested).
+- ED verdict unchanged (confirmed as formally stated, two kernels, shared inputs). No Lean added to lean/. Not related
+  to P vs NP (element distinctness is in P).

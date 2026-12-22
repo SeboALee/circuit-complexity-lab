@@ -69,8 +69,15 @@
 - [x] OSF nanoda coverage rerun DONE 2026-12-20 Pacific (run 50734639256): export byte-identical, RECORD coverage OK,
       mutation of `lower_bound` (last export line) rejected in check_declar (tc.rs:92 path) → audits/online-steiner-forest-greedy.md §4a.
       Tool extension DONE: mutate_export.py `auto` donor + workflow "muta" step on the first theorem (headline), reviewed.
-- [ ] **TOP (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
-      rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda — next ED, then UGC,
+- [x] ED nanoda coverage rerun DONE 2026-12-21 Pacific (run 50980391477, new audit-element-distinctness-nanoda-v2.yml):
+      export byte-identical to Robin's, RECORD coverage OK (45,579 = nanoda count), `tagged_hard` (last line) mutant
+      rejected cleanly; headline `circuit_lower` mutant rejected but attribution pending (reviewer High: later decls could
+      unfold it). Workflow now adds `mutt` (muta truncated after the target line) + job gates.
+- [ ] **TOP:** dispatch audit-element-distinctness-nanoda-v2.yml once (~30 min, public repo) and read the `mutt` line and
+      the GATE lines; if "GATE mutt: REJECTED", update audits/element-distinctness-superlinear.md (last section) so the
+      headline attribution is shown. Port the `mutt` truncation + GATE block into audit-generic.yml too (same reason).
+- [ ] **(low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
+      rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda — ED done (v2 workflow); next UGC,
       TC0, Goel, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
       audit-generic.yml's inputs fit before dispatching. Read the new "HEADLINE MUTATION CONTROL" line: count it only if
       the backtrace shows check_declar without an infer frame and the target is late in the export (else a later

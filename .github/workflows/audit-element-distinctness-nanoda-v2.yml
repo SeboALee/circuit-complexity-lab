@@ -143,17 +143,21 @@ jobs:
           grep -q "lines differing on re-read: 1$" "$L/mutate.txt" && [ "$(wc -l < mut.ndjson)" = "$(wc -l < main.ndjson)" ] && FILES="$FILES mut"
           python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson muta.ndjson ListDistinctExposition.circuit_lower auto 2>&1 | tee -a "$L/mutate.txt"
           [ "${PIPESTATUS[0]}" = 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ] && FILES="$FILES muta"
+          # Reviewer 2026-12-21 (High): later declarations may unfold the mutated headline proof. Truncate muta right
+          # after the target record (export is topologically ordered); the truncated file must still be rejected.
+          TL=$(grep -oE "MUTATE ListDistinctExposition.circuit_lower: line [0-9]+" "$L/mutate.txt" | tail -1 | grep -oE "[0-9]+$")
+          if [ -n "$TL" ] && [ -f muta.ndjson ]; then head -n "$TL" muta.ndjson > mutt.ndjson; echo "mutt: muta truncated to $TL lines" | tee -a "$L/mutate.txt"; FILES="$FILES mutt"; fi
           echo "nanoda runs: $FILES" | tee -a "$L/mutate.txt"
           for f in $FILES; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
-            case $f in mut|muta) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac
+            case $f in mut|muta|mutt) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac
             touch pp-$f.txt
             echo "### nanoda $f" | tee -a "$L/nanoda_all.txt"
             # Reviewer H3: a defeq donor could make nanoda unfold for hours; cap mutant runs.
-            case $f in mut|muta) TO="timeout 30m";; *) TO="";; esac
+            case $f in mut|muta|mutt) TO="timeout 30m";; *) TO="";; esac
             $TO /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?
             { grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12
-              case $f in mut|muta) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac
+              case $f in mut|muta|mutt) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac
               grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"; } | tee -a "$L/nanoda_all.txt"
             eval "RC_$f=$rc"
           done
@@ -168,7 +172,7 @@ jobs:
           grep -q "RECORD coverage: OK" "$L/coverage.txt" || { echo "GATE: coverage not OK"; ok=0; }
           [ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }
           [ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }
-          for f in mut muta; do
+          for f in mut muta mutt; do
             if [ -f nanoda-$f.out ]; then
               eval "r=\$RC_$f"
               if [ "$r" = 101 ] && grep -q "src/tc.rs:1006" nanoda-$f.out && grep -q "assertion failed: self.def_eq" nanoda-$f.out; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi
