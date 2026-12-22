@@ -137,8 +137,10 @@ jobs:
             [ $rc -eq 0 ] && break
             python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson $D ListDistinctExposition.circuit_lower; rc=$?
             [ $rc -eq 0 ] && break
-          done 2>&1 | tee "$L/mutate.txt"
-          grep -q "lines differing on re-read: 1" "$L/mutate.txt" && [ "$(wc -l < mut.ndjson)" = "$(wc -l < main.ndjson)" ] && FILES="$FILES mut"
+          done > "$L/mutate.txt" 2>&1   # file, not a pipe: keeps rc in this shell (reviewer L8)
+          cat "$L/mutate.txt"
+          # Reviewer H2: the swapped order mutates the DONOR's record, not circuit_lower; the log line names the target.
+          grep -q "lines differing on re-read: 1$" "$L/mutate.txt" && [ "$(wc -l < mut.ndjson)" = "$(wc -l < main.ndjson)" ] && FILES="$FILES mut"
           python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson muta.ndjson ListDistinctExposition.circuit_lower auto 2>&1 | tee -a "$L/mutate.txt"
           [ "${PIPESTATUS[0]}" = 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ] && FILES="$FILES muta"
           echo "nanoda runs: $FILES" | tee -a "$L/mutate.txt"
@@ -147,7 +149,9 @@ jobs:
             case $f in mut|muta) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac
             touch pp-$f.txt
             echo "### nanoda $f" | tee -a "$L/nanoda_all.txt"
-            /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?
+            # Reviewer H3: a defeq donor could make nanoda unfold for hours; cap mutant runs.
+            case $f in mut|muta) TO="timeout 30m";; *) TO="";; esac
+            $TO /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?
             { grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12
               case $f in mut|muta) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac
               grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"; } | tee -a "$L/nanoda_all.txt"
@@ -159,6 +163,19 @@ jobs:
             if [ -n "${RC_muta+x}" ]; then [ "$RC_muta" != 0 ] && echo "HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the def_eq check)" || echo "HEADLINE MUTATION CONTROL ACCEPTED (bad, or donor type defeq: retry another donor)"; else echo "HEADLINE MUTATION CONTROL NOT RUN"; fi
           } | tee -a "$L/nanoda_all.txt"
           sha256sum main.ndjson | tee -a "$L/nanoda_all.txt"
+          # Reviewer H1/M4: gate the job. A mutant counts as rejected only with exit 101 at tc.rs:1006 def_eq.
+          ok=1
+          grep -q "RECORD coverage: OK" "$L/coverage.txt" || { echo "GATE: coverage not OK"; ok=0; }
+          [ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }
+          [ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }
+          for f in mut muta; do
+            if [ -f nanoda-$f.out ]; then
+              eval "r=\$RC_$f"
+              if [ "$r" = 101 ] && grep -q "src/tc.rs:1006" nanoda-$f.out && grep -q "assertion failed: self.def_eq" nanoda-$f.out; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi
+            else echo "GATE $f: not run"; ok=0; fi
+          done > gate.txt   # not a pipe: ok must survive
+          cat gate.txt | tee -a "$L/nanoda_all.txt"
+          [ $ok = 1 ] || exit 1
 
       - name: Print all logs to console
         if: always()
