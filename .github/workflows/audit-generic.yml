@@ -230,7 +230,7 @@ jobs:
           echo "lines in export: $(wc -l < main.ndjson)"
           # Record-level check (added 2026-12-17, reviewer H1): each requested full name must carry a thm/def
           # record in the export, not merely appear as a name string (e.g. as prefix of Foo.bar.proof_1).
-          python3 $GITHUB_WORKSPACE/lab/tools/export_coverage.py main.ndjson ${{ inputs.theorems }}; echo "record check exit: $?"
+          python3 $GITHUB_WORKSPACE/lab/tools/export_coverage.py main.ndjson ${{ inputs.theorems }}; RC_cov=$?; echo "record check exit: $RC_cov"
           lake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson
           # Targeted mutation control (added 2026-12-18): first requested theorem gets the second one's proof term,
           # one line changed in the audited export; nanoda must reject it. Skipped if fewer than 2 theorems.
@@ -245,16 +245,31 @@ jobs:
           # Headline mutation (added 2026-12-20): first requested theorem gets the proof term of the nearest EARLIER
           # thm record with the same levelParams and a different type (often a Mathlib lemma), so the headline
           # theorem itself is mutation-tested even when it is the earliest or only audited theorem.
-          python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson muta.ndjson "$1" auto; rc=$?
-          echo "mutate auto exit: $rc"
-          if [ $rc -eq 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="$FILES muta"; fi
+          python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson muta.ndjson "$1" auto > muta-log.txt 2>&1; rc=$?
+          cat muta-log.txt; echo "mutate auto exit: $rc"
+          if [ $rc -eq 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="$FILES muta"
+            # Ported 2026-12-22 from audit-element-distinctness-nanoda-v2.yml (ED reviewer High, 2026-12-21): a later
+            # declaration may unfold the mutated headline proof, so a muta rejection need not be attributed to the target.
+            # mutt = muta truncated right after the target record; maint = the same prefix unmutated (must PASS).
+            # Every declaration before the target is identical in both and cannot refer to it, so a clean mutt
+            # rejection with maint passing comes from checking the target itself.
+            # Reviewer 2026-12-22: take the line from prefix_check.py (no regex on the name), which also checks that no
+            # earlier record refers to the target and that exactly one declaration record carries its name.
+            python3 $GITHUB_WORKSPACE/lab/tools/prefix_check.py main.ndjson "$1" > prefix.txt 2>&1; RC_prefix=$?; cat prefix.txt
+            TL=$(grep -oE "^TARGET_LINE=[0-9]+$" prefix.txt | cut -d= -f2); PD=$(grep -oE "^PREFIX_DECLS=[0-9]+$" prefix.txt | cut -d= -f2)
+            if [ -n "$TL" ]; then head -n "$TL" muta.ndjson > mutt.ndjson; head -n "$TL" main.ndjson > maint.ndjson
+              DL=$(diff maint.ndjson mutt.ndjson | grep -E "^[0-9]+c[0-9]+$" | tr '\n' ' '); ND=$(diff maint.ndjson mutt.ndjson | grep -c '^<')
+              echo "mutt/maint: truncated to $TL of $(wc -l < main.ndjson) lines; lines differing: $ND (diff hunks: $DL)"
+              FILES="$FILES maint mutt"; else echo "mutt: target line not found, not run"; fi
+          fi
           for f in $FILES; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
             # 2026-12-19 reviewer: for the mutation run use 1 thread + backtrace so the failing caller is visible.
-            case $f in mut|muta) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac
+            case $f in mut|muta|mutt) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac
             touch pp-$f.txt
-            echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?
-            grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; case $f in mut|muta) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"
+            case $f in mut|muta|mutt) TO="timeout 30m";; *) TO="";; esac   # defeq donors could unfold for hours
+            echo "### nanoda $f"; $TO /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?
+            grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; case $f in mut|muta|mutt) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"
             eval "RC_$f=$rc"
           done
           # Loud verdicts (reviewer M2, 2026-12-18): main must pass, controls must be rejected.
@@ -265,3 +280,25 @@ jobs:
           # unfolding the target's proof...). Count it only if the backtrace shows the value-vs-type def_eq check.
           if [ -n "${RC_muta+x}" ]; then [ "$RC_muta" != 0 ] && echo "HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the value-vs-type def_eq check)" || echo "HEADLINE MUTATION CONTROL ACCEPTED (bad, or donor type defeq to target: retry with another donor)"; else echo "HEADLINE MUTATION CONTROL NOT RUN"; fi
           echo "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero."
+          # GATE block (ported 2026-12-22, tightened after review the same day). A mutant counts as rejected only with
+          # exit 101 and the panic line itself at tc.rs:1006 followed by the def_eq assertion message.
+          # The headline controls (muta, maint, mutt) are REQUIRED; `mut` is optional (needs >= 2 theorems).
+          clean() { [ "$2" = 101 ] && grep -A1 -E "panicked at src/tc\.rs:1006:[0-9]+:" "$1" | grep -q "^assertion failed: self\.def_eq"; }
+          ok=1
+          [ "$RC_cov" = 0 ] || { echo "GATE: record coverage not OK (exit $RC_cov)"; ok=0; }
+          [ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }
+          [ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }
+          [ "${RC_prefix:-x}" = 0 ] && echo "GATE prefix: OK" || { echo "GATE prefix: FAILED or not run"; ok=0; }
+          [ -n "${TL:-}" ] && [ "${ND:-x}" = 1 ] && [ "$DL" = "${TL}c${TL} " ] && echo "GATE diff: only line $TL differs" || { echo "GATE diff: NOT exactly line ${TL:-?} (got '${DL:-}')"; ok=0; }
+          if [ -n "${RC_maint+x}" ] && [ "$RC_maint" = 0 ]; then
+            MC=$(grep -oE "^Checked [0-9]+ declarations" nanoda-maint.out | grep -oE "[0-9]+")
+            [ "$MC" = "$PD" ] && echo "GATE maint: PASSED, checked $MC = $PD prefix records" || { echo "GATE maint: passed but checked '$MC' != $PD prefix records"; ok=0; }
+          else echo "GATE maint: FAILED or not run (exit ${RC_maint:-none})"; ok=0; fi
+          for f in mut muta mutt; do
+            if [ -f nanoda-$f.out ]; then
+              eval "r=\$RC_$f"
+              if clean nanoda-$f.out "$r"; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi
+            elif [ $f = mut ]; then echo "GATE mut: not run (optional)"
+            else echo "GATE $f: not run (required)"; ok=0; fi
+          done
+          [ $ok = 1 ] || { echo "GATE: FAILED"; exit 1; }

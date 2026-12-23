@@ -145,12 +145,14 @@ jobs:
           [ "${PIPESTATUS[0]}" = 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ] && FILES="$FILES muta"
           # Reviewer 2026-12-21 (High): later declarations may unfold the mutated headline proof. Truncate muta right
           # after the target record (export is topologically ordered); the truncated file must still be rejected.
-          TL=$(grep -oE "MUTATE ListDistinctExposition.circuit_lower: line [0-9]+" "$L/mutate.txt" | tail -1 | grep -oE "[0-9]+$")
-          if [ -n "$TL" ] && [ -f muta.ndjson ]; then head -n "$TL" muta.ndjson > mutt.ndjson; echo "mutt: muta truncated to $TL lines" | tee -a "$L/mutate.txt"; FILES="$FILES mutt"
-            # 2026-12-22: positive control for the truncation: the unmutated prefix must PASS, so a mutt rejection can
-            # only come from the one changed line (every earlier declaration is identical and cannot refer to it).
-            head -n "$TL" main.ndjson > maint.ndjson; FILES="$FILES maint"
-            echo "maint/mutt lines differing: $(diff <(cat maint.ndjson) <(cat mutt.ndjson) | grep -c '^<')" | tee -a "$L/mutate.txt"; fi
+          # Reviewer 2026-12-22: TL from prefix_check.py (also: no earlier record refers to the target; one record).
+          python3 $GITHUB_WORKSPACE/lab/tools/prefix_check.py main.ndjson ListDistinctExposition.circuit_lower > prefix.txt 2>&1; RC_prefix=$?
+          cat prefix.txt | tee -a "$L/mutate.txt"
+          TL=$(grep -oE "^TARGET_LINE=[0-9]+$" prefix.txt | cut -d= -f2); PD=$(grep -oE "^PREFIX_DECLS=[0-9]+$" prefix.txt | cut -d= -f2)
+          if [ -n "$TL" ] && [ -f muta.ndjson ] && echo "$FILES" | grep -qw muta; then
+            head -n "$TL" muta.ndjson > mutt.ndjson; head -n "$TL" main.ndjson > maint.ndjson; FILES="$FILES maint mutt"
+            DL=$(diff maint.ndjson mutt.ndjson | grep -E "^[0-9]+c[0-9]+$" | tr '\n' ' '); ND=$(diff maint.ndjson mutt.ndjson | grep -c '^<')
+            echo "mutt/maint: truncated to $TL lines; lines differing: $ND (diff hunks: $DL)" | tee -a "$L/mutate.txt"; fi
           echo "nanoda runs: $FILES" | tee -a "$L/mutate.txt"
           for f in $FILES; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
@@ -172,15 +174,21 @@ jobs:
           } | tee -a "$L/nanoda_all.txt"
           sha256sum main.ndjson | tee -a "$L/nanoda_all.txt"
           # Reviewer H1/M4: gate the job. A mutant counts as rejected only with exit 101 at tc.rs:1006 def_eq.
+          clean() { [ "$2" = 101 ] && grep -A1 -E "panicked at src/tc\.rs:1006:[0-9]+:" "$1" | grep -q "^assertion failed: self\.def_eq"; }
           ok=1
           grep -q "RECORD coverage: OK" "$L/coverage.txt" || { echo "GATE: coverage not OK"; ok=0; }
           [ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }
           [ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }
-          if [ -n "${RC_maint+x}" ]; then [ "$RC_maint" = 0 ] && echo "GATE maint: truncated unmutated prefix PASSED" || { echo "GATE maint: truncated prefix FAILED (exit $RC_maint)"; ok=0; }; else echo "GATE maint: not run"; ok=0; fi
+          [ "${RC_prefix:-x}" = 0 ] && echo "GATE prefix: OK" || { echo "GATE prefix: FAILED or not run"; ok=0; }
+          [ -n "${TL:-}" ] && [ "${ND:-x}" = 1 ] && [ "$DL" = "${TL}c${TL} " ] && echo "GATE diff: only line $TL differs" || { echo "GATE diff: NOT exactly line ${TL:-?} (got '${DL:-}')"; ok=0; }
+          if [ -n "${RC_maint+x}" ] && [ "$RC_maint" = 0 ]; then
+            MC=$(grep -oE "^Checked [0-9]+ declarations" nanoda-maint.out | grep -oE "[0-9]+")
+            [ "$MC" = "$PD" ] && echo "GATE maint: PASSED, checked $MC = $PD prefix records" || { echo "GATE maint: passed but checked '$MC' != $PD prefix records"; ok=0; }
+          else echo "GATE maint: FAILED or not run (exit ${RC_maint:-none})"; ok=0; fi
           for f in mut muta mutt; do
             if [ -f nanoda-$f.out ]; then
               eval "r=\$RC_$f"
-              if [ "$r" = 101 ] && grep -q "src/tc.rs:1006" nanoda-$f.out && grep -q "assertion failed: self.def_eq" nanoda-$f.out; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi
+              if clean nanoda-$f.out "$r"; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi
             else echo "GATE $f: not run"; ok=0; fi
           done > gate.txt   # not a pipe: ok must survive
           cat gate.txt | tee -a "$L/nanoda_all.txt"
