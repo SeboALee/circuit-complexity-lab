@@ -146,7 +146,11 @@ jobs:
           # Reviewer 2026-12-21 (High): later declarations may unfold the mutated headline proof. Truncate muta right
           # after the target record (export is topologically ordered); the truncated file must still be rejected.
           TL=$(grep -oE "MUTATE ListDistinctExposition.circuit_lower: line [0-9]+" "$L/mutate.txt" | tail -1 | grep -oE "[0-9]+$")
-          if [ -n "$TL" ] && [ -f muta.ndjson ]; then head -n "$TL" muta.ndjson > mutt.ndjson; echo "mutt: muta truncated to $TL lines" | tee -a "$L/mutate.txt"; FILES="$FILES mutt"; fi
+          if [ -n "$TL" ] && [ -f muta.ndjson ]; then head -n "$TL" muta.ndjson > mutt.ndjson; echo "mutt: muta truncated to $TL lines" | tee -a "$L/mutate.txt"; FILES="$FILES mutt"
+            # 2026-12-22: positive control for the truncation: the unmutated prefix must PASS, so a mutt rejection can
+            # only come from the one changed line (every earlier declaration is identical and cannot refer to it).
+            head -n "$TL" main.ndjson > maint.ndjson; FILES="$FILES maint"
+            echo "maint/mutt lines differing: $(diff <(cat maint.ndjson) <(cat mutt.ndjson) | grep -c '^<')" | tee -a "$L/mutate.txt"; fi
           echo "nanoda runs: $FILES" | tee -a "$L/mutate.txt"
           for f in $FILES; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
@@ -172,6 +176,7 @@ jobs:
           grep -q "RECORD coverage: OK" "$L/coverage.txt" || { echo "GATE: coverage not OK"; ok=0; }
           [ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }
           [ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }
+          if [ -n "${RC_maint+x}" ]; then [ "$RC_maint" = 0 ] && echo "GATE maint: truncated unmutated prefix PASSED" || { echo "GATE maint: truncated prefix FAILED (exit $RC_maint)"; ok=0; }; else echo "GATE maint: not run"; ok=0; fi
           for f in mut muta mutt; do
             if [ -f nanoda-$f.out ]; then
               eval "r=\$RC_$f"
