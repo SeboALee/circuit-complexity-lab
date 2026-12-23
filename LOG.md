@@ -421,3 +421,23 @@
   target line) for the next run. Medium/Low fixes applied (scope: 2 of 5 theorems mutation-tested).
 - ED verdict unchanged (confirmed as formally stated, two kernels, shared inputs). No Lean added to lean/. Not related
   to P vs NP (element distinctness is in P).
+
+## 2026-12-22 ~21:20 Pacific / 2026-12-23 ~05:20 UTC (scheduled) — Track B: ED headline mutation attribution (`mutt`)
+- Top item. Before dispatch added `maint` (the truncated prefix, unmutated) as a positive control, so a `mutt` rejection
+  can only come from the one changed line (commit 5ea7289). Dispatched once: run 51255474740 (one job, ~30 min, public
+  repo so not billed). Log: results/ed-mutt-51255474740.log.
+- Result: export byte-identical to Robin's; RECORD coverage OK; main 45,579 ok; NegA rejected; maint "Checked 45551
+  declarations with no errors" exit 0; mutt (muta cut after `circuit_lower`, line 8,739,404) panics at
+  tc.rs:1006:71 "assertion failed: self.def_eq(u, v)", frame check_declar, exit 101; mut/muta rejected likewise.
+  → headline attribution shown, conditional on export dependency order (not mechanically checked) and our reading of tc.rs:1006.
+- Ported mutt/maint/GATE to audit-generic.yml. Reviewer 1 (workflows): no Critical; High — missing headline controls
+  didn't fail the generic gate; theorem name used as a regex. Medium — panic-site grep loose (backtrace frame or
+  tc.rs:10060 could match), order unchecked, diff line not gated. All fixed: new tools/prefix_check.py (TARGET_LINE,
+  no earlier const ref to the target, one declaration record with the name, prefix record count; synthetic tests
+  pass), exact `panicked at src/tc.rs:1006:N:` + next-line message match, diff and maint-count gates (bash gate
+  simulated on good + 4 bad cases). Not yet run in Actions.
+- Reviewer 2 (audit text vs log): no Critical/High, all numbers match. Medium — attribution stated as achieved while
+  (a) unchecked; dropped "needs expert review"; changes understated. Low — inferred vs logged, maint 2 threads vs mutt 1
+  (now 1 thread for maint too). All fixed in the text.
+- ED verdict unchanged (confirmed as formally stated, two kernels, shared inputs). No Lean added to lean/. Not related
+  to P vs NP (element distinctness is in P).

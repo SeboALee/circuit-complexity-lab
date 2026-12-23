@@ -73,11 +73,18 @@
       export byte-identical to Robin's, RECORD coverage OK (45,579 = nanoda count), `tagged_hard` (last line) mutant
       rejected cleanly; headline `circuit_lower` mutant rejected but attribution pending (reviewer High: later decls could
       unfold it). Workflow now adds `mutt` (muta truncated after the target line) + job gates.
-- [ ] **TOP:** dispatch audit-element-distinctness-nanoda-v2.yml once (~30 min, public repo) and read the `mutt` line and
-      the GATE lines; if "GATE mutt: REJECTED", update audits/element-distinctness-superlinear.md (last section) so the
-      headline attribution is shown. Port the `mutt` truncation + GATE block into audit-generic.yml too (same reason).
+- [x] ED `mutt` rerun DONE 2026-12-22 Pacific (run 51255474740): maint (truncated unmutated prefix) passed, 45,551 decls;
+      mutt rejected at tc.rs:1006:71 def_eq → headline `circuit_lower` attribution shown, conditional on export order.
+      mutt/maint/GATE ported to audit-generic.yml; after review: tools/prefix_check.py + tightened gates (not yet run).
+- [ ] **TOP:** dispatch audit-element-distinctness-nanoda-v2.yml once more (~30 min, public repo) to exercise
+      tools/prefix_check.py and the tightened GATE (first run of both). Read: "PREFIX refs to target before its line: 0",
+      "PREFIX const refs scanned ... > 0" (if 0, the `const` key guess is wrong: fix the tool, not a finding), "GATE maint:
+      PASSED, checked N = N prefix records" (expect 45,551), "GATE diff: only line 8739404 differs". Then drop the
+      "conditionally" in audits/element-distinctness-superlinear.md last section if all hold. Cosmetic: ED gate lines
+      printed before the loop are not copied into nanoda_all.txt.
 - [ ] **(low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
-      rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda — ED done (v2 workflow); next UGC,
+      rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda (now incl. mutt/maint +
+      prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); next UGC,
       TC0, Goel, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
       audit-generic.yml's inputs fit before dispatching. Read the new "HEADLINE MUTATION CONTROL" line: count it only if
       the backtrace shows check_declar without an infer frame and the target is late in the export (else a later

@@ -156,7 +156,7 @@ jobs:
           echo "nanoda runs: $FILES" | tee -a "$L/mutate.txt"
           for f in $FILES; do
             printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json
-            case $f in mut|muta|mutt) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac
+            case $f in mut|muta|mutt|maint) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac
             touch pp-$f.txt
             echo "### nanoda $f" | tee -a "$L/nanoda_all.txt"
             # Reviewer H3: a defeq donor could make nanoda unfold for hours; cap mutant runs.

@@ -161,3 +161,37 @@ truncated rerun; `manyList_unfolded`, `manyList_full_unfolded`, `upper` have rec
 equality, not type-id inequality, is the evidence that the donor types differ in fact. Shared inputs remain: the same elaborated declarations via lean4export
 (trusted), Mathlib cache, Robin's source file. Still needs human expert review of the mathematics; element
 distinctness is in P, so no bearing on P ≠ NP.
+
+## Headline attribution rerun (2026-12-22 Pacific / 2026-12-23 UTC, run 51255474740) — truncated mutation `mutt` + positive control `maint`
+Why: the 2026-12-21 reviewer (High) noted that the rejection of the full headline mutant (`muta`) need not come from
+`circuit_lower`'s own record, because a later declaration could unfold the mutated proof. Same pins as run 50980391477; the workflow changed since
+(837f9eb GATE lines, 30-min cap, anchored grep; 9fa5c25 `mutt`; 5ea7289 `maint`, the commit this run checked out): `mutt` = `muta` cut after the target line (8,739,404 of 8,751,417) and `maint` =
+the same prefix of the UNmutated export. One job, public repo.
+Log: `results/ed-mutt-51255474740.log`.
+- Export again byte-identical to Robin's (sha256 e5390fa9…7d04); RECORD coverage OK; main "Checked 45579 declarations
+  with no errors" exit 0; NegA rejected (tc.rs:1006:71 def_eq, exit 101). Same donors as last run (pair: `tagged_hard`
+  given `circuit_lower`'s proof; auto: `circuit_lower` given `circuit_dnet`'s proof, donor line 8,738,462).
+- **maint: "Checked 45551 declarations with no errors", exit 0** (45,579 − 45,551 = 28 records follow the target).
+- **mutt: panic line "panicked at src/tc.rs:1006:71:" immediately followed by "assertion failed: self.def_eq(u, v)";
+  backtrace frame 3 `ExportFile::check_declar`; exit 101.** maint and mutt differ in exactly 1 line (logged count); that it is the
+  target line is inferred (the mutation tool changed only that line and re-read 1 differing line; truncation keeps it
+  last), not logged. maint ran with 2 threads, mutt with 1. The grep-filtered release-build backtrace does not name
+  the declaration being checked.
+- mut and muta also rejected at the same site, as before. In-run GATE lines: maint PASSED, mut/muta/mutt REJECTED.
+
+**Argument and what it rests on.** maint passes, so every declaration up to and including the original target
+type-checks as a self-contained file. mutt is maint with only its last line changed. Nothing follows that line, and
+earlier declarations cannot refer to a constant exported after them **if** the export is in dependency order. So the
+rejection is nanoda checking `circuit_lower`'s own (mutated) record. Assumptions not mechanically checked in this run:
+(a) dependency order of the export, i.e. no record before line 8,739,404 refers to `circuit_lower` (maint passing
+does not show this, because in maint the target is present); (b) maint's 45,551 equals the number of declaration
+records in the prefix (not counted independently); (c) that tc.rs:1006 is the value-vs-type check (from reading
+nanoda @7aa17cf on 2026-12-19; its other callers are argument checks in inference; supporting: NegA, a theorem
+whose value does not match its type, panics at the same site). After this run, tools/prefix_check.py
+(checks (a) and counts (b)) and a tightened GATE were added to the workflow (review 2026-12-22); they have not run yet.
+
+**Effect on the verdict:** unchanged in substance (confirmed as formally stated by two kernels, shared inputs). The
+headline `circuit_lower` mutation control is now attributed to its own record **conditionally**: pending a run of
+prefix_check.py for (a)/(b); (c) rests on our source reading. Mutation-tested:
+`circuit_lower`, `tagged_hard` (2 of 5); the other three have record coverage only. Still needs human expert
+review of the mathematics. Not related to P ≠ NP (element distinctness is in P).
