@@ -76,13 +76,11 @@
 - [x] ED `mutt` rerun DONE 2026-12-22 Pacific (run 51255474740): maint (truncated unmutated prefix) passed, 45,551 decls;
       mutt rejected at tc.rs:1006:71 def_eq → headline `circuit_lower` attribution shown, conditional on export order.
       mutt/maint/GATE ported to audit-generic.yml; after review: tools/prefix_check.py + tightened gates (not yet run).
-- [ ] **TOP:** dispatch audit-element-distinctness-nanoda-v2.yml once more (~30 min, public repo) to exercise
-      tools/prefix_check.py and the tightened GATE (first run of both). Read: "PREFIX refs to target before its line: 0",
-      "PREFIX const refs scanned ... > 0" (if 0, the `const` key guess is wrong: fix the tool, not a finding), "GATE maint:
-      PASSED, checked N = N prefix records" (expect 45,551), "GATE diff: only line 8739404 differs". Then drop the
-      "conditionally" in audits/element-distinctness-superlinear.md last section if all hold. Cosmetic: ED gate lines
-      printed before the loop are not copied into nanoda_all.txt.
-- [ ] **(low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
+- [x] ED prefix-check rerun DONE 2026-12-23 Pacific (run 51517009231): PREFIX refs to target 0 (83,730 const refs
+      scanned), GATE diff only line 8739404, GATE maint 45,551 = 45,551, mut/muta/mutt rejected at tc.rs:1006 def_eq.
+      "conditionally" dropped for (a)/(b) in audits/element-distinctness-superlinear.md; (c) source reading remains.
+      Cosmetic gate-logging fix committed (brace group; not yet run).
+- [ ] **TOP (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
       rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda (now incl. mutt/maint +
       prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); next UGC,
       TC0, Goel, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check

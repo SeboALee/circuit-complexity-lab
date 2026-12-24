@@ -441,3 +441,20 @@
   (now 1 thread for maint too). All fixed in the text.
 - ED verdict unchanged (confirmed as formally stated, two kernels, shared inputs). No Lean added to lean/. Not related
   to P vs NP (element distinctness is in P).
+
+## 2026-12-23 ~21:21 Pacific / 2026-12-24 ~05:21 UTC (scheduled) — Track B: ED prefix check (first run of prefix_check.py + tightened GATE)
+- Top item. add_repo tool not available in this session; used the existing clone (push worked as before). Dispatched
+  once: audit-element-distinctness-nanoda-v2.yml run 51517009231 at d0f9d3b (one job, ~31 min, public repo so not
+  billed). Log: results/ed-prefix-51517009231.log.
+- Result: export byte-identical to Robin's; RECORD coverage OK; main 45,579 ok; neg rejected. prefix_check.py: one `thm`
+  record named `circuit_lower` (line 8,739,404), 83,730 const refs scanned before it, 0 refer to it, PREFIX_DECLS 45,551.
+  GATE: prefix OK, diff only line 8739404, maint 45,551 = 45,551, mut/muta/mutt REJECTED at tc.rs:1006 def_eq; job passed.
+  → audits/element-distinctness-superlinear.md: headline attribution no longer conditional on (a)/(b); still rests on
+  (c) our reading of tc.rs:1006, prefix_check.py's correctness, lean4export trusted.
+- Reviewer (separate subagent): no Critical/High; all numbers match the log. Medium — count equality is a calibrated
+  size check (same convention as export_coverage), not set identity, and not needed for attribution; Low — only
+  `const` refs scanned (other name fields cannot unfold a theorem's proof), backtrace does not name the declaration.
+  Wording fixed accordingly. Reviewer also checked the uncommitted gate edit: no bug (step uses set +e).
+- Cosmetic fix: ED v2 GATE block wrapped in `{ ... } > gate.txt` so every GATE line lands in nanoda_all.txt (not yet run).
+- ED verdict unchanged (confirmed as formally stated, two kernels, shared inputs). No Lean added to lean/. Not related
+  to P vs NP (element distinctness is in P).

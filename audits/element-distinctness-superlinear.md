@@ -195,3 +195,37 @@ headline `circuit_lower` mutation control is now attributed to its own record **
 prefix_check.py for (a)/(b); (c) rests on our source reading. Mutation-tested:
 `circuit_lower`, `tagged_hard` (2 of 5); the other three have record coverage only. Still needs human expert
 review of the mathematics. Not related to P ≠ NP (element distinctness is in P).
+
+## Prefix-check rerun (2026-12-23 Pacific / 2026-12-24 UTC, run 51517009231) — checks (a) and (b) of the previous section
+Same pins and workflow as run 51255474740 plus tools/prefix_check.py and the tightened GATE (commit d0f9d3b, the
+commit this run checked out; first run of both). One job, ~30 min, public repo. Log: `results/ed-prefix-51517009231.log`.
+- Export byte-identical to Robin's again (sha256 e5390fa9…7d04); RECORD coverage OK; main "Checked 45579 declarations
+  with no errors" exit 0; neg rejected. Donors as before (pair: `tagged_hard` given `circuit_lower`'s proof; auto:
+  `circuit_lower` given `circuit_dnet`'s proof, donor line 8,738,462).
+- prefix_check.py on the unmutated export: exactly one declaration record named `ListDistinctExposition.circuit_lower`,
+  a `thm` at line 8,739,404; "PREFIX const refs scanned before target: 83730 (must be > 0)" (the `const` key is
+  parsed); **"PREFIX refs to target before its line: 0"**; PREFIX_DECLS = 45,551; "PREFIX check: OK".
+- **Logged now (was inferred):** "mutt/maint: truncated to 8739404 lines; lines differing: 1 (diff hunks: 8739404c8739404 )".
+- maint (1 thread): "Checked 45551 declarations with no errors", exit 0. mutt: "panicked at src/tc.rs:1006:71:" then
+  "assertion failed: self.def_eq(u, v)", backtrace frame 3 `ExportFile::check_declar`, exit 101.
+- In-run GATE (job passed): "GATE prefix: OK", "GATE diff: only line 8739404 differs", "GATE maint: PASSED, checked
+  45551 = 45551 prefix records", "GATE mut/muta/mutt: REJECTED at tc.rs:1006 def_eq (exit 101)".
+
+**What this settles.** (a) No record before the target line contains a `const` node naming `circuit_lower`, so no
+earlier declaration can unfold the mutated proof (checked by our tool on the export for `const` references, not just assumed from export
+order; other name fields such as `all` lists, `proj` type names and rec-rule ctors are not scanned, but for a theorem
+target none of them can make another declaration unfold its proof). (b) nanoda's maint count equals the prefix's declaration-record count as counted by our tool (same convention that
+matched nanoda's 45,579 on main, so a calibrated size check, not proof that the same set was checked). (b) is not
+needed for attribution: given (a) and one changed line, every other declaration nanoda checks in mutt has the same
+inputs as in maint. With maint passing and mutt differing from it only in its last line
+(the target record), the mutt rejection is nanoda rejecting `circuit_lower`'s own mutated record.
+**Still resting on:** (c) our reading of nanoda @7aa17cf that tc.rs:1006 is the value-vs-type check (NegA, a theorem
+whose value does not match its type, panics at the same site); the backtrace not naming the failing declaration (attribution is by the argument above);
+the correctness of prefix_check.py itself (synthetic
+tests + review, not formally verified); lean4export as trusted (shared inputs for both kernels).
+
+**Effect on the verdict:** unchanged in substance (confirmed as formally stated by two kernels, shared inputs). The
+headline `circuit_lower` mutation control is now attributed to its own record, subject only to (c) and the tool
+caveat above (the word "conditionally" of the previous section is dropped for (a)/(b)). Mutation-tested: `circuit_lower`,
+`tagged_hard` (2 of 5). Still needs human expert review of the mathematics. Not related to P ≠ NP (element
+distinctness is in P).

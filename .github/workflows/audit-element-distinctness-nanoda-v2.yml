@@ -176,6 +176,7 @@ jobs:
           # Reviewer H1/M4: gate the job. A mutant counts as rejected only with exit 101 at tc.rs:1006 def_eq.
           clean() { [ "$2" = 101 ] && grep -A1 -E "panicked at src/tc\.rs:1006:[0-9]+:" "$1" | grep -q "^assertion failed: self\.def_eq"; }
           ok=1
+          {   # brace group (not a pipe): ok survives, and every GATE line lands in gate.txt / nanoda_all.txt
           grep -q "RECORD coverage: OK" "$L/coverage.txt" || { echo "GATE: coverage not OK"; ok=0; }
           [ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }
           [ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }
@@ -190,7 +191,8 @@ jobs:
               eval "r=\$RC_$f"
               if clean nanoda-$f.out "$r"; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi
             else echo "GATE $f: not run"; ok=0; fi
-          done > gate.txt   # not a pipe: ok must survive
+          done
+          } > gate.txt
           cat gate.txt | tee -a "$L/nanoda_all.txt"
           [ $ok = 1 ] || exit 1
 
