@@ -80,9 +80,16 @@
       scanned), GATE diff only line 8739404, GATE maint 45,551 = 45,551, mut/muta/mutt rejected at tc.rs:1006 def_eq.
       "conditionally" dropped for (a)/(b) in audits/element-distinctness-superlinear.md; (c) source reading remains.
       Cosmetic gate-logging fix committed (brace group; not yet run).
-- [ ] **TOP (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
+- [ ] **TOP: read UGC coverage run 51731802351** (dispatched 2026-12-24 ~21:26 Pacific, ~3.5 h; audits/unique-games-theorem.md §2b).
+      Save the log to results/ugc-cov-51731802351.log (`gh api repos/SeboALee/circuit-complexity-lab/actions/jobs/<id>/logs`).
+      Check: lean4export line shows 076e8e5 (not master fallback); export SHA-256 vs first run 324a6b4b…6e92 and 71,042
+      decls; RECORD coverage; GATE lines (prefix, diff, maint count, muta/mutt rejected at tc.rs:1006 def_eq); every
+      STMTCONST module is Init/Lean/Std/Mathlib or OAI.Computability.UniqueGames.Model (any other module = finding to
+      investigate), and each Mathlib.* module exists in mathlib4 at d13f23b. Then update §2b/§3 + reviewer pass.
+      If the build timed out, re-dispatch the same inputs once (cache resumes); extra_b64 is in results/ugc-cov-extra.lean.
+- [ ] **Then (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
       rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda (now incl. mutt/maint +
-      prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); next UGC,
+      prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); UGC dispatched 2026-12-24; next
       TC0, Goel, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
       audit-generic.yml's inputs fit before dispatching. Read the new "HEADLINE MUTATION CONTROL" line: count it only if
       the backtrace shows check_declar without an infer frame and the target is late in the export (else a later

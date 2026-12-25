@@ -458,3 +458,18 @@
 - Cosmetic fix: ED v2 GATE block wrapped in `{ ... } > gate.txt` so every GATE line lands in nanoda_all.txt (not yet run).
 - ED verdict unchanged (confirmed as formally stated, two kernels, shared inputs). No Lean added to lean/. Not related
   to P vs NP (element distinctness is in P).
+
+## 2026-12-24 ~21:21 Pacific / 2026-12-25 ~05:21 UTC (scheduled) — Track B: UGC nanoda coverage rerun dispatched
+- Top item (coverage reruns; UGC next after ED). add_repo tool not available; used the existing clone. Confirmed the
+  repo is public (`gh api` visibility: public), so Actions on standard runners is not billed; one job, ~3.5 h.
+- audit-generic.yml fits UGC as is (subdir lean, Lean 4.34.1, no pre_build). lean4export pinned to 076e8e5 via
+  lean4export_ref (no v4.34.1 tag). Added extra_b64 (results/ugc-cov-extra.lean): STMTCONST provenance of every
+  constant in theorem11's type + pp.all, aimed at the "instances not term-compared" caveat (it is NOT a term-level
+  equality check with the challenge).
+- Pre-dispatch reviewer (separate subagent, checked v4.34.1 core source): no blocking issue; Medium — provenance does
+  not rule out a different Mathlib instance being selected via global attribute/priority changes; Low–Medium — a
+  third-party `Mathlib.*` module name would pass. Comment narrowed; Medium addressed by an offline grep of the 478
+  UniqueGames files at 231fff3 (no `attribute [-…]`, no non-local priority instances, no top-level set_option, no
+  scoped instances; four global `attribute [instance]` on solution defs, which STMTCONST would expose if used).
+- Dispatched once: run 51731802351. Result next session (audits/unique-games-theorem.md §2b). Verdict unchanged
+  until then. No Lean added to lean/. Not related to P vs NP (UGC hardness says nothing about P = NP).

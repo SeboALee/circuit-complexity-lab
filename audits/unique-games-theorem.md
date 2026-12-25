@@ -129,3 +129,27 @@ If correct, this is a major result in hardness of approximation (UGC open since 
 it shows Gap-UG is NP-hard, i.e. approximating UG is as hard as NP, with no bearing on whether P = NP.
 Formal verification addresses correctness relative to the statement; acceptance still needs expert
 review of the 239-line statement and of the mathematics.
+
+## 2b. Coverage rerun + statement-constant provenance (dispatched 2026-12-24 ~21:26 Pacific; PENDING)
+- audit-generic.yml run **51731802351** (one job, ~3.5 h expected; public repo, not billed). Inputs: openai/math
+  231fff3d…, subdir `lean`, target `OAI.Computability.UniqueGames.Main`, theorem `OAI.UniqueGamesTheorem.theorem11`,
+  lean4export_ref 076e8e5… (no v4.34.1 tag exists; check the "lean4export <sha> (requested …)" line, since a failed
+  fetch silently falls back to master), pre_build empty (231fff3's lakefile has no post_update hook, reviewer-checked).
+  Adds record-level coverage, headline mutation (`muta`, auto donor), `maint`/`mutt` + prefix_check + GATE.
+- extra_b64 = `results/ugc-cov-extra.lean`: prints `STMTCONST <const> <module>` for every constant in theorem11's
+  TYPE, plus `pp.all` of the statement. Purpose: the §2 caveat "instances not term-compared". It shows whether any
+  constant in the elaborated statement is DECLARED in a solution-only module. It is NOT a term-level equality with
+  the challenge's elaboration (that needs a module importing only Model + `Expr.eqv`; not attempted).
+  Read STMTCONST from the full job log (the "statements" section is cut at 400 lines).
+- Offline source grep at 231fff3 (2026-12-24, 478 files of lean/OAI/Computability/UniqueGames, sparse clone),
+  for global attribute/priority changes that could make elaboration pick a *different Mathlib* instance (reviewer
+  Medium): no `attribute [-…]`; no non-local `instance (priority := …)` (one `local instance` at priority 2000 in
+  Inverse/KMSAnalyticHybridEnergyImageTransportLemmas.lean); no top-level `set_option` lines (grep `^\s*set_option`
+  without ` in`); no `scoped instance`/notation; no instance declarations mentioning ℝ. Four global
+  `attribute [instance]` lines make solution-declared defs instances (Gadgets/ActualGadgetLemmas.lean:35–36,
+  Gadgets/QuotientLemmas.lean:369, Reduction/ActualSourceLemmas.lean:82); if theorem11's statement used any of
+  them, STMTCONST would report a solution module. Grep limits: macros or elaborators could hide such commands.
+- Pre-dispatch reviewer (separate subagent): confirmed `findModuleOf?`, `Expr.getUsedConstants`,
+  `ToString (Option α)` exist in v4.34.1 core source; no blocking issue. Gaps recorded: (Medium) Mathlib-instance
+  selection, covered only by the grep above; (Low–Medium) a module name starting `Mathlib.` from a third-party
+  package would look like Mathlib → next session, check every reported module exists in mathlib4 at d13f23b.
