@@ -28,7 +28,9 @@
       27 min + nanoda 80,915 decls, controls rejected, pin check clean). audits/ni-prime-counting.md.
       Optional hardening for future runs: stop filtering lake's "has local changes" lines in audit workflows
       (print them instead), and run the pin check after the build, not only after bootstrap.
-- [ ] **BLOCKED until the monthly Actions reset (free minutes used up; money rule: do not retry):** Finish OpenAI VP≠VNP audit (audits/openai-vp-vnp.md): read replay run 48714942440
+- [ ] **TOP (with UGC): read VP≠VNP replay run 51735554278** (dispatched 2026-12-24 ~21:56 Pacific; audits/openai-vp-vnp.md
+      attempt 5). Unblocked: the repo is public, so not billed. If the build times out, re-dispatch the same inputs once (cache resumes).
+      Old text: Finish OpenAI VP≠VNP audit (audits/openai-vp-vnp.md): read replay run 48714942440
       (build, axioms, EXTRA STATEMENT CHECK ELABORATED line, planted-false controls, --fresh, nanoda —
       note OpenAI's own config sets enable_nanoda: false, so a nanoda failure/timeout there needs care),
       then verdict + adversarial review of the verdict. VP ⊆ VNP sanity lemma DONE 2026-12-11 (run 48721421034).

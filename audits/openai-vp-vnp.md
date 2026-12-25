@@ -92,5 +92,14 @@ planted-false controls, `leanchecker --fresh`, lean4export + nanoda with control
 - Fix prepared: `pre_build: lake update` input (prints any lake-manifest.json drift). Not yet re-run:
   GitHub Actions stopped starting jobs (account billing/spending limit). Needs Sebo to decide.
 
+## Replay attempt 5 (2026-12-24 ~21:56 Pacific): run 51735554278
+- The "blocked on billing" status was stale: the repo is public (API, checked 2026-12-15 and 2026-12-24), so standard
+  runners are not billed, and every run since 2026-12-15 started normally. Dispatched once at Sebo's request ("run smth again").
+- Inputs as attempt 4 plus `pre_build: lake update` (all 35 `require`s in lakefile.lean are pinned to 40-char SHAs, so
+  update should not move revisions; the workflow prints the manifest diff), lean4export_ref 076e8e5, and the
+  current workflow's record coverage + headline mutation + maint/mutt + GATE. extra_b64 = results/vpvnp-extra-2026-12-24.lean
+  (= audit-lean/vpvnp_statement_copy.lean with its `/-!` header replaced by a `--` line, since it is appended mid-module).
+- Expected ~3–4 h; build step capped at 280 min; progress cached, so a time-out is resumed by re-dispatching the same inputs.
+
 ## Verdict
 Pending (statement read and adversarial review done; replay blocked on CI billing).

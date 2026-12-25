@@ -134,7 +134,7 @@ review of the 239-line statement and of the mathematics.
 - audit-generic.yml run **51731802351** (one job, ~3.5 h expected; public repo, not billed). Inputs: openai/math
   231fff3d…, subdir `lean`, target `OAI.Computability.UniqueGames.Main`, theorem `OAI.UniqueGamesTheorem.theorem11`,
   lean4export_ref 076e8e5… (no v4.34.1 tag exists; check the "lean4export <sha> (requested …)" line, since a failed
-  fetch silently falls back to master), pre_build empty (231fff3's lakefile has no post_update hook, reviewer-checked).
+  fetch silently falls back to master), pre_build empty, as in the first UGC run, which built fine. Correction (same evening): the pre-dispatch reviewer said 231fff3's lakefile has no post_update hook; it does (lakefile.lean ~l.322, plus a run_cmd that patches before resolution). It patches iut, tate-curves-theta, genl, heights, pi1, … (preResolutionPatchNames), which the UGC tree did not need in the first run.
   Adds record-level coverage, headline mutation (`muta`, auto donor), `maint`/`mutt` + prefix_check + GATE.
 - extra_b64 = `results/ugc-cov-extra.lean`: prints `STMTCONST <const> <module>` for every constant in theorem11's
   TYPE, plus `pp.all` of the statement. Purpose: the §2 caveat "instances not term-compared". It shows whether any

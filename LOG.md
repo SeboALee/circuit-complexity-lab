@@ -473,3 +473,8 @@
   scoped instances; four global `attribute [instance]` on solution defs, which STMTCONST would expose if used).
 - Dispatched once: run 51731802351. Result next session (audits/unique-games-theorem.md §2b). Verdict unchanged
   until then. No Lean added to lean/. Not related to P vs NP (UGC hardness says nothing about P = NP).
+- 2026-12-24 ~21:50 Pacific (Sebo, live: "run smth again", asked for a full checkpoint): VP≠VNP replay unblocked and
+  dispatched (run 51735554278, audit-generic.yml, pre_build `lake update`, statement-copy extra). The "blocked on billing"
+  note dated from 2026-12-11; the repo has been public since at least 2026-12-15, so runs are free. Correction: the
+  UGC pre-dispatch reviewer's "no post_update hook at 231fff3" is wrong (there is one; not needed for UGC). Checkpoint
+  written as a doc for Sebo (status, goals, what needs changing, how he can help).
