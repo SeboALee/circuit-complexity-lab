@@ -136,6 +136,10 @@ everything before that finished:
   final name component; audit-generic.yml gains `skip_fresh` (= id of an earlier run with the same inputs that passed
   `--fresh`) so a controls-only rerun fits in 6 h.
 
+### Attempt 6 (2026-12-25 ~21:28 Pacific): run 51903026105, controls only
+Same inputs as attempt 5 plus `skip_fresh: 51735554278` (that run's `--fresh` passed with these inputs). First use of
+the 11-input workflow: dispatch accepted. Result next session.
+
 ## Verdict (2026-12-25, after attempt 5)
 **Lean kernel: confirmed as formally stated; second kernel: pass recorded, headline control pending.**
 `OAI.Computability.VPVNP.Standalone.vp_ne_vnp` at openai/math 231fff3 is accepted by Lean's kernel (fresh full replay,

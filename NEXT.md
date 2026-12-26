@@ -28,15 +28,14 @@
       27 min + nanoda 80,915 decls, controls rejected, pin check clean). audits/ni-prime-counting.md.
       Optional hardening for future runs: stop filtering lake's "has local changes" lines in audit workflows
       (print them instead), and run the pin check after the build, not only after bootstrap.
-- [ ] **TOP (with UGC): read VP≠VNP replay run 51735554278** (dispatched 2026-12-24 ~21:56 Pacific; audits/openai-vp-vnp.md
-      attempt 5). Unblocked: the repo is public, so not billed. If the build times out, re-dispatch the same inputs once (cache resumes).
-      Old text: Finish OpenAI VP≠VNP audit (audits/openai-vp-vnp.md): read replay run 48714942440
-      (build, axioms, EXTRA STATEMENT CHECK ELABORATED line, planted-false controls, --fresh, nanoda —
-      note OpenAI's own config sets enable_nanoda: false, so a nanoda failure/timeout there needs care),
-      then verdict + adversarial review of the verdict. VP ⊆ VNP sanity lemma DONE 2026-12-11 (run 48721421034).
-      Also read certification run 48714371766 (4-input DRUP shards) and record in results/ (superseded: all 222
-      classes certified locally 2026-12-11). When minutes are back: re-dispatch audit-generic.yml with
-      pre_build: lake update (16 GB swap); budget estimate: one job of ~3–4 h ≈ 200–250 of the 2,000 minutes.
+- [ ] **TOP: read VP≠VNP controls-only rerun 51903026105** (dispatched 2026-12-25 ~21:28 Pacific; skip_fresh=51735554278,
+      same inputs otherwise; expected ~1.5–2 h). Save log to results/vpvnp-controls-51903026105.log. Check: build restored from
+      cache, "SKIPPED: passed in earlier run 51735554278", export SHA-256 = 81ece3a7…c1e6ff (same as 51735554278),
+      MUTATE auto skip line for OAI.Computability.VPVNP.vp_ne_vnp + the new donor, GATE prefix/diff/maint 134,244/muta/mutt
+      REJECTED at tc.rs:1006 def_eq. If all pass: upgrade audits/openai-vp-vnp.md verdict to two kernels + reviewer pass.
+      If muta is ACCEPTED (donor defeq) or times out: not a finding; retry once with another donor.
+      Done 2026-12-25: attempt 5 (run 51735554278) read — build OK, axioms standard, statement-copy `exact` match,
+      Lean --fresh exit 0 (2 h 35 min), nanoda main 134,244 ok, NegA rejected; job hit the 355-min limit 3.4 min into muta.
 - [x] Nag TR26-167 triage DONE 2026-12-12 (audits/nag-near-cubic-wires.md): Lean artifact (devnag/near-cubic-wires
       a17f32b) proves only the fixed-advantage version, conditional on 9 assumed published results; needs ≥96 GB RAM,
       so **Lean replay is infeasible for us even after the Actions reset — do not queue it**. Definitions read as
@@ -82,16 +81,12 @@
       scanned), GATE diff only line 8739404, GATE maint 45,551 = 45,551, mut/muta/mutt rejected at tc.rs:1006 def_eq.
       "conditionally" dropped for (a)/(b) in audits/element-distinctness-superlinear.md; (c) source reading remains.
       Cosmetic gate-logging fix committed (brace group; not yet run).
-- [ ] **TOP: read UGC coverage run 51731802351** (dispatched 2026-12-24 ~21:26 Pacific, ~3.5 h; audits/unique-games-theorem.md §2b).
-      Save the log to results/ugc-cov-51731802351.log (`gh api repos/SeboALee/circuit-complexity-lab/actions/jobs/<id>/logs`).
-      Check: lean4export line shows 076e8e5 (not master fallback); export SHA-256 vs first run 324a6b4b…6e92 and 71,042
-      decls; RECORD coverage; GATE lines (prefix, diff, maint count, muta/mutt rejected at tc.rs:1006 def_eq); every
-      STMTCONST module is Init/Lean/Std/Mathlib or OAI.Computability.UniqueGames.Model (any other module = finding to
-      investigate), and each Mathlib.* module exists in mathlib4 at d13f23b. Then update §2b/§3 + reviewer pass.
-      If the build timed out, re-dispatch the same inputs once (cache resumes); extra_b64 is in results/ugc-cov-extra.lean.
+- [x] UGC coverage run 51731802351 read 2026-12-25 Pacific: export byte-identical (324a6b4b…6e92), RECORD OK, 71,042 = nanoda,
+      GATE all pass (theorem11 is the last export line), STMTCONST modules all Init/Mathlib/Model; the 4 Mathlib modules exist in
+      mathlib4 d13f23b (Real moved to Mathlib.Basic.Real.Basic). audits/unique-games-theorem.md §2b result. Reviewer pass done.
 - [ ] **Then (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
       rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda (now incl. mutt/maint +
-      prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); UGC dispatched 2026-12-24; next
+      prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); UGC done 2026-12-25; next
       TC0, Goel, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
       audit-generic.yml's inputs fit before dispatching. Read the new "HEADLINE MUTATION CONTROL" line: count it only if
       the backtrace shows check_declar without an infer frame and the target is late in the export (else a later

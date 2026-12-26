@@ -478,3 +478,26 @@
   note dated from 2026-12-11; the repo has been public since at least 2026-12-15, so runs are free. Correction: the
   UGC pre-dispatch reviewer's "no post_update hook at 231fff3" is wrong (there is one; not needed for UGC). Checkpoint
   written as a doc for Sebo (status, goals, what needs changing, how he can help).
+
+## 2026-12-25 ~21:21 Pacific / 2026-12-26 ~05:21 UTC (scheduled) — Track B: UGC coverage + VP≠VNP replay results read
+- add_repo tool not available; used the existing clone (was on a detached HEAD; reset to origin/main). Push worked.
+- UGC run 51731802351 (passed, 1 h 18 min; log results/ugc-cov-51731802351.log): lean4export pin 076e8e5 used; export
+  byte-identical to the first run; RECORD coverage OK; 71,042 = nanoda count; NegA rejected; headline muta/mutt rejected at
+  tc.rs:1006 def_eq (theorem11 is the last export line, so mutt = muta); maint 71,042 = prefix count; GATE all pass.
+  STMTCONST: 20 constants in theorem11's type, modules Init/Mathlib/OAI.Computability.UniqueGames.Model only. Blobless fetch of
+  mathlib4 at d13f23b: all 4 Mathlib modules exist and declare the constants (Real moved to Mathlib.Basic.Real.Basic; old
+  path deprecated 2026-08-27). Verdict unchanged (confirmed as formally stated), coverage caveat narrowed (audit §2b result).
+- VP≠VNP run 51735554278 (cancelled by the 355-min job limit; log results/vpvnp-replay-51735554278.log): `lake update`
+  changed nothing in the manifest; build OK (2 h 38 min); axioms standard; statement copy accepted by `exact`; planted-false
+  control OK; `leanchecker --fresh` exit 0 (2 h 35 min); nanoda main "Checked 134244 declarations with no errors", NegA
+  rejected; job cancelled 3.4 min into the headline mutation (muta), so no GATE lines.
+  → audits/openai-vp-vnp.md: Lean kernel confirmed as formally stated; second kernel pass recorded, headline control pending.
+- Reviewer (separate subagent): High — my "~23 min in muta" was wrong (prefix_check took most of it; muta ran 3.4 min) and
+  the donor diagnosis unsupported; High — "confirmed by two kernels / nanoda control-validated" premature; Medium — statement
+  copy was elaborated in the solution's environment (instance residual), skip_fresh precondition unenforced and a failing
+  --fresh did not fail the step; Low — Init vs Mathlib wording, STMTCONST covers top-level constants only. All fixed in text.
+- Tooling: audit-generic.yml `skip_fresh` input (numeric id of an earlier run with the same inputs that passed --fresh;
+  passed via env), --fresh failure now fails the step; mutate_export.py `auto` skips donors with the target's final name
+  component (precaution against defeq restatement donors; synthetic test passes).
+- Dispatched once: VP≠VNP controls-only rerun 51903026105 (public repo, not billed; ~1.5–2 h). 11 inputs accepted by GitHub.
+- No Lean added to lean/. Neither result bears on P vs NP (UGC hardness and VP≠VNP do not imply P≠NP).
