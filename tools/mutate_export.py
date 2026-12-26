@@ -6,7 +6,8 @@ Usage: mutate_export.py IN.ndjson OUT.ndjson Target.Name Donor.Name
 
 With Donor.Name = "auto" (added 2026-12-20) the donor is the nearest thm record BEFORE the target that has the
 same levelParams and a different type and value id (typically a Mathlib or project lemma), so the target can be
-mutated even when it is the only or the earliest audited theorem.
+mutated even when it is the only or the earliest audited theorem. Candidates whose last name component equals
+the target's are skipped (likely restatements; added 2026-12-25).
 
 Writes OUT = IN with exactly one line changed: the "thm" record of Target.Name gets the "value" (proof term id)
 of the "thm" record of Donor.Name. The two theorems must have different "type" ids. A sound checker that really
@@ -64,6 +65,13 @@ def main():
         for ln, nm, d in reversed(recs["auto"]):
             if nm is None or "?" in nm.split("."):
                 continue  # reviewer 2026-12-20: unresolved name -> log would be wrong; skip
+            if nm.split(".")[-1] == target.split(".")[-1]:
+                # 2026-12-25 (VP≠VNP run 51735554278): the nearest donor was OAI.Computability.VPVNP.vp_ne_vnp, the
+                # theorem the target Standalone.vp_ne_vnp restates (that run hit the job time limit ~3.4 min into
+                # muta, before the target; reviewer 2026-12-25). Precaution: a restatement donor may have a type defeq
+                # to the target's (muta ACCEPTED, no control) or costly to compare, so skip same-final-name lemmas.
+                print(f"MUTATE auto skip: {nm} (same final name component as the target)")
+                continue
             if d.get("levelParams") == t.get("levelParams") and d["type"] != t["type"] and d["value"] != t["value"]:
                 pick = (ln, nm, d); break
         if pick is None:

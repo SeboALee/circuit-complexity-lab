@@ -1,6 +1,7 @@
 # Audit: OpenAI, "VP and VNP are different" (23 Nov 2026)
 
-Status: **IN PROGRESS** (statement read done; outside replay dispatched 2026-12-11)
+Status (2026-12-25): **Lean kernel replay passed** (`--fresh`, control-validated) with a term-level statement match against
+a verbatim copy of the challenge; **nanoda pass recorded, its headline mutation control pending** (see Verdict).
 
 ## Why this one
 letsdatascience.com's tracker (statuses checked 3 Dec 2026) lists OpenAI's VP ≠ VNP as
@@ -101,5 +102,52 @@ planted-false controls, `leanchecker --fresh`, lean4export + nanoda with control
   (= audit-lean/vpvnp_statement_copy.lean with its `/-!` header replaced by a `--` line, since it is appended mid-module).
 - Expected ~3–4 h; build step capped at 280 min; progress cached, so a time-out is resumed by re-dispatching the same inputs.
 
-## Verdict
-Pending (statement read and adversarial review done; replay blocked on CI billing).
+### Attempt 5 result (read 2026-12-25 ~21:30 Pacific). Log: `results/vpvnp-replay-51735554278.log`
+Job ran 5 h 55 min and was **cancelled by the job time limit (355 min) during the headline mutation control**;
+everything before that finished:
+- Checked out 231fff3d84657fd4e36282e32c099d048bbe6b68; toolchain v4.34.1; source scan: 566 `sorry` words in
+  ComparatorChallenges (challenge stubs), 7 in OAI (comments or other projects; the axioms check below is what counts);
+  6 lines starting with "axiom" are all doc-comment prose; no native_decide/implemented_by/extern.
+- `lake update`: "lake-manifest.json changes after pre_build: (no changes)" → pinned revisions built.
+- Build (resumed from attempt 4's cache): "Build completed successfully (12173 jobs)", 2 h 38 min, 14.9 GB max RSS.
+- `AXIOMS OAI.Computability.VPVNP.Standalone.vp_ne_vnp: [propext, Classical.choice, Quot.sound]`; non-standard: none.
+  Statement: `∀ (F : Type u_1) [inst : Field F], Valiant.Project.IsVP ≠ Valiant.Project.IsVNP`.
+- **Term-level statement match:** `EXTRA STATEMENT CHECK ELABORATED`. The extra (results/vpvnp-extra-2026-12-24.lean)
+  copies the challenge definitions verbatim into namespace `AuditCopy` and proves the copied statement by
+  `exact OAI.Computability.VPVNP.Standalone.vp_ne_vnp F`; the audit module compiled (a failure exits the step), so
+  OpenAI's proof term has the copied statement's type up to definitional unfolding (addDecl kernel-checks it, and
+  `leanchecker --fresh AuditGeneric` replays it). This narrows the "solution copy vs challenge" gap of Step 2 and the
+  copy-vs-constants residual of Step 3b. Residual (reviewer Medium): the copy was elaborated in the solution's
+  environment (Mathlib + ClassSeparation, `open scoped Classical`), so instance choices (e.g. `Fintype`, `DecidableEq`)
+  could differ from the challenge's own Mathlib-only elaboration; not checked by nanoda (export = target closure only).
+- Planted-false control: plain leanchecker exit 0, `--fresh` exit 1 (expected). `leanchecker --fresh AuditGeneric`:
+  exit 0, 2 h 35 min, 14.8 GB (full closure incl. AuditCopy.copy_matches_solution).
+- lean4export 076e8e5 (pin used); export 1,806,396,163 bytes, SHA-256 81ece3a7…c1e6ff, 33,066,872 lines;
+  RECORD coverage OK (`thm`); 134,244 declaration records = nanoda "Checked 134244 declarations with no errors" (exit 0,
+  2 min 35 s). NegA rejected (tc.rs:1006:71 def_eq, exit 101).
+- prefix_check: target is the last line (33,066,872), one `thm` record, 0 earlier refs, PREFIX_DECLS 134,244.
+- Headline mutation `muta`: auto donor `OAI.Computability.VPVNP.vp_ne_vnp` (the main-definitions theorem that
+  Standalone.vp_ne_vnp is proved from, via `isVP_iff`). prefix_check took 11:26→11:45; `### nanoda muta` started
+  11:48:19 and the job was cancelled at 11:51:45, i.e. **~3.4 min into muta** (its own cap is 30 min). nanoda main needed
+  2 min 35 s with 2 threads and muta runs with 1, so muta had probably not yet reached the target (last line).
+  maint/mutt never ran; no GATE lines. **Not a finding**: the cause is the 355-min job limit (reviewer correction; an
+  earlier draft wrongly said ~23 min and blamed the donor). Precaution anyway: a restatement donor could be defeq to the
+  target, making muta ACCEPTED and useless as a control, so mutate_export.py `auto` now skips donors with the target's
+  final name component; audit-generic.yml gains `skip_fresh` (= id of an earlier run with the same inputs that passed
+  `--fresh`) so a controls-only rerun fits in 6 h.
+
+## Verdict (2026-12-25, after attempt 5)
+**Lean kernel: confirmed as formally stated; second kernel: pass recorded, headline control pending.**
+`OAI.Computability.VPVNP.Standalone.vp_ne_vnp` at openai/math 231fff3 is accepted by Lean's kernel (fresh full replay,
+planted-false control behaves), with only the three standard axioms, and its type matches a verbatim copy of the
+challenge statement by `exact` (definitional, kernel-checked; elaboration-environment residual above). nanoda reported
+"Checked 134244 declarations with no errors" on the record-covered export; the only nanoda control that ran is the
+generic NegA. "Confirmed by two kernels" waits for the skip_fresh rerun's muta/mutt/maint GATE. With Step 3b, the statement means: some family over
+`Fin n × Bool` is in VNP and not in VP, over every field, for exact (not border) algebraic circuits.
+**Caveats:** (1) nanoda's headline mutation control did not start checking the target before the time limit, so it is
+not yet shown that nanoda's pass type-checked this particular record's value (record coverage and the declaration count are shown; the same tooling
+was demonstrated on UGC, ED, OSF, AA). (2) Both kernels read data produced by Lean's elaborator, and nanoda's from
+lean4export (shared). (3) The paper's border-complexity bound (Thm 1.1) is not covered by the Lean statement.
+(4) Our reading of the challenge definitions had one adversarial review (2026-12-11).
+**Significance:** if correct, a major result in algebraic complexity (Valiant's conjecture). It is **not P ≠ NP**:
+VP ≠ VNP is the algebraic analogue (Valiant 1979), and this audit uses or claims no implication between the two.

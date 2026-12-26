@@ -130,7 +130,7 @@ it shows Gap-UG is NP-hard, i.e. approximating UG is as hard as NP, with no bear
 Formal verification addresses correctness relative to the statement; acceptance still needs expert
 review of the 239-line statement and of the mathematics.
 
-## 2b. Coverage rerun + statement-constant provenance (dispatched 2026-12-24 ~21:26 Pacific; PENDING)
+## 2b. Coverage rerun + statement-constant provenance (dispatched 2026-12-24 ~21:26 Pacific; RESULT below)
 - audit-generic.yml run **51731802351** (one job, ~3.5 h expected; public repo, not billed). Inputs: openai/math
   231fff3d…, subdir `lean`, target `OAI.Computability.UniqueGames.Main`, theorem `OAI.UniqueGamesTheorem.theorem11`,
   lean4export_ref 076e8e5… (no v4.34.1 tag exists; check the "lean4export <sha> (requested …)" line, since a failed
@@ -153,3 +153,38 @@ review of the 239-line statement and of the mathematics.
   `ToString (Option α)` exist in v4.34.1 core source; no blocking issue. Gaps recorded: (Medium) Mathlib-instance
   selection, covered only by the grep above; (Low–Medium) a module name starting `Mathlib.` from a third-party
   package would look like Mathlib → next session, check every reported module exists in mathlib4 at d13f23b.
+
+### 2b result (read 2026-12-25 ~21:30 Pacific): run 51731802351, job passed (1 h 18 min)
+Log: `results/ugc-cov-51731802351.log`.
+- lean4export line: `lean4export 076e8e57707e813375e8f9da8bf989799ace9680 (requested 076e8e5…)` — the pin was used.
+- AXIOMS theorem11: [propext, Classical.choice, Quot.sound]; non-standard: none. `EXTRA STATEMENT CHECK ELABORATED`.
+- Planted-false control: plain leanchecker exit 0, `--fresh` exit 1 (as expected); `leanchecker --fresh AuditGeneric`
+  exit 0 (35 min, 12.6 GB).
+- Export SHA-256 324a6b4bfa1f…3c12f86e92 = the first run's (byte-identical); 12,733,201 lines; RECORD coverage OK
+  (theorem11: `thm`), 71,042 declaration records = nanoda "Checked 71042 declarations with no errors" (exit 0).
+  NegA rejected (tc.rs:1006:71 def_eq, exit 101).
+- Headline mutation: auto donor `OAI.UniqueGamesTheorem.FromMatrixGap.reduction._proof_18` (line 12,732,906).
+  theorem11 is the LAST line of the export (12,733,201 of 12,733,201), so no declaration follows it and `mutt` = `muta`
+  (truncation is a no-op); prefix_check: one `thm` record with that name, 173,167 const refs before it, 0 to it.
+  GATE: prefix OK; diff only line 12733201; maint 71,042 = 71,042; muta and mutt REJECTED at tc.rs:1006 def_eq (exit 101).
+  → nanoda really type-checks theorem11's record (on the shared lean4export data).
+- STMTCONST (20 constants in theorem11's elaborated type): every module is `Init.*` (e.g. `Nat.instNeZeroSucc` in Init.Data.Nat.Basic), `Mathlib.*`, or
+  `OAI.Computability.UniqueGames.Model` (only for `…MachineOutputContract.BinaryGapReduction`, the challenge-copy module).
+  No constant comes from a solution-only module. `pp.all` shows the instances: `Real.instLT`, `Real.instZero`,
+  `Real.instOne`, `Real.instNatCast`, `Real.instDivInvMonoid` via `DivInvMonoid.toDiv`, `instOfNatAtLeastTwo` with
+  `Nat.instAtLeastTwoHAddOfNat`/`Nat.instNeZeroSucc` (the numeral 2) — the standard Mathlib elaboration of `0 < ε`, `ε < 1/2`.
+- Mathlib module check (reviewer Low–Medium from 2026-12-24): blobless fetch of mathlib4 at
+  d13f23b723b8a846827a245b89c10fc7d3f11612 (the rev in openai/math's lake-manifest.json at 231fff3). All four reported
+  Mathlib modules exist there: `Mathlib/Basic/Real/Basic.lean` (declares `structure Real` l.36, `instance : Zero ℝ` l.90,
+  `One ℝ` l.94, `instNatCast` l.161, `LT ℝ` l.266, `instDivInvMonoid` l.476; `Mathlib/Data/Real/Basic.lean` is now a
+  `deprecated_module (since := "2026-08-27")` re-export of it, which explains the unfamiliar path),
+  `Mathlib/Algebra/Group/DivInvMonoid.lean` (class l.142, extends Div), `Mathlib/Data/Nat/Cast/Defs.lean`
+  (`instOfNatAtLeastTwo` l.43), `Mathlib/Data/Nat/Init.lean` (anonymous `instance (n) [NeZero n] : (n + 1).AtLeastTwo`,
+  which we take to be `Nat.instAtLeastTwoHAddOfNat` by Lean's auto-naming; name not matched mechanically).
+  Not checked: that no other of the 58 manifest packages also ships a module of the same name.
+- Effect on §2's caveat "instances not term-compared": narrowed, for the 20 constants appearing directly in the type
+  (STMTCONST does not traverse the body of `BinaryGapReduction`; that body is covered by §2's source diff). These hidden instances are the standard Mathlib
+  ones for ℝ and come from Mathlib modules, not from the solution. Still not a term-level `Expr` equality with the
+  challenge's own elaboration (not attempted).
+- Verdict §3 unchanged: confirmed as formally stated, two kernels (shared lean4export input), now with record-level and
+  headline-mutation coverage of nanoda on theorem11.

@@ -44,6 +44,10 @@ on:
         description: "Optional command run in the Lake project before building, e.g. 'lake update' when the project applies dependency patches in a post_update hook (openai/math). The manifest diff is printed afterwards."
         required: false
         default: ""
+      skip_fresh:
+        description: "Optional: the numeric run id of an earlier run of this workflow with the SAME inputs whose `leanchecker --fresh` passed; then this run skips it (to fit nanoda controls into the 6 h limit). Record it in the audit file."
+        required: false
+        default: ""
       extra_b64:
         description: "Optional base64 Lean text appended to the audit module (e.g. a renamed copy of the challenge statement plus `example : <copy> := <solution>`, a term-level statement match)"
         required: false
@@ -206,12 +210,20 @@ jobs:
           echo "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"
 
       - name: Lean kernel full-closure replay
+        env:
+          SKIP_FRESH: ${{ inputs.skip_fresh }}
         run: |
           cd work/proj/"${{ inputs.subdir }}"
           set +e
+          if [ -n "$SKIP_FRESH" ]; then
+            case "$SKIP_FRESH" in *[!0-9]*) echo "skip_fresh must be a numeric run id"; exit 1;; esac
+            echo "### leanchecker --fresh AuditGeneric SKIPPED: passed in earlier run $SKIP_FRESH (same inputs; check that run's log)"; exit 0
+          fi
           echo "### leanchecker --fresh AuditGeneric"
           /usr/bin/time -v lake env leanchecker --fresh AuditGeneric 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6
-          echo "exit: ${PIPESTATUS[0]}"
+          rc=${PIPESTATUS[0]}; echo "exit: $rc"
+          # 2026-12-25 reviewer: a non-zero --fresh exit must fail the step, not only be echoed.
+          [ "$rc" = 0 ] || { echo "LEANCHECKER --fresh FAILED"; exit 1; }
 
       - name: Export closure; nanoda (expect PASS) and control (expect FAIL)
         run: |
