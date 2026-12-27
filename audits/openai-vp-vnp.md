@@ -1,7 +1,9 @@
 # Audit: OpenAI, "VP and VNP are different" (23 Nov 2026)
 
-Status (2026-12-25): **Lean kernel replay passed** (`--fresh`, control-validated) with a term-level statement match against
-a verbatim copy of the challenge; **nanoda pass recorded, its headline mutation control pending** (see Verdict).
+Status (2026-12-26): **confirmed as formally stated by two kernels with shared inputs.** Lean kernel replay passed
+(`--fresh`, control-validated, run 51735554278) with a term-level statement match against a verbatim copy of the challenge;
+nanoda passed and its headline mutation controls (muta/mutt/maint + prefix check) all passed their gates (run 51903026105).
+See Verdict for scope and caveats.
 
 ## Why this one
 letsdatascience.com's tracker (statuses checked 3 Dec 2026) lists OpenAI's VP ≠ VNP as
@@ -76,7 +78,7 @@ field, any σ and any Fintype instances (so it covers σ = fun n => Fin n × Boo
 - Residual: the lemmas are about a textual copy, linked to OpenAI's constants by the CI diff, not by a
   term-level identity. The pending replay's term-level match covers the copy-vs-solution link.
 
-## Step 4: replay (pending)
+## Step 4: replay (done: attempts 5 and 6 below)
 Run 48714942440 dispatched 2026-12-11 04:40 UTC; at 05:43 UTC still in "Dependencies and build" (63 min).
 `audit-generic.yml` with the new `extra_b64` input (the renamed-copy statement match), plus axioms,
 planted-false controls, `leanchecker --fresh`, lean4export + nanoda with control.
@@ -138,20 +140,45 @@ everything before that finished:
 
 ### Attempt 6 (2026-12-25 ~21:28 Pacific): run 51903026105, controls only
 Same inputs as attempt 5 plus `skip_fresh: 51735554278` (that run's `--fresh` passed with these inputs). First use of
-the 11-input workflow: dispatch accepted. Result next session.
+the 11-input workflow: dispatch accepted.
 
-## Verdict (2026-12-25, after attempt 5)
-**Lean kernel: confirmed as formally stated; second kernel: pass recorded, headline control pending.**
+### Attempt 6 result (read 2026-12-26 ~21:30 Pacific). Log: `results/vpvnp-controls-51903026105.log`
+Job `audit` conclusion success, 05:28:33 → 06:46:03 UTC (1 h 18 min) per `gh api …/runs/51903026105/jobs` metadata; nanoda 7aa17cf.
+- Build restored from cache key `audit-openai-vp-vnp-231fff3…-51735554278`; `lake exe cache get` + build completed.
+- `AXIOMS OAI.Computability.VPVNP.Standalone.vp_ne_vnp: [propext, Classical.choice, Quot.sound]`; non-standard: none.
+  Statement copy elaborated (`EXTRA STATEMENT CHECK ELABORATED`). Planted-false control: plain exit 0, `--fresh` exit 1.
+- `### leanchecker --fresh AuditGeneric SKIPPED: passed in earlier run 51735554278` (by design; that run's log shows exit 0).
+- Export: SHA-256 81ece3a7…c1e6ff, 1,806,396,163 bytes, 33,066,872 lines — byte-identical to attempt 5. RECORD coverage OK
+  (`thm`), 134,244 declaration records.
+- `MUTATE auto skip: OAI.Computability.VPVNP.vp_ne_vnp (same final name component as the target)`; donor
+  `OAI.Computability.VPVNP.separation_lower_bound` (line 33,058,469). Target line 33,066,872 (last line), value
+  32029548 → 32021385; types 32029469 (target) vs 491721 (donor), i.e. different type expressions. 1 line changed.
+- prefix_check: 274,899 const refs scanned before the target, 0 refer to it, PREFIX_DECLS 134,244, OK.
+- nanoda main: "Checked 134244 declarations with no errors", exit 0 (3 min 03 s). NegA: tc.rs:1006:71 def_eq, exit 101.
+- muta: panicked at src/tc.rs:1006:71 `assertion failed: self.def_eq(u, v)`, exit 101 after 5 min 44 s; the only
+  `nanoda_lib::` backtrace frame captured by the workflow's grep is `ExportFile::check_declar` (no infer frame shown).
+- maint (= unmutated file, since the target is the last line, so it repeats main and is not a separate control): "Checked 134244 declarations with no errors", exit 0.
+- mutt (= muta, same reason): same panic site, exit 101.
+- GATE: prefix OK; diff only line 33066872; maint 134,244 = 134,244; muta and mutt REJECTED at tc.rs:1006 def_eq; no
+  `GATE: FAILED` line; job conclusion success. (GATE prints coverage/main/neg lines only on failure.)
+- Reading: nanoda's pass type-checked this record's value against its declared type (a one-line value swap at the last
+  line is rejected at the value-vs-type def_eq check, while the identical file without the swap passes). Same tooling and
+  reading as for UGC/ED/OSF/AA; it rests on our reading of tc.rs:1006 and on prefix_check.py / mutate_export.py.
+
+## Verdict (2026-12-26, after attempt 6)
+**Confirmed as formally stated, by two kernels with shared inputs (Lean kernel + nanoda).** (Audit verdict on the Lean
+artifact only; the mathematical claim remains a candidate for expert review.)
 `OAI.Computability.VPVNP.Standalone.vp_ne_vnp` at openai/math 231fff3 is accepted by Lean's kernel (fresh full replay,
-planted-false control behaves), with only the three standard axioms, and its type matches a verbatim copy of the
-challenge statement by `exact` (definitional, kernel-checked; elaboration-environment residual above). nanoda reported
-"Checked 134244 declarations with no errors" on the record-covered export; the only nanoda control that ran is the
-generic NegA. "Confirmed by two kernels" waits for the skip_fresh rerun's muta/mutt/maint GATE. With Step 3b, the statement means: some family over
-`Fin n × Bool` is in VNP and not in VP, over every field, for exact (not border) algebraic circuits.
-**Caveats:** (1) nanoda's headline mutation control did not start checking the target before the time limit, so it is
-not yet shown that nanoda's pass type-checked this particular record's value (record coverage and the declaration count are shown; the same tooling
-was demonstrated on UGC, ED, OSF, AA). (2) Both kernels read data produced by Lean's elaborator, and nanoda's from
-lean4export (shared). (3) The paper's border-complexity bound (Thm 1.1) is not covered by the Lean statement.
-(4) Our reading of the challenge definitions had one adversarial review (2026-12-11).
+run 51735554278: the `--fresh` step printed exit 0; that job was later cancelled at the time limit during nanoda muta,
+and predates the fail-on-non-zero-`--fresh` fix, harmless since the exit was 0; planted-false control behaves), with only the three standard axioms, and its type matches a verbatim copy
+of the challenge statement by `exact` (definitional, kernel-checked; elaboration-environment residual above). nanoda
+accepts the record-covered export (134,244 declarations) and rejects the one-line headline mutation of this theorem's
+proof term at its value-vs-type check, while the unmutated file passes (run 51903026105). With Step 3b, the statement means:
+some family over `Fin n × Bool` is in VNP and not in VP, over every field, for exact (not border) algebraic circuits.
+**Caveats:** (1) Both kernels read data produced by Lean's elaborator, and nanoda's from lean4export (shared inputs; not
+independent elaboration). (2) The statement copy was elaborated in the solution's environment (instance residual, attempt 5
+notes). (3) The paper's border-complexity bound (Thm 1.1) is not covered by the Lean statement. (4) Our reading of
+the challenge definitions had one adversarial review (2026-12-11); a definitions mismatch would not be caught by any kernel.
+(5) The mutation control's attribution rests on our reading of nanoda's tc.rs:1006 and on our own scripts.
 **Significance:** if correct, a major result in algebraic complexity (Valiant's conjecture). It is **not P ≠ NP**:
 VP ≠ VNP is the algebraic analogue (Valiant 1979), and this audit uses or claims no implication between the two.

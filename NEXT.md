@@ -28,14 +28,16 @@
       27 min + nanoda 80,915 decls, controls rejected, pin check clean). audits/ni-prime-counting.md.
       Optional hardening for future runs: stop filtering lake's "has local changes" lines in audit workflows
       (print them instead), and run the pin check after the build, not only after bootstrap.
-- [ ] **TOP: read VP≠VNP controls-only rerun 51903026105** (dispatched 2026-12-25 ~21:28 Pacific; skip_fresh=51735554278,
-      same inputs otherwise; expected ~1.5–2 h). Save log to results/vpvnp-controls-51903026105.log. Check: build restored from
-      cache, "SKIPPED: passed in earlier run 51735554278", export SHA-256 = 81ece3a7…c1e6ff (same as 51735554278),
-      MUTATE auto skip line for OAI.Computability.VPVNP.vp_ne_vnp + the new donor, GATE prefix/diff/maint 134,244/muta/mutt
-      REJECTED at tc.rs:1006 def_eq. If all pass: upgrade audits/openai-vp-vnp.md verdict to two kernels + reviewer pass.
-      If muta is ACCEPTED (donor defeq) or times out: not a finding; retry once with another donor.
-      Done 2026-12-25: attempt 5 (run 51735554278) read — build OK, axioms standard, statement-copy `exact` match,
-      Lean --fresh exit 0 (2 h 35 min), nanoda main 134,244 ok, NegA rejected; job hit the 355-min limit 3.4 min into muta.
+- [x] VP≠VNP controls-only rerun 51903026105 read 2026-12-26 Pacific: success; export byte-identical (81ece3a7…c1e6ff);
+      auto donor skipped OAI.Computability.VPVNP.vp_ne_vnp, used separation_lower_bound; prefix OK; muta/mutt REJECTED at
+      tc.rs:1006 def_eq; maint 134,244 = 134,244 → audits/openai-vp-vnp.md: confirmed as formally stated by two kernels
+      (shared inputs). Reviewer: no Critical/High; Medium/Low wording fixes applied.
+- [ ] **TOP: read Goel coverage rerun 52062589218** (audit-generic.yml, dispatched 2026-12-26 ~21:25 Pacific, same inputs as
+      run 48441789876, no extra/skip_fresh; expected ~20–35 min). Save log to results/goel-cov-52062589218.log. Check: export
+      SHA-256 vs first run (if recorded), RECORD coverage OK for all 35, nanoda count = 46,287, MUTATE auto donor line, PREFIX
+      OK, GATE muta/mutt REJECTED at tc.rs:1006 def_eq, maint = PREFIX_DECLS. Muta targets the FIRST theorem
+      (cor_1_a26_implies_H), which may not be late in the export: if prefix/maint is far below 46,287, attribution holds only
+      for the prefix (as designed). Record in audits/goel-exact-matching.md. Then next coverage rerun: TC0, Cruz, Ni.
 - [x] Nag TR26-167 triage DONE 2026-12-12 (audits/nag-near-cubic-wires.md): Lean artifact (devnag/near-cubic-wires
       a17f32b) proves only the fixed-advantage version, conditional on 9 assumed published results; needs ≥96 GB RAM,
       so **Lean replay is infeasible for us even after the Actions reset — do not queue it**. Definitions read as
@@ -86,8 +88,8 @@
       mathlib4 d13f23b (Real moved to Mathlib.Basic.Real.Basic). audits/unique-games-theorem.md §2b result. Reviewer pass done.
 - [ ] **Then (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
       rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda (now incl. mutt/maint +
-      prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); UGC done 2026-12-25; next
-      TC0, Goel, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
+      prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); UGC done 2026-12-25; Goel
+      dispatched 2026-12-26; next TC0, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
       audit-generic.yml's inputs fit before dispatching. Read the new "HEADLINE MUTATION CONTROL" line: count it only if
       the backtrace shows check_declar without an infer frame and the target is late in the export (else a later
       declaration may have unfolded it). If it is ACCEPTED, the donor type may be defeq to the target's: retry with

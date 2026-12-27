@@ -501,3 +501,22 @@
   component (precaution against defeq restatement donors; synthetic test passes).
 - Dispatched once: VP≠VNP controls-only rerun 51903026105 (public repo, not billed; ~1.5–2 h). 11 inputs accepted by GitHub.
 - No Lean added to lean/. Neither result bears on P vs NP (UGC hardness and VP≠VNP do not imply P≠NP).
+
+## 2026-12-26 ~21:21 Pacific / 2026-12-27 ~05:21 UTC (scheduled) — Track B: VP≠VNP headline controls read; Goel coverage dispatched
+- add_repo tool not available; used the existing clone (detached HEAD; reset to origin/main). Push worked.
+- VP≠VNP run 51903026105 (success, 1 h 18 min; log results/vpvnp-controls-51903026105.log): cache restored from the
+  51735554278 build; `--fresh` SKIPPED by design (passed in 51735554278 with the same inputs; reviewer diffed both logs:
+  same repo/commit/targets/theorems/extra, nanoda 7aa17cf, lean4export 076e8e5; workflow differs only in the skip_fresh block).
+  Export byte-identical (81ece3a7…c1e6ff); RECORD OK; nanoda main 134,244 ok; NegA rejected. Auto donor skipped
+  OAI.Computability.VPVNP.vp_ne_vnp (the new precaution), used separation_lower_bound (different type id). prefix_check
+  OK (274,899 refs, 0 to target). muta and mutt REJECTED at tc.rs:1006 def_eq (only nanoda_lib frame check_declar);
+  maint 134,244 = PREFIX_DECLS; no GATE failure.
+  → audits/openai-vp-vnp.md verdict: confirmed as formally stated by two kernels with shared inputs (Lean kernel + nanoda);
+  the mathematical claim remains a candidate for expert review; caveats (shared elaborator/export, instance residual of
+  the statement copy, border bound not formalized, definitions reading reviewed once).
+- Reviewer (separate subagent): no Critical/High; all numbers match the log; GATE logic enforces what the text says.
+  Medium — add "candidate for expert review" wording; say run 51735554278 was later cancelled (its --fresh exit 0 stands).
+  Low — cite job metadata for timings/conclusion; maint = main here (target is last line). All fixed.
+- Dispatched once: Goel coverage rerun 52062589218 (audit-generic.yml, same inputs as 48441789876; public repo, not billed;
+  ~20–35 min). Result next session.
+- No Lean added to lean/. Not P vs NP: VP≠VNP is Valiant's algebraic analogue; no implication to P≠NP is used or claimed.
