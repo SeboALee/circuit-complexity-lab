@@ -520,3 +520,19 @@
 - Dispatched once: Goel coverage rerun 52062589218 (audit-generic.yml, same inputs as 48441789876; public repo, not billed;
   ~20–35 min). Result next session.
 - No Lean added to lean/. Not P vs NP: VP≠VNP is Valiant's algebraic analogue; no implication to P≠NP is used or claimed.
+
+## 2026-12-27 ~21:21 Pacific / 2026-12-28 ~05:21 UTC (scheduled) — Track B: Goel coverage read; TC0 coverage dispatched
+- add_repo tool not available; used the existing clone (on main, up to date). Push result below.
+- Goel run 52062589218 (success, 12 min 11 s; log results/goel-cov-52062589218.log): same repo/commit/subdir/theorems/nanoda/
+  lean4export as 48441789876 (reviewer diffed both logs). Export SHA-256 8bfc62b7…cde7063, byte-identical to the first run
+  (re-read its log). 35 standard AXIOMS lines; --fresh exit 0 (4 min 12 s); NegImportA control OK; RECORD OK 35/35;
+  nanoda main 46,287 ok; NegA rejected. Headline cor_1_a26_implies_H at line 1,387,801 of 6,471,862 (auto donor
+  ExactMatching.Beyond._proof_1, earlier, different type); prefix_check OK; maint 17,705 = PREFIX_DECLS; mutt and muta rejected
+  at tc.rs:1006 def_eq; mut (after a donor-order swap) rejected; GATE all OK. → audits/goel-exact-matching.md §4c. Verdict
+  unchanged (confirmed as formally stated; headline conditional on A26; mathematics a candidate for expert review).
+- Reviewer (separate subagent): no Critical/High; all numbers match. Medium — the "no infer frame" backtrace argument is weak
+  (inlining); replaced by the prefix argument. Medium — "demonstrably type-checks" overstated; reworded. Low — GATE wording,
+  mut swap, timing source, gate checks one line not one field (queued as tooling), "46,286 non-headline records". All fixed.
+- Dispatched once: TC0 coverage rerun 52231378403 (audit-generic.yml, headline thm_main_strong_depth placed first; public repo,
+  not billed; ~3–3.5 h). Result next session.
+- No Lean added to lean/. Not P vs NP: Goel's result is about Exact Matching derandomization, conditional on VP≠VNP.

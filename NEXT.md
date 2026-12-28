@@ -32,12 +32,18 @@
       auto donor skipped OAI.Computability.VPVNP.vp_ne_vnp, used separation_lower_bound; prefix OK; muta/mutt REJECTED at
       tc.rs:1006 def_eq; maint 134,244 = 134,244 → audits/openai-vp-vnp.md: confirmed as formally stated by two kernels
       (shared inputs). Reviewer: no Critical/High; Medium/Low wording fixes applied.
-- [ ] **TOP: read Goel coverage rerun 52062589218** (audit-generic.yml, dispatched 2026-12-26 ~21:25 Pacific, same inputs as
-      run 48441789876, no extra/skip_fresh; expected ~20–35 min). Save log to results/goel-cov-52062589218.log. Check: export
-      SHA-256 vs first run (if recorded), RECORD coverage OK for all 35, nanoda count = 46,287, MUTATE auto donor line, PREFIX
-      OK, GATE muta/mutt REJECTED at tc.rs:1006 def_eq, maint = PREFIX_DECLS. Muta targets the FIRST theorem
-      (cor_1_a26_implies_H), which may not be late in the export: if prefix/maint is far below 46,287, attribution holds only
-      for the prefix (as designed). Record in audits/goel-exact-matching.md. Then next coverage rerun: TC0, Cruz, Ni.
+- [x] Goel coverage rerun 52062589218 read 2026-12-27 Pacific: success (12 min); export byte-identical (8bfc62b7…7063);
+      RECORD OK 35/35; 46,287 = nanoda; --fresh exit 0; headline cor_1_a26_implies_H at line 1,387,801/6,471,862, prefix
+      17,705 records: maint pass, mutt/muta rejected at tc.rs:1006 def_eq; GATE all OK → audits/goel-exact-matching.md §4c.
+      Reviewer: no Critical/High; Medium/Low wording fixes applied.
+- [ ] **TOP: read TC0 coverage rerun 52231378403** (audit-generic.yml, dispatched 2026-12-27 ~21:25 Pacific; repo shosonoda/lean-cs
+      cf28672, subdir tc0-subexp, build "Challenge Solution", import Solution, the 21 theorems with thm_main_strong_depth moved
+      FIRST so muta hits the headline; expected ~3–3.5 h: build ~1 h 53, --fresh ~42 min). Save log to results/tc0-cov-52231378403.log.
+      Theorem order differs from run 48408087181 (own workflow), so the export SHA may differ from 5a7d20d7…359f; if it differs,
+      that is not a finding — compare record counts instead. Check RECORD 21/21, nanoda count, PREFIX, GATE lines, maint = PREFIX_DECLS.
+      Watch for ENOSPC (export ~1 GB; mut/muta/mutt copies) and the 355-min limit. Record in audits/tc0-frege.md. Then Cruz, Ni.
+- [ ] Tooling (reviewer Low, 2026-12-27): GATE diff should also check that only the `value` field of the target line changed
+      (mutate_export.py rewrites the line via json.dumps). Add a field-level comparison to the gate.
 - [x] Nag TR26-167 triage DONE 2026-12-12 (audits/nag-near-cubic-wires.md): Lean artifact (devnag/near-cubic-wires
       a17f32b) proves only the fixed-advantage version, conditional on 9 assumed published results; needs ≥96 GB RAM,
       so **Lean replay is infeasible for us even after the Actions reset — do not queue it**. Definitions read as
@@ -89,7 +95,7 @@
 - [ ] **Then (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
       rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda (now incl. mutt/maint +
       prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); UGC done 2026-12-25; Goel
-      dispatched 2026-12-26; next TC0, Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
+      done 2026-12-27; TC0 dispatched 2026-12-27; next Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
       audit-generic.yml's inputs fit before dispatching. Read the new "HEADLINE MUTATION CONTROL" line: count it only if
       the backtrace shows check_declar without an infer frame and the target is late in the export (else a later
       declaration may have unfolded it). If it is ACCEPTED, the donor type may be defeq to the target's: retry with

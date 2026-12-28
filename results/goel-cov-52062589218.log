@@ -1,0 +1,1110 @@
+﻿2026-12-27T05:25:43.9659222Z Current runner version: '2.338.2'
+2026-12-27T05:25:43.9673755Z ##[group]Runner Image Provisioner
+2026-12-27T05:25:43.9674237Z Hosted Compute Agent
+2026-12-27T05:25:43.9674880Z Version: 20261207.648
+2026-12-27T05:25:43.9675280Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-27T05:25:43.9675688Z Build Date: 2026-12-07T12:11:09Z
+2026-12-27T05:25:43.9676094Z Worker ID: {56a8b1f8-4411-426f-900d-5985a7872547}
+2026-12-27T05:25:43.9676485Z Region: westus
+2026-12-27T05:25:43.9676785Z Cloud: Azure
+2026-12-27T05:25:43.9677329Z ##[endgroup]
+2026-12-27T05:25:43.9678071Z ##[group]Operating System
+2026-12-27T05:25:43.9678482Z Ubuntu
+2026-12-27T05:25:43.9678780Z 26.04.1
+2026-12-27T05:25:43.9679065Z LTS
+2026-12-27T05:25:43.9679435Z ##[endgroup]
+2026-12-27T05:25:43.9679806Z ##[group]Runner Image
+2026-12-27T05:25:43.9680159Z Image: ubuntu-26.04
+2026-12-27T05:25:43.9680490Z Version: 20261214.36.1
+2026-12-27T05:25:43.9681237Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-27T05:25:43.9682030Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-27T05:25:43.9682570Z ##[endgroup]
+2026-12-27T05:25:43.9683196Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T05:25:43.9684322Z Contents: read
+2026-12-27T05:25:43.9684655Z Metadata: read
+2026-12-27T05:25:43.9684974Z ##[endgroup]
+2026-12-27T05:25:43.9686399Z Secret source: Actions
+2026-12-27T05:25:43.9686929Z Cache mode: write
+2026-12-27T05:25:43.9687491Z Prepare workflow directory
+2026-12-27T05:25:43.9961906Z Prepare all required actions
+2026-12-27T05:25:43.9991316Z Getting action download info
+2026-12-27T05:25:44.4340739Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-27T05:25:44.5166606Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-27T05:25:44.7138050Z Complete job name: audit
+2026-12-27T05:25:44.7655638Z ##[group]Run echo "label=goel-exact-matching repo=david44hello/paper_papadimitriou-yannakakis-1982-exact-matching commit=b875af9b93be44424b19fa869f3c59ca400e9a3d subdir=lean"
+2026-12-27T05:25:44.7657572Z [36;1mecho "label=goel-exact-matching repo=david44hello/paper_papadimitriou-yannakakis-1982-exact-matching commit=b875af9b93be44424b19fa869f3c59ca400e9a3d subdir=lean"[0m
+2026-12-27T05:25:44.7664108Z [36;1mecho "targets=ExactMatching"; echo "imports=ExactMatching"; echo "theorems=ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness"[0m
+2026-12-27T05:25:44.7671724Z [36;1m# Large builds (openai/math) filled the 72 GB root disk and killed the runner (exit 143,[0m
+2026-12-27T05:25:44.7672535Z [36;1m# "No space left on device"). Remove preinstalled toolchains we never use.[0m
+2026-12-27T05:25:44.7673193Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \[0m
+2026-12-27T05:25:44.7673913Z [36;1m  /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \[0m
+2026-12-27T05:25:44.7674573Z [36;1m  /usr/lib/jvm /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules || true[0m
+2026-12-27T05:25:44.7675129Z [36;1msudo docker system prune --all --force >/dev/null 2>&1 || true[0m
+2026-12-27T05:25:44.7675680Z [36;1msudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true[0m
+2026-12-27T05:25:44.7676300Z [36;1m# The runner has ~8 GB RAM; big Mathlib files were OOM-killed (exit 143). Add swap on the[0m
+2026-12-27T05:25:44.7676781Z [36;1m# (now freed) root disk.[0m
+2026-12-27T05:25:44.7677604Z [36;1msudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true[0m
+2026-12-27T05:25:44.7678271Z [36;1mdf -h / /mnt || true[0m
+2026-12-27T05:25:44.7678565Z [36;1mdf -h /; nproc; free -g[0m
+2026-12-27T05:25:44.7710920Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:25:44.7711424Z env:
+2026-12-27T05:25:44.7711714Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:25:44.7712069Z ##[endgroup]
+2026-12-27T05:25:44.7802227Z label=goel-exact-matching repo=david44hello/paper_papadimitriou-yannakakis-1982-exact-matching commit=b875af9b93be44424b19fa869f3c59ca400e9a3d subdir=lean
+2026-12-27T05:25:44.7803638Z targets=ExactMatching
+2026-12-27T05:25:44.7804064Z imports=ExactMatching
+2026-12-27T05:25:44.7813011Z theorems=ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness
+2026-12-27T05:27:33.9713309Z swap 16G on
+2026-12-27T05:27:33.9814601Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-27T05:27:33.9814808Z /dev/root       145G   33G  113G  23% /
+2026-12-27T05:27:33.9815109Z /dev/root       145G   33G  113G  23% /
+2026-12-27T05:27:33.9824425Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-27T05:27:33.9824744Z /dev/root       145G   33G  113G  23% /
+2026-12-27T05:27:33.9845049Z 4
+2026-12-27T05:27:33.9858036Z                total        used        free      shared  buff/cache   available
+2026-12-27T05:27:33.9858408Z Mem:              15           1          12           0           2          14
+2026-12-27T05:27:33.9858698Z Swap:             15           0          15
+2026-12-27T05:27:33.9987006Z ##[group]Run actions/checkout@v4
+2026-12-27T05:27:33.9987417Z with:
+2026-12-27T05:27:33.9987579Z   path: lab
+2026-12-27T05:27:33.9987862Z   sparse-checkout: tools
+2026-12-27T05:27:33.9988023Z   repository: SeboALee/circuit-complexity-lab
+2026-12-27T05:27:33.9989430Z   token: ***
+2026-12-27T05:27:33.9989547Z   ssh-strict: true
+2026-12-27T05:27:33.9989664Z   ssh-user: git
+2026-12-27T05:27:33.9989783Z   persist-credentials: true
+2026-12-27T05:27:33.9989920Z   clean: true
+2026-12-27T05:27:33.9990045Z   sparse-checkout-cone-mode: true
+2026-12-27T05:27:33.9990187Z   fetch-depth: 1
+2026-12-27T05:27:33.9990299Z   fetch-tags: false
+2026-12-27T05:27:33.9990420Z   show-progress: true
+2026-12-27T05:27:33.9990538Z   lfs: false
+2026-12-27T05:27:33.9990648Z   submodules: false
+2026-12-27T05:27:33.9990766Z   set-safe-directory: true
+2026-12-27T05:27:33.9990903Z   allow-unsafe-pr-checkout: false
+2026-12-27T05:27:33.9991046Z env:
+2026-12-27T05:27:33.9991226Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:27:33.9991401Z ##[endgroup]
+2026-12-27T05:27:34.0638556Z Syncing repository: SeboALee/circuit-complexity-lab
+2026-12-27T05:27:34.0639525Z ##[group]Getting Git version info
+2026-12-27T05:27:34.0639819Z Working directory is '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab'
+2026-12-27T05:27:34.0670892Z [command]/usr/bin/git version
+2026-12-27T05:27:34.0704796Z git version 2.56.1
+2026-12-27T05:27:34.0721480Z ##[endgroup]
+2026-12-27T05:27:34.0725573Z Temporarily overriding HOME='/home/runner/work/_temp/c4648467-6e48-4fec-bafd-f21c8180123f' before making global git config changes
+2026-12-27T05:27:34.0726357Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T05:27:34.0794507Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-27T05:27:34.0810749Z ##[group]Initializing the repository
+2026-12-27T05:27:34.0811479Z [command]/usr/bin/git init /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-27T05:27:34.0871236Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T05:27:34.0872404Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T05:27:34.0872697Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T05:27:34.0873041Z hint: call:
+2026-12-27T05:27:34.0873217Z hint:
+2026-12-27T05:27:34.0873462Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T05:27:34.0873640Z hint:
+2026-12-27T05:27:34.0873820Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T05:27:34.0874095Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T05:27:34.0874307Z hint:
+2026-12-27T05:27:34.0874428Z hint: 	git branch -m <name>
+2026-12-27T05:27:34.0874580Z hint:
+2026-12-27T05:27:34.0874771Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T05:27:34.0879559Z Initialized empty Git repository in /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab/.git/
+2026-12-27T05:27:34.0891814Z [command]/usr/bin/git remote add origin https://github.com/SeboALee/circuit-complexity-lab
+2026-12-27T05:27:34.0958159Z ##[endgroup]
+2026-12-27T05:27:34.0958537Z ##[group]Disabling automatic garbage collection
+2026-12-27T05:27:34.0958869Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T05:27:34.0982352Z ##[endgroup]
+2026-12-27T05:27:34.0982840Z ##[group]Setting up auth
+2026-12-27T05:27:34.0983532Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T05:27:34.1004685Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T05:27:34.1349077Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T05:27:34.1375108Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T05:27:34.1572962Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T05:27:34.1598066Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T05:27:34.1794015Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T05:27:34.1824054Z ##[endgroup]
+2026-12-27T05:27:34.1829736Z ##[group]Fetching the repository
+2026-12-27T05:27:34.1830655Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +c1b4708f69a75cf01c4a66c07bed96690271796b:refs/remotes/origin/main
+2026-12-27T05:27:34.5005933Z From https://github.com/SeboALee/circuit-complexity-lab
+2026-12-27T05:27:34.5006431Z  * [new ref]         c1b4708f69a75cf01c4a66c07bed96690271796b -> origin/main
+2026-12-27T05:27:34.5010367Z ##[endgroup]
+2026-12-27T05:27:34.5010700Z ##[group]Determining the checkout info
+2026-12-27T05:27:34.5012218Z ##[endgroup]
+2026-12-27T05:27:34.5012445Z ##[group]Setting up sparse checkout
+2026-12-27T05:27:34.5016856Z [command]/usr/bin/git sparse-checkout set tools
+2026-12-27T05:27:34.5074779Z ##[endgroup]
+2026-12-27T05:27:34.5075156Z ##[group]Checking out the ref
+2026-12-27T05:27:34.5078344Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-27T05:27:34.7751971Z Switched to a new branch 'main'
+2026-12-27T05:27:34.7755515Z branch 'main' set up to track 'origin/main'.
+2026-12-27T05:27:34.7760005Z ##[endgroup]
+2026-12-27T05:27:34.7799886Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T05:27:34.7821594Z c1b4708f69a75cf01c4a66c07bed96690271796b
+2026-12-27T05:27:34.7922260Z ##[group]Run mkdir work && cd work
+2026-12-27T05:27:34.7922446Z [36;1mmkdir work && cd work[0m
+2026-12-27T05:27:34.7922792Z [36;1mgit init -q proj && cd proj && git remote add origin "https://github.com/david44hello/paper_papadimitriou-yannakakis-1982-exact-matching"[0m
+2026-12-27T05:27:34.7923247Z [36;1mgit fetch -q --depth 1 origin "b875af9b93be44424b19fa869f3c59ca400e9a3d" && git checkout -q FETCH_HEAD[0m
+2026-12-27T05:27:34.7923530Z [36;1mecho "checked out: $(git rev-parse HEAD)"[0m
+2026-12-27T05:27:34.7923690Z [36;1mcd "lean"[0m
+2026-12-27T05:27:34.7923816Z [36;1mcat lean-toolchain[0m
+2026-12-27T05:27:34.7924115Z [36;1mecho "word 'sorry' (incl. comments) per top dir:"; { grep -rnw --include='*.lean' sorry . || true; } | awk -F/ '{print $2}' | sort | uniq -c[0m
+2026-12-27T05:27:34.7924582Z [36;1mecho "lines starting with 'axiom' (may be comments):"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' . || true; } | head -20[0m
+2026-12-27T05:27:34.7925081Z [36;1mecho "native_decide / implemented_by / extern:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' . || true; } | head -20[0m
+2026-12-27T05:27:34.7954666Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:27:34.7954850Z env:
+2026-12-27T05:27:34.7954994Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:27:34.7955169Z ##[endgroup]
+2026-12-27T05:27:35.2799027Z checked out: b875af9b93be44424b19fa869f3c59ca400e9a3d
+2026-12-27T05:27:35.2817834Z leanprover/lean4:v4.35.0
+2026-12-27T05:27:35.2821697Z word 'sorry' (incl. comments) per top dir:
+2026-12-27T05:27:35.2870929Z lines starting with 'axiom' (may be comments):
+2026-12-27T05:27:35.2902110Z native_decide / implemented_by / extern:
+2026-12-27T05:27:35.2966893Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+2026-12-27T05:27:35.2967496Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2026-12-27T05:27:35.2967795Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2026-12-27T05:27:35.2967975Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-27T05:27:35.2994735Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:27:35.2994909Z env:
+2026-12-27T05:27:35.2995053Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:27:35.2995224Z ##[endgroup]
+2026-12-27T05:27:35.3419199Z info: downloading installer
+2026-12-27T05:27:35.5128828Z ##[group]Run cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+2026-12-27T05:27:35.5129268Z [36;1mcd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib[0m
+2026-12-27T05:27:35.5129585Z [36;1mgit fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD[0m
+2026-12-27T05:27:35.5129811Z [36;1mcargo build --release 2>&1 | tail -1[0m
+2026-12-27T05:27:35.5159085Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:27:35.5159261Z env:
+2026-12-27T05:27:35.5159403Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:27:35.5159572Z ##[endgroup]
+2026-12-27T05:27:48.7454839Z     Finished `release` profile [optimized] target(s) in 12.80s
+2026-12-27T05:27:48.7490008Z ##[group]Run cd work/proj/"lean"
+2026-12-27T05:27:48.7490194Z [36;1mcd work/proj/"lean"[0m
+2026-12-27T05:27:48.7490355Z [36;1mTC=$(cat lean-toolchain); VER=${TC##*:}[0m
+2026-12-27T05:27:48.7490539Z [36;1mREF=""; [ -z "$REF" ] && REF="refs/tags/$VER"[0m
+2026-12-27T05:27:48.7490884Z [36;1mcd "$GITHUB_WORKSPACE/work" && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export[0m
+2026-12-27T05:27:48.7491274Z [36;1mgit fetch -q --depth 1 origin "$REF" || git fetch -q --depth 1 origin refs/heads/master[0m
+2026-12-27T05:27:48.7491582Z [36;1mgit checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD) (requested $REF)"[0m
+2026-12-27T05:27:48.7491815Z [36;1mecho "$TC" > lean-toolchain[0m
+2026-12-27T05:27:48.7491982Z [36;1mlake build 2>&1 | tail -2; ls .lake/build/bin/[0m
+2026-12-27T05:27:48.7518758Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:27:48.7518941Z env:
+2026-12-27T05:27:48.7519129Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:27:48.7519302Z ##[endgroup]
+2026-12-27T05:27:49.0971330Z lean4export 5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe (requested refs/tags/v4.35.0)
+2026-12-27T05:28:05.3284787Z ✔ [6/6] Built lean4export:exe (606ms)
+2026-12-27T05:28:05.3285026Z Build completed successfully (6 jobs).
+2026-12-27T05:28:05.3312791Z lean4export
+2026-12-27T05:28:05.3313000Z lean4export.hash
+2026-12-27T05:28:05.3313184Z lean4export.rsp
+2026-12-27T05:28:05.3313351Z lean4export.trace
+2026-12-27T05:28:05.3448366Z ##[group]Run actions/cache/restore@v4
+2026-12-27T05:28:05.3448519Z with:
+2026-12-27T05:28:05.3448778Z   path: work/proj/lean/.lake/build
+work/proj/lean/.lake/packages/*/.lake/build
+!work/proj/lean/.lake/packages/mathlib/.lake/build
+
+2026-12-27T05:28:05.3449163Z   key: audit-goel-exact-matching-b875af9b93be44424b19fa869f3c59ca400e9a3d-52062589218
+2026-12-27T05:28:05.3449501Z   restore-keys: audit-goel-exact-matching-b875af9b93be44424b19fa869f3c59ca400e9a3d-
+2026-12-27T05:28:05.3449734Z   enableCrossOsArchive: false
+2026-12-27T05:28:05.3449874Z   fail-on-cache-miss: false
+2026-12-27T05:28:05.3450008Z   lookup-only: false
+2026-12-27T05:28:05.3450122Z env:
+2026-12-27T05:28:05.3450257Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:28:05.3450426Z ##[endgroup]
+2026-12-27T05:28:05.4118850Z (node:2685) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T05:28:05.4119740Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T05:28:05.6516569Z Cache not found for input keys: audit-goel-exact-matching-b875af9b93be44424b19fa869f3c59ca400e9a3d-52062589218, audit-goel-exact-matching-b875af9b93be44424b19fa869f3c59ca400e9a3d-
+2026-12-27T05:28:05.7143889Z ##[group]Run cd work/proj/"lean"
+2026-12-27T05:28:05.7144077Z [36;1mcd work/proj/"lean"[0m
+2026-12-27T05:28:05.7144348Z [36;1mlean --version[0m
+2026-12-27T05:28:05.7144478Z [36;1mif [ -n "" ]; then[0m
+2026-12-27T05:28:05.7144642Z [36;1m  cp lake-manifest.json /tmp/manifest.before[0m
+2026-12-27T05:28:05.7144844Z [36;1m  echo "### pre_build: "; bash -c "" 2>&1 | tail -40[0m
+2026-12-27T05:28:05.7145112Z [36;1m  echo "### lake-manifest.json changes after pre_build (expect none for a pinned project):"[0m
+2026-12-27T05:28:05.7145410Z [36;1m  diff /tmp/manifest.before lake-manifest.json && echo "(no changes)"[0m
+2026-12-27T05:28:05.7145605Z [36;1mfi[0m
+2026-12-27T05:28:05.7145844Z [36;1mif grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi[0m
+2026-12-27T05:28:05.7146319Z [36;1m( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') disk free $(df -BG --output=avail / | tail -1)"; done ) &[0m
+2026-12-27T05:28:05.7146642Z [36;1mset +e[0m
+2026-12-27T05:28:05.7146798Z [36;1m/usr/bin/time -v lake build ExactMatching > build.log 2>&1[0m
+2026-12-27T05:28:05.7146982Z [36;1mrc=$?[0m
+2026-12-27T05:28:05.7147089Z [36;1mset -e[0m
+2026-12-27T05:28:05.7147611Z [36;1m{ grep -vE "has local changes" build.log || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30[0m
+2026-12-27T05:28:05.7148139Z [36;1mif [ $rc -ne 0 ]; then echo "### build failed (exit $rc); last lines:"; tail -40 build.log; sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory" | tail -5 || true; exit $rc; fi[0m
+2026-12-27T05:28:05.7175639Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:28:05.7175814Z env:
+2026-12-27T05:28:05.7175963Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:28:05.7176134Z ##[endgroup]
+2026-12-27T05:28:05.8014260Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-27T05:29:15.7733818Z Decompressed 9031 file(s)
+2026-12-27T05:29:15.7736592Z Already decompressed 9031 file(s)
+2026-12-27T05:30:51.6424991Z Build completed successfully (2745 jobs).
+2026-12-27T05:30:51.6425379Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.83
+2026-12-27T05:30:51.6425647Z 	Maximum resident set size (kbytes): 3428004
+2026-12-27T05:30:56.6526754Z ##[group]Run actions/cache/save@v4
+2026-12-27T05:30:56.6526902Z with:
+2026-12-27T05:30:56.6527283Z   path: work/proj/lean/.lake/build
+work/proj/lean/.lake/packages/*/.lake/build
+!work/proj/lean/.lake/packages/mathlib/.lake/build
+
+2026-12-27T05:30:56.6527697Z   key: audit-goel-exact-matching-b875af9b93be44424b19fa869f3c59ca400e9a3d-52062589218
+2026-12-27T05:30:56.6527943Z   enableCrossOsArchive: false
+2026-12-27T05:30:56.6528075Z env:
+2026-12-27T05:30:56.6528210Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:30:56.6528380Z ##[endgroup]
+2026-12-27T05:30:56.8037400Z (node:3772) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T05:30:56.8038024Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T05:30:56.8272664Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/circuit-complexity-lab/circuit-complexity-lab --files-from manifest.txt --use-compress-program zstdmt
+2026-12-27T05:30:57.7128499Z (node:3772) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-27T05:30:58.7071925Z Sent 27983872 of 105564402 (26.5%), 26.7 MBs/sec
+2026-12-27T05:30:59.7089077Z Sent 81133568 of 105564402 (76.9%), 38.7 MBs/sec
+2026-12-27T05:31:00.6440139Z Sent 105564402 of 105564402 (100.0%), 34.3 MBs/sec
+2026-12-27T05:31:00.8521032Z Cache saved with key: audit-goel-exact-matching-b875af9b93be44424b19fa869f3c59ca400e9a3d-52062589218
+2026-12-27T05:31:00.8642328Z ##[group]Run cd work/proj/"lean"
+2026-12-27T05:31:00.8642659Z [36;1mcd work/proj/"lean"[0m
+2026-12-27T05:31:00.8642825Z [36;1mO=.lake/build/lib/lean; mkdir -p $O[0m
+2026-12-27T05:31:00.8643026Z [36;1m{ for m in ExactMatching; do echo "import $m"; done[0m
+2026-12-27T05:31:00.8643211Z [36;1m  echo "open Lean in"[0m
+2026-12-27T05:31:00.8643360Z [36;1m  echo "#eval show CoreM Unit from do"[0m
+2026-12-27T05:31:00.8643522Z [36;1m  echo "  for n in ["[0m
+2026-12-27T05:31:00.8646247Z [36;1m  first=1; for t in ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness; do if [ $first = 1 ]; then first=0; echo "    \`\`$t"; else echo "    , \`\`$t"; fi; done[0m
+2026-12-27T05:31:00.8650041Z [36;1m  echo "  ] do"[0m
+2026-12-27T05:31:00.8650200Z [36;1m  echo "    let ax ← collectAxioms n"[0m
+2026-12-27T05:31:00.8650391Z [36;1m  echo "    IO.println s!\"AXIOMS {n}: {ax.toList}\""[0m
+2026-12-27T05:31:00.8652978Z [36;1m  for t in ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness; do echo "#check @$t"; done[0m
+2026-12-27T05:31:00.8655823Z [36;1m  if [ -n "" ]; then echo; echo "-- extra (statement match) --"; echo "" | base64 -d; echo; echo '#eval IO.println "EXTRA STATEMENT CHECK ELABORATED"'; fi[0m
+2026-12-27T05:31:00.8656144Z [36;1m} > AuditGeneric.lean[0m
+2026-12-27T05:31:00.8656405Z [36;1mcat AuditGeneric.lean[0m
+2026-12-27T05:31:00.8656690Z [36;1mlake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean > audit-out.txt 2>&1 || { tail -80 audit-out.txt; exit 1; }[0m
+2026-12-27T05:31:00.8657275Z [36;1mecho "### AXIOMS (one line per theorem)"; { grep "^AXIOMS" audit-out.txt || true; }[0m
+2026-12-27T05:31:00.8657681Z [36;1mecho "### non-standard axioms (expect none):"; { grep "^AXIOMS" audit-out.txt | grep -vE ': \[((propext|Classical.choice|Quot.sound)(, )?)*\]$' || true; }[0m
+2026-12-27T05:31:00.8658150Z [36;1mecho "### statements (#check), truncated"; { grep -v "has local changes" audit-out.txt | grep -v "^AXIOMS" || true; } | head -400[0m
+2026-12-27T05:31:00.8710334Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:31:00.8710514Z env:
+2026-12-27T05:31:00.8710666Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:31:00.8710845Z ##[endgroup]
+2026-12-27T05:31:00.8795094Z import ExactMatching
+2026-12-27T05:31:00.8795321Z open Lean in
+2026-12-27T05:31:00.8795515Z #eval show CoreM Unit from do
+2026-12-27T05:31:00.8795734Z   for n in [
+2026-12-27T05:31:00.8795937Z     ``ExactMatching.Paper.cor_1_a26_implies_H
+2026-12-27T05:31:00.8796207Z     , ``ExactMatching.Paper.cor_1_implication
+2026-12-27T05:31:00.8796478Z     , ``ExactMatching.Paper.cov_asymptotic_between
+2026-12-27T05:31:00.8796763Z     , ``ExactMatching.Paper.cov_grid_prior_pit
+2026-12-27T05:31:00.8797019Z     , ``ExactMatching.Paper.ki04_cor_7_4
+2026-12-27T05:31:00.8797357Z     , ``ExactMatching.Paper.lem_2_1_design
+2026-12-27T05:31:00.8797615Z     , ``ExactMatching.Paper.lem_2_1_irred_exists
+2026-12-27T05:31:00.8797889Z     , ``ExactMatching.Paper.lem_2_2_reconstruction
+2026-12-27T05:31:00.8798160Z     , ``ExactMatching.Paper.paperPerm_eq_perm
+2026-12-27T05:31:00.8798447Z     , ``ExactMatching.Paper.pfaffian_clow_circuit_exists
+2026-12-27T05:31:00.8798749Z     , ``ExactMatching.Paper.prop_3_1_cyclic_rank_bound
+2026-12-27T05:31:00.8799052Z     , ``ExactMatching.Paper.prop_3_1_pfaffian_circuit
+2026-12-27T05:31:00.8799368Z     , ``ExactMatching.Paper.prop_3_1_pfaffian_identity
+2026-12-27T05:31:00.8799683Z     , ``ExactMatching.Paper.prop_3_1_wire_expansion
+2026-12-27T05:31:00.8799913Z     , ``ExactMatching.Paper.rem_1_tradeoff
+2026-12-27T05:31:00.8800134Z     , ``ExactMatching.Paper.rem_2_interpolation
+2026-12-27T05:31:00.8800334Z     , ``ExactMatching.Paper.step_2_2_model_transfer
+2026-12-27T05:31:00.8800518Z     , ``ExactMatching.Paper.step_2_2_nonvanishing
+2026-12-27T05:31:00.8800698Z     , ``ExactMatching.Paper.step_rem1_computes_to_o26
+2026-12-27T05:31:00.8800883Z     , ``ExactMatching.Paper.step_rem1_ln_vs_log2
+2026-12-27T05:31:00.8801053Z     , ``ExactMatching.Paper.step_thm1_B_bound
+2026-12-27T05:31:00.8801218Z     , ``ExactMatching.Paper.step_thm1_eq1
+2026-12-27T05:31:00.8801387Z     , ``ExactMatching.Paper.step_thm1_modulus_exact
+2026-12-27T05:31:00.8801562Z     , ``ExactMatching.Paper.step_thm1_ryser
+2026-12-27T05:31:00.8801737Z     , ``ExactMatching.Paper.step_thm1_small_inputs
+2026-12-27T05:31:00.8801909Z     , ``ExactMatching.Paper.step_thm1_threshold
+2026-12-27T05:31:00.8802079Z     , ``ExactMatching.Paper.step_thm2_odd_n
+2026-12-27T05:31:00.8802248Z     , ``ExactMatching.Paper.step_thm2a_embedding
+2026-12-27T05:31:00.8802420Z     , ``ExactMatching.Paper.step_thm2b_embedding
+2026-12-27T05:31:00.8802595Z     , ``ExactMatching.Paper.step_thm2c_self_reduction
+2026-12-27T05:31:00.8802793Z     , ``ExactMatching.Paper.thm_1_eval_points
+2026-12-27T05:31:00.8802962Z     , ``ExactMatching.Paper.thm_1_test_correct
+2026-12-27T05:31:00.8803135Z     , ``ExactMatching.Paper.thm_2a_decision_witness
+2026-12-27T05:31:00.8803308Z     , ``ExactMatching.Paper.thm_2b_decision_witness
+2026-12-27T05:31:00.8803482Z     , ``ExactMatching.Paper.thm_2c_decision_witness
+2026-12-27T05:31:00.8803642Z   ] do
+2026-12-27T05:31:00.8803982Z     let ax ← collectAxioms n
+2026-12-27T05:31:00.8804192Z     IO.println s!"AXIOMS {n}: {ax.toList}"
+2026-12-27T05:31:00.8804509Z #check @ExactMatching.Paper.cor_1_a26_implies_H
+2026-12-27T05:31:00.8804688Z #check @ExactMatching.Paper.cor_1_implication
+2026-12-27T05:31:00.8804946Z #check @ExactMatching.Paper.cov_asymptotic_between
+2026-12-27T05:31:00.8805127Z #check @ExactMatching.Paper.cov_grid_prior_pit
+2026-12-27T05:31:00.8805311Z #check @ExactMatching.Paper.ki04_cor_7_4
+2026-12-27T05:31:00.8805475Z #check @ExactMatching.Paper.lem_2_1_design
+2026-12-27T05:31:00.8805646Z #check @ExactMatching.Paper.lem_2_1_irred_exists
+2026-12-27T05:31:00.8805825Z #check @ExactMatching.Paper.lem_2_2_reconstruction
+2026-12-27T05:31:00.8806011Z #check @ExactMatching.Paper.paperPerm_eq_perm
+2026-12-27T05:31:00.8806202Z #check @ExactMatching.Paper.pfaffian_clow_circuit_exists
+2026-12-27T05:31:00.8806404Z #check @ExactMatching.Paper.prop_3_1_cyclic_rank_bound
+2026-12-27T05:31:00.8806597Z #check @ExactMatching.Paper.prop_3_1_pfaffian_circuit
+2026-12-27T05:31:00.8806795Z #check @ExactMatching.Paper.prop_3_1_pfaffian_identity
+2026-12-27T05:31:00.8806985Z #check @ExactMatching.Paper.prop_3_1_wire_expansion
+2026-12-27T05:31:00.8807319Z #check @ExactMatching.Paper.rem_1_tradeoff
+2026-12-27T05:31:00.8807501Z #check @ExactMatching.Paper.rem_2_interpolation
+2026-12-27T05:31:00.8807689Z #check @ExactMatching.Paper.step_2_2_model_transfer
+2026-12-27T05:31:00.8807873Z #check @ExactMatching.Paper.step_2_2_nonvanishing
+2026-12-27T05:31:00.8808063Z #check @ExactMatching.Paper.step_rem1_computes_to_o26
+2026-12-27T05:31:00.8808249Z #check @ExactMatching.Paper.step_rem1_ln_vs_log2
+2026-12-27T05:31:00.8808428Z #check @ExactMatching.Paper.step_thm1_B_bound
+2026-12-27T05:31:00.8808595Z #check @ExactMatching.Paper.step_thm1_eq1
+2026-12-27T05:31:00.8808769Z #check @ExactMatching.Paper.step_thm1_modulus_exact
+2026-12-27T05:31:00.8808945Z #check @ExactMatching.Paper.step_thm1_ryser
+2026-12-27T05:31:00.8809123Z #check @ExactMatching.Paper.step_thm1_small_inputs
+2026-12-27T05:31:00.8809303Z #check @ExactMatching.Paper.step_thm1_threshold
+2026-12-27T05:31:00.8809481Z #check @ExactMatching.Paper.step_thm2_odd_n
+2026-12-27T05:31:00.8809669Z #check @ExactMatching.Paper.step_thm2a_embedding
+2026-12-27T05:31:00.8809854Z #check @ExactMatching.Paper.step_thm2b_embedding
+2026-12-27T05:31:00.8810040Z #check @ExactMatching.Paper.step_thm2c_self_reduction
+2026-12-27T05:31:00.8810221Z #check @ExactMatching.Paper.thm_1_eval_points
+2026-12-27T05:31:00.8810398Z #check @ExactMatching.Paper.thm_1_test_correct
+2026-12-27T05:31:00.8810578Z #check @ExactMatching.Paper.thm_2a_decision_witness
+2026-12-27T05:31:00.8810768Z #check @ExactMatching.Paper.thm_2b_decision_witness
+2026-12-27T05:31:00.8810953Z #check @ExactMatching.Paper.thm_2c_decision_witness
+2026-12-27T05:31:03.0338191Z ### AXIOMS (one line per theorem)
+2026-12-27T05:31:03.0352276Z AXIOMS ExactMatching.Paper.cor_1_a26_implies_H: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0352665Z AXIOMS ExactMatching.Paper.cor_1_implication: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0353079Z AXIOMS ExactMatching.Paper.cov_asymptotic_between: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0353608Z AXIOMS ExactMatching.Paper.cov_grid_prior_pit: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0354278Z AXIOMS ExactMatching.Paper.ki04_cor_7_4: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0354800Z AXIOMS ExactMatching.Paper.lem_2_1_design: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0355407Z AXIOMS ExactMatching.Paper.lem_2_1_irred_exists: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0356045Z AXIOMS ExactMatching.Paper.lem_2_2_reconstruction: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0356666Z AXIOMS ExactMatching.Paper.paperPerm_eq_perm: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0384146Z AXIOMS ExactMatching.Paper.pfaffian_clow_circuit_exists: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0384900Z AXIOMS ExactMatching.Paper.prop_3_1_cyclic_rank_bound: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0385928Z AXIOMS ExactMatching.Paper.prop_3_1_pfaffian_circuit: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0386746Z AXIOMS ExactMatching.Paper.prop_3_1_pfaffian_identity: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0387554Z AXIOMS ExactMatching.Paper.prop_3_1_wire_expansion: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0388175Z AXIOMS ExactMatching.Paper.rem_1_tradeoff: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0388902Z AXIOMS ExactMatching.Paper.rem_2_interpolation: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0389550Z AXIOMS ExactMatching.Paper.step_2_2_model_transfer: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0390183Z AXIOMS ExactMatching.Paper.step_2_2_nonvanishing: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0390807Z AXIOMS ExactMatching.Paper.step_rem1_computes_to_o26: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0391475Z AXIOMS ExactMatching.Paper.step_rem1_ln_vs_log2: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0392069Z AXIOMS ExactMatching.Paper.step_thm1_B_bound: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0392656Z AXIOMS ExactMatching.Paper.step_thm1_eq1: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0393265Z AXIOMS ExactMatching.Paper.step_thm1_modulus_exact: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0393865Z AXIOMS ExactMatching.Paper.step_thm1_ryser: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0394529Z AXIOMS ExactMatching.Paper.step_thm1_small_inputs: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0395163Z AXIOMS ExactMatching.Paper.step_thm1_threshold: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0395776Z AXIOMS ExactMatching.Paper.step_thm2_odd_n: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0396388Z AXIOMS ExactMatching.Paper.step_thm2a_embedding: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0397003Z AXIOMS ExactMatching.Paper.step_thm2b_embedding: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0397730Z AXIOMS ExactMatching.Paper.step_thm2c_self_reduction: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0398348Z AXIOMS ExactMatching.Paper.thm_1_eval_points: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0398945Z AXIOMS ExactMatching.Paper.thm_1_test_correct: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0399553Z AXIOMS ExactMatching.Paper.thm_2a_decision_witness: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0400178Z AXIOMS ExactMatching.Paper.thm_2b_decision_witness: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0400801Z AXIOMS ExactMatching.Paper.thm_2c_decision_witness: [propext, Classical.choice, Quot.sound]
+2026-12-27T05:31:03.0401385Z ### non-standard axioms (expect none):
+2026-12-27T05:31:03.0401731Z ### statements (#check), truncated
+2026-12-27T05:31:03.0402711Z ExactMatching.Paper.cor_1_a26_implies_H : ExactMatching.A26_MainTheorem → ∃ c μ₀, ExactMatching.HypothesisH c μ₀
+2026-12-27T05:31:03.0403189Z ExactMatching.Paper.cor_1_implication : ExactMatching.A26_MainTheorem →
+2026-12-27T05:31:03.0403501Z   ∃ c μ₀,
+2026-12-27T05:31:03.0403728Z     ExactMatching.HypothesisH c μ₀ ∧
+2026-12-27T05:31:03.0403971Z       ∃ A s₀ K,
+2026-12-27T05:31:03.0404183Z         1 ≤ A ∧
+2026-12-27T05:31:03.0404613Z           4 ≤ s₀ ∧
+2026-12-27T05:31:03.0404824Z             0 < K ∧
+2026-12-27T05:31:03.0405035Z               (∀ s ≥ s₀,
+2026-12-27T05:31:03.0405465Z                   Real.logb 2 ↑s < ↑(ExactMatching.pitM A μ₀ s) ∧
+2026-12-27T05:31:03.0405926Z                     ExactMatching.pitM A μ₀ s < s ∧
+2026-12-27T05:31:03.0406443Z                       2 ≤ ExactMatching.pitM A μ₀ s ∧ s * ExactMatching.pitMu A μ₀ s + 1 ≤ s ^ 2) ∧
+2026-12-27T05:31:03.0406866Z                 (∀ (s : ℕ),
+2026-12-27T05:31:03.0407094Z                     2 ≤ s →
+2026-12-27T05:31:03.0407796Z                       ∀ (C : ExactMatching.IntCircuit s),
+2026-12-27T05:31:03.0408125Z                         C.encodingLength ≤ s →
+2026-12-27T05:31:03.0408621Z                           C.evalPoly.totalDegree ≤ s →
+2026-12-27T05:31:03.0409066Z                             ExactMatching.CoeffBitBound C.evalPoly s →
+2026-12-27T05:31:03.0409535Z                               (s < s₀ → (ExactMatching.pitSmallTest s C ↔ C.evalPoly = 0)) ∧
+2026-12-27T05:31:03.0409927Z                                 (s₀ ≤ s →
+2026-12-27T05:31:03.0410268Z                                   ∀ (hm : 2 ≤ ExactMatching.pitM A μ₀ s)
+2026-12-27T05:31:03.0410533Z                                     (hcard :
+2026-12-27T05:31:03.0410737Z                                       ∀ (i : Fin s),
+2026-12-27T05:31:03.0411034Z                                         (ExactMatching.designSets (ExactMatching.pitM A μ₀ s) s hm i).card =
+2026-12-27T05:31:03.0411387Z                                           ExactMatching.pitM A μ₀ s),
+2026-12-27T05:31:03.0411691Z                                     ExactMatching.pitLargeTest A μ₀ s hm hcard C ↔ C.evalPoly = 0)) ∧
+2026-12-27T05:31:03.0411956Z                   ∀ s ≥ 2,
+2026-12-27T05:31:03.0412253Z                     ↑(ExactMatching.pitEvalPointCount A μ₀ s₀ s) * 2 ^ ExactMatching.pitMu A μ₀ s * ↑s ^ 4 ≤
+2026-12-27T05:31:03.0412649Z                       ExactMatching.expTwo (ExactMatching.expTwo (K * Real.logb 2 ↑s ^ (3 / 4)))
+2026-12-27T05:31:03.0412962Z ExactMatching.Paper.cov_asymptotic_between : ∀ (K : ℝ),
+2026-12-27T05:31:03.0413154Z   0 < K →
+2026-12-27T05:31:03.0413281Z     (∀ (s : ℕ),
+2026-12-27T05:31:03.0413419Z         2 ≤ s →
+2026-12-27T05:31:03.0413657Z           ExactMatching.expTwo (ExactMatching.expTwo (K * Real.logb 2 ↑s ^ (3 / 4))) =
+2026-12-27T05:31:03.0413942Z             2 ^ ↑s ^ (K / Real.logb 2 ↑s ^ (1 / 4))) ∧
+2026-12-27T05:31:03.0414135Z       ∀ (d : ℕ) (ε : ℝ),
+2026-12-27T05:31:03.0414281Z         0 < ε →
+2026-12-27T05:31:03.0414412Z           ∃ S₀,
+2026-12-27T05:31:03.0414556Z             ∀ s ≥ S₀,
+2026-12-27T05:31:03.0414889Z               2 ^ Real.logb 2 ↑s ^ d < ExactMatching.expTwo (ExactMatching.expTwo (K * Real.logb 2 ↑s ^ (3 / 4))) ∧
+2026-12-27T05:31:03.0415297Z                 ExactMatching.expTwo (ExactMatching.expTwo (K * Real.logb 2 ↑s ^ (3 / 4))) < 2 ^ ↑s ^ ε
+2026-12-27T05:31:03.0415717Z ExactMatching.Paper.cov_grid_prior_pit : ∀ (s : ℕ), 2 ≤ s → ↑(s + 1) ^ s ≤ 2 ^ (2 * ↑s * Real.logb 2 ↑s)
+2026-12-27T05:31:03.0416029Z ExactMatching.Paper.ki04_cor_7_4 : ExactMatching.KI04_Cor_7_4
+2026-12-27T05:31:03.0416367Z ExactMatching.Paper.lem_2_1_design : ∀ (m n : ℕ) (hn : 2 ≤ n) (hm_gt : Real.logb 2 ↑n < ↑m),
+2026-12-27T05:31:03.0416616Z   m ≤ n →
+2026-12-27T05:31:03.0416754Z     have hm2 := ⋯;
+2026-12-27T05:31:03.0416912Z     ExactMatching.designL m < 2 * m ^ 2 ∧
+2026-12-27T05:31:03.0417319Z       (∀ (i : Fin n), (ExactMatching.designSets m n hm2 i).card = m) ∧
+2026-12-27T05:31:03.0417578Z         ∀ (i j : Fin n),
+2026-12-27T05:31:03.0417894Z           i ≠ j → ↑(ExactMatching.designSets m n hm2 i ∩ ExactMatching.designSets m n hm2 j).card < Real.logb 2 ↑n
+2026-12-27T05:31:03.0418250Z ExactMatching.Paper.lem_2_1_irred_exists : ∀ (m : ℕ),
+2026-12-27T05:31:03.0418538Z   2 ≤ m → ∃ f, f.Monic ∧ Irreducible f ∧ f.natDegree = ExactMatching.designR m
+2026-12-27T05:31:03.0418820Z ExactMatching.Paper.lem_2_2_reconstruction : ∃ κ,
+2026-12-27T05:31:03.0419015Z   1 ≤ κ ∧
+2026-12-27T05:31:03.0419158Z     ∀ (s m n d_f d_p b : ℕ),
+2026-12-27T05:31:03.0419315Z       2 ≤ s →
+2026-12-27T05:31:03.0419484Z         ∀ (hn : 2 ≤ n) (hm_gt : Real.logb 2 ↑n < ↑m),
+2026-12-27T05:31:03.0419664Z           m ≤ n →
+2026-12-27T05:31:03.0419843Z             m ≤ s ∧ n ≤ s ∧ d_f ≤ s ∧ d_p ≤ s ∧ b ≤ s →
+2026-12-27T05:31:03.0420056Z               ∀ (C_f : ExactMatching.IntCircuit n),
+2026-12-27T05:31:03.0420256Z                 C_f.encodingLength ≤ s →
+2026-12-27T05:31:03.0420444Z                   C_f.evalPoly ≠ 0 →
+2026-12-27T05:31:03.0420648Z                     C_f.evalPoly.totalDegree ≤ d_f →
+2026-12-27T05:31:03.0420874Z                       ExactMatching.CoeffBitBound C_f.evalPoly b →
+2026-12-27T05:31:03.0421290Z                         ∀ (p : MvPolynomial (Fin m) ℤ),
+2026-12-27T05:31:03.0421486Z                           p ≠ 0 →
+2026-12-27T05:31:03.0421767Z                             ExactMatching.IsMultilinear p →
+2026-12-27T05:31:03.0421992Z                               p.totalDegree ≤ d_p →
+2026-12-27T05:31:03.0422208Z                                 ExactMatching.CoeffBitBound p b →
+2026-12-27T05:31:03.0422430Z                                   ∀ (S_grid : Finset ℚ),
+2026-12-27T05:31:03.0422633Z                                     d_f * d_p < S_grid.card →
+2026-12-27T05:31:03.0422847Z                                       have hm2 := ⋯;
+2026-12-27T05:31:03.0423135Z                                       ∀ (hcard : ∀ (i : Fin n), (ExactMatching.designSets m n hm2 i).card = m),
+2026-12-27T05:31:03.0423437Z                                         (∀ (a : Fin (ExactMatching.designL m) → ℚ),
+2026-12-27T05:31:03.0423728Z                                             (∀ (j : Fin (ExactMatching.designL m)), a j ∈ S_grid) →
+2026-12-27T05:31:03.0423966Z                                               (MvPolynomial.eval
+2026-12-27T05:31:03.0424219Z                                                     (ExactMatching.nwMap (ExactMatching.designSets m n hm2) hcard
+2026-12-27T05:31:03.0424551Z                                                       ((MvPolynomial.map (Int.castRingHom ℚ)) p) a))
+2026-12-27T05:31:03.0424859Z                                                   ((MvPolynomial.map (Int.castRingHom ℚ)) C_f.evalPoly) =
+2026-12-27T05:31:03.0425096Z                                                 0) →
+2026-12-27T05:31:03.0425397Z                                           ExactMatching.Computes ((MvPolynomial.map (Int.castRingHom ℚ)) p) (s ^ κ)
+2026-12-27T05:31:03.0425781Z ExactMatching.Paper.paperPerm_eq_perm : ∀ (R : Type u_1) [inst : CommSemiring R] (μ : ℕ),
+2026-12-27T05:31:03.0426093Z   ExactMatching.paperPerm R μ = ExactMatching.perm R μ
+2026-12-27T05:31:03.0426360Z ExactMatching.Paper.pfaffian_clow_circuit_exists : ∃ C_const,
+2026-12-27T05:31:03.0426584Z   1 ≤ C_const ∧
+2026-12-27T05:31:03.0426794Z     ∀ (k : ℕ),
+2026-12-27T05:31:03.0426994Z       1 ≤ k →
+2026-12-27T05:31:03.0427449Z         ∃ C_pf,
+2026-12-27T05:31:03.0427772Z           C_pf.UsesOnlyUnitConstants ∧
+2026-12-27T05:31:03.0428033Z             C_pf.size ≤ C_const * k ^ 4 ∧
+2026-12-27T05:31:03.0428359Z               C_pf.evalPoly =
+2026-12-27T05:31:03.0428771Z                 (MvPolynomial.rename ⇑(ExactMatching.upperPairEquiv (2 * k))) (ExactMatching.universalPfaffian k)
+2026-12-27T05:31:03.0429272Z ExactMatching.Paper.prop_3_1_cyclic_rank_bound : ∀ (r : ℕ) (q : Fin r → ℕ),
+2026-12-27T05:31:03.0429697Z   ((∀ (i : Fin r), 2 ≤ q i) ∨ ∃ (hr : r = 1), q ⟨0, ⋯⟩ = 1) → ↑r ≤ max 1 (Real.logb 2 ↑(∏ i, q i))
+2026-12-27T05:31:03.0430084Z ExactMatching.Paper.prop_3_1_pfaffian_circuit : ∃ C_0,
+2026-12-27T05:31:03.0430407Z   1 ≤ C_0 ∧
+2026-12-27T05:31:03.0430600Z     ∀ (k : ℕ),
+2026-12-27T05:31:03.0441593Z       1 ≤ k →
+2026-12-27T05:31:03.0441926Z         ∀ (Γ : Type) [inst : AddCommGroup Γ] [inst_1 : Fintype Γ] [inst_2 : DecidableEq Γ]
+2026-12-27T05:31:03.0442340Z           (G : SimpleGraph (Fin (2 * k))) [inst_3 : DecidableRel G.Adj] (w : ExactMatching.UpperEdge G → Γ) (γstar : Γ),
+2026-12-27T05:31:03.0442687Z           have P := ExactMatching.groupRingPoly G w γstar;
+2026-12-27T05:31:03.0442894Z           ∃ C_out,
+2026-12-27T05:31:03.0443050Z             C_out.UsesOnlyUnitConstants ∧
+2026-12-27T05:31:03.0443294Z               C_out.encodingLength ≤ C_0 * (2 * k + Fintype.card Γ) ^ 8 ∧
+2026-12-27T05:31:03.0443656Z                 C_out.evalPoly = (MvPolynomial.rename ⇑(Fintype.equivFin (ExactMatching.UpperEdge G))) P ∧
+2026-12-27T05:31:03.0444078Z                   (∀ (d : ExactMatching.UpperEdge G →₀ ℕ), P.coeff d = -1 ∨ P.coeff d = 0 ∨ P.coeff d = 1) ∧
+2026-12-27T05:31:03.0444363Z                     P.totalDegree ≤ k ∧
+2026-12-27T05:31:03.0444588Z                       (∀ d ∈ P.support, (d.sum fun x e => e) = k) ∧
+2026-12-27T05:31:03.0444795Z                         (P ≠ 0 ↔
+2026-12-27T05:31:03.0445248Z                           ∃ M, ExactMatching.IsPerfectMatching G M ∧ ExactMatching.matchingLabelSum G w M = γstar)
+2026-12-27T05:31:03.0445699Z @ExactMatching.Paper.prop_3_1_pfaffian_identity : ∀ {k : ℕ},
+2026-12-27T05:31:03.0445907Z   1 ≤ k →
+2026-12-27T05:31:03.0446186Z     ∀ {Γ : Type u_1} [inst : AddCommGroup Γ] [Fintype Γ] [inst_2 : DecidableEq Γ] (G : SimpleGraph (Fin (2 * k)))
+2026-12-27T05:31:03.0446564Z       [inst_3 : DecidableRel G.Adj] (w : ExactMatching.UpperEdge G → Γ) (γstar : Γ),
+2026-12-27T05:31:03.0446848Z       have P := ExactMatching.groupRingPoly G w γstar;
+2026-12-27T05:31:03.0447251Z       (∀ (d : ExactMatching.UpperEdge G →₀ ℕ), P.coeff d = -1 ∨ P.coeff d = 0 ∨ P.coeff d = 1) ∧
+2026-12-27T05:31:03.0447525Z         P.totalDegree ≤ k ∧
+2026-12-27T05:31:03.0447724Z           (∀ d ∈ P.support, (d.sum fun x e => e) = k) ∧
+2026-12-27T05:31:03.0448063Z             (P ≠ 0 ↔ ∃ M, ExactMatching.IsPerfectMatching G M ∧ ExactMatching.matchingLabelSum G w M = γstar)
+2026-12-27T05:31:03.0448415Z @ExactMatching.Paper.prop_3_1_wire_expansion : ∀ {k : ℕ},
+2026-12-27T05:31:03.0448617Z   1 ≤ k →
+2026-12-27T05:31:03.0448856Z     ∀ {Γ : Type u_1} [inst : AddCommGroup Γ] [inst_1 : Fintype Γ] [inst_2 : DecidableEq Γ]
+2026-12-27T05:31:03.0449247Z       (G : SimpleGraph (Fin (2 * k))) [inst_3 : DecidableRel G.Adj] (w : ExactMatching.UpperEdge G → Γ) (γstar : Γ)
+2026-12-27T05:31:03.0449605Z       (C_pf : ExactMatching.IntCircuit (Fintype.card (ExactMatching.UpperPair (2 * k)))),
+2026-12-27T05:31:03.0449880Z       C_pf.UsesOnlyUnitConstants →
+2026-12-27T05:31:03.0450045Z         C_pf.evalPoly =
+2026-12-27T05:31:03.0450356Z             (MvPolynomial.rename ⇑(ExactMatching.upperPairEquiv (2 * k))) (ExactMatching.universalPfaffian k) →
+2026-12-27T05:31:03.0450744Z           have M := 2 * Fintype.card Γ ^ 2 * C_pf.size + Fintype.card Γ;
+2026-12-27T05:31:03.0450957Z           ∃ C_out,
+2026-12-27T05:31:03.0451112Z             C_out.UsesOnlyUnitConstants ∧
+2026-12-27T05:31:03.0451299Z               C_out.size ≤ M ∧
+2026-12-27T05:31:03.0451557Z                 C_out.encodingLength ≤ M * (2 * Nat.clog 2 (M + (2 * k) ^ 2 + 2) + 4) ∧
+2026-12-27T05:31:03.0451795Z                   C_out.evalPoly =
+2026-12-27T05:31:03.0452060Z                     (MvPolynomial.rename ⇑(Fintype.equivFin (ExactMatching.UpperEdge G)))
+2026-12-27T05:31:03.0452349Z                       (ExactMatching.groupRingPoly G w γstar)
+2026-12-27T05:31:03.0452604Z ExactMatching.Paper.rem_1_tradeoff : ExactMatching.O26_Thm_1_1 →
+2026-12-27T05:31:03.0452833Z   ∃ C₁ N₀ s₀ K'',
+2026-12-27T05:31:03.0452969Z     4 ≤ C₁ ∧
+2026-12-27T05:31:03.0453101Z       3 ≤ N₀ ∧
+2026-12-27T05:31:03.0453235Z         4 ≤ s₀ ∧
+2026-12-27T05:31:03.0453363Z           0 < K'' ∧
+2026-12-27T05:31:03.0453511Z             (∀ s ≥ s₀,
+2026-12-27T05:31:03.0453710Z                 Real.logb 2 ↑s < ↑(ExactMatching.o26M C₁ N₀ s) ∧
+2026-12-27T05:31:03.0453939Z                   ExactMatching.o26M C₁ N₀ s < s ∧
+2026-12-27T05:31:03.0454253Z                     2 ≤ ExactMatching.o26M C₁ N₀ s ∧ s * ExactMatching.o26Mu C₁ N₀ s + 1 ≤ s ^ 2) ∧
+2026-12-27T05:31:03.0454517Z               (∀ (s : ℕ),
+2026-12-27T05:31:03.0454679Z                   2 ≤ s →
+2026-12-27T05:31:03.0454863Z                     ∀ (C : ExactMatching.IntCircuit s),
+2026-12-27T05:31:03.0455069Z                       C.encodingLength ≤ s →
+2026-12-27T05:31:03.0455280Z                         C.evalPoly.totalDegree ≤ s →
+2026-12-27T05:31:03.0455502Z                           ExactMatching.CoeffBitBound C.evalPoly s →
+2026-12-27T05:31:03.0455789Z                             (s < s₀ → (ExactMatching.pitSmallTest s C ↔ C.evalPoly = 0)) ∧
+2026-12-27T05:31:03.0456031Z                               (s₀ ≤ s →
+2026-12-27T05:31:03.0456254Z                                 ∀ (hm : 2 ≤ ExactMatching.o26M C₁ N₀ s)
+2026-12-27T05:31:03.0456449Z                                   (hcard :
+2026-12-27T05:31:03.0456639Z                                     ∀ (i : Fin s),
+2026-12-27T05:31:03.0457041Z                                       (ExactMatching.designSets (ExactMatching.o26M C₁ N₀ s) s hm i).card =
+2026-12-27T05:31:03.0457418Z                                         ExactMatching.o26M C₁ N₀ s),
+2026-12-27T05:31:03.0457837Z                                   ExactMatching.o26LargeTest C₁ N₀ s hm hcard C ↔ C.evalPoly = 0)) ∧
+2026-12-27T05:31:03.0458083Z                 (∀ s ≥ 2,
+2026-12-27T05:31:03.0458377Z                     ↑(ExactMatching.o26EvalPointCount C₁ N₀ s₀ s) * 2 ^ ExactMatching.o26Mu C₁ N₀ s * ↑s ^ 4 ≤
+2026-12-27T05:31:03.0458661Z                       ExactMatching.expTwo
+2026-12-27T05:31:03.0458981Z                         (ExactMatching.expTwo (K'' * Real.logb 2 ↑s ^ (1 / 2) * Real.logb 2 (Real.logb 2 (↑s + 2))))) ∧
+2026-12-27T05:31:03.0459266Z                   (∀ (C_0 d_poly : ℕ),
+2026-12-27T05:31:03.0459450Z                       1 ≤ C_0 →
+2026-12-27T05:31:03.0459616Z                         1 ≤ d_poly →
+2026-12-27T05:31:03.0459791Z                           ∃ K''',
+2026-12-27T05:31:03.0459952Z                             0 < K''' ∧
+2026-12-27T05:31:03.0460139Z                               ∀ (N : ℕ),
+2026-12-27T05:31:03.0460322Z                                 2 ≤ N →
+2026-12-27T05:31:03.0460506Z                                   have s := max N (C_0 * N ^ d_poly);
+2026-12-27T05:31:03.0460778Z                                   ↑N ^ 2 * ↑(ExactMatching.o26EvalPointCount C₁ N₀ s₀ s) *
+2026-12-27T05:31:03.0461049Z                                         2 ^ ExactMatching.o26Mu C₁ N₀ s *
+2026-12-27T05:31:03.0461263Z                                       ↑s ^ 4 ≤
+2026-12-27T05:31:03.0461444Z                                     ExactMatching.expTwo
+2026-12-27T05:31:03.0461636Z                                       (ExactMatching.expTwo
+2026-12-27T05:31:03.0461929Z                                         (K''' * Real.logb 2 ↑N ^ (1 / 2) * Real.logb 2 (Real.logb 2 (↑N + 2))))) ∧
+2026-12-27T05:31:03.0462190Z                     ∀ (C_0 d_poly : ℕ) (C : ℝ),
+2026-12-27T05:31:03.0462373Z                       1 ≤ C_0 →
+2026-12-27T05:31:03.0462548Z                         1 ≤ d_poly →
+2026-12-27T05:31:03.0462716Z                           0 < C →
+2026-12-27T05:31:03.0462893Z                             ∃ K'''_C,
+2026-12-27T05:31:03.0463060Z                               0 < K'''_C ∧
+2026-12-27T05:31:03.0463242Z                                 ∀ (n M : ℕ),
+2026-12-27T05:31:03.0463423Z                                   2 ≤ n →
+2026-12-27T05:31:03.0463616Z                                     ↑M ≤ ↑n ^ C →
+2026-12-27T05:31:03.0463811Z                                       have s := max n (C_0 * (n + M) ^ d_poly);
+2026-12-27T05:31:03.0464092Z                                       ↑n ^ 2 * ↑(ExactMatching.o26EvalPointCount C₁ N₀ s₀ s) *
+2026-12-27T05:31:03.0464371Z                                             2 ^ ExactMatching.o26Mu C₁ N₀ s *
+2026-12-27T05:31:03.0464592Z                                           ↑s ^ 4 ≤
+2026-12-27T05:31:03.0464773Z                                         ExactMatching.expTwo
+2026-12-27T05:31:03.0464979Z                                           (ExactMatching.expTwo
+2026-12-27T05:31:03.0465282Z                                             (K'''_C * Real.logb 2 ↑n ^ (1 / 2) * Real.logb 2 (Real.logb 2 (↑n + 2))))
+2026-12-27T05:31:03.0465571Z @ExactMatching.Paper.rem_2_interpolation : ∀ {k : ℕ},
+2026-12-27T05:31:03.0465765Z   1 ≤ k →
+2026-12-27T05:31:03.0465895Z     ∀ (W k' : ℕ),
+2026-12-27T05:31:03.0466038Z       k' ≤ 2 * k * W →
+2026-12-27T05:31:03.0466188Z         ∃ coeff,
+2026-12-27T05:31:03.0466420Z           (∀ (j : Fin (2 * k * W + 1)), (coeff j).natAbs ≤ (2 * (2 * k * W) + 2) ^ (2 * k * W)) ∧
+2026-12-27T05:31:03.0466779Z             ∀ (G : SimpleGraph (Fin (2 * k))) [inst : DecidableRel G.Adj] (w' : ExactMatching.UpperEdge G → ℕ),
+2026-12-27T05:31:03.0467101Z               (∀ (e : ExactMatching.UpperEdge G), w' e ≤ 2 * W) →
+2026-12-27T05:31:03.0467765Z                 ∑ j, MvPolynomial.C (coeff j) * ExactMatching.pfaffian (ExactMatching.interpMatrix G w' ↑↑j) =
+2026-12-27T05:31:03.0468262Z                   MvPolynomial.C ↑(2 * k * W).factorial * ExactMatching.weightFiberPoly G w' k'
+2026-12-27T05:31:03.0468637Z @ExactMatching.Paper.step_2_2_model_transfer : ∀ {m : ℕ} (C : ExactMatching.RatCircuit m),
+2026-12-27T05:31:03.0469015Z   ExactMatching.Computes C.evalPoly (3 * C.size) ∧
+2026-12-27T05:31:03.0469220Z     ∀ (q : MvPolynomial (Fin m) ℚ),
+2026-12-27T05:31:03.0469515Z       (∀ (x : Fin m → ℚ), (MvPolynomial.eval x) C.evalPoly = (MvPolynomial.eval x) q) → C.evalPoly = q
+2026-12-27T05:31:03.0469882Z @ExactMatching.Paper.step_2_2_nonvanishing : ∀ {l : ℕ} (f : MvPolynomial (Fin l) ℚ),
+2026-12-27T05:31:03.0470288Z   f ≠ 0 → ∀ (S : Finset ℚ), f.totalDegree < S.card → ∃ a, (∀ (i : Fin l), a i ∈ S) ∧ (MvPolynomial.eval a) f ≠ 0
+2026-12-27T05:31:03.0470738Z @ExactMatching.Paper.step_rem1_computes_to_o26 : ∀ {R : Type u_1} {V : Type} [inst : CommRing R] (f : MvPolynomial V R)
+2026-12-27T05:31:03.0471119Z   (s : ℕ), ExactMatching.Computes f s → ExactMatching.O26ExactComputes f s
+2026-12-27T05:31:03.0471409Z ExactMatching.Paper.step_rem1_ln_vs_log2 : ∀ (μ : ℕ),
+2026-12-27T05:31:03.0471766Z   3 ≤ μ → Real.logb 2 ↑μ ^ 2 / Real.logb 2 (Real.logb 2 ↑μ) ^ 2 < Real.log ↑μ ^ 2 / Real.log (Real.log ↑μ) ^ 2
+2026-12-27T05:31:03.0472098Z ExactMatching.Paper.step_thm1_B_bound : ∀ (A μ₀ s : ℕ),
+2026-12-27T05:31:03.0472445Z   2 ≤ s → ExactMatching.pitM A μ₀ s < s → ↑(ExactMatching.pitB A μ₀ s) ≤ 10 * ↑s ^ (3 / 2) * Real.logb 2 ↑s
+2026-12-27T05:31:03.0472767Z ExactMatching.Paper.step_thm1_eq1 : ∀ (c : ℝ),
+2026-12-27T05:31:03.0472946Z   0 < c →
+2026-12-27T05:31:03.0473078Z     ∀ (κ μ₀ s : ℕ),
+2026-12-27T05:31:03.0473213Z       1 ≤ κ →
+2026-12-27T05:31:03.0473349Z         2 ≤ s →
+2026-12-27T05:31:03.0473502Z           have A := ⌈↑κ / c⌉₊;
+2026-12-27T05:31:03.0473690Z           have μ := ExactMatching.pitMu A μ₀ s;
+2026-12-27T05:31:03.0473871Z           μ₀ ≤ μ ∧
+2026-12-27T05:31:03.0474128Z             ↑μ ^ (c * Real.logb 2 ↑μ ^ (1 / 3)) = ExactMatching.expTwo (c * Real.logb 2 ↑μ ^ (4 / 3)) ∧
+2026-12-27T05:31:03.0474420Z               ↑s ^ κ ≤ ↑μ ^ (c * Real.logb 2 ↑μ ^ (1 / 3))
+2026-12-27T05:31:03.0474697Z ExactMatching.Paper.step_thm1_modulus_exact : ∀ (A μ₀ s : ℕ),
+2026-12-27T05:31:03.0474915Z   2 ≤ s →
+2026-12-27T05:31:03.0475071Z     ∀ (hm : 2 ≤ ExactMatching.pitM A μ₀ s)
+2026-12-27T05:31:03.0475240Z       (hcard :
+2026-12-27T05:31:03.0475542Z         ∀ (i : Fin s), (ExactMatching.designSets (ExactMatching.pitM A μ₀ s) s hm i).card = ExactMatching.pitM A μ₀ s)
+2026-12-27T05:31:03.0475845Z       (C : ExactMatching.IntCircuit s),
+2026-12-27T05:31:03.0476040Z       C.evalPoly.totalDegree ≤ s →
+2026-12-27T05:31:03.0476234Z         ExactMatching.CoeffBitBound C.evalPoly s →
+2026-12-27T05:31:03.0476585Z           ∀ (a : Fin (ExactMatching.designL (ExactMatching.pitM A μ₀ s)) → Fin (s * ExactMatching.pitMu A μ₀ s + 1)),
+2026-12-27T05:31:03.0476913Z             let μ := ExactMatching.pitMu A μ₀ s;
+2026-12-27T05:31:03.0477196Z             let m := ExactMatching.pitM A μ₀ s;
+2026-12-27T05:31:03.0477403Z             have B := ExactMatching.pitB A μ₀ s;
+2026-12-27T05:31:03.0477714Z             let S := ExactMatching.designSets m s hm;
+2026-12-27T05:31:03.0477901Z             have v := fun i =>
+2026-12-27T05:31:03.0478302Z               ExactMatching.ryserPerm (ExactMatching.matrixOfVec fun j => ↑↑(a (((S i).orderEmbOfFin ⋯) j)));
+2026-12-27T05:31:03.0478635Z             (∀ (i : Fin s), 0 ≤ v i ∧ v i ≤ ↑(s * μ ^ 2) ^ μ) ∧
+2026-12-27T05:31:03.0478868Z               ((MvPolynomial.eval v) C.evalPoly).natAbs < 2 ^ (B - 1) ∧
+2026-12-27T05:31:03.0479178Z                 ((ExactMatching.IntCircuit.evalAt (ZMod (2 ^ B)) C fun i => ↑(v i)) = 0 ↔
+2026-12-27T05:31:03.0479433Z                   (MvPolynomial.eval v) C.evalPoly = 0)
+2026-12-27T05:31:03.0479778Z @ExactMatching.Paper.step_thm1_ryser : ∀ {μ : ℕ} {R : Type u_1} [inst : CommRing R] (M : Matrix (Fin μ) (Fin μ) R),
+2026-12-27T05:31:03.0480067Z   ExactMatching.ryserPerm M = M.permanent
+2026-12-27T05:31:03.0480297Z ExactMatching.Paper.step_thm1_small_inputs : ∀ (s : ℕ),
+2026-12-27T05:31:03.0480487Z   2 ≤ s →
+2026-12-27T05:31:03.0480649Z     ∀ (C : ExactMatching.IntCircuit s),
+2026-12-27T05:31:03.0480842Z       C.evalPoly.totalDegree ≤ s →
+2026-12-27T05:31:03.0481166Z         ExactMatching.CoeffBitBound C.evalPoly s → (ExactMatching.pitSmallTest s C ↔ C.evalPoly = 0)
+2026-12-27T05:31:03.0481497Z ExactMatching.Paper.step_thm1_threshold : ∀ (A μ₀ : ℕ),
+2026-12-27T05:31:03.0481690Z   1 ≤ A →
+2026-12-27T05:31:03.0481815Z     1 ≤ μ₀ →
+2026-12-27T05:31:03.0481951Z       ∃ s₀,
+2026-12-27T05:31:03.0482078Z         4 ≤ s₀ ∧
+2026-12-27T05:31:03.0482218Z           ∀ s ≥ s₀,
+2026-12-27T05:31:03.0482403Z             Real.logb 2 ↑s < ↑(ExactMatching.pitM A μ₀ s) ∧
+2026-12-27T05:31:03.0482699Z               ExactMatching.pitM A μ₀ s < s ∧ s * ExactMatching.pitMu A μ₀ s + 1 ≤ s ^ 2
+2026-12-27T05:31:03.0482976Z @ExactMatching.Paper.step_thm2_odd_n : ∀ {n : ℕ},
+2026-12-27T05:31:03.0483309Z   Odd n → ∀ (G : SimpleGraph (Fin n)) (M : Finset (Sym2 (Fin n))), ¬ExactMatching.IsPerfectMatching G M
+2026-12-27T05:31:03.0483631Z @ExactMatching.Paper.step_thm2a_embedding : ∀ {k : ℕ},
+2026-12-27T05:31:03.0483839Z   1 ≤ k →
+2026-12-27T05:31:03.0484084Z     ∀ (G : SimpleGraph (Fin (2 * k))) [inst : DecidableRel G.Adj] (R : Finset (Sym2 (Fin (2 * k)))),
+2026-12-27T05:31:03.0484347Z       ∀ target ≤ k,
+2026-12-27T05:31:03.0484511Z         (∀ (M : Finset (Sym2 (Fin (2 * k)))),
+2026-12-27T05:31:03.0484708Z             ExactMatching.IsPerfectMatching G M →
+2026-12-27T05:31:03.0484912Z               ((M ∩ R).card = target ↔
+2026-12-27T05:31:03.0485217Z                 ExactMatching.matchingLabelSum G (ExactMatching.exactMatchingLabel G R) M = ↑target)) ∧
+2026-12-27T05:31:03.0485505Z           2 * k + (k + 1) ≤ (2 * k) ^ 2
+2026-12-27T05:31:03.0485721Z @ExactMatching.Paper.step_thm2b_embedding : ∀ {k : ℕ},
+2026-12-27T05:31:03.0485911Z   1 ≤ k →
+2026-12-27T05:31:03.0486174Z     ∀ (W : ℕ) (G : SimpleGraph (Fin (2 * k))) [inst : DecidableRel G.Adj] (w : ExactMatching.UpperEdge G → ℤ),
+2026-12-27T05:31:03.0486506Z       (∀ (e : ExactMatching.UpperEdge G), -↑W ≤ w e ∧ w e ≤ ↑W) →
+2026-12-27T05:31:03.0486723Z         ∀ (target : ℤ),
+2026-12-27T05:31:03.0486898Z           -(↑k * ↑W) ≤ target ∧ target ≤ ↑k * ↑W →
+2026-12-27T05:31:03.0487232Z             (∀ (M : Finset (Sym2 (Fin (2 * k)))),
+2026-12-27T05:31:03.0487474Z                 ExactMatching.IsPerfectMatching G M →
+2026-12-27T05:31:03.0487729Z                   ((∑ e, if s((↑↑e).1, (↑↑e).2) ∈ M then w e else 0) = target ↔
+2026-12-27T05:31:03.0488017Z                     ExactMatching.matchingLabelSum G (ExactMatching.boundedWeightLabel W G w) M =
+2026-12-27T05:31:03.0488297Z                       ↑target + ↑(↑k * ↑W))) ∧
+2026-12-27T05:31:03.0488499Z               2 * k + (2 * k * W + 1) ≤ (2 * k + W) ^ 2
+2026-12-27T05:31:03.0488741Z @ExactMatching.Paper.step_thm2c_self_reduction : ∀ {n : ℕ},
+2026-12-27T05:31:03.0488942Z   2 ≤ n →
+2026-12-27T05:31:03.0489193Z     ∀ {Γ : Type u_1} [inst : AddCommGroup Γ] (G : SimpleGraph (Fin n)) [inst_1 : DecidableRel G.Adj]
+2026-12-27T05:31:03.0489638Z       (w : Sym2 (Fin n) → Γ) (γstar : Γ) (oracle : SimpleGraph (Fin n) → Bool),
+2026-12-27T05:31:03.0490040Z       (∀ (H : SimpleGraph (Fin n)), oracle H = true ↔ ∃ M, ExactMatching.IsPerfectMatching H M ∧ ∑ e ∈ M, w e = γstar) →
+2026-12-27T05:31:03.0490444Z         ∀ (edges : List (Sym2 (Fin n))),
+2026-12-27T05:31:03.0490667Z           (∀ (e : Sym2 (Fin n)), e ∈ edges ↔ e ∈ G.edgeFinset) →
+2026-12-27T05:31:03.0490862Z             edges.Nodup →
+2026-12-27T05:31:03.0491109Z               (∃ M, ExactMatching.IsPerfectMatching G M ∧ ∑ e ∈ M, w e = γstar) →
+2026-12-27T05:31:03.0491362Z                 have H := ExactMatching.selfReduce oracle G edges;
+2026-12-27T05:31:03.0491560Z                 ∃ M,
+2026-12-27T05:31:03.0491749Z                   (∀ (e : Sym2 (Fin n)), e ∈ H.edgeSet ↔ e ∈ M) ∧
+2026-12-27T05:31:03.0492081Z                     ExactMatching.IsPerfectMatching G M ∧ ∑ e ∈ M, w e = γstar ∧ edges.length + 1 ≤ n ^ 2
+2026-12-27T05:31:03.0492408Z ExactMatching.Paper.thm_1_eval_points : ∀ (A μ₀ s₀ d : ℕ),
+2026-12-27T05:31:03.0492610Z   1 ≤ A →
+2026-12-27T05:31:03.0492750Z     1 ≤ μ₀ →
+2026-12-27T05:31:03.0492883Z       4 ≤ s₀ →
+2026-12-27T05:31:03.0493010Z         ∃ K,
+2026-12-27T05:31:03.0493139Z           0 < K ∧
+2026-12-27T05:31:03.0493276Z             ∀ s ≥ 2,
+2026-12-27T05:31:03.0493559Z               ↑(ExactMatching.pitEvalPointCount A μ₀ s₀ s) * 2 ^ ExactMatching.pitMu A μ₀ s * ↑s ^ d ≤
+2026-12-27T05:31:03.0493940Z                 ExactMatching.expTwo (ExactMatching.expTwo (K * Real.logb 2 ↑s ^ (3 / 4)))
+2026-12-27T05:31:03.0494248Z ExactMatching.Paper.thm_1_test_correct : ∀ (c : ℝ) (μ₀ : ℕ),
+2026-12-27T05:31:03.0494474Z   ExactMatching.HypothesisH c μ₀ →
+2026-12-27T05:31:03.0494640Z     ∃ A s₀ K,
+2026-12-27T05:31:03.0494765Z       1 ≤ A ∧
+2026-12-27T05:31:03.0494890Z         4 ≤ s₀ ∧
+2026-12-27T05:31:03.0495013Z           0 < K ∧
+2026-12-27T05:31:03.0495143Z             (∀ s ≥ s₀,
+2026-12-27T05:31:03.0495340Z                 Real.logb 2 ↑s < ↑(ExactMatching.pitM A μ₀ s) ∧
+2026-12-27T05:31:03.0495563Z                   ExactMatching.pitM A μ₀ s < s ∧
+2026-12-27T05:31:03.0495865Z                     2 ≤ ExactMatching.pitM A μ₀ s ∧ s * ExactMatching.pitMu A μ₀ s + 1 ≤ s ^ 2) ∧
+2026-12-27T05:31:03.0496123Z               (∀ (s : ℕ),
+2026-12-27T05:31:03.0496275Z                   2 ≤ s →
+2026-12-27T05:31:03.0496456Z                     ∀ (C : ExactMatching.IntCircuit s),
+2026-12-27T05:31:03.0496660Z                       C.encodingLength ≤ s →
+2026-12-27T05:31:03.0496862Z                         C.evalPoly.totalDegree ≤ s →
+2026-12-27T05:31:03.0497080Z                           ExactMatching.CoeffBitBound C.evalPoly s →
+2026-12-27T05:31:03.0497443Z                             (s < s₀ → (ExactMatching.pitSmallTest s C ↔ C.evalPoly = 0)) ∧
+2026-12-27T05:31:03.0497691Z                               (s₀ ≤ s →
+2026-12-27T05:31:03.0497905Z                                 ∀ (hm : 2 ≤ ExactMatching.pitM A μ₀ s)
+2026-12-27T05:31:03.0498092Z                                   (hcard :
+2026-12-27T05:31:03.0498277Z                                     ∀ (i : Fin s),
+2026-12-27T05:31:03.0498572Z                                       (ExactMatching.designSets (ExactMatching.pitM A μ₀ s) s hm i).card =
+2026-12-27T05:31:03.0498863Z                                         ExactMatching.pitM A μ₀ s),
+2026-12-27T05:31:03.0499160Z                                   ExactMatching.pitLargeTest A μ₀ s hm hcard C ↔ C.evalPoly = 0)) ∧
+2026-12-27T05:31:03.0499402Z                 ∀ s ≥ 2,
+2026-12-27T05:31:03.0499687Z                   ↑(ExactMatching.pitEvalPointCount A μ₀ s₀ s) * 2 ^ ExactMatching.pitMu A μ₀ s * ↑s ^ 4 ≤
+2026-12-27T05:31:03.0500072Z                     ExactMatching.expTwo (ExactMatching.expTwo (K * Real.logb 2 ↑s ^ (3 / 4)))
+2026-12-27T05:31:03.0500393Z ExactMatching.Paper.thm_2a_decision_witness : ∀ (c : ℝ) (μ₀ : ℕ),
+2026-12-27T05:31:03.0500629Z   ExactMatching.HypothesisH c μ₀ →
+2026-12-27T05:31:03.0500797Z     ∃ A s₀ C_0 K',
+2026-12-27T05:31:03.0500931Z       1 ≤ A ∧
+2026-12-27T05:31:03.0501062Z         4 ≤ s₀ ∧
+2026-12-27T05:31:03.0501193Z           1 ≤ C_0 ∧
+2026-12-27T05:31:03.0501426Z             0 < K' ∧
+2026-12-27T05:31:03.0501567Z               (∀ s ≥ s₀,
+2026-12-27T05:31:03.0501852Z                   Real.logb 2 ↑s < ↑(ExactMatching.pitM A μ₀ s) ∧
+2026-12-27T05:31:03.0502077Z                     ExactMatching.pitM A μ₀ s < s ∧
+2026-12-27T05:31:03.0502372Z                       2 ≤ ExactMatching.pitM A μ₀ s ∧ s * ExactMatching.pitMu A μ₀ s + 1 ≤ s ^ 2) ∧
+2026-12-27T05:31:03.0502625Z                 ∀ (k : ℕ),
+2026-12-27T05:31:03.0502780Z                   1 ≤ k →
+2026-12-27T05:31:03.0503061Z                     ∀ (G : SimpleGraph (Fin (2 * k))) [inst : DecidableRel G.Adj] (R : Finset (Sym2 (Fin (2 * k)))),
+2026-12-27T05:31:03.0503339Z                       ∀ target ≤ k,
+2026-12-27T05:31:03.0503520Z                         have s := max (2 * k) (C_0 * (2 * k + (k + 1)) ^ 8);
+2026-12-27T05:31:03.0503834Z                         (∀ (H : SimpleGraph (Fin (2 * k))) [inst : DecidableRel H.Adj],
+2026-12-27T05:31:03.0504142Z                             ∃ (hle : Fintype.card (ExactMatching.UpperEdge H) ≤ s),
+2026-12-27T05:31:03.0504371Z                               ∃ C_H,
+2026-12-27T05:31:03.0504572Z                                 C_H.UsesOnlyUnitConstants ∧
+2026-12-27T05:31:03.0504794Z                                   C_H.encodingLength ≤ s ∧
+2026-12-27T05:31:03.0504977Z                                     C_H.evalPoly =
+2026-12-27T05:31:03.0505205Z                                         (MvPolynomial.rename (ExactMatching.upperEdgeEmbed H hle))
+2026-12-27T05:31:03.0505518Z                                           (ExactMatching.groupRingPoly H (ExactMatching.exactMatchingLabel H R)
+2026-12-27T05:31:03.0505806Z                                             ↑target) ∧
+2026-12-27T05:31:03.0506029Z                                       C_H.evalPoly.totalDegree ≤ s ∧
+2026-12-27T05:31:03.0506271Z                                         ExactMatching.CoeffBitBound C_H.evalPoly s ∧
+2026-12-27T05:31:03.0506510Z                                           (s < s₀ →
+2026-12-27T05:31:03.0506749Z                                               (¬ExactMatching.pitSmallTest s C_H ↔
+2026-12-27T05:31:03.0507082Z                                                 ∃ M, ExactMatching.IsPerfectMatching H M ∧ (M ∩ R).card = target)) ∧
+2026-12-27T05:31:03.0507515Z                                             (s₀ ≤ s →
+2026-12-27T05:31:03.0507754Z                                               ∀ (hm : 2 ≤ ExactMatching.pitM A μ₀ s)
+2026-12-27T05:31:03.0507953Z                                                 (hcard :
+2026-12-27T05:31:03.0508162Z                                                   ∀ (i : Fin s),
+2026-12-27T05:31:03.0508474Z                                                     (ExactMatching.designSets (ExactMatching.pitM A μ₀ s) s hm i).card =
+2026-12-27T05:31:03.0508786Z                                                       ExactMatching.pitM A μ₀ s),
+2026-12-27T05:31:03.0509067Z                                                 ¬ExactMatching.pitLargeTest A μ₀ s hm hcard C_H ↔
+2026-12-27T05:31:03.0509421Z                                                   ∃ M, ExactMatching.IsPerfectMatching H M ∧ (M ∩ R).card = target)) ∧
+2026-12-27T05:31:03.0509738Z                           (∀ (oracle : SimpleGraph (Fin (2 * k)) → Bool),
+2026-12-27T05:31:03.0509974Z                               (∀ (H : SimpleGraph (Fin (2 * k))),
+2026-12-27T05:31:03.0510307Z                                   oracle H = true ↔ ∃ M, ExactMatching.IsPerfectMatching H M ∧ (M ∩ R).card = target) →
+2026-12-27T05:31:03.0510621Z                                 ∀ (edges : List (Sym2 (Fin (2 * k)))),
+2026-12-27T05:31:03.0510897Z                                   (∀ (e : Sym2 (Fin (2 * k))), e ∈ edges ↔ e ∈ G.edgeFinset) →
+2026-12-27T05:31:03.0511123Z                                     edges.Nodup →
+2026-12-27T05:31:03.0511404Z                                       (∃ M, ExactMatching.IsPerfectMatching G M ∧ (M ∩ R).card = target) →
+2026-12-27T05:31:03.0511682Z                                         have H := ExactMatching.selfReduce oracle G edges;
+2026-12-27T05:31:03.0512028Z                                         ∃ M,
+2026-12-27T05:31:03.0512271Z                                           (∀ (e : Sym2 (Fin (2 * k))), e ∈ H.edgeSet ↔ e ∈ M) ∧
+2026-12-27T05:31:03.0512611Z                                             ExactMatching.IsPerfectMatching G M ∧
+2026-12-27T05:31:03.0512903Z                                               (M ∩ R).card = target ∧ edges.length + 1 ≤ (2 * k) ^ 2) ∧
+2026-12-27T05:31:03.0513208Z                             (2 * ↑k) ^ 2 * ↑(ExactMatching.pitEvalPointCount A μ₀ s₀ s) *
+2026-12-27T05:31:03.0513473Z                                   2 ^ ExactMatching.pitMu A μ₀ s *
+2026-12-27T05:31:03.0513681Z                                 ↑s ^ 4 ≤
+2026-12-27T05:31:03.0513986Z                               ExactMatching.expTwo (ExactMatching.expTwo (K' * Real.logb 2 ↑(2 * k) ^ (3 / 4)))
+2026-12-27T05:31:03.0514330Z ExactMatching.Paper.thm_2b_decision_witness : ∀ (c : ℝ) (μ₀ : ℕ),
+2026-12-27T05:31:03.0514572Z   ExactMatching.HypothesisH c μ₀ →
+2026-12-27T05:31:03.0514757Z     ∃ A s₀ C_0 K',
+2026-12-27T05:31:03.0514901Z       1 ≤ A ∧
+2026-12-27T05:31:03.0515043Z         4 ≤ s₀ ∧
+2026-12-27T05:31:03.0515184Z           1 ≤ C_0 ∧
+2026-12-27T05:31:03.0515321Z             0 < K' ∧
+2026-12-27T05:31:03.0515469Z               (∀ s ≥ s₀,
+2026-12-27T05:31:03.0515678Z                   Real.logb 2 ↑s < ↑(ExactMatching.pitM A μ₀ s) ∧
+2026-12-27T05:31:03.0515908Z                     ExactMatching.pitM A μ₀ s < s ∧
+2026-12-27T05:31:03.0516215Z                       2 ≤ ExactMatching.pitM A μ₀ s ∧ s * ExactMatching.pitMu A μ₀ s + 1 ≤ s ^ 2) ∧
+2026-12-27T05:31:03.0516476Z                 (∀ (k : ℕ),
+2026-12-27T05:31:03.0516638Z                     1 ≤ k →
+2026-12-27T05:31:03.0516881Z                       ∀ (W : ℕ) (G : SimpleGraph (Fin (2 * k))) [inst : DecidableRel G.Adj]
+2026-12-27T05:31:03.0517217Z                         (w : Sym2 (Fin (2 * k)) → ℤ),
+2026-12-27T05:31:03.0540179Z ##[group]Run cd work/proj/"lean"; O=.lake/build/lib/lean
+2026-12-27T05:31:03.0540452Z [36;1mcd work/proj/"lean"; O=.lake/build/lib/lean[0m
+2026-12-27T05:31:03.0541019Z [36;1mprintf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > NegA.lean[0m
+2026-12-27T05:31:03.0541679Z [36;1mprintf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > NegImportA.lean[0m
+2026-12-27T05:31:03.0541971Z [36;1mlake env lean -R . -o $O/NegA.olean NegA.lean[0m
+2026-12-27T05:31:03.0542208Z [36;1mlake env lean -R . -o $O/NegImportA.olean NegImportA.lean[0m
+2026-12-27T05:31:03.0542415Z [36;1mset +e[0m
+2026-12-27T05:31:03.0542709Z [36;1mecho "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-27T05:31:03.0543252Z [36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-27T05:31:03.0573112Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:31:03.0573315Z env:
+2026-12-27T05:31:03.0573482Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:31:03.0573685Z ##[endgroup]
+2026-12-27T05:31:05.7677283Z ### leanchecker NegImportA (expect 0)
+2026-12-27T05:31:12.5262165Z exit: 0
+2026-12-27T05:31:12.5262515Z ### leanchecker --fresh NegImportA (expect non-zero)
+2026-12-27T05:32:02.5736030Z but it is expected to have type
+2026-12-27T05:32:02.5736332Z   False
+2026-12-27T05:32:02.5766757Z exit: 1
+2026-12-27T05:32:02.5795920Z ##[group]Run cd work/proj/"lean"
+2026-12-27T05:32:02.5796123Z [36;1mcd work/proj/"lean"[0m
+2026-12-27T05:32:02.5796256Z [36;1mset +e[0m
+2026-12-27T05:32:02.5796389Z [36;1mif [ -n "$SKIP_FRESH" ]; then[0m
+2026-12-27T05:32:02.5796634Z [36;1m  case "$SKIP_FRESH" in *[!0-9]*) echo "skip_fresh must be a numeric run id"; exit 1;; esac[0m
+2026-12-27T05:32:02.5797023Z [36;1m  echo "### leanchecker --fresh AuditGeneric SKIPPED: passed in earlier run $SKIP_FRESH (same inputs; check that run's log)"; exit 0[0m
+2026-12-27T05:32:02.5797701Z [36;1mfi[0m
+2026-12-27T05:32:02.5797840Z [36;1mecho "### leanchecker --fresh AuditGeneric"[0m
+2026-12-27T05:32:02.5798340Z [36;1m/usr/bin/time -v lake env leanchecker --fresh AuditGeneric 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6[0m
+2026-12-27T05:32:02.5798719Z [36;1mrc=${PIPESTATUS[0]}; echo "exit: $rc"[0m
+2026-12-27T05:32:02.5798999Z [36;1m# 2026-12-25 reviewer: a non-zero --fresh exit must fail the step, not only be echoed.[0m
+2026-12-27T05:32:02.5799270Z [36;1m[ "$rc" = 0 ] || { echo "LEANCHECKER --fresh FAILED"; exit 1; }[0m
+2026-12-27T05:32:02.5826468Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:32:02.5826641Z env:
+2026-12-27T05:32:02.5826792Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:32:02.5826964Z   SKIP_FRESH: 
+2026-12-27T05:32:02.5827077Z ##[endgroup]
+2026-12-27T05:32:02.5866933Z ### leanchecker --fresh AuditGeneric
+2026-12-27T05:36:14.6917892Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:12.10
+2026-12-27T05:36:14.6918415Z 	Maximum resident set size (kbytes): 3536880
+2026-12-27T05:36:14.6920913Z exit: 0
+2026-12-27T05:36:14.6971336Z ##[group]Run cd work/proj/"lean"
+2026-12-27T05:36:14.6971832Z [36;1mcd work/proj/"lean"[0m
+2026-12-27T05:36:14.6972145Z [36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+2026-12-27T05:36:14.6972531Z [36;1mN=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin[0m
+2026-12-27T05:36:14.6972854Z [36;1mset +e[0m
+2026-12-27T05:36:14.6977493Z [36;1m/usr/bin/time -v lake env $X AuditGeneric -- ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness > main.ndjson 2> export_time.txt[0m
+2026-12-27T05:36:14.6982570Z [36;1mecho "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt | grep -v -E "Exit status|Page size" || true[0m
+2026-12-27T05:36:14.6983143Z [36;1mls -la main.ndjson; sha256sum main.ndjson[0m
+2026-12-27T05:36:14.6983585Z [36;1m# Coverage check (added 2026-12-17 after a reviewer noted near-identical decl counts across audits):[0m
+2026-12-27T05:36:14.6984183Z [36;1m# the export must contain each requested theorem's last name component and the project namespace.[0m
+2026-12-27T05:36:14.6984656Z [36;1mecho "### export coverage (each count must be >= 1)"[0m
+2026-12-27T05:36:14.6989658Z [36;1mfor t in ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness; do echo "COVER ${t##*.}: $(grep -c "\"${t##*.}\"" main.ndjson)"; done[0m
+2026-12-27T05:36:14.6998932Z [36;1mfor t in ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness; do echo "COVER ns ${t%%.*}: $(grep -c "\"${t%%.*}\"" main.ndjson)"; break; done[0m
+2026-12-27T05:36:14.7003709Z [36;1mecho "lines in export: $(wc -l < main.ndjson)"[0m
+2026-12-27T05:36:14.7004160Z [36;1m# Record-level check (added 2026-12-17, reviewer H1): each requested full name must carry a thm/def[0m
+2026-12-27T05:36:14.7004716Z [36;1m# record in the export, not merely appear as a name string (e.g. as prefix of Foo.bar.proof_1).[0m
+2026-12-27T05:36:14.7009621Z [36;1mpython3 $GITHUB_WORKSPACE/lab/tools/export_coverage.py main.ndjson ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness; RC_cov=$?; echo "record check exit: $RC_cov"[0m
+2026-12-27T05:36:14.7014608Z [36;1mlake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson[0m
+2026-12-27T05:36:14.7015121Z [36;1m# Targeted mutation control (added 2026-12-18): first requested theorem gets the second one's proof term,[0m
+2026-12-27T05:36:14.7015722Z [36;1m# one line changed in the audited export; nanoda must reject it. Skipped if fewer than 2 theorems.[0m
+2026-12-27T05:36:14.7020630Z [36;1mset -- ExactMatching.Paper.cor_1_a26_implies_H ExactMatching.Paper.cor_1_implication ExactMatching.Paper.cov_asymptotic_between ExactMatching.Paper.cov_grid_prior_pit ExactMatching.Paper.ki04_cor_7_4 ExactMatching.Paper.lem_2_1_design ExactMatching.Paper.lem_2_1_irred_exists ExactMatching.Paper.lem_2_2_reconstruction ExactMatching.Paper.paperPerm_eq_perm ExactMatching.Paper.pfaffian_clow_circuit_exists ExactMatching.Paper.prop_3_1_cyclic_rank_bound ExactMatching.Paper.prop_3_1_pfaffian_circuit ExactMatching.Paper.prop_3_1_pfaffian_identity ExactMatching.Paper.prop_3_1_wire_expansion ExactMatching.Paper.rem_1_tradeoff ExactMatching.Paper.rem_2_interpolation ExactMatching.Paper.step_2_2_model_transfer ExactMatching.Paper.step_2_2_nonvanishing ExactMatching.Paper.step_rem1_computes_to_o26 ExactMatching.Paper.step_rem1_ln_vs_log2 ExactMatching.Paper.step_thm1_B_bound ExactMatching.Paper.step_thm1_eq1 ExactMatching.Paper.step_thm1_modulus_exact ExactMatching.Paper.step_thm1_ryser ExactMatching.Paper.step_thm1_small_inputs ExactMatching.Paper.step_thm1_threshold ExactMatching.Paper.step_thm2_odd_n ExactMatching.Paper.step_thm2a_embedding ExactMatching.Paper.step_thm2b_embedding ExactMatching.Paper.step_thm2c_self_reduction ExactMatching.Paper.thm_1_eval_points ExactMatching.Paper.thm_1_test_correct ExactMatching.Paper.thm_2a_decision_witness ExactMatching.Paper.thm_2b_decision_witness ExactMatching.Paper.thm_2c_decision_witness[0m
+2026-12-27T05:36:14.7023346Z [36;1mFILES="main neg"[0m
+2026-12-27T05:36:14.7023489Z [36;1mif [ $# -ge 2 ]; then[0m
+2026-12-27T05:36:14.7023740Z [36;1m  python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$1" "$2"; rc=$?[0m
+2026-12-27T05:36:14.7024126Z [36;1m  if [ $rc -ne 0 ]; then python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$2" "$1"; rc=$?; fi[0m
+2026-12-27T05:36:14.7024405Z [36;1m  echo "mutate exit: $rc"[0m
+2026-12-27T05:36:14.7024639Z [36;1m  if [ $rc -eq 0 ] && [ "$(wc -l < mut.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="main neg mut"; fi[0m
+2026-12-27T05:36:14.7024908Z [36;1melse echo "MUTATE skipped: fewer than 2 theorems"; fi[0m
+2026-12-27T05:36:14.7025205Z [36;1m# Headline mutation (added 2026-12-20): first requested theorem gets the proof term of the nearest EARLIER[0m
+2026-12-27T05:36:14.7025574Z [36;1m# thm record with the same levelParams and a different type (often a Mathlib lemma), so the headline[0m
+2026-12-27T05:36:14.7025907Z [36;1m# theorem itself is mutation-tested even when it is the earliest or only audited theorem.[0m
+2026-12-27T05:36:14.7026273Z [36;1mpython3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson muta.ndjson "$1" auto > muta-log.txt 2>&1; rc=$?[0m
+2026-12-27T05:36:14.7026579Z [36;1mcat muta-log.txt; echo "mutate auto exit: $rc"[0m
+2026-12-27T05:36:14.7026831Z [36;1mif [ $rc -eq 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="$FILES muta"[0m
+2026-12-27T05:36:14.7027474Z [36;1m  # Ported 2026-12-22 from audit-element-distinctness-nanoda-v2.yml (ED reviewer High, 2026-12-21): a later[0m
+2026-12-27T05:36:14.7027871Z [36;1m  # declaration may unfold the mutated headline proof, so a muta rejection need not be attributed to the target.[0m
+2026-12-27T05:36:14.7028249Z [36;1m  # mutt = muta truncated right after the target record; maint = the same prefix unmutated (must PASS).[0m
+2026-12-27T05:36:14.7028601Z [36;1m  # Every declaration before the target is identical in both and cannot refer to it, so a clean mutt[0m
+2026-12-27T05:36:14.7028908Z [36;1m  # rejection with maint passing comes from checking the target itself.[0m
+2026-12-27T05:36:14.7029229Z [36;1m  # Reviewer 2026-12-22: take the line from prefix_check.py (no regex on the name), which also checks that no[0m
+2026-12-27T05:36:14.7029583Z [36;1m  # earlier record refers to the target and that exactly one declaration record carries its name.[0m
+2026-12-27T05:36:14.7029956Z [36;1m  python3 $GITHUB_WORKSPACE/lab/tools/prefix_check.py main.ndjson "$1" > prefix.txt 2>&1; RC_prefix=$?; cat prefix.txt[0m
+2026-12-27T05:36:14.7030490Z [36;1m  TL=$(grep -oE "^TARGET_LINE=[0-9]+$" prefix.txt | cut -d= -f2); PD=$(grep -oE "^PREFIX_DECLS=[0-9]+$" prefix.txt | cut -d= -f2)[0m
+2026-12-27T05:36:14.7030859Z [36;1m  if [ -n "$TL" ]; then head -n "$TL" muta.ndjson > mutt.ndjson; head -n "$TL" main.ndjson > maint.ndjson[0m
+2026-12-27T05:36:14.7031222Z [36;1m    DL=$(diff maint.ndjson mutt.ndjson | grep -E "^[0-9]+c[0-9]+$" | tr '\n' ' '); ND=$(diff maint.ndjson mutt.ndjson | grep -c '^<')[0m
+2026-12-27T05:36:14.7031605Z [36;1m    echo "mutt/maint: truncated to $TL of $(wc -l < main.ndjson) lines; lines differing: $ND (diff hunks: $DL)"[0m
+2026-12-27T05:36:14.7031927Z [36;1m    FILES="$FILES maint mutt"; else echo "mutt: target line not found, not run"; fi[0m
+2026-12-27T05:36:14.7032142Z [36;1mfi[0m
+2026-12-27T05:36:14.7032266Z [36;1mfor f in $FILES; do[0m
+2026-12-27T05:36:14.7032935Z [36;1m  printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json[0m
+2026-12-27T05:36:14.7033715Z [36;1m  # 2026-12-19 reviewer: for the mutation run use 1 thread + backtrace so the failing caller is visible.[0m
+2026-12-27T05:36:14.7034140Z [36;1m  case $f in mut|muta|mutt|maint) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac[0m
+2026-12-27T05:36:14.7034455Z [36;1m  touch pp-$f.txt[0m
+2026-12-27T05:36:14.7034676Z [36;1m  case $f in mut|muta|mutt) TO="timeout 30m";; *) TO="";; esac   # defeq donors could unfold for hours[0m
+2026-12-27T05:36:14.7034988Z [36;1m  echo "### nanoda $f"; $TO /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?[0m
+2026-12-27T05:36:14.7035527Z [36;1m  grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; case $f in mut|muta|mutt) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"[0m
+2026-12-27T05:36:14.7035977Z [36;1m  eval "RC_$f=$rc"[0m
+2026-12-27T05:36:14.7036112Z [36;1mdone[0m
+2026-12-27T05:36:14.7036307Z [36;1m# Loud verdicts (reviewer M2, 2026-12-18): main must pass, controls must be rejected.[0m
+2026-12-27T05:36:14.7036550Z [36;1m[ "$RC_main" = 0 ] || echo "NANODA MAIN FAILED"[0m
+2026-12-27T05:36:14.7036754Z [36;1m[ "$RC_neg" != 0 ] || echo "NEGATIVE CONTROL ACCEPTED (bad)"[0m
+2026-12-27T05:36:14.7037274Z [36;1mif [ -n "${RC_mut+x}" ]; then [ "$RC_mut" != 0 ] && echo "MUTATION CONTROL rejected (good; check panic site is def_eq/type check)" || echo "MUTATION CONTROL ACCEPTED (bad)"; fi[0m
+2026-12-27T05:36:14.7037726Z [36;1m# Reviewer 2026-12-20: a non-zero exit alone is NOT a pass (OOM, stack overflow, a later declaration[0m
+2026-12-27T05:36:14.7038163Z [36;1m# unfolding the target's proof...). Count it only if the backtrace shows the value-vs-type def_eq check.[0m
+2026-12-27T05:36:14.7038836Z [36;1mif [ -n "${RC_muta+x}" ]; then [ "$RC_muta" != 0 ] && echo "HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the value-vs-type def_eq check)" || echo "HEADLINE MUTATION CONTROL ACCEPTED (bad, or donor type defeq to target: retry with another donor)"; else echo "HEADLINE MUTATION CONTROL NOT RUN"; fi[0m
+2026-12-27T05:36:14.7039565Z [36;1mecho "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero."[0m
+2026-12-27T05:36:14.7040003Z [36;1m# GATE block (ported 2026-12-22, tightened after review the same day). A mutant counts as rejected only with[0m
+2026-12-27T05:36:14.7040353Z [36;1m# exit 101 and the panic line itself at tc.rs:1006 followed by the def_eq assertion message.[0m
+2026-12-27T05:36:14.7040684Z [36;1m# The headline controls (muta, maint, mutt) are REQUIRED; `mut` is optional (needs >= 2 theorems).[0m
+2026-12-27T05:36:14.7041123Z [36;1mclean() { [ "$2" = 101 ] && grep -A1 -E "panicked at src/tc\.rs:1006:[0-9]+:" "$1" | grep -q "^assertion failed: self\.def_eq"; }[0m
+2026-12-27T05:36:14.7041383Z [36;1mok=1[0m
+2026-12-27T05:36:14.7041557Z [36;1m[ "$RC_cov" = 0 ] || { echo "GATE: record coverage not OK (exit $RC_cov)"; ok=0; }[0m
+2026-12-27T05:36:14.7041794Z [36;1m[ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }[0m
+2026-12-27T05:36:14.7041999Z [36;1m[ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }[0m
+2026-12-27T05:36:14.7042258Z [36;1m[ "${RC_prefix:-x}" = 0 ] && echo "GATE prefix: OK" || { echo "GATE prefix: FAILED or not run"; ok=0; }[0m
+2026-12-27T05:36:14.7042659Z [36;1m[ -n "${TL:-}" ] && [ "${ND:-x}" = 1 ] && [ "$DL" = "${TL}c${TL} " ] && echo "GATE diff: only line $TL differs" || { echo "GATE diff: NOT exactly line ${TL:-?} (got '${DL:-}')"; ok=0; }[0m
+2026-12-27T05:36:14.7043006Z [36;1mif [ -n "${RC_maint+x}" ] && [ "$RC_maint" = 0 ]; then[0m
+2026-12-27T05:36:14.7043258Z [36;1m  MC=$(grep -oE "^Checked [0-9]+ declarations" nanoda-maint.out | grep -oE "[0-9]+")[0m
+2026-12-27T05:36:14.7043646Z [36;1m  [ "$MC" = "$PD" ] && echo "GATE maint: PASSED, checked $MC = $PD prefix records" || { echo "GATE maint: passed but checked '$MC' != $PD prefix records"; ok=0; }[0m
+2026-12-27T05:36:14.7044031Z [36;1melse echo "GATE maint: FAILED or not run (exit ${RC_maint:-none})"; ok=0; fi[0m
+2026-12-27T05:36:14.7044247Z [36;1mfor f in mut muta mutt; do[0m
+2026-12-27T05:36:14.7044396Z [36;1m  if [ -f nanoda-$f.out ]; then[0m
+2026-12-27T05:36:14.7044545Z [36;1m    eval "r=\$RC_$f"[0m
+2026-12-27T05:36:14.7044856Z [36;1m    if clean nanoda-$f.out "$r"; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi[0m
+2026-12-27T05:36:14.7045228Z [36;1m  elif [ $f = mut ]; then echo "GATE mut: not run (optional)"[0m
+2026-12-27T05:36:14.7045442Z [36;1m  else echo "GATE $f: not run (required)"; ok=0; fi[0m
+2026-12-27T05:36:14.7045610Z [36;1mdone[0m
+2026-12-27T05:36:14.7045744Z [36;1m[ $ok = 1 ] || { echo "GATE: FAILED"; exit 1; }[0m
+2026-12-27T05:36:14.7072910Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T05:36:14.7073084Z env:
+2026-12-27T05:36:14.7073234Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-27T05:36:14.7073408Z ##[endgroup]
+2026-12-27T05:36:26.0813954Z export exit: 0
+2026-12-27T05:36:26.0826185Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.36
+2026-12-27T05:36:26.0826455Z 	Maximum resident set size (kbytes): 3497604
+2026-12-27T05:36:26.0860286Z 	Signals delivered: 0
+2026-12-27T05:36:26.0890519Z -rw-r--r-- 1 runner runner 344575598 Dec 27 05:36 main.ndjson
+2026-12-27T05:36:26.2670830Z 8bfc62b72c0a440ca52f48b06e98aa6efaebd49046d68b1be06233130cde7063  main.ndjson
+2026-12-27T05:36:26.2674219Z ### export coverage (each count must be >= 1)
+2026-12-27T05:36:26.3495632Z COVER cor_1_a26_implies_H: 1
+2026-12-27T05:36:26.4371035Z COVER cor_1_implication: 1
+2026-12-27T05:36:26.5104094Z COVER cov_asymptotic_between: 1
+2026-12-27T05:36:26.5889508Z COVER cov_grid_prior_pit: 1
+2026-12-27T05:36:26.6973294Z COVER ki04_cor_7_4: 1
+2026-12-27T05:36:26.8041266Z COVER lem_2_1_design: 1
+2026-12-27T05:36:26.8797761Z COVER lem_2_1_irred_exists: 1
+2026-12-27T05:36:26.9555159Z COVER lem_2_2_reconstruction: 1
+2026-12-27T05:36:27.0403699Z COVER paperPerm_eq_perm: 1
+2026-12-27T05:36:27.1013260Z COVER pfaffian_clow_circuit_exists: 2
+2026-12-27T05:36:27.1661318Z COVER prop_3_1_cyclic_rank_bound: 1
+2026-12-27T05:36:27.2343860Z COVER prop_3_1_pfaffian_circuit: 1
+2026-12-27T05:36:27.2998041Z COVER prop_3_1_pfaffian_identity: 1
+2026-12-27T05:36:27.3749351Z COVER prop_3_1_wire_expansion: 1
+2026-12-27T05:36:27.4724885Z COVER rem_1_tradeoff: 1
+2026-12-27T05:36:27.5540046Z COVER rem_2_interpolation: 1
+2026-12-27T05:36:27.6319371Z COVER step_2_2_model_transfer: 1
+2026-12-27T05:36:27.7212026Z COVER step_2_2_nonvanishing: 1
+2026-12-27T05:36:27.7910797Z COVER step_rem1_computes_to_o26: 1
+2026-12-27T05:36:27.8669978Z COVER step_rem1_ln_vs_log2: 1
+2026-12-27T05:36:27.9485345Z COVER step_thm1_B_bound: 1
+2026-12-27T05:36:28.0455232Z COVER step_thm1_eq1: 1
+2026-12-27T05:36:28.1153772Z COVER step_thm1_modulus_exact: 1
+2026-12-27T05:36:28.2035347Z COVER step_thm1_ryser: 1
+2026-12-27T05:36:28.2783835Z COVER step_thm1_small_inputs: 1
+2026-12-27T05:36:28.3541138Z COVER step_thm1_threshold: 1
+2026-12-27T05:36:28.4476210Z COVER step_thm2_odd_n: 1
+2026-12-27T05:36:28.5266036Z COVER step_thm2a_embedding: 1
+2026-12-27T05:36:28.6037216Z COVER step_thm2b_embedding: 1
+2026-12-27T05:36:28.6735401Z COVER step_thm2c_self_reduction: 1
+2026-12-27T05:36:28.7559966Z COVER thm_1_eval_points: 1
+2026-12-27T05:36:28.8335633Z COVER thm_1_test_correct: 1
+2026-12-27T05:36:28.8978323Z COVER thm_2a_decision_witness: 1
+2026-12-27T05:36:28.9615639Z COVER thm_2b_decision_witness: 1
+2026-12-27T05:36:29.0252101Z COVER thm_2c_decision_witness: 1
+2026-12-27T05:36:29.1221558Z COVER ns ExactMatching: 194
+2026-12-27T05:36:29.1465558Z lines in export: 6471862
+2026-12-27T05:36:35.9164841Z RECORD scan: 281590 names, 46287 declaration records
+2026-12-27T05:36:35.9165230Z RECORD ExactMatching.Paper.cor_1_a26_implies_H: thm
+2026-12-27T05:36:35.9165541Z RECORD ExactMatching.Paper.cor_1_implication: thm
+2026-12-27T05:36:35.9165860Z RECORD ExactMatching.Paper.cov_asymptotic_between: thm
+2026-12-27T05:36:35.9166180Z RECORD ExactMatching.Paper.cov_grid_prior_pit: thm
+2026-12-27T05:36:35.9166502Z RECORD ExactMatching.Paper.ki04_cor_7_4: thm
+2026-12-27T05:36:35.9166783Z RECORD ExactMatching.Paper.lem_2_1_design: thm
+2026-12-27T05:36:35.9167083Z RECORD ExactMatching.Paper.lem_2_1_irred_exists: thm
+2026-12-27T05:36:35.9167520Z RECORD ExactMatching.Paper.lem_2_2_reconstruction: thm
+2026-12-27T05:36:35.9167833Z RECORD ExactMatching.Paper.paperPerm_eq_perm: thm
+2026-12-27T05:36:35.9168167Z RECORD ExactMatching.Paper.pfaffian_clow_circuit_exists: thm
+2026-12-27T05:36:35.9168536Z RECORD ExactMatching.Paper.prop_3_1_cyclic_rank_bound: thm
+2026-12-27T05:36:35.9168894Z RECORD ExactMatching.Paper.prop_3_1_pfaffian_circuit: thm
+2026-12-27T05:36:35.9169235Z RECORD ExactMatching.Paper.prop_3_1_pfaffian_identity: thm
+2026-12-27T05:36:35.9169571Z RECORD ExactMatching.Paper.prop_3_1_wire_expansion: thm
+2026-12-27T05:36:35.9169878Z RECORD ExactMatching.Paper.rem_1_tradeoff: thm
+2026-12-27T05:36:35.9170183Z RECORD ExactMatching.Paper.rem_2_interpolation: thm
+2026-12-27T05:36:35.9170499Z RECORD ExactMatching.Paper.step_2_2_model_transfer: thm
+2026-12-27T05:36:35.9170821Z RECORD ExactMatching.Paper.step_2_2_nonvanishing: thm
+2026-12-27T05:36:35.9171151Z RECORD ExactMatching.Paper.step_rem1_computes_to_o26: thm
+2026-12-27T05:36:35.9171487Z RECORD ExactMatching.Paper.step_rem1_ln_vs_log2: thm
+2026-12-27T05:36:35.9171789Z RECORD ExactMatching.Paper.step_thm1_B_bound: thm
+2026-12-27T05:36:35.9172081Z RECORD ExactMatching.Paper.step_thm1_eq1: thm
+2026-12-27T05:36:35.9172834Z RECORD ExactMatching.Paper.step_thm1_modulus_exact: thm
+2026-12-27T05:36:35.9173143Z RECORD ExactMatching.Paper.step_thm1_ryser: thm
+2026-12-27T05:36:35.9173451Z RECORD ExactMatching.Paper.step_thm1_small_inputs: thm
+2026-12-27T05:36:35.9173760Z RECORD ExactMatching.Paper.step_thm1_threshold: thm
+2026-12-27T05:36:35.9174057Z RECORD ExactMatching.Paper.step_thm2_odd_n: thm
+2026-12-27T05:36:35.9174357Z RECORD ExactMatching.Paper.step_thm2a_embedding: thm
+2026-12-27T05:36:35.9174665Z RECORD ExactMatching.Paper.step_thm2b_embedding: thm
+2026-12-27T05:36:35.9174982Z RECORD ExactMatching.Paper.step_thm2c_self_reduction: thm
+2026-12-27T05:36:35.9175297Z RECORD ExactMatching.Paper.thm_1_eval_points: thm
+2026-12-27T05:36:35.9175633Z RECORD ExactMatching.Paper.thm_1_test_correct: thm
+2026-12-27T05:36:35.9175945Z RECORD ExactMatching.Paper.thm_2a_decision_witness: thm
+2026-12-27T05:36:35.9176267Z RECORD ExactMatching.Paper.thm_2b_decision_witness: thm
+2026-12-27T05:36:35.9176595Z RECORD ExactMatching.Paper.thm_2c_decision_witness: thm
+2026-12-27T05:36:35.9176875Z RECORD coverage: OK
+2026-12-27T05:36:35.9287584Z record check exit: 0
+2026-12-27T05:36:37.2038752Z -rw-r--r-- 1 runner runner 2440 Dec 27 05:36 neg.ndjson
+2026-12-27T05:36:43.7858136Z MUTATE error: donor record (line 4644464) after target (line 1387801); its proof term may be undefined at the target. Swap target and donor.
+2026-12-27T05:36:51.3909110Z MUTATE ExactMatching.Paper.cor_1_implication: line 4644464, value 4365821 -> 1273651 (donor ExactMatching.Paper.cor_1_a26_implies_H); types 4365816 vs 1273391; donor line 1387801
+2026-12-27T05:36:51.3909829Z MUTATE written: mut.ndjson, lines changed: 1, lines differing on re-read: 1
+2026-12-27T05:36:51.3944790Z mutate exit: 0
+2026-12-27T05:36:58.8333418Z MUTATE auto donor: ExactMatching.Beyond._proof_1 (line 1385658)
+2026-12-27T05:36:58.8333901Z MUTATE ExactMatching.Paper.cor_1_a26_implies_H: line 1387801, value 1273651 -> 1196918 (donor ExactMatching.Beyond._proof_1); types 1273391 vs 1271644; donor line 1385658
+2026-12-27T05:36:58.8334359Z MUTATE written: muta.ndjson, lines changed: 1, lines differing on re-read: 1
+2026-12-27T05:36:58.8335714Z mutate auto exit: 0
+2026-12-27T05:37:13.1672463Z PREFIX declaration records named ExactMatching.Paper.cor_1_a26_implies_H: [(1387801, 'thm')]
+2026-12-27T05:37:13.1672760Z TARGET_LINE=1387801
+2026-12-27T05:37:13.1672891Z PREFIX_DECLS=17705
+2026-12-27T05:37:13.1673053Z PREFIX const refs scanned before target: 32478 (must be > 0)
+2026-12-27T05:37:13.1673256Z PREFIX refs to target before its line: 0 (must be 0)
+2026-12-27T05:37:13.1673420Z PREFIX check: OK
+2026-12-27T05:37:13.4767652Z mutt/maint: truncated to 1387801 of 6471862 lines; lines differing: 1 (diff hunks: 1387801c1387801 )
+2026-12-27T05:37:13.4793560Z ### nanoda main
+2026-12-27T05:37:26.3248268Z Checked 46287 declarations with no errors
+2026-12-27T05:37:26.3248779Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-main.json"
+2026-12-27T05:37:26.3249159Z 	User time (seconds): 22.91
+2026-12-27T05:37:26.3260370Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.84
+2026-12-27T05:37:26.3260696Z 	Maximum resident set size (kbytes): 378260
+2026-12-27T05:37:26.3261512Z exit: 0
+2026-12-27T05:37:26.3283773Z ### nanoda neg
+2026-12-27T05:37:26.3333111Z thread 'thread_1' (4570) panicked at src/tc.rs:1006:71:
+2026-12-27T05:37:26.3333753Z assertion failed: self.def_eq(u, v)
+2026-12-27T05:37:26.3334100Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-27T05:37:26.3334329Z Command exited with non-zero status 101
+2026-12-27T05:37:26.3346891Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+2026-12-27T05:37:26.3347312Z 	Maximum resident set size (kbytes): 3008
+2026-12-27T05:37:26.3351445Z exit: 101
+2026-12-27T05:37:26.3383630Z ### nanoda mut
+2026-12-27T05:37:40.4464217Z thread 'thread_0' (4580) panicked at src/tc.rs:1006:71:
+2026-12-27T05:37:40.4464582Z assertion failed: self.def_eq(u, v)
+2026-12-27T05:37:40.4465244Z stack backtrace:
+2026-12-27T05:37:40.4470099Z    0: __rustc::rust_begin_unwind
+2026-12-27T05:37:40.4486797Z thread 'thread_0' (4580) panicked at src/tc.rs:1006:71:
+2026-12-27T05:37:40.4487281Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-27T05:37:40.4499308Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.10
+2026-12-27T05:37:40.4499572Z 	Maximum resident set size (kbytes): 358168
+2026-12-27T05:37:40.4500866Z exit: 101
+2026-12-27T05:37:40.4534112Z ### nanoda muta
+2026-12-27T05:37:45.5838920Z thread 'thread_0' (4593) panicked at src/tc.rs:1006:71:
+2026-12-27T05:37:45.5839179Z assertion failed: self.def_eq(u, v)
+2026-12-27T05:37:45.5839335Z stack backtrace:
+2026-12-27T05:37:45.5839516Z    0: __rustc::rust_begin_unwind
+2026-12-27T05:37:45.5860618Z thread 'thread_0' (4593) panicked at src/tc.rs:1006:71:
+2026-12-27T05:37:45.5860835Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-27T05:37:45.5872674Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.12
+2026-12-27T05:37:45.5873099Z 	Maximum resident set size (kbytes): 352596
+2026-12-27T05:37:45.5873904Z exit: 101
+2026-12-27T05:37:45.5907534Z ### nanoda maint
+2026-12-27T05:37:48.3448003Z Checked 17705 declarations with no errors
+2026-12-27T05:37:48.3448619Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-maint.json"
+2026-12-27T05:37:48.3449103Z 	User time (seconds): 2.70
+2026-12-27T05:37:48.3458590Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.75
+2026-12-27T05:37:48.3458790Z 	Maximum resident set size (kbytes): 88936
+2026-12-27T05:37:48.3459907Z exit: 0
+2026-12-27T05:37:48.3494132Z ### nanoda mutt
+2026-12-27T05:37:51.0854816Z thread 'thread_0' (4614) panicked at src/tc.rs:1006:71:
+2026-12-27T05:37:51.0855175Z assertion failed: self.def_eq(u, v)
+2026-12-27T05:37:51.0856456Z stack backtrace:
+2026-12-27T05:37:51.0857000Z    0: __rustc::rust_begin_unwind
+2026-12-27T05:37:51.0876889Z thread 'thread_0' (4614) panicked at src/tc.rs:1006:71:
+2026-12-27T05:37:51.0877309Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-27T05:37:51.0889780Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.73
+2026-12-27T05:37:51.0890090Z 	Maximum resident set size (kbytes): 89804
+2026-12-27T05:37:51.0890875Z exit: 101
+2026-12-27T05:37:51.0891883Z MUTATION CONTROL rejected (good; check panic site is def_eq/type check)
+2026-12-27T05:37:51.0892390Z HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the value-vs-type def_eq check)
+2026-12-27T05:37:51.0893038Z EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero.
+2026-12-27T05:37:51.0893523Z GATE prefix: OK
+2026-12-27T05:37:51.0893717Z GATE diff: only line 1387801 differs
+2026-12-27T05:37:51.0909222Z GATE maint: PASSED, checked 17705 = 17705 prefix records
+2026-12-27T05:37:51.0922029Z GATE mut: REJECTED at tc.rs:1006 def_eq (exit 101)
+2026-12-27T05:37:51.0934631Z GATE muta: REJECTED at tc.rs:1006 def_eq (exit 101)
+2026-12-27T05:37:51.0946842Z GATE mutt: REJECTED at tc.rs:1006 def_eq (exit 101)
+2026-12-27T05:37:51.1010870Z Post job cleanup.
+2026-12-27T05:37:51.1582237Z [command]/usr/bin/git version
+2026-12-27T05:37:51.1613807Z git version 2.56.1
+2026-12-27T05:37:51.1638739Z Temporarily overriding HOME='/home/runner/work/_temp/a45636de-37d4-4e74-ad31-ea1f7273248f' before making global git config changes
+2026-12-27T05:37:51.1639251Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T05:37:51.1642121Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-27T05:37:51.1675865Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T05:37:51.1718019Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T05:37:51.1979162Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T05:37:51.2000652Z http.https://github.com/.extraheader
+2026-12-27T05:37:51.2008517Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-27T05:37:51.2040607Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T05:37:51.2269212Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T05:37:51.2298026Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T05:37:51.2619136Z Cleaning up orphan processes
+2026-12-27T05:37:51.2850091Z Terminate orphan process: pid (3501) (bash)
+2026-12-27T05:37:51.2871665Z Terminate orphan process: pid (4295) (sleep)
+2026-12-27T05:37:51.2933111Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
