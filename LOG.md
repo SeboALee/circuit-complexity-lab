@@ -536,3 +536,19 @@
 - Dispatched once: TC0 coverage rerun 52231378403 (audit-generic.yml, headline thm_main_strong_depth placed first; public repo,
   not billed; ~3–3.5 h). Result next session.
 - No Lean added to lean/. Not P vs NP: Goel's result is about Exact Matching derandomization, conditional on VP≠VNP.
+
+## 2026-12-28 ~21:21 Pacific / 2026-12-29 ~05:21 UTC (scheduled) — Track B: TC0 coverage read; Cruz coverage dispatched
+- add_repo tool not available; used the existing clone (on main, up to date). Push result below.
+- TC0 run 52231378403 (success, 1 h 32 min; log results/tc0-cov-52231378403.log): cf28672, Lean 4.35.0, cache miss, build 38 min 44 s;
+  axioms standard (= §3); NegImportA controls OK; `--fresh` exit 0 (31 min 19 s); export 1,081,041,928 bytes sha256 4d3b6e5d…2913
+  (differs from the first run's 5a7d20d7…359f, not diffed, unexplained; record count the same, 76,943 = nanoda "Checked 76943");
+  RECORD OK 21/21; NegA rejected; pairwise mut refused by the tool (donor order / levelParams), optional. Headline thm_main_strong_depth
+  (auto donor TC0SubExp.mainTheorem_width_depth, earlier, different type) at line 11,105,185 of 20,125,174; prefix_check 0 refs to target;
+  maint 57,182 = PREFIX_DECLS; mutt and muta rejected at tc.rs:1006 def_eq; GATE passed. → audits/tc0-frege.md §3c. Verdict unchanged
+  (confirmed as formally stated, size caveats; mathematics a candidate for expert review).
+- Reviewer (separate subagent): no Critical/High; all numbers match the log; attribution reasoning and type-id order checked against
+  mutate_export.py. Medium — source-scan "same as §3" wrong (12 `axiom`-line hits with this regex vs 2), theorem-order claim uncited.
+  Low — GATE text looked like a quote, "step passed" inferred, lean4export hash not in §3, job conclusion from gh metadata. All fixed.
+- Dispatched once: Cruz coverage rerun 52456169802 (audit-generic.yml, headline ntime_subset_dspace_sqrtLog_general first; public repo,
+  not billed; ~1 h). Result next session.
+- No Lean added to lean/. Not P vs NP: TC0-Frege refutation upper bounds do not bear on NP vs coNP or P vs NP.

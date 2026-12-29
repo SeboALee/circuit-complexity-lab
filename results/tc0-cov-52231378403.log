@@ -1,0 +1,774 @@
+﻿2026-12-28T05:25:20.2832901Z Current runner version: '2.338.2'
+2026-12-28T05:25:20.2861659Z ##[group]Runner Image Provisioner
+2026-12-28T05:25:20.2862984Z Hosted Compute Agent
+2026-12-28T05:25:20.2863721Z Version: 20261207.648
+2026-12-28T05:25:20.2864485Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T05:25:20.2865426Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T05:25:20.2866249Z Worker ID: {d5fa42b3-3d5c-4d37-945c-0dc483d256af}
+2026-12-28T05:25:20.2867168Z Region: eastus2
+2026-12-28T05:25:20.2868051Z Cloud: Azure
+2026-12-28T05:25:20.2868699Z ##[endgroup]
+2026-12-28T05:25:20.2871231Z ##[group]Operating System
+2026-12-28T05:25:20.2872034Z Ubuntu
+2026-12-28T05:25:20.2872777Z 26.04.1
+2026-12-28T05:25:20.2873417Z LTS
+2026-12-28T05:25:20.2873989Z ##[endgroup]
+2026-12-28T05:25:20.2874819Z ##[group]Runner Image
+2026-12-28T05:25:20.2875437Z Image: ubuntu-26.04
+2026-12-28T05:25:20.2876073Z Version: 20261214.36.1
+2026-12-28T05:25:20.2877545Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-28T05:25:20.2879593Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-28T05:25:20.2880785Z ##[endgroup]
+2026-12-28T05:25:20.2882281Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T05:25:20.2884657Z Contents: read
+2026-12-28T05:25:20.2885357Z Metadata: read
+2026-12-28T05:25:20.2886016Z ##[endgroup]
+2026-12-28T05:25:20.2888873Z Secret source: Actions
+2026-12-28T05:25:20.2889989Z Cache mode: write
+2026-12-28T05:25:20.2890828Z Prepare workflow directory
+2026-12-28T05:25:20.3366227Z Prepare all required actions
+2026-12-28T05:25:20.3424191Z Getting action download info
+2026-12-28T05:25:20.6179105Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T05:25:20.7256680Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-28T05:25:21.0450816Z Complete job name: audit
+2026-12-28T05:25:21.1107280Z ##[group]Run echo "label=tc0-frege repo=shosonoda/lean-cs commit=cf28672a50f0681bf9e9778ab0750311274ba1e2 subdir=tc0-subexp"
+2026-12-28T05:25:21.1108882Z [36;1mecho "label=tc0-frege repo=shosonoda/lean-cs commit=cf28672a50f0681bf9e9778ab0750311274ba1e2 subdir=tc0-subexp"[0m
+2026-12-28T05:25:21.1113227Z [36;1mecho "targets=Challenge Solution"; echo "imports=Solution"; echo "theorems=TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top"[0m
+2026-12-28T05:25:21.1117377Z [36;1m# Large builds (openai/math) filled the 72 GB root disk and killed the runner (exit 143,[0m
+2026-12-28T05:25:21.1118302Z [36;1m# "No space left on device"). Remove preinstalled toolchains we never use.[0m
+2026-12-28T05:25:21.1119218Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \[0m
+2026-12-28T05:25:21.1120193Z [36;1m  /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \[0m
+2026-12-28T05:25:21.1121088Z [36;1m  /usr/lib/jvm /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules || true[0m
+2026-12-28T05:25:21.1121847Z [36;1msudo docker system prune --all --force >/dev/null 2>&1 || true[0m
+2026-12-28T05:25:21.1122532Z [36;1msudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true[0m
+2026-12-28T05:25:21.1123339Z [36;1m# The runner has ~8 GB RAM; big Mathlib files were OOM-killed (exit 143). Add swap on the[0m
+2026-12-28T05:25:21.1124237Z [36;1m# (now freed) root disk.[0m
+2026-12-28T05:25:21.1125146Z [36;1msudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true[0m
+2026-12-28T05:25:21.1126035Z [36;1mdf -h / /mnt || true[0m
+2026-12-28T05:25:21.1126437Z [36;1mdf -h /; nproc; free -g[0m
+2026-12-28T05:25:21.1163881Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T05:25:21.1164592Z env:
+2026-12-28T05:25:21.1165010Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T05:25:21.1165512Z ##[endgroup]
+2026-12-28T05:25:21.1276715Z label=tc0-frege repo=shosonoda/lean-cs commit=cf28672a50f0681bf9e9778ab0750311274ba1e2 subdir=tc0-subexp
+2026-12-28T05:25:21.1278253Z targets=Challenge Solution
+2026-12-28T05:25:21.1278947Z imports=Solution
+2026-12-28T05:25:21.1284702Z theorems=TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top
+2026-12-28T05:28:54.4185402Z swap 16G on
+2026-12-28T05:28:54.4290215Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-28T05:28:54.4290658Z /dev/root       145G   33G  113G  23% /
+2026-12-28T05:28:54.4290994Z /dev/root       145G   33G  113G  23% /
+2026-12-28T05:28:54.4301462Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-28T05:28:54.4301960Z /dev/root       145G   33G  113G  23% /
+2026-12-28T05:28:54.4324975Z 4
+2026-12-28T05:28:54.4341050Z                total        used        free      shared  buff/cache   available
+2026-12-28T05:28:54.4341583Z Mem:              15           1          12           0           2          14
+2026-12-28T05:28:54.4341995Z Swap:             15           0          15
+2026-12-28T05:28:54.4501839Z ##[group]Run actions/checkout@v4
+2026-12-28T05:28:54.4502086Z with:
+2026-12-28T05:28:54.4502254Z   path: lab
+2026-12-28T05:28:54.4502432Z   sparse-checkout: tools
+2026-12-28T05:28:54.4502666Z   repository: SeboALee/circuit-complexity-lab
+2026-12-28T05:28:54.4504511Z   token: ***
+2026-12-28T05:28:54.4504685Z   ssh-strict: true
+2026-12-28T05:28:54.4504861Z   ssh-user: git
+2026-12-28T05:28:54.4505042Z   persist-credentials: true
+2026-12-28T05:28:54.4505250Z   clean: true
+2026-12-28T05:28:54.4505434Z   sparse-checkout-cone-mode: true
+2026-12-28T05:28:54.4505639Z   fetch-depth: 1
+2026-12-28T05:28:54.4505802Z   fetch-tags: false
+2026-12-28T05:28:54.4505991Z   show-progress: true
+2026-12-28T05:28:54.4506160Z   lfs: false
+2026-12-28T05:28:54.4506317Z   submodules: false
+2026-12-28T05:28:54.4506487Z   set-safe-directory: true
+2026-12-28T05:28:54.4506693Z   allow-unsafe-pr-checkout: false
+2026-12-28T05:28:54.4506898Z env:
+2026-12-28T05:28:54.4507158Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T05:28:54.4507439Z ##[endgroup]
+2026-12-28T05:28:54.5484404Z Syncing repository: SeboALee/circuit-complexity-lab
+2026-12-28T05:28:54.5486039Z ##[group]Getting Git version info
+2026-12-28T05:28:54.5486752Z Working directory is '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab'
+2026-12-28T05:28:54.5487610Z [command]/usr/bin/git version
+2026-12-28T05:28:54.5488105Z git version 2.56.1
+2026-12-28T05:28:54.5489155Z ##[endgroup]
+2026-12-28T05:28:54.5493156Z Temporarily overriding HOME='/home/runner/work/_temp/6db5b67d-1f8c-4c2c-bfce-e3b32cd59241' before making global git config changes
+2026-12-28T05:28:54.5494135Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T05:28:54.5495359Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-28T05:28:54.5707345Z ##[group]Initializing the repository
+2026-12-28T05:28:54.5708932Z [command]/usr/bin/git init /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-28T05:28:54.5797768Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T05:28:54.5800233Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T05:28:54.5800891Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T05:28:54.5801263Z hint: call:
+2026-12-28T05:28:54.5801424Z hint:
+2026-12-28T05:28:54.5801679Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T05:28:54.5801937Z hint:
+2026-12-28T05:28:54.5802294Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T05:28:54.5802738Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T05:28:54.5803045Z hint:
+2026-12-28T05:28:54.5803225Z hint: 	git branch -m <name>
+2026-12-28T05:28:54.5803595Z hint:
+2026-12-28T05:28:54.5804000Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T05:28:54.5806471Z Initialized empty Git repository in /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab/.git/
+2026-12-28T05:28:54.5816033Z [command]/usr/bin/git remote add origin https://github.com/SeboALee/circuit-complexity-lab
+2026-12-28T05:28:54.5877651Z ##[endgroup]
+2026-12-28T05:28:54.5878489Z ##[group]Disabling automatic garbage collection
+2026-12-28T05:28:54.5880732Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T05:28:54.5910058Z ##[endgroup]
+2026-12-28T05:28:54.5910688Z ##[group]Setting up auth
+2026-12-28T05:28:54.5914298Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T05:28:54.5942672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T05:28:54.6429755Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T05:28:54.6462236Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T05:28:54.6700742Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T05:28:54.6731652Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T05:28:54.6966581Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T05:28:54.7001915Z ##[endgroup]
+2026-12-28T05:28:54.7002426Z ##[group]Fetching the repository
+2026-12-28T05:28:54.7009254Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +d11394b42dc19abc8583542de717364211ec7eaf:refs/remotes/origin/main
+2026-12-28T05:28:54.9233961Z From https://github.com/SeboALee/circuit-complexity-lab
+2026-12-28T05:28:54.9234717Z  * [new ref]         d11394b42dc19abc8583542de717364211ec7eaf -> origin/main
+2026-12-28T05:28:54.9239629Z ##[endgroup]
+2026-12-28T05:28:54.9240105Z ##[group]Determining the checkout info
+2026-12-28T05:28:54.9241909Z ##[endgroup]
+2026-12-28T05:28:54.9242356Z ##[group]Setting up sparse checkout
+2026-12-28T05:28:54.9246920Z [command]/usr/bin/git sparse-checkout set tools
+2026-12-28T05:28:54.9294047Z ##[endgroup]
+2026-12-28T05:28:54.9294493Z ##[group]Checking out the ref
+2026-12-28T05:28:54.9298035Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-28T05:28:55.1354433Z Switched to a new branch 'main'
+2026-12-28T05:28:55.1361560Z branch 'main' set up to track 'origin/main'.
+2026-12-28T05:28:55.1365560Z ##[endgroup]
+2026-12-28T05:28:55.1424528Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T05:28:55.1451810Z d11394b42dc19abc8583542de717364211ec7eaf
+2026-12-28T05:28:55.1573777Z ##[group]Run mkdir work && cd work
+2026-12-28T05:28:55.1574042Z [36;1mmkdir work && cd work[0m
+2026-12-28T05:28:55.1574409Z [36;1mgit init -q proj && cd proj && git remote add origin "https://github.com/shosonoda/lean-cs"[0m
+2026-12-28T05:28:55.1574953Z [36;1mgit fetch -q --depth 1 origin "cf28672a50f0681bf9e9778ab0750311274ba1e2" && git checkout -q FETCH_HEAD[0m
+2026-12-28T05:28:55.1575355Z [36;1mecho "checked out: $(git rev-parse HEAD)"[0m
+2026-12-28T05:28:55.1575600Z [36;1mcd "tc0-subexp"[0m
+2026-12-28T05:28:55.1575798Z [36;1mcat lean-toolchain[0m
+2026-12-28T05:28:55.1576228Z [36;1mecho "word 'sorry' (incl. comments) per top dir:"; { grep -rnw --include='*.lean' sorry . || true; } | awk -F/ '{print $2}' | sort | uniq -c[0m
+2026-12-28T05:28:55.1576953Z [36;1mecho "lines starting with 'axiom' (may be comments):"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' . || true; } | head -20[0m
+2026-12-28T05:28:55.1577720Z [36;1mecho "native_decide / implemented_by / extern:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' . || true; } | head -20[0m
+2026-12-28T05:28:55.1611110Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T05:28:55.1611403Z env:
+2026-12-28T05:28:55.1611616Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T05:28:55.1611871Z ##[endgroup]
+2026-12-28T05:28:55.8878140Z checked out: cf28672a50f0681bf9e9778ab0750311274ba1e2
+2026-12-28T05:28:55.8899633Z leanprover/lean4:v4.35.0
+2026-12-28T05:28:55.8903521Z word 'sorry' (incl. comments) per top dir:
+2026-12-28T05:28:55.9082870Z      17 TC0SubExp
+2026-12-28T05:28:55.9083454Z      22 comparator
+2026-12-28T05:28:55.9087256Z lines starting with 'axiom' (may be comments):
+2026-12-28T05:28:55.9291289Z ./TC0SubExp/Certified/RepAlgebra.lean:426:    axiom per table of a product is at most the total size of the tables times the largest
+2026-12-28T05:28:55.9296371Z ./TC0SubExp/Uniform/Compile/TT.lean:9:axiom `FAxiom.tt X Γ Δ` is derived by the flat small-tautology generator
+2026-12-28T05:28:55.9297558Z ./TC0SubExp/Uniform/Cert/Derived.lean:266:    axiom with judgement $P_1,\dots,P_m\Rightarrow\Delta$ whose cost is its weight, and let
+2026-12-28T05:28:55.9298911Z ./TC0SubExp/Uniform/Cert/CommonFlatCertB.lean:307:    axiom of a product with one more factor on the table terms of the blocks $<j$ and of the block
+2026-12-28T05:28:55.9300069Z ./TC0SubExp/Uniform/Cert/Rename.lean:15:axiom stays admissible because its judgement is valid (`ttOK_valid`) and validity is preserved
+2026-12-28T05:28:55.9301070Z ./TC0SubExp/Uniform/Cert/CommonFlat.lean:177:    axiom without variables and a weakening) realizes the conclusion of
+2026-12-28T05:28:55.9301946Z ./TC0SubExp/Uniform/CertFO/Defs.lean:466:    axiom is a list of variables and two lists of atoms). -/)]
+2026-12-28T05:28:55.9302901Z ./TC0SubExp/Cert/Compile/Ring.lean:1158:    axiom is brought to the left-hand side of the law by the congruence of $\mathsf{Mul}$
+2026-12-28T05:28:55.9303863Z ./TC0SubExp/Cert/Compile/Order.lean:858:    axiom $0\le a,\ 0\le b,\ a+b=\underline0\Rightarrow a=\underline0$. -/)]
+2026-12-28T05:28:55.9304614Z ./TC0SubExp/Cert/Compile/Snoc.lean:23:   axiom appends `e` at the end.
+2026-12-28T05:28:55.9305212Z ./TC0SubExp/Cert/Derived.lean:518:    axiom on no variables. -/)]
+2026-12-28T05:28:55.9305983Z ./TC0SubExp/Cert/Compile.lean:72:    axiom of the certified calculus compiles with constant $K$ (the sum of the constants of
+2026-12-28T05:28:55.9312205Z native_decide / implemented_by / extern:
+2026-12-28T05:28:55.9650518Z ./TC0SubExp/ArithImpl/CRTTest.lean:7:parameters (evaluation by the compiler; no `decide`, no `native_decide`, nothing is proved
+2026-12-28T05:28:55.9685595Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+2026-12-28T05:28:55.9686364Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2026-12-28T05:28:55.9686778Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2026-12-28T05:28:55.9687038Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-28T05:28:55.9719462Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T05:28:55.9719731Z env:
+2026-12-28T05:28:55.9719942Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T05:28:55.9720190Z ##[endgroup]
+2026-12-28T05:28:56.0334210Z info: downloading installer
+2026-12-28T05:28:56.2182886Z ##[group]Run cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+2026-12-28T05:28:56.2183478Z [36;1mcd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib[0m
+2026-12-28T05:28:56.2183956Z [36;1mgit fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD[0m
+2026-12-28T05:28:56.2184304Z [36;1mcargo build --release 2>&1 | tail -1[0m
+2026-12-28T05:28:56.2216841Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T05:28:56.2217121Z env:
+2026-12-28T05:28:56.2217333Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T05:28:56.2217583Z ##[endgroup]
+2026-12-28T05:29:24.9538842Z     Finished `release` profile [optimized] target(s) in 26.30s
+2026-12-28T05:29:24.9587579Z ##[group]Run cd work/proj/"tc0-subexp"
+2026-12-28T05:29:24.9588182Z [36;1mcd work/proj/"tc0-subexp"[0m
+2026-12-28T05:29:24.9588540Z [36;1mTC=$(cat lean-toolchain); VER=${TC##*:}[0m
+2026-12-28T05:29:24.9588951Z [36;1mREF=""; [ -z "$REF" ] && REF="refs/tags/$VER"[0m
+2026-12-28T05:29:24.9589722Z [36;1mcd "$GITHUB_WORKSPACE/work" && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export[0m
+2026-12-28T05:29:24.9590656Z [36;1mgit fetch -q --depth 1 origin "$REF" || git fetch -q --depth 1 origin refs/heads/master[0m
+2026-12-28T05:29:24.9591419Z [36;1mgit checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD) (requested $REF)"[0m
+2026-12-28T05:29:24.9591967Z [36;1mecho "$TC" > lean-toolchain[0m
+2026-12-28T05:29:24.9592363Z [36;1mlake build 2>&1 | tail -2; ls .lake/build/bin/[0m
+2026-12-28T05:29:24.9634527Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T05:29:24.9634914Z env:
+2026-12-28T05:29:24.9635261Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T05:29:24.9635656Z ##[endgroup]
+2026-12-28T05:29:25.1386802Z lean4export 5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe (requested refs/tags/v4.35.0)
+2026-12-28T05:29:42.0319122Z ✔ [6/6] Built lean4export:exe (712ms)
+2026-12-28T05:29:42.0319552Z Build completed successfully (6 jobs).
+2026-12-28T05:29:42.0351447Z lean4export
+2026-12-28T05:29:42.0351698Z lean4export.hash
+2026-12-28T05:29:42.0351955Z lean4export.rsp
+2026-12-28T05:29:42.0352203Z lean4export.trace
+2026-12-28T05:29:42.0606059Z ##[group]Run actions/cache/restore@v4
+2026-12-28T05:29:42.0606287Z with:
+2026-12-28T05:29:42.0606709Z   path: work/proj/tc0-subexp/.lake/build
+work/proj/tc0-subexp/.lake/packages/*/.lake/build
+!work/proj/tc0-subexp/.lake/packages/mathlib/.lake/build
+
+2026-12-28T05:29:42.0607288Z   key: audit-tc0-frege-cf28672a50f0681bf9e9778ab0750311274ba1e2-52231378403
+2026-12-28T05:29:42.0607684Z   restore-keys: audit-tc0-frege-cf28672a50f0681bf9e9778ab0750311274ba1e2-
+2026-12-28T05:29:42.0608116Z   enableCrossOsArchive: false
+2026-12-28T05:29:42.0608321Z   fail-on-cache-miss: false
+2026-12-28T05:29:42.0608514Z   lookup-only: false
+2026-12-28T05:29:42.0608683Z env:
+2026-12-28T05:29:42.0608885Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T05:29:42.0609129Z ##[endgroup]
+2026-12-28T05:29:42.1490132Z (node:3195) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T05:29:42.1490784Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T05:29:42.2209448Z Cache not found for input keys: audit-tc0-frege-cf28672a50f0681bf9e9778ab0750311274ba1e2-52231378403, audit-tc0-frege-cf28672a50f0681bf9e9778ab0750311274ba1e2-
+2026-12-28T05:29:42.2322511Z ##[group]Run cd work/proj/"tc0-subexp"
+2026-12-28T05:29:42.2322800Z [36;1mcd work/proj/"tc0-subexp"[0m
+2026-12-28T05:29:42.2323026Z [36;1mlean --version[0m
+2026-12-28T05:29:42.2323212Z [36;1mif [ -n "" ]; then[0m
+2026-12-28T05:29:42.2323447Z [36;1m  cp lake-manifest.json /tmp/manifest.before[0m
+2026-12-28T05:29:42.2323736Z [36;1m  echo "### pre_build: "; bash -c "" 2>&1 | tail -40[0m
+2026-12-28T05:29:42.2324137Z [36;1m  echo "### lake-manifest.json changes after pre_build (expect none for a pinned project):"[0m
+2026-12-28T05:29:42.2324581Z [36;1m  diff /tmp/manifest.before lake-manifest.json && echo "(no changes)"[0m
+2026-12-28T05:29:42.2324869Z [36;1mfi[0m
+2026-12-28T05:29:42.2325222Z [36;1mif grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi[0m
+2026-12-28T05:29:42.2325943Z [36;1m( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') disk free $(df -BG --output=avail / | tail -1)"; done ) &[0m
+2026-12-28T05:29:42.2326405Z [36;1mset +e[0m
+2026-12-28T05:29:42.2326647Z [36;1m/usr/bin/time -v lake build Challenge Solution > build.log 2>&1[0m
+2026-12-28T05:29:42.2326917Z [36;1mrc=$?[0m
+2026-12-28T05:29:42.2327075Z [36;1mset -e[0m
+2026-12-28T05:29:42.2327489Z [36;1m{ grep -vE "has local changes" build.log || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30[0m
+2026-12-28T05:29:42.2328516Z [36;1mif [ $rc -ne 0 ]; then echo "### build failed (exit $rc); last lines:"; tail -40 build.log; sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory" | tail -5 || true; exit $rc; fi[0m
+2026-12-28T05:29:42.2360245Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T05:29:42.2360518Z env:
+2026-12-28T05:29:42.2360728Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T05:29:42.2360975Z ##[endgroup]
+2026-12-28T05:29:42.3406561Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-28T05:30:55.1212152Z Decompressed 9031 file(s)
+2026-12-28T05:30:55.1212514Z Already decompressed 9031 file(s)
+2026-12-28T05:35:55.1718855Z [mem 05:35] used 4360 MB of 15983 disk free  100G
+2026-12-28T05:40:55.2188868Z [mem 05:40] used 5347 MB of 15983 disk free  100G
+2026-12-28T05:45:55.2678962Z [mem 05:45] used 4089 MB of 15983 disk free   99G
+2026-12-28T05:50:55.3141823Z [mem 05:50] used 4610 MB of 15983 disk free   99G
+2026-12-28T05:55:55.3658875Z [mem 05:55] used 4926 MB of 15983 disk free   98G
+2026-12-28T06:00:55.4159226Z [mem 06:00] used 3611 MB of 15983 disk free   98G
+2026-12-28T06:05:55.4559019Z [mem 06:05] used 3710 MB of 15983 disk free   97G
+2026-12-28T06:09:39.4332416Z Build completed successfully (9578 jobs).
+2026-12-28T06:09:39.4332934Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 38:44.29
+2026-12-28T06:09:39.4333353Z 	Maximum resident set size (kbytes): 9502460
+2026-12-28T06:09:44.4482228Z ##[group]Run actions/cache/save@v4
+2026-12-28T06:09:44.4482487Z with:
+2026-12-28T06:09:44.4482935Z   path: work/proj/tc0-subexp/.lake/build
+work/proj/tc0-subexp/.lake/packages/*/.lake/build
+!work/proj/tc0-subexp/.lake/packages/mathlib/.lake/build
+
+2026-12-28T06:09:44.4483510Z   key: audit-tc0-frege-cf28672a50f0681bf9e9778ab0750311274ba1e2-52231378403
+2026-12-28T06:09:44.4483840Z   enableCrossOsArchive: false
+2026-12-28T06:09:44.4484041Z env:
+2026-12-28T06:09:44.4484260Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T06:09:44.4484527Z ##[endgroup]
+2026-12-28T06:09:44.6632962Z (node:9922) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T06:09:44.6634177Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T06:09:44.7580830Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/circuit-complexity-lab/circuit-complexity-lab --files-from manifest.txt --use-compress-program zstdmt
+2026-12-28T06:09:58.5748692Z (node:9922) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T06:09:59.5608770Z Sent 0 of 534387698 (0.0%), 0.0 MBs/sec
+2026-12-28T06:10:00.4445525Z Sent 534387698 of 534387698 (100.0%), 270.5 MBs/sec
+2026-12-28T06:10:00.5940176Z Cache saved with key: audit-tc0-frege-cf28672a50f0681bf9e9778ab0750311274ba1e2-52231378403
+2026-12-28T06:10:00.6073082Z ##[group]Run cd work/proj/"tc0-subexp"
+2026-12-28T06:10:00.6073393Z [36;1mcd work/proj/"tc0-subexp"[0m
+2026-12-28T06:10:00.6073643Z [36;1mO=.lake/build/lib/lean; mkdir -p $O[0m
+2026-12-28T06:10:00.6073928Z [36;1m{ for m in Solution; do echo "import $m"; done[0m
+2026-12-28T06:10:00.6074206Z [36;1m  echo "open Lean in"[0m
+2026-12-28T06:10:00.6074434Z [36;1m  echo "#eval show CoreM Unit from do"[0m
+2026-12-28T06:10:00.6074670Z [36;1m  echo "  for n in ["[0m
+2026-12-28T06:10:00.6076926Z [36;1m  first=1; for t in TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top; do if [ $first = 1 ]; then first=0; echo "    \`\`$t"; else echo "    , \`\`$t"; fi; done[0m
+2026-12-28T06:10:00.6079408Z [36;1m  echo "  ] do"[0m
+2026-12-28T06:10:00.6079630Z [36;1m  echo "    let ax ← collectAxioms n"[0m
+2026-12-28T06:10:00.6079915Z [36;1m  echo "    IO.println s!\"AXIOMS {n}: {ax.toList}\""[0m
+2026-12-28T06:10:00.6082035Z [36;1m  for t in TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top; do echo "#check @$t"; done[0m
+2026-12-28T06:10:00.6084361Z [36;1m  if [ -n "" ]; then echo; echo "-- extra (statement match) --"; echo "" | base64 -d; echo; echo '#eval IO.println "EXTRA STATEMENT CHECK ELABORATED"'; fi[0m
+2026-12-28T06:10:00.6084830Z [36;1m} > AuditGeneric.lean[0m
+2026-12-28T06:10:00.6085041Z [36;1mcat AuditGeneric.lean[0m
+2026-12-28T06:10:00.6085459Z [36;1mlake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean > audit-out.txt 2>&1 || { tail -80 audit-out.txt; exit 1; }[0m
+2026-12-28T06:10:00.6085970Z [36;1mecho "### AXIOMS (one line per theorem)"; { grep "^AXIOMS" audit-out.txt || true; }[0m
+2026-12-28T06:10:00.6086559Z [36;1mecho "### non-standard axioms (expect none):"; { grep "^AXIOMS" audit-out.txt | grep -vE ': \[((propext|Classical.choice|Quot.sound)(, )?)*\]$' || true; }[0m
+2026-12-28T06:10:00.6087227Z [36;1mecho "### statements (#check), truncated"; { grep -v "has local changes" audit-out.txt | grep -v "^AXIOMS" || true; } | head -400[0m
+2026-12-28T06:10:00.6403198Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T06:10:00.6403487Z env:
+2026-12-28T06:10:00.6403709Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T06:10:00.6403977Z ##[endgroup]
+2026-12-28T06:10:00.6507199Z import Solution
+2026-12-28T06:10:00.6507581Z open Lean in
+2026-12-28T06:10:00.6508042Z #eval show CoreM Unit from do
+2026-12-28T06:10:00.6508403Z   for n in [
+2026-12-28T06:10:00.6508747Z     ``TC0SubExp.Challenge.thm_main_strong_depth
+2026-12-28T06:10:00.6509261Z     , ``TC0SubExp.Challenge.thm_ptk_sound_derivation
+2026-12-28T06:10:00.6509733Z     , ``TC0SubExp.Challenge.thm_ptk_sound
+2026-12-28T06:10:00.6510449Z     , ``TC0SubExp.Challenge.thm_size
+2026-12-28T06:10:00.6510739Z     , ``TC0SubExp.Challenge.thm_width
+2026-12-28T06:10:00.6511009Z     , ``TC0SubExp.Challenge.thm_main_strong
+2026-12-28T06:10:00.6511296Z     , ``TC0SubExp.Challenge.thm_g_little_o
+2026-12-28T06:10:00.6511552Z     , ``TC0SubExp.Challenge.cor_occ
+2026-12-28T06:10:00.6511814Z     , ``TC0SubExp.Challenge.cor_linear
+2026-12-28T06:10:00.6512080Z     , ``TC0SubExp.Challenge.thm_main_strong_occurring
+2026-12-28T06:10:00.6512455Z     , ``TC0SubExp.Challenge.cor_csp
+2026-12-28T06:10:00.6512798Z     , ``TC0SubExp.Challenge.cor_derive_unsat
+2026-12-28T06:10:00.6513239Z     , ``TC0SubExp.Challenge.cor_derive_transfer
+2026-12-28T06:10:00.6513675Z     , ``TC0SubExp.Challenge.thm_main_derivation
+2026-12-28T06:10:00.6514091Z     , ``TC0SubExp.Challenge.thm_uniform_sized
+2026-12-28T06:10:00.6514499Z     , ``TC0SubExp.Challenge.thm_uniform
+2026-12-28T06:10:00.6514911Z     , ``TC0SubExp.Challenge.thm_uniform_A
+2026-12-28T06:10:00.6515320Z     , ``TC0SubExp.Challenge.thm_uniform_B
+2026-12-28T06:10:00.6515710Z     , ``TC0SubExp.Challenge.thm_main
+2026-12-28T06:10:00.6516125Z     , ``TC0SubExp.Challenge.thm_main_explicit
+2026-12-28T06:10:00.6516569Z     , ``TC0SubExp.Challenge.lem_A_top
+2026-12-28T06:10:00.6516964Z   ] do
+2026-12-28T06:10:00.6752487Z     let ax ← collectAxioms n
+2026-12-28T06:10:00.6752779Z     IO.println s!"AXIOMS {n}: {ax.toList}"
+2026-12-28T06:10:00.6753049Z #check @TC0SubExp.Challenge.thm_main_strong_depth
+2026-12-28T06:10:00.6753757Z #check @TC0SubExp.Challenge.thm_ptk_sound_derivation
+2026-12-28T06:10:00.6754250Z #check @TC0SubExp.Challenge.thm_ptk_sound
+2026-12-28T06:10:00.6754697Z #check @TC0SubExp.Challenge.thm_size
+2026-12-28T06:10:00.6755095Z #check @TC0SubExp.Challenge.thm_width
+2026-12-28T06:10:00.6755506Z #check @TC0SubExp.Challenge.thm_main_strong
+2026-12-28T06:10:00.6755928Z #check @TC0SubExp.Challenge.thm_g_little_o
+2026-12-28T06:10:00.6756337Z #check @TC0SubExp.Challenge.cor_occ
+2026-12-28T06:10:00.6756769Z #check @TC0SubExp.Challenge.cor_linear
+2026-12-28T06:10:00.6757211Z #check @TC0SubExp.Challenge.thm_main_strong_occurring
+2026-12-28T06:10:00.6757637Z #check @TC0SubExp.Challenge.cor_csp
+2026-12-28T06:10:00.6758214Z #check @TC0SubExp.Challenge.cor_derive_unsat
+2026-12-28T06:10:00.6758835Z #check @TC0SubExp.Challenge.cor_derive_transfer
+2026-12-28T06:10:00.6759311Z #check @TC0SubExp.Challenge.thm_main_derivation
+2026-12-28T06:10:00.6759744Z #check @TC0SubExp.Challenge.thm_uniform_sized
+2026-12-28T06:10:00.6760166Z #check @TC0SubExp.Challenge.thm_uniform
+2026-12-28T06:10:00.6760579Z #check @TC0SubExp.Challenge.thm_uniform_A
+2026-12-28T06:10:00.6760990Z #check @TC0SubExp.Challenge.thm_uniform_B
+2026-12-28T06:10:00.6761388Z #check @TC0SubExp.Challenge.thm_main
+2026-12-28T06:10:00.6761813Z #check @TC0SubExp.Challenge.thm_main_explicit
+2026-12-28T06:10:00.6762215Z #check @TC0SubExp.Challenge.lem_A_top
+2026-12-28T06:10:09.3074471Z ### AXIOMS (one line per theorem)
+2026-12-28T06:10:09.3088008Z AXIOMS TC0SubExp.Challenge.thm_main_strong_depth: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3088770Z AXIOMS TC0SubExp.Challenge.thm_ptk_sound_derivation: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3089733Z AXIOMS TC0SubExp.Challenge.thm_ptk_sound: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3090754Z AXIOMS TC0SubExp.Challenge.thm_size: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3091423Z AXIOMS TC0SubExp.Challenge.thm_width: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3092095Z AXIOMS TC0SubExp.Challenge.thm_main_strong: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3092790Z AXIOMS TC0SubExp.Challenge.thm_g_little_o: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3093496Z AXIOMS TC0SubExp.Challenge.cor_occ: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3096787Z AXIOMS TC0SubExp.Challenge.cor_linear: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3099838Z AXIOMS TC0SubExp.Challenge.thm_main_strong_occurring: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3159663Z AXIOMS TC0SubExp.Challenge.cor_csp: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3162211Z AXIOMS TC0SubExp.Challenge.cor_derive_unsat: [propext, Quot.sound]
+2026-12-28T06:10:09.3162869Z AXIOMS TC0SubExp.Challenge.cor_derive_transfer: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3164913Z AXIOMS TC0SubExp.Challenge.thm_main_derivation: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3166918Z AXIOMS TC0SubExp.Challenge.thm_uniform_sized: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3168821Z AXIOMS TC0SubExp.Challenge.thm_uniform: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3170849Z AXIOMS TC0SubExp.Challenge.thm_uniform_A: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3172756Z AXIOMS TC0SubExp.Challenge.thm_uniform_B: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3174940Z AXIOMS TC0SubExp.Challenge.thm_main: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3176756Z AXIOMS TC0SubExp.Challenge.thm_main_explicit: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3177456Z AXIOMS TC0SubExp.Challenge.lem_A_top: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:10:09.3181674Z ### non-standard axioms (expect none):
+2026-12-28T06:10:09.3183483Z ### statements (#check), truncated
+2026-12-28T06:10:09.3195146Z TC0SubExp.Challenge.thm_main_strong_depth : ∃ C₀ C,
+2026-12-28T06:10:09.3195568Z   ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3228161Z     ¬F.Satisfiable →
+2026-12-28T06:10:09.3237403Z       ∃ π,
+2026-12-28T06:10:09.3238868Z         π.depth ≤ 4546 ∧
+2026-12-28T06:10:09.3240602Z           ↑π.size ≤ 2 ^ (↑C₀ * TC0SubExp.sparseExponent F.numLits) * (↑F.encLength + 2) ^ C₀ ∧
+2026-12-28T06:10:09.3241252Z             ∀ (k : ℕ), F.width ≤ k → ↑π.size ≤ 2 ^ (↑(C k) * TC0SubExp.g k n) * (↑F.encLength + 2) ^ C k
+2026-12-28T06:10:09.3243280Z @TC0SubExp.Challenge.thm_ptk_sound_derivation : ∀ {V : Type u_1} {hyps : Set (TC0SubExp.Sequent V)}
+2026-12-28T06:10:09.3245293Z   {π : TC0SubExp.PTK.Derivation V} (σ : V → Bool),
+2026-12-28T06:10:09.3246683Z   TC0SubExp.PTK.IsDerivation hyps π →
+2026-12-28T06:10:09.3248469Z     (∀ H ∈ hyps, TC0SubExp.Sequent.eval σ H = true) → ∀ S ∈ π, TC0SubExp.Sequent.eval σ S = true
+2026-12-28T06:10:09.3250308Z @TC0SubExp.Challenge.thm_ptk_sound : ∀ {n : ℕ} {F : TC0SubExp.CNF n} (π : TC0SubExp.PTK.Refutation F), ¬F.Satisfiable
+2026-12-28T06:10:09.3250833Z TC0SubExp.Challenge.thm_size : ∃ C,
+2026-12-28T06:10:09.3252507Z   ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3253739Z     ¬F.Satisfiable →
+2026-12-28T06:10:09.3255788Z       ∃ π, π.depth ≤ 4546 ∧ ↑π.size ≤ 2 ^ (↑C * TC0SubExp.sparseExponent F.numLits) * (↑F.encLength + 2) ^ C
+2026-12-28T06:10:09.3257764Z TC0SubExp.Challenge.thm_width : ∀ (k : ℕ),
+2026-12-28T06:10:09.3259738Z   ∃ C,
+2026-12-28T06:10:09.3260019Z     ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3262357Z       F.width ≤ k → ¬F.Satisfiable → ∃ π, π.depth ≤ 4544 ∧ ↑π.size ≤ 2 ^ (↑C * TC0SubExp.g k n) * (↑F.encLength + 2) ^ C
+2026-12-28T06:10:09.3264427Z TC0SubExp.Challenge.thm_main_strong : ∃ D C₀ C,
+2026-12-28T06:10:09.3266231Z   ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3267598Z     ¬F.Satisfiable →
+2026-12-28T06:10:09.3268232Z       ∃ π,
+2026-12-28T06:10:09.3271395Z         π.depth ≤ D ∧
+2026-12-28T06:10:09.3274046Z           ↑π.size ≤ 2 ^ (↑C₀ * TC0SubExp.sparseExponent F.numLits) * (↑F.encLength + 2) ^ C₀ ∧
+2026-12-28T06:10:09.3274667Z             ∀ (k : ℕ), F.width ≤ k → ↑π.size ≤ 2 ^ (↑(C k) * TC0SubExp.g k n) * (↑F.encLength + 2) ^ C k
+2026-12-28T06:10:09.3276616Z TC0SubExp.Challenge.thm_g_little_o : TC0SubExp.GLittleO
+2026-12-28T06:10:09.3278680Z TC0SubExp.Challenge.cor_occ : ∀ (k : ℕ),
+2026-12-28T06:10:09.3280573Z   ∃ C Cs,
+2026-12-28T06:10:09.3282242Z     ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3282678Z       F.width ≤ k →
+2026-12-28T06:10:09.3284541Z         ¬F.Satisfiable →
+2026-12-28T06:10:09.3286349Z           ∃ π,
+2026-12-28T06:10:09.3288307Z             π.depth ≤ 4546 ∧
+2026-12-28T06:10:09.3290852Z               ↑π.size ≤ 2 ^ (↑C * TC0SubExp.g k n) * (↑F.encLength + 2) ^ C ∧
+2026-12-28T06:10:09.3291276Z                 ∀ (Δ : ℕ),
+2026-12-28T06:10:09.3294789Z                   F.maxOcc ≤ Δ → ↑π.size ≤ 2 ^ (↑(Cs Δ) * TC0SubExp.sparseExponent n) * (↑F.encLength + 2) ^ Cs Δ
+2026-12-28T06:10:09.3295292Z TC0SubExp.Challenge.cor_linear : ∃ C₀,
+2026-12-28T06:10:09.3297109Z   ∀ (a n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3299020Z     F.numLits ≤ a * n →
+2026-12-28T06:10:09.3299283Z       ¬F.Satisfiable →
+2026-12-28T06:10:09.3299670Z         ∃ π, π.depth ≤ 4546 ∧ ↑π.size ≤ 2 ^ (↑C₀ * (↑a * TC0SubExp.sparseExponent n)) * (↑F.encLength + 2) ^ C₀
+2026-12-28T06:10:09.3300127Z TC0SubExp.Challenge.thm_main_strong_occurring : ∃ C₀ C,
+2026-12-28T06:10:09.3305452Z   ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3305764Z     ¬F.Satisfiable →
+2026-12-28T06:10:09.3308046Z       ∃ π,
+2026-12-28T06:10:09.3310288Z         π.depth ≤ 4546 ∧
+2026-12-28T06:10:09.3312724Z           ↑π.size ≤ 2 ^ (↑C₀ * TC0SubExp.sparseExponent F.numLits) * (↑F.encLength + 2) ^ C₀ ∧
+2026-12-28T06:10:09.3314867Z             ∀ (k : ℕ),
+2026-12-28T06:10:09.3316952Z               F.width ≤ k →
+2026-12-28T06:10:09.3319333Z                 ↑π.size ≤ 2 ^ (↑(C k) * TC0SubExp.g k n) * (↑F.encLength + 2) ^ C k ∧
+2026-12-28T06:10:09.3319866Z                   ↑π.size ≤ 2 ^ (↑(C k) * TC0SubExp.g k F.numOccVars) * (↑F.encLength + 2) ^ C k
+2026-12-28T06:10:09.3322244Z TC0SubExp.Challenge.cor_csp : ∀ (k : ℕ),
+2026-12-28T06:10:09.3324183Z   ∃ C,
+2026-12-28T06:10:09.3326149Z     ∀ (n : ℕ) (P : TC0SubExp.CSP n),
+2026-12-28T06:10:09.3326408Z       P.arity ≤ k →
+2026-12-28T06:10:09.3329738Z         ¬P.Satisfiable →
+2026-12-28T06:10:09.3330051Z           ∃ π,
+2026-12-28T06:10:09.3330264Z             π.depth ≤ 4546 ∧
+2026-12-28T06:10:09.3330650Z               ↑π.size ≤ 2 ^ (↑C * TC0SubExp.sparseExponent P.numIncidences) * (↑P.encLength + 2) ^ C ∧
+2026-12-28T06:10:09.3331112Z                 ↑π.size ≤ 2 ^ (↑C * TC0SubExp.g k n) * (↑P.encLength + 2) ^ C
+2026-12-28T06:10:09.3331569Z @TC0SubExp.Challenge.cor_derive_unsat : ∀ {n : ℕ} {F : TC0SubExp.CNF n} {c : TC0SubExp.Clause n},
+2026-12-28T06:10:09.3331959Z   F.Entails c → ¬(F ++ c.negUnits).Satisfiable
+2026-12-28T06:10:09.3335559Z @TC0SubExp.Challenge.cor_derive_transfer : ∀ {n : ℕ} {F : TC0SubExp.CNF n} {c : TC0SubExp.Clause n} {d s : ℕ},
+2026-12-28T06:10:09.3337649Z   1 ≤ d →
+2026-12-28T06:10:09.3338187Z     TC0SubExp.PTK.Derives (F ++ c.negUnits).hyps d s TC0SubExp.Sequent.empty →
+2026-12-28T06:10:09.3340329Z       TC0SubExp.PTK.Derives F.hyps d (s * (4 * List.length c + 16)) c.toSequent
+2026-12-28T06:10:09.3342355Z TC0SubExp.Challenge.thm_main_derivation : ∃ C₀ C,
+2026-12-28T06:10:09.3344377Z   ∀ (n : ℕ) (F : TC0SubExp.CNF n) (c : TC0SubExp.Clause n),
+2026-12-28T06:10:09.3346214Z     F.Entails c →
+2026-12-28T06:10:09.3346397Z       ∃ s,
+2026-12-28T06:10:09.3348078Z         TC0SubExp.PTK.Derives F.hyps 4546 s c.toSequent ∧
+2026-12-28T06:10:09.3352300Z           ↑s ≤
+2026-12-28T06:10:09.3354424Z               2 ^ (↑C₀ * TC0SubExp.sparseExponent (F ++ c.negUnits).numLits) * (↑(F ++ c.negUnits).encLength + 2) ^ C₀ ∧
+2026-12-28T06:10:09.3356427Z             ∀ (k : ℕ),
+2026-12-28T06:10:09.3358450Z               (F ++ c.negUnits).width ≤ k →
+2026-12-28T06:10:09.3359111Z                 ↑s ≤ 2 ^ (↑(C k) * TC0SubExp.g k n) * (↑(F ++ c.negUnits).encLength + 2) ^ C k
+2026-12-28T06:10:09.3366020Z TC0SubExp.Challenge.thm_uniform_sized : ∃ M C₀ C,
+2026-12-28T06:10:09.3368185Z   (∀ (i : M.tm.K), Finite (M.tm.Γ i)) ∧
+2026-12-28T06:10:09.3370136Z     ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3372188Z       ¬F.Satisfiable →
+2026-12-28T06:10:09.3373704Z         ∃ π t,
+2026-12-28T06:10:09.3373982Z           π.depth ≤ 4546 ∧
+2026-12-28T06:10:09.3375847Z             TC0SubExp.Uniform.OutputsWithin M (TC0SubExp.Uniform.encCNF F) (TC0SubExp.Uniform.encProof π.lines) t ∧
+2026-12-28T06:10:09.3377750Z               ↑t ≤ TC0SubExp.Uniform.sizeBound C₀ F ∧
+2026-12-28T06:10:09.3380036Z                 ↑π.size ≤ TC0SubExp.Uniform.sizeBound C₀ F ∧
+2026-12-28T06:10:09.3382167Z                   ∀ (k : ℕ),
+2026-12-28T06:10:09.3384386Z                     F.width ≤ k → ↑t ≤ TC0SubExp.Uniform.widthBound C k F ∧ ↑π.size ≤ TC0SubExp.Uniform.widthBound C k F
+2026-12-28T06:10:09.3384954Z TC0SubExp.Challenge.thm_uniform : TC0SubExp.Uniform.UniformMainTheorem
+2026-12-28T06:10:09.3387079Z TC0SubExp.Challenge.thm_uniform_A : ∃ M C,
+2026-12-28T06:10:09.3388925Z   (∀ (i : M.tm.K), Finite (M.tm.Γ i)) ∧
+2026-12-28T06:10:09.3390850Z     ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3392570Z       ¬F.Satisfiable →
+2026-12-28T06:10:09.3392803Z         ∃ π t,
+2026-12-28T06:10:09.3394683Z           π.depth ≤ 4546 ∧
+2026-12-28T06:10:09.3398319Z             TC0SubExp.Uniform.OutputsWithin M (TC0SubExp.Uniform.encCNF F) (TC0SubExp.Uniform.encProof π.lines) t ∧
+2026-12-28T06:10:09.3398911Z               ↑t ≤ 2 ^ (↑C * TC0SubExp.sparseExponent F.numLits) * (↑F.encLength + 2) ^ C ∧
+2026-12-28T06:10:09.3399390Z                 ↑π.size ≤ 2 ^ (↑C * TC0SubExp.sparseExponent F.numLits) * (↑F.encLength + 2) ^ C
+2026-12-28T06:10:09.3400914Z TC0SubExp.Challenge.thm_uniform_B : ∃ M,
+2026-12-28T06:10:09.3401182Z   (∀ (i : M.tm.K), Finite (M.tm.Γ i)) ∧
+2026-12-28T06:10:09.3402564Z     ∀ (k : ℕ),
+2026-12-28T06:10:09.3405345Z       ∃ C f,
+2026-12-28T06:10:09.3405673Z         (f =o[Filter.atTop] fun n => ↑n) ∧
+2026-12-28T06:10:09.3407573Z           ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3409343Z             F.width ≤ k →
+2026-12-28T06:10:09.3411041Z               ¬F.Satisfiable →
+2026-12-28T06:10:09.3413177Z                 ∃ π t,
+2026-12-28T06:10:09.3414917Z                   π.depth ≤ 4546 ∧
+2026-12-28T06:10:09.3415464Z                     TC0SubExp.Uniform.OutputsWithin M (TC0SubExp.Uniform.encCNF F) (TC0SubExp.Uniform.encProof π.lines)
+2026-12-28T06:10:09.3417326Z                         t ∧
+2026-12-28T06:10:09.3419158Z                       ↑t ≤ 2 ^ f n * (↑F.encLength + 2) ^ C ∧ ↑π.size ≤ 2 ^ f n * (↑F.encLength + 2) ^ C
+2026-12-28T06:10:09.3421244Z TC0SubExp.Challenge.thm_main : TC0SubExp.MainTheorem
+2026-12-28T06:10:09.3422954Z TC0SubExp.Challenge.thm_main_explicit : ∀ (k : ℕ),
+2026-12-28T06:10:09.3424761Z   2 ≤ k →
+2026-12-28T06:10:09.3425063Z     ∃ D C Cs,
+2026-12-28T06:10:09.3426876Z       ∀ (n : ℕ) (F : TC0SubExp.CNF n),
+2026-12-28T06:10:09.3429145Z         F.width ≤ k →
+2026-12-28T06:10:09.3430924Z           ¬F.Satisfiable →
+2026-12-28T06:10:09.3432695Z             ∃ π,
+2026-12-28T06:10:09.3434553Z               π.depth ≤ D ∧
+2026-12-28T06:10:09.3434939Z                 ↑π.size ≤ 2 ^ (↑C * TC0SubExp.g k n) * (↑F.encLength + 2) ^ C ∧
+2026-12-28T06:10:09.3437126Z                   ∀ (Δ : ℕ),
+2026-12-28T06:10:09.3458740Z                     F.maxOcc ≤ Δ → ↑π.size ≤ 2 ^ (↑(Cs Δ) * TC0SubExp.sparseExponent n) * (↑F.encLength + 2) ^ Cs Δ
+2026-12-28T06:10:09.3460873Z TC0SubExp.Challenge.lem_A_top : ∀ (D : ℕ), TC0SubExp.Kernel.opA D D = TC0SubExp.Kernel.tau Finset.univ
+2026-12-28T06:10:09.4213973Z ##[group]Run cd work/proj/"tc0-subexp"; O=.lake/build/lib/lean
+2026-12-28T06:10:09.4214407Z [36;1mcd work/proj/"tc0-subexp"; O=.lake/build/lib/lean[0m
+2026-12-28T06:10:09.4215265Z [36;1mprintf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > NegA.lean[0m
+2026-12-28T06:10:09.4216348Z [36;1mprintf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > NegImportA.lean[0m
+2026-12-28T06:10:09.4216797Z [36;1mlake env lean -R . -o $O/NegA.olean NegA.lean[0m
+2026-12-28T06:10:09.4217210Z [36;1mlake env lean -R . -o $O/NegImportA.olean NegImportA.lean[0m
+2026-12-28T06:10:09.4217568Z [36;1mset +e[0m
+2026-12-28T06:10:09.4218200Z [36;1mecho "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-28T06:10:09.4218982Z [36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-28T06:10:09.4250824Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T06:10:09.4251102Z env:
+2026-12-28T06:10:09.4251340Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T06:10:09.4251603Z ##[endgroup]
+2026-12-28T06:10:13.2336191Z ### leanchecker NegImportA (expect 0)
+2026-12-28T06:10:22.9915432Z exit: 0
+2026-12-28T06:10:22.9915723Z ### leanchecker --fresh NegImportA (expect non-zero)
+2026-12-28T06:11:34.5186863Z but it is expected to have type
+2026-12-28T06:11:34.5187213Z   False
+2026-12-28T06:11:34.5247105Z exit: 1
+2026-12-28T06:11:34.5289033Z ##[group]Run cd work/proj/"tc0-subexp"
+2026-12-28T06:11:34.5289335Z [36;1mcd work/proj/"tc0-subexp"[0m
+2026-12-28T06:11:34.5289548Z [36;1mset +e[0m
+2026-12-28T06:11:34.5289735Z [36;1mif [ -n "$SKIP_FRESH" ]; then[0m
+2026-12-28T06:11:34.5290075Z [36;1m  case "$SKIP_FRESH" in *[!0-9]*) echo "skip_fresh must be a numeric run id"; exit 1;; esac[0m
+2026-12-28T06:11:34.5290649Z [36;1m  echo "### leanchecker --fresh AuditGeneric SKIPPED: passed in earlier run $SKIP_FRESH (same inputs; check that run's log)"; exit 0[0m
+2026-12-28T06:11:34.5291083Z [36;1mfi[0m
+2026-12-28T06:11:34.5291305Z [36;1mecho "### leanchecker --fresh AuditGeneric"[0m
+2026-12-28T06:11:34.5291874Z [36;1m/usr/bin/time -v lake env leanchecker --fresh AuditGeneric 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6[0m
+2026-12-28T06:11:34.5292432Z [36;1mrc=${PIPESTATUS[0]}; echo "exit: $rc"[0m
+2026-12-28T06:11:34.5292822Z [36;1m# 2026-12-25 reviewer: a non-zero --fresh exit must fail the step, not only be echoed.[0m
+2026-12-28T06:11:34.5293209Z [36;1m[ "$rc" = 0 ] || { echo "LEANCHECKER --fresh FAILED"; exit 1; }[0m
+2026-12-28T06:11:34.5324494Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T06:11:34.5324780Z env:
+2026-12-28T06:11:34.5325012Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T06:11:34.5325282Z   SKIP_FRESH: 
+2026-12-28T06:11:34.5325457Z ##[endgroup]
+2026-12-28T06:11:34.5378229Z ### leanchecker --fresh AuditGeneric
+2026-12-28T06:42:53.3247382Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:18.78
+2026-12-28T06:42:53.3247762Z 	Maximum resident set size (kbytes): 9993196
+2026-12-28T06:42:53.3252207Z exit: 0
+2026-12-28T06:42:53.3302742Z ##[group]Run cd work/proj/"tc0-subexp"
+2026-12-28T06:42:53.3303126Z [36;1mcd work/proj/"tc0-subexp"[0m
+2026-12-28T06:42:53.3303446Z [36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+2026-12-28T06:42:53.3303817Z [36;1mN=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin[0m
+2026-12-28T06:42:53.3304088Z [36;1mset +e[0m
+2026-12-28T06:42:53.3306309Z [36;1m/usr/bin/time -v lake env $X AuditGeneric -- TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top > main.ndjson 2> export_time.txt[0m
+2026-12-28T06:42:53.3309326Z [36;1mecho "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt | grep -v -E "Exit status|Page size" || true[0m
+2026-12-28T06:42:53.3309844Z [36;1mls -la main.ndjson; sha256sum main.ndjson[0m
+2026-12-28T06:42:53.3310243Z [36;1m# Coverage check (added 2026-12-17 after a reviewer noted near-identical decl counts across audits):[0m
+2026-12-28T06:42:53.3310761Z [36;1m# the export must contain each requested theorem's last name component and the project namespace.[0m
+2026-12-28T06:42:53.3311182Z [36;1mecho "### export coverage (each count must be >= 1)"[0m
+2026-12-28T06:42:53.3313402Z [36;1mfor t in TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top; do echo "COVER ${t##*.}: $(grep -c "\"${t##*.}\"" main.ndjson)"; done[0m
+2026-12-28T06:42:53.3317477Z [36;1mfor t in TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top; do echo "COVER ns ${t%%.*}: $(grep -c "\"${t%%.*}\"" main.ndjson)"; break; done[0m
+2026-12-28T06:42:53.3319961Z [36;1mecho "lines in export: $(wc -l < main.ndjson)"[0m
+2026-12-28T06:42:53.3320358Z [36;1m# Record-level check (added 2026-12-17, reviewer H1): each requested full name must carry a thm/def[0m
+2026-12-28T06:42:53.3320858Z [36;1m# record in the export, not merely appear as a name string (e.g. as prefix of Foo.bar.proof_1).[0m
+2026-12-28T06:42:53.3323424Z [36;1mpython3 $GITHUB_WORKSPACE/lab/tools/export_coverage.py main.ndjson TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top; RC_cov=$?; echo "record check exit: $RC_cov"[0m
+2026-12-28T06:42:53.3325745Z [36;1mlake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson[0m
+2026-12-28T06:42:53.3326296Z [36;1m# Targeted mutation control (added 2026-12-18): first requested theorem gets the second one's proof term,[0m
+2026-12-28T06:42:53.3326822Z [36;1m# one line changed in the audited export; nanoda must reject it. Skipped if fewer than 2 theorems.[0m
+2026-12-28T06:42:53.3329182Z [36;1mset -- TC0SubExp.Challenge.thm_main_strong_depth TC0SubExp.Challenge.thm_ptk_sound_derivation TC0SubExp.Challenge.thm_ptk_sound TC0SubExp.Challenge.thm_size TC0SubExp.Challenge.thm_width TC0SubExp.Challenge.thm_main_strong TC0SubExp.Challenge.thm_g_little_o TC0SubExp.Challenge.cor_occ TC0SubExp.Challenge.cor_linear TC0SubExp.Challenge.thm_main_strong_occurring TC0SubExp.Challenge.cor_csp TC0SubExp.Challenge.cor_derive_unsat TC0SubExp.Challenge.cor_derive_transfer TC0SubExp.Challenge.thm_main_derivation TC0SubExp.Challenge.thm_uniform_sized TC0SubExp.Challenge.thm_uniform TC0SubExp.Challenge.thm_uniform_A TC0SubExp.Challenge.thm_uniform_B TC0SubExp.Challenge.thm_main TC0SubExp.Challenge.thm_main_explicit TC0SubExp.Challenge.lem_A_top[0m
+2026-12-28T06:42:53.3331188Z [36;1mFILES="main neg"[0m
+2026-12-28T06:42:53.3331386Z [36;1mif [ $# -ge 2 ]; then[0m
+2026-12-28T06:42:53.3331740Z [36;1m  python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$1" "$2"; rc=$?[0m
+2026-12-28T06:42:53.3332285Z [36;1m  if [ $rc -ne 0 ]; then python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$2" "$1"; rc=$?; fi[0m
+2026-12-28T06:42:53.3332698Z [36;1m  echo "mutate exit: $rc"[0m
+2026-12-28T06:42:53.3333029Z [36;1m  if [ $rc -eq 0 ] && [ "$(wc -l < mut.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="main neg mut"; fi[0m
+2026-12-28T06:42:53.3333406Z [36;1melse echo "MUTATE skipped: fewer than 2 theorems"; fi[0m
+2026-12-28T06:42:53.3333844Z [36;1m# Headline mutation (added 2026-12-20): first requested theorem gets the proof term of the nearest EARLIER[0m
+2026-12-28T06:42:53.3334370Z [36;1m# thm record with the same levelParams and a different type (often a Mathlib lemma), so the headline[0m
+2026-12-28T06:42:53.3334859Z [36;1m# theorem itself is mutation-tested even when it is the earliest or only audited theorem.[0m
+2026-12-28T06:42:53.3335407Z [36;1mpython3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson muta.ndjson "$1" auto > muta-log.txt 2>&1; rc=$?[0m
+2026-12-28T06:42:53.3335849Z [36;1mcat muta-log.txt; echo "mutate auto exit: $rc"[0m
+2026-12-28T06:42:53.3336205Z [36;1mif [ $rc -eq 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="$FILES muta"[0m
+2026-12-28T06:42:53.3336718Z [36;1m  # Ported 2026-12-22 from audit-element-distinctness-nanoda-v2.yml (ED reviewer High, 2026-12-21): a later[0m
+2026-12-28T06:42:53.3337282Z [36;1m  # declaration may unfold the mutated headline proof, so a muta rejection need not be attributed to the target.[0m
+2026-12-28T06:42:53.3337955Z [36;1m  # mutt = muta truncated right after the target record; maint = the same prefix unmutated (must PASS).[0m
+2026-12-28T06:42:53.3338477Z [36;1m  # Every declaration before the target is identical in both and cannot refer to it, so a clean mutt[0m
+2026-12-28T06:42:53.3339048Z [36;1m  # rejection with maint passing comes from checking the target itself.[0m
+2026-12-28T06:42:53.3339513Z [36;1m  # Reviewer 2026-12-22: take the line from prefix_check.py (no regex on the name), which also checks that no[0m
+2026-12-28T06:42:53.3340027Z [36;1m  # earlier record refers to the target and that exactly one declaration record carries its name.[0m
+2026-12-28T06:42:53.3340582Z [36;1m  python3 $GITHUB_WORKSPACE/lab/tools/prefix_check.py main.ndjson "$1" > prefix.txt 2>&1; RC_prefix=$?; cat prefix.txt[0m
+2026-12-28T06:42:53.3341169Z [36;1m  TL=$(grep -oE "^TARGET_LINE=[0-9]+$" prefix.txt | cut -d= -f2); PD=$(grep -oE "^PREFIX_DECLS=[0-9]+$" prefix.txt | cut -d= -f2)[0m
+2026-12-28T06:42:53.3341695Z [36;1m  if [ -n "$TL" ]; then head -n "$TL" muta.ndjson > mutt.ndjson; head -n "$TL" main.ndjson > maint.ndjson[0m
+2026-12-28T06:42:53.3342223Z [36;1m    DL=$(diff maint.ndjson mutt.ndjson | grep -E "^[0-9]+c[0-9]+$" | tr '\n' ' '); ND=$(diff maint.ndjson mutt.ndjson | grep -c '^<')[0m
+2026-12-28T06:42:53.3342904Z [36;1m    echo "mutt/maint: truncated to $TL of $(wc -l < main.ndjson) lines; lines differing: $ND (diff hunks: $DL)"[0m
+2026-12-28T06:42:53.3343370Z [36;1m    FILES="$FILES maint mutt"; else echo "mutt: target line not found, not run"; fi[0m
+2026-12-28T06:42:53.3343682Z [36;1mfi[0m
+2026-12-28T06:42:53.3343854Z [36;1mfor f in $FILES; do[0m
+2026-12-28T06:42:53.3344837Z [36;1m  printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json[0m
+2026-12-28T06:42:53.3345957Z [36;1m  # 2026-12-19 reviewer: for the mutation run use 1 thread + backtrace so the failing caller is visible.[0m
+2026-12-28T06:42:53.3346571Z [36;1m  case $f in mut|muta|mutt|maint) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac[0m
+2026-12-28T06:42:53.3347025Z [36;1m  touch pp-$f.txt[0m
+2026-12-28T06:42:53.3347347Z [36;1m  case $f in mut|muta|mutt) TO="timeout 30m";; *) TO="";; esac   # defeq donors could unfold for hours[0m
+2026-12-28T06:42:53.3347916Z [36;1m  echo "### nanoda $f"; $TO /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?[0m
+2026-12-28T06:42:53.3348710Z [36;1m  grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; case $f in mut|muta|mutt) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"[0m
+2026-12-28T06:42:53.3349387Z [36;1m  eval "RC_$f=$rc"[0m
+2026-12-28T06:42:53.3349575Z [36;1mdone[0m
+2026-12-28T06:42:53.3349882Z [36;1m# Loud verdicts (reviewer M2, 2026-12-18): main must pass, controls must be rejected.[0m
+2026-12-28T06:42:53.3350253Z [36;1m[ "$RC_main" = 0 ] || echo "NANODA MAIN FAILED"[0m
+2026-12-28T06:42:53.3350545Z [36;1m[ "$RC_neg" != 0 ] || echo "NEGATIVE CONTROL ACCEPTED (bad)"[0m
+2026-12-28T06:42:53.3351094Z [36;1mif [ -n "${RC_mut+x}" ]; then [ "$RC_mut" != 0 ] && echo "MUTATION CONTROL rejected (good; check panic site is def_eq/type check)" || echo "MUTATION CONTROL ACCEPTED (bad)"; fi[0m
+2026-12-28T06:42:53.3351727Z [36;1m# Reviewer 2026-12-20: a non-zero exit alone is NOT a pass (OOM, stack overflow, a later declaration[0m
+2026-12-28T06:42:53.3352231Z [36;1m# unfolding the target's proof...). Count it only if the backtrace shows the value-vs-type def_eq check.[0m
+2026-12-28T06:42:53.3353197Z [36;1mif [ -n "${RC_muta+x}" ]; then [ "$RC_muta" != 0 ] && echo "HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the value-vs-type def_eq check)" || echo "HEADLINE MUTATION CONTROL ACCEPTED (bad, or donor type defeq to target: retry with another donor)"; else echo "HEADLINE MUTATION CONTROL NOT RUN"; fi[0m
+2026-12-28T06:42:53.3354376Z [36;1mecho "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero."[0m
+2026-12-28T06:42:53.3355020Z [36;1m# GATE block (ported 2026-12-22, tightened after review the same day). A mutant counts as rejected only with[0m
+2026-12-28T06:42:53.3355523Z [36;1m# exit 101 and the panic line itself at tc.rs:1006 followed by the def_eq assertion message.[0m
+2026-12-28T06:42:53.3356014Z [36;1m# The headline controls (muta, maint, mutt) are REQUIRED; `mut` is optional (needs >= 2 theorems).[0m
+2026-12-28T06:42:53.3356545Z [36;1mclean() { [ "$2" = 101 ] && grep -A1 -E "panicked at src/tc\.rs:1006:[0-9]+:" "$1" | grep -q "^assertion failed: self\.def_eq"; }[0m
+2026-12-28T06:42:53.3356917Z [36;1mok=1[0m
+2026-12-28T06:42:53.3357184Z [36;1m[ "$RC_cov" = 0 ] || { echo "GATE: record coverage not OK (exit $RC_cov)"; ok=0; }[0m
+2026-12-28T06:42:53.3357627Z [36;1m[ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }[0m
+2026-12-28T06:42:53.3358100Z [36;1m[ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }[0m
+2026-12-28T06:42:53.3358480Z [36;1m[ "${RC_prefix:-x}" = 0 ] && echo "GATE prefix: OK" || { echo "GATE prefix: FAILED or not run"; ok=0; }[0m
+2026-12-28T06:42:53.3359060Z [36;1m[ -n "${TL:-}" ] && [ "${ND:-x}" = 1 ] && [ "$DL" = "${TL}c${TL} " ] && echo "GATE diff: only line $TL differs" || { echo "GATE diff: NOT exactly line ${TL:-?} (got '${DL:-}')"; ok=0; }[0m
+2026-12-28T06:42:53.3359546Z [36;1mif [ -n "${RC_maint+x}" ] && [ "$RC_maint" = 0 ]; then[0m
+2026-12-28T06:42:53.3359902Z [36;1m  MC=$(grep -oE "^Checked [0-9]+ declarations" nanoda-maint.out | grep -oE "[0-9]+")[0m
+2026-12-28T06:42:53.3360471Z [36;1m  [ "$MC" = "$PD" ] && echo "GATE maint: PASSED, checked $MC = $PD prefix records" || { echo "GATE maint: passed but checked '$MC' != $PD prefix records"; ok=0; }[0m
+2026-12-28T06:42:53.3361017Z [36;1melse echo "GATE maint: FAILED or not run (exit ${RC_maint:-none})"; ok=0; fi[0m
+2026-12-28T06:42:53.3361330Z [36;1mfor f in mut muta mutt; do[0m
+2026-12-28T06:42:53.3361557Z [36;1m  if [ -f nanoda-$f.out ]; then[0m
+2026-12-28T06:42:53.3361774Z [36;1m    eval "r=\$RC_$f"[0m
+2026-12-28T06:42:53.3362215Z [36;1m    if clean nanoda-$f.out "$r"; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi[0m
+2026-12-28T06:42:53.3362710Z [36;1m  elif [ $f = mut ]; then echo "GATE mut: not run (optional)"[0m
+2026-12-28T06:42:53.3363015Z [36;1m  else echo "GATE $f: not run (required)"; ok=0; fi[0m
+2026-12-28T06:42:53.3363257Z [36;1mdone[0m
+2026-12-28T06:42:53.3363456Z [36;1m[ $ok = 1 ] || { echo "GATE: FAILED"; exit 1; }[0m
+2026-12-28T06:42:53.3395961Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T06:42:53.3396236Z env:
+2026-12-28T06:42:53.3396454Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-28T06:42:53.3396750Z ##[endgroup]
+2026-12-28T06:43:47.6603171Z export exit: 0
+2026-12-28T06:43:47.6616718Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:54.31
+2026-12-28T06:43:47.6617019Z 	Maximum resident set size (kbytes): 9009928
+2026-12-28T06:43:47.6659364Z 	Signals delivered: 0
+2026-12-28T06:43:47.6737189Z -rw-r--r-- 1 runner runner 1081041928 Dec 28 06:43 main.ndjson
+2026-12-28T06:43:48.3762126Z 4d3b6e5df0f2363e67e73d355c8d8ed9d4bc35fc1c4220c6a5cb1dd68ad12913  main.ndjson
+2026-12-28T06:43:48.3766870Z ### export coverage (each count must be >= 1)
+2026-12-28T06:43:48.6651852Z COVER thm_main_strong_depth: 1
+2026-12-28T06:43:48.9432190Z COVER thm_ptk_sound_derivation: 1
+2026-12-28T06:43:49.3112168Z COVER thm_ptk_sound: 1
+2026-12-28T06:43:49.8150296Z COVER thm_size: 1
+2026-12-28T06:43:50.2831839Z COVER thm_width: 1
+2026-12-28T06:43:50.6368426Z COVER thm_main_strong: 1
+2026-12-28T06:43:50.9932878Z COVER thm_g_little_o: 1
+2026-12-28T06:43:51.5119244Z COVER cor_occ: 1
+2026-12-28T06:43:51.9722529Z COVER cor_linear: 1
+2026-12-28T06:43:52.2481780Z COVER thm_main_strong_occurring: 1
+2026-12-28T06:43:52.8083819Z COVER cor_csp: 1
+2026-12-28T06:43:53.1400997Z COVER cor_derive_unsat: 1
+2026-12-28T06:43:53.4476709Z COVER cor_derive_transfer: 1
+2026-12-28T06:43:53.7657269Z COVER thm_main_derivation: 1
+2026-12-28T06:43:54.0873438Z COVER thm_uniform_sized: 1
+2026-12-28T06:43:54.5038939Z COVER thm_uniform: 1
+2026-12-28T06:43:54.8631620Z COVER thm_uniform_A: 1
+2026-12-28T06:43:55.2231799Z COVER thm_uniform_B: 1
+2026-12-28T06:43:55.7405691Z COVER thm_main: 1
+2026-12-28T06:43:56.0700360Z COVER thm_main_explicit: 1
+2026-12-28T06:43:56.5535608Z COVER lem_A_top: 1
+2026-12-28T06:43:57.0528029Z COVER ns TC0SubExp: 1451
+2026-12-28T06:43:57.1612480Z lines in export: 20125174
+2026-12-28T06:44:26.4080714Z RECORD scan: 436854 names, 76943 declaration records
+2026-12-28T06:44:26.4081182Z RECORD TC0SubExp.Challenge.thm_main_strong_depth: thm
+2026-12-28T06:44:26.4081504Z RECORD TC0SubExp.Challenge.thm_ptk_sound_derivation: thm
+2026-12-28T06:44:26.4082254Z RECORD TC0SubExp.Challenge.thm_ptk_sound: thm
+2026-12-28T06:44:26.4082521Z RECORD TC0SubExp.Challenge.thm_size: thm
+2026-12-28T06:44:26.4082761Z RECORD TC0SubExp.Challenge.thm_width: thm
+2026-12-28T06:44:26.4083009Z RECORD TC0SubExp.Challenge.thm_main_strong: thm
+2026-12-28T06:44:26.4083270Z RECORD TC0SubExp.Challenge.thm_g_little_o: thm
+2026-12-28T06:44:26.4083507Z RECORD TC0SubExp.Challenge.cor_occ: thm
+2026-12-28T06:44:26.4083752Z RECORD TC0SubExp.Challenge.cor_linear: thm
+2026-12-28T06:44:26.4084022Z RECORD TC0SubExp.Challenge.thm_main_strong_occurring: thm
+2026-12-28T06:44:26.4084291Z RECORD TC0SubExp.Challenge.cor_csp: thm
+2026-12-28T06:44:26.4084534Z RECORD TC0SubExp.Challenge.cor_derive_unsat: thm
+2026-12-28T06:44:26.4084811Z RECORD TC0SubExp.Challenge.cor_derive_transfer: thm
+2026-12-28T06:44:26.4085080Z RECORD TC0SubExp.Challenge.thm_main_derivation: thm
+2026-12-28T06:44:26.4085347Z RECORD TC0SubExp.Challenge.thm_uniform_sized: thm
+2026-12-28T06:44:26.4085598Z RECORD TC0SubExp.Challenge.thm_uniform: thm
+2026-12-28T06:44:26.4085859Z RECORD TC0SubExp.Challenge.thm_uniform_A: thm
+2026-12-28T06:44:26.4086118Z RECORD TC0SubExp.Challenge.thm_uniform_B: thm
+2026-12-28T06:44:26.4086356Z RECORD TC0SubExp.Challenge.thm_main: thm
+2026-12-28T06:44:26.4086601Z RECORD TC0SubExp.Challenge.thm_main_explicit: thm
+2026-12-28T06:44:26.4086853Z RECORD TC0SubExp.Challenge.lem_A_top: thm
+2026-12-28T06:44:26.4087081Z RECORD coverage: OK
+2026-12-28T06:44:26.4280323Z record check exit: 0
+2026-12-28T06:44:28.2776941Z -rw-r--r-- 1 runner runner 2440 Dec 28 06:44 neg.ndjson
+2026-12-28T06:44:56.4526539Z MUTATE error: donor record (line 11111250) after target (line 11105185); its proof term may be undefined at the target. Swap target and donor.
+2026-12-28T06:45:24.5723434Z MUTATE error: different levelParams; rejection could be a universe error, not a type mismatch
+2026-12-28T06:45:24.5769083Z mutate exit: 2
+2026-12-28T06:45:57.4142977Z MUTATE auto donor: TC0SubExp.mainTheorem_width_depth (line 11104690)
+2026-12-28T06:45:57.4143759Z MUTATE TC0SubExp.Challenge.thm_main_strong_depth: line 11105185, value 10726194 -> 10725714 (donor TC0SubExp.mainTheorem_width_depth); types 10725745 vs 10725613; donor line 11104690
+2026-12-28T06:45:57.4144521Z MUTATE written: muta.ndjson, lines changed: 1, lines differing on re-read: 1
+2026-12-28T06:45:57.4145007Z mutate auto exit: 0
+2026-12-28T06:48:47.0523924Z PREFIX declaration records named TC0SubExp.Challenge.thm_main_strong_depth: [(11105185, 'thm')]
+2026-12-28T06:48:47.0542630Z TARGET_LINE=11105185
+2026-12-28T06:48:47.0545951Z PREFIX_DECLS=57182
+2026-12-28T06:48:47.0546288Z PREFIX const refs scanned before target: 126419 (must be > 0)
+2026-12-28T06:48:47.0559319Z PREFIX refs to target before its line: 0 (must be 0)
+2026-12-28T06:48:47.0576806Z PREFIX check: OK
+2026-12-28T06:48:53.8164426Z mutt/maint: truncated to 11105185 of 20125174 lines; lines differing: 1 (diff hunks: 11105185c11105185 )
+2026-12-28T06:48:53.8204730Z ### nanoda main
+2026-12-28T06:51:01.7746476Z Checked 76943 declarations with no errors
+2026-12-28T06:51:01.9969815Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-main.json"
+2026-12-28T06:51:01.9972187Z 	User time (seconds): 239.27
+2026-12-28T06:51:01.9974099Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:07.94
+2026-12-28T06:51:01.9975700Z 	Maximum resident set size (kbytes): 1734292
+2026-12-28T06:51:01.9976135Z exit: 0
+2026-12-28T06:51:01.9977623Z ### nanoda neg
+2026-12-28T06:51:01.9979690Z thread 'thread_0' (11167) panicked at src/tc.rs:1006:71:
+2026-12-28T06:51:01.9981206Z assertion failed: self.def_eq(u, v)
+2026-12-28T06:51:01.9983494Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-28T06:51:01.9983917Z Command exited with non-zero status 101
+2026-12-28T06:51:01.9985858Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+2026-12-28T06:51:01.9988598Z 	Maximum resident set size (kbytes): 3216
+2026-12-28T06:51:02.1477250Z exit: 101
+2026-12-28T06:51:02.1482518Z ### nanoda muta
+2026-12-28T06:53:17.2503991Z thread 'thread_0' (11179) panicked at src/tc.rs:1006:71:
+2026-12-28T06:53:17.2506910Z assertion failed: self.def_eq(u, v)
+2026-12-28T06:53:17.2509258Z stack backtrace:
+2026-12-28T06:53:17.2709062Z    0: __rustc::rust_begin_unwind
+2026-12-28T06:53:17.2711692Z thread 'thread_0' (11179) panicked at src/tc.rs:1006:71:
+2026-12-28T06:53:17.2714228Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-28T06:53:17.2714813Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:15.24
+2026-12-28T06:53:17.2717150Z 	Maximum resident set size (kbytes): 1448844
+2026-12-28T06:53:17.2719957Z exit: 101
+2026-12-28T06:53:17.2720398Z ### nanoda maint
+2026-12-28T06:55:13.9016411Z Checked 57182 declarations with no errors
+2026-12-28T06:55:13.9019842Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-maint.json"
+2026-12-28T06:55:13.9022566Z 	User time (seconds): 115.45
+2026-12-28T06:55:13.9032770Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:56.63
+2026-12-28T06:55:13.9033157Z 	Maximum resident set size (kbytes): 945012
+2026-12-28T06:55:13.9035571Z exit: 0
+2026-12-28T06:55:13.9073297Z ### nanoda mutt
+2026-12-28T06:57:14.2843889Z thread 'thread_0' (11222) panicked at src/tc.rs:1006:71:
+2026-12-28T06:57:14.2846441Z assertion failed: self.def_eq(u, v)
+2026-12-28T06:57:14.2847106Z stack backtrace:
+2026-12-28T06:57:14.2849512Z    0: __rustc::rust_begin_unwind
+2026-12-28T06:57:14.2866683Z thread 'thread_0' (11222) panicked at src/tc.rs:1006:71:
+2026-12-28T06:57:14.2867017Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-28T06:57:14.2882445Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.37
+2026-12-28T06:57:14.2883016Z 	Maximum resident set size (kbytes): 945000
+2026-12-28T06:57:14.2885571Z exit: 101
+2026-12-28T06:57:14.2887054Z HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the value-vs-type def_eq check)
+2026-12-28T06:57:14.2889981Z EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero.
+2026-12-28T06:57:14.2891000Z GATE prefix: OK
+2026-12-28T06:57:14.2893286Z GATE diff: only line 11105185 differs
+2026-12-28T06:57:14.2903781Z GATE maint: PASSED, checked 57182 = 57182 prefix records
+2026-12-28T06:57:14.2907921Z GATE mut: not run (optional)
+2026-12-28T06:57:14.2921006Z GATE muta: REJECTED at tc.rs:1006 def_eq (exit 101)
+2026-12-28T06:57:14.2935571Z GATE mutt: REJECTED at tc.rs:1006 def_eq (exit 101)
+2026-12-28T06:57:14.6306633Z Post job cleanup.
+2026-12-28T06:57:15.0011681Z [command]/usr/bin/git version
+2026-12-28T06:57:15.0121133Z git version 2.56.1
+2026-12-28T06:57:15.0169613Z Temporarily overriding HOME='/home/runner/work/_temp/3be1929c-3fc5-4458-a5f5-2de88362af66' before making global git config changes
+2026-12-28T06:57:15.0172151Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T06:57:15.0173068Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-28T06:57:15.0243013Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T06:57:15.0288145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T06:57:15.0834947Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T06:57:15.0868850Z http.https://github.com/.extraheader
+2026-12-28T06:57:15.0930749Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T06:57:15.0936293Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T06:57:15.1203927Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T06:57:15.1236842Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T06:57:15.1867720Z Cleaning up orphan processes
+2026-12-28T06:57:15.2275558Z Terminate orphan process: pid (4149) (bash)
+2026-12-28T06:57:15.3139046Z Terminate orphan process: pid (11233) (sleep)
+2026-12-28T06:57:15.3893743Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

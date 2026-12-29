@@ -36,12 +36,14 @@
       RECORD OK 35/35; 46,287 = nanoda; --fresh exit 0; headline cor_1_a26_implies_H at line 1,387,801/6,471,862, prefix
       17,705 records: maint pass, mutt/muta rejected at tc.rs:1006 def_eq; GATE all OK → audits/goel-exact-matching.md §4c.
       Reviewer: no Critical/High; Medium/Low wording fixes applied.
-- [ ] **TOP: read TC0 coverage rerun 52231378403** (audit-generic.yml, dispatched 2026-12-27 ~21:25 Pacific; repo shosonoda/lean-cs
-      cf28672, subdir tc0-subexp, build "Challenge Solution", import Solution, the 21 theorems with thm_main_strong_depth moved
-      FIRST so muta hits the headline; expected ~3–3.5 h: build ~1 h 53, --fresh ~42 min). Save log to results/tc0-cov-52231378403.log.
-      Theorem order differs from run 48408087181 (own workflow), so the export SHA may differ from 5a7d20d7…359f; if it differs,
-      that is not a finding — compare record counts instead. Check RECORD 21/21, nanoda count, PREFIX, GATE lines, maint = PREFIX_DECLS.
-      Watch for ENOSPC (export ~1 GB; mut/muta/mutt copies) and the 355-min limit. Record in audits/tc0-frege.md. Then Cruz, Ni.
+- [x] TC0 coverage rerun 52231378403 read 2026-12-28 Pacific: success (1 h 32 min; no ENOSPC); export 4d3b6e5d…2913 (differs from
+      §3's 5a7d20d7…359f, record count same 76,943 = nanoda); RECORD OK 21/21; --fresh exit 0 (31 min); headline thm_main_strong_depth
+      at line 11,105,185/20,125,174, prefix 57,182: maint pass, mutt/muta rejected at tc.rs:1006 def_eq; GATE OK → audits/tc0-frege.md §3c.
+      Reviewer: no Critical/High; Medium/Low fixes applied.
+- [ ] **TOP: read Cruz coverage rerun 52456169802** (audit-generic.yml, dispatched 2026-12-28 ~21:24 Pacific; same inputs as 48442211580
+      except headline ntime_subset_dspace_sqrtLog_general moved FIRST; expected ~1 h: build ~30 min, --fresh ~14 min). Save log to
+      results/cruz-cov-52456169802.log; check RECORD 11/11, 39,117 = nanoda, PREFIX, GATE, maint = PREFIX_DECLS. Record in
+      audits/cruz-ntime-dspace.md. Then Ni.
 - [ ] Tooling (reviewer Low, 2026-12-27): GATE diff should also check that only the `value` field of the target line changed
       (mutate_export.py rewrites the line via json.dumps). Add a field-level comparison to the gate.
 - [x] Nag TR26-167 triage DONE 2026-12-12 (audits/nag-near-cubic-wires.md): Lean artifact (devnag/near-cubic-wires
@@ -95,7 +97,7 @@
 - [ ] **Then (low priority, ~20–35 min runner time each, public repo so not billed; dispatch at most once per session):**
       rerun earlier audits through audit-generic.yml for record-level + mutation coverage of nanoda (now incl. mutt/maint +
       prefix_check + GATE, which fails the job on a missing headline control) — ED done (v2 workflow); UGC done 2026-12-25; Goel
-      done 2026-12-27; TC0 dispatched 2026-12-27; next Cruz, Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
+      done 2026-12-27; TC0 done 2026-12-28; Cruz dispatched 2026-12-28; next Ni (inputs in each audit file / LOG). UGC is Lean 4.34.1; ED used its own v2 workflow, so check
       audit-generic.yml's inputs fit before dispatching. Read the new "HEADLINE MUTATION CONTROL" line: count it only if
       the backtrace shows check_declar without an infer frame and the target is late in the export (else a later
       declaration may have unfolded it). If it is ACCEPTED, the donor type may be defeq to the target's: retry with

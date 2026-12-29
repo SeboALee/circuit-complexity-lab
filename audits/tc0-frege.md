@@ -99,6 +99,45 @@ Closes the "authors checked 92cd523, not the public commit" caveat for the state
 - Comparator's rejection of wrong statements and `sorry` was shown in our Cruz run 48450790948 (Lean
   v4.36.0-rc2), not on v4.35.0. Low risk, recorded.
 
+## 3c. nanoda coverage rerun (run 52231378403, 2026-12-28 UTC, audit-generic.yml)
+Purpose: show that nanoda's "Checked 76943 declarations" actually covers the audited theorems and would reject
+a wrong proof of the headline `thm_main_strong_depth` (same method as the ED/UGC/Goel/VP≠VNP reruns).
+Log: results/tc0-cov-52231378403.log (job 161519785407; conclusion success per `gh api` job metadata; 05:25–06:57 UTC, 1 h 32 min).
+- Inputs: shosonoda/lean-cs at cf28672a50f0681bf9e9778ab0750311274ba1e2 (checked out by full SHA), subdir
+  tc0-subexp, Lean 4.35.0 (eb6cafb7), `lake build Challenge Solution`, the same 21 theorems as §3 with
+  thm_main_strong_depth listed first. nanoda 7aa17cf, lean4export 5a9a355 (requested tag v4.35.0; §3 records only the tag).
+  Workflow at lab commit d11394b. No build cache was restored (cache miss); Mathlib from `lake exe cache get`.
+- Source scan: 17 `sorry` mentions in TC0SubExp/, 22 in comparator/ (= §3); this workflow's regex (lines starting with
+  `axiom`) lists 12 lines, all docstring/comment text on reading, vs 2 hits with §3's different regex; 1 native_decide hit (comment). Build: 9,578 jobs, 38 min 44 s, 9.5 GB peak RSS.
+- Axioms: all 21 theorems [propext, Classical.choice, Quot.sound], except cor_derive_unsat [propext, Quot.sound] (= §3).
+- Planted-false control: `leanchecker NegImportA` exit 0 (expected), `--fresh NegImportA` exit 1 (rejected, expected).
+- `leanchecker --fresh AuditGeneric` (full closure): exit 0, 31 min 19 s (second independent pass; §3 had 42 min).
+- Export: 1,081,041,928 bytes, sha256 4d3b6e5d…2913, 20,125,174 lines. Differs from §3's 1,080,157,431 bytes /
+  5a7d20d7…359f. The theorems were passed in a different order (per the dispatch note in NEXT.md, 2026-12-27: headline moved first;
+  §3's order is not recorded here) and by a different workflow, a plausible
+  cause of a different byte stream; not verified: we did not diff the two exports, so the 884,497-byte difference is
+  unexplained. Not a finding by itself. The record count is
+  the same: **76,943 declaration records, = nanoda's "Checked 76943 declarations with no errors"** (exit 0, 2 min 8 s), as in §3.
+- RECORD coverage OK: each of the 21 names has a `thm` declaration record in the export.
+- NegA (planted false theorem) export: nanoda panicked at tc.rs:1006:71 `self.def_eq(u, v)`, exit 101 (rejected).
+- Pairwise `mut` control not run (optional): first donor is later in the export, swapped pair has different
+  universe parameters, so the tool refused both (by design).
+- **Headline mutation:** auto donor TC0SubExp.mainTheorem_width_depth (line 11,104,690, earlier, different type id
+  10725613 vs target type 10725745); target thm_main_strong_depth at line 11,105,185 of 20,125,174; one line changed.
+  prefix_check: 126,419 constant references before the target, 0 to the target; PREFIX_DECLS = 57,182.
+  maint (unmutated prefix through the target line): "Checked 57182 declarations with no errors", = PREFIX_DECLS.
+  mutt (same prefix with the mutated target): panic at tc.rs:1006:71 `self.def_eq(u, v)` with
+  `nanoda_lib::util::ExportFile::check_declar` in the backtrace, exit 101. muta (full mutated export): same panic, exit 101.
+  GATE lines: `GATE prefix: OK`, `GATE diff: only line 11105185 differs`, `GATE maint: PASSED, checked 57182 = 57182`, muta and
+  mutt `REJECTED at tc.rs:1006 def_eq (exit 101)`; no `GATE: FAILED` line and the job concluded success (via `gh api`), so the gate passed (inferred).
+- Reading: since maint and mutt differ only in the target line, and no earlier record refers to the target, the
+  mutt rejection comes from checking thm_main_strong_depth's value against its type. So nanoda type-checks the
+  headline record itself (and would reject this wrong proof term). This rests on the export being correct (shared
+  elaborator and lean4export with the Lean kernel run: "two kernels, shared inputs"); it is one mutant, not a proof
+  that nanoda rejects every wrong term; the other 20 theorems got no mutation control here.
+- Verdict unchanged: **confirmed as formally stated** (Lean --fresh twice, nanoda with record-level and headline
+  mutation coverage), with the size caveats of §2. The mathematics is a candidate for expert review, not peer reviewed.
+
 ## 4. Significance
 Proof complexity: bounded-depth threshold Frege refutations of every unsatisfiable CNF of size
 2^O(L / log log L). Upper bound (proofs exist), not a lower bound; does not separate anything.
