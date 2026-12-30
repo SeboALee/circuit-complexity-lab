@@ -63,7 +63,7 @@ included in our replay.
 - Controls: `leanchecker NegImportA` exit 0; `leanchecker --fresh NegImportA` exit 1. OK.
 - **`leanchecker --fresh AuditGeneric`** (full closure of all 11, Lean v4.36.0-rc2 kernel):
   exit 0, 13 min 52 s.
-- **nanoda** @7aa17cf6 on the lean4export (lean4export at tag v4.36.0-rc2) of the 11 theorems:
+- **nanoda** @7aa17cf6 on the lean4export (lean4export: tag v4.36.0-rc2 requested but absent upstream, so master as of 2026-12-10, 26cd00e9; see §4c) of the 11 theorems:
   "Checked 39117 declarations with no errors", exit 0, unpermitted axioms a hard error.
   Control: panic `self.def_eq(u, v)`, exit 101, as expected.
 
@@ -82,6 +82,49 @@ included in our replay.
   the tool demonstrably rejects a wrong bound and a sorried proof in this setup.
 - Not covered by the configs: the PP/BP-time theorems in `CountingFinal.lean` other than the two
   in `comparator-general.json` (parity/mod/C=TIME versions); these were not in our scope.
+
+## Step 4c: nanoda coverage rerun (run 52456169802, 2026-12-28 Pacific, `audit-generic.yml`)
+Log: `results/cruz-cov-52456169802.log`. Job conclusion success (job metadata: started 05:24:37 UTC, completed
+06:09:00 UTC, 2026-12-29; about 44 min). Workflow at lab commit 3a672f3 (first run: c4a2245).
+- Inputs: same repo/commit (SeniorMars/ntime.dspace f2cdebc, subdir `lean`), Lean v4.36.0-rc2 (commit b35cb10),
+  nanoda 7aa17cf6, same set of 11 theorems (reviewer compared the sorted lists). Differences from run 48442211580:
+  theorem order (headline `ntime_subset_dspace_sqrtLog_general` listed FIRST; first run listed `ntime_decidable_sqrtLog`
+  first), label (`cruz-ntime-dspace-cov`, so a new cache key), workflow version (adds coverage, mutation and GATE steps),
+  and lean4export (next item). Cache miss; `lake build NtimeDspace` 9,402 jobs, 15 min 8 s.
+- **lean4export was not pinned in either run (correction found by the reviewer, 2026-12-29).** The tag
+  `refs/tags/v4.36.0-rc2` does not exist upstream: both logs show `fatal: couldn't find remote ref
+  refs/tags/v4.36.0-rc2` (this log line 216; first run line 122), after which the workflow silently fell back to
+  `refs/heads/master` while still printing "(requested refs/tags/v4.36.0-rc2)". `git ls-remote` of leanprover/lean4export
+  on 2026-12-29: the only v4.36 tag is v4.36.0-rc1 (df81913…), and HEAD is cd26dd8c…452b = this run's commit. So the
+  first run used master as of 2026-12-10 (26cd00e9…a717) and this run master as of 2026-12-28 (cd26dd8c…452b).
+  §4's "lean4export at tag v4.36.0-rc2" is corrected accordingly. The other saved run logs (AA, OSF, UGC, VP≠VNP, Goel,
+  TC0) show no such fallback; their tags exist. Workflow now prints a loud "TAG NOT FOUND" line on fallback.
+- Axioms: all 11 theorems [propext, Classical.choice, Quot.sound] (same as §4).
+- Controls: `leanchecker NegImportA` exit 0; `--fresh NegImportA` exit 1. `leanchecker --fresh AuditGeneric`
+  exit 0, 14 min 36 s (Lean kernel, full closure; first run 13 min 52 s).
+- Export: 356,778,480 bytes, sha256 19950dde…e15e, 6,805,580 lines. First run: 356,879,282 bytes, sha256
+  daee995e…0757. **Not byte-identical**; two known input differences (lean4export master commit, theorem order);
+  the files were not diffed, so the byte-level cause is not determined. nanoda main "Checked 39117 declarations with no
+  errors", exit 0, in both runs; in this run the RECORD scan also counts 39,117 declaration records (compared by hand,
+  not by a gate). RECORD coverage OK: all 11 targets are `thm` records.
+- NegA (False with a bogus proof): nanoda panic at tc.rs:1006:71 `self.def_eq(u, v)`, exit 101.
+- Headline control: auto donor `NtimeDspace.Crossing.generalSimulation` (line 5,750,112, earlier than the target,
+  type id 633194 vs the target's 5525062; value 5525069 -> 5525051). Target `ntime_subset_dspace_sqrtLog_general` at line 5,750,132 of
+  6,805,580. prefix_check: 58,786 const refs scanned before the target, 0 refer to it; PREFIX_DECLS 35,086.
+  maint (unmutated prefix up to and including the target line; PREFIX_DECLS counts
+  the target) "Checked 35086 declarations with no errors", exit 0 = PREFIX_DECLS. mutt (mutated prefix)
+  and muta (full mutated file) both panic at tc.rs:1006:71 `self.def_eq(u, v)`, exit 101, frame
+  `nanoda_lib::util::ExportFile::check_declar`. GATE diff: only line 5,750,132 differs (maint vs mutt).
+- Pairwise `mut` (optional): first order refused by the tool (donor after target), swapped order mutated
+  `ntime_decidable_sqrtLog` with the headline's proof term; rejected at tc.rs:1006 def_eq, exit 101.
+- GATE lines: prefix OK, diff OK, maint PASSED 35,086 = 35,086, mut/muta/mutt REJECTED at tc.rs:1006 def_eq; no
+  "GATE: FAILED" line, and the step succeeded.
+- Reading: nanoda's main pass now has record-level coverage of all 11 theorems, and the headline mutation shows that
+  nanoda actually checks the headline proof term against its type (attribution by the prefix argument: everything
+  before line 5,750,132 is identical in maint and mutt and does not refer to the target). This is one mutant, not a
+  proof of nanoda's soundness; the export (and elaborator) is shared with the Lean kernel run ("two kernels, shared
+  inputs"). The export differs from the first run's, so this run's nanoda result is about this export. The argument
+  assumes nanoda is deterministic (it runs single-threaded for these files).
 
 ## Literature (searched 2026-12-09)
 - Classical: Hopcroft–Paul–Valiant (JACM 1977) DTIME[t] ⊆ DSPACE[t/log t]; Williams (STOC 2025)
@@ -122,11 +165,13 @@ strong form and worth flagging to an expert; (c) n ≤ 1 edge case absorbed by c
   discharges it (n is trivially space-constructible).
 
 ## Verdict
-**Confirmed as formally stated** by our --fresh + nanoda replay and by `lake comparator
+**Confirmed as formally stated** by our --fresh + nanoda replay (nanoda coverage and headline
+mutation control added in §4c, run 52456169802) and by `lake comparator
 --paranoid` (six kernels, statement match, four negative controls rejected); no non-standard
 axioms. In plain words: in the cslib multitape model, Lean checks that nondeterministic time t
 (t(n) ≥ n) fits in deterministic space O(t/√log t), and that NTIME[n] is strictly smaller than
-DSPACE[n]; also PP-time and BPP-time versions. No errors found.
+DSPACE[n]; also PP-time and BPP-time versions. No errors found. The formal check is not a judgement of
+novelty or significance: the mathematics is a candidate for expert review.
 
 Caveats for a reader:
 1. This is a formal check, not a refereed paper. The proof builds on the Oct 2026 tensor-network

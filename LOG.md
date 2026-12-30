@@ -552,3 +552,21 @@
 - Dispatched once: Cruz coverage rerun 52456169802 (audit-generic.yml, headline ntime_subset_dspace_sqrtLog_general first; public repo,
   not billed; ~1 h). Result next session.
 - No Lean added to lean/. Not P vs NP: TC0-Frege refutation upper bounds do not bear on NP vs coNP or P vs NP.
+
+## 2026-12-29 ~21:21 Pacific / 2026-12-30 ~05:21 UTC (scheduled) — Track B: Cruz coverage read; lean4export pin finding
+- add_repo tool not available; used the existing clone (detached HEAD; reset to origin/main). Push result below.
+- Cruz run 52456169802 (success, ~44 min; log results/cruz-cov-52456169802.log): f2cdebc, Lean 4.36.0-rc2, cache miss, build 15 min;
+  axioms standard for all 11; NegImportA controls OK; `--fresh` exit 0 (14 min 36 s); export 356,778,480 bytes sha256 19950dde…e15e
+  (first run daee995e…0757; not byte-identical); RECORD OK 11/11, 39,117 records = nanoda "Checked 39117" (also 39,117 in the first
+  run); NegA rejected. Headline ntime_subset_dspace_sqrtLog_general (auto donor generalSimulation, earlier, different type) at line
+  5,750,132 of 6,805,580; prefix_check 0 refs to target; maint 35,086 = PREFIX_DECLS; mutt/muta rejected at tc.rs:1006 def_eq; pairwise
+  mut (swapped) rejected; GATE OK. → audits/cruz-ntime-dspace.md §4c. Verdict unchanged (confirmed as formally stated; mathematics a
+  candidate for expert review).
+- Reviewer (separate subagent): High — my "tag resolved to different commits" was wrong: tag v4.36.0-rc2 does not exist upstream
+  (both logs: `couldn't find remote ref`; ls-remote shows only v4.36.0-rc1), so both runs used lean4export master at their dates
+  (26cd00e9, cd26dd8c = current HEAD). I verified this; §4's "at tag v4.36.0-rc2" corrected. Other saved logs show no fallback.
+  Medium — "only change" overclaimed (label, workflow, lean4export also differ); "record count same in both runs" ambiguous. Low —
+  maint wording, donor value id, determinism assumption, "candidate for expert review" in verdict. All fixed.
+- Tooling: audit-generic.yml lean4export fallback now prints "LEAN4EXPORT TAG NOT FOUND … UNPINNED" (not yet run).
+- Not dispatched this session: Ni needs a fit check first (own bootstrap script; see NEXT.md).
+- No Lean added to lean/. Not P vs NP: NTIME[n] ⊊ DSPACE[n] is a time–space result and does not bear on P vs NP.

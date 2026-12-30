@@ -40,10 +40,16 @@
       §3's 5a7d20d7…359f, record count same 76,943 = nanoda); RECORD OK 21/21; --fresh exit 0 (31 min); headline thm_main_strong_depth
       at line 11,105,185/20,125,174, prefix 57,182: maint pass, mutt/muta rejected at tc.rs:1006 def_eq; GATE OK → audits/tc0-frege.md §3c.
       Reviewer: no Critical/High; Medium/Low fixes applied.
-- [ ] **TOP: read Cruz coverage rerun 52456169802** (audit-generic.yml, dispatched 2026-12-28 ~21:24 Pacific; same inputs as 48442211580
-      except headline ntime_subset_dspace_sqrtLog_general moved FIRST; expected ~1 h: build ~30 min, --fresh ~14 min). Save log to
-      results/cruz-cov-52456169802.log; check RECORD 11/11, 39,117 = nanoda, PREFIX, GATE, maint = PREFIX_DECLS. Record in
-      audits/cruz-ntime-dspace.md. Then Ni.
+- [x] Cruz coverage rerun 52456169802 read 2026-12-29 Pacific: success (44 min); RECORD OK 11/11; nanoda 39,117 (= RECORD scan);
+      --fresh exit 0 (14 min 36 s); headline at line 5,750,132/6,805,580, prefix 35,086: maint pass, mutt/muta rejected at tc.rs:1006
+      def_eq; GATE OK → audits/cruz-ntime-dspace.md §4c. Reviewer High (verified): lean4export tag v4.36.0-rc2 does NOT exist
+      upstream; both Cruz runs silently used master (26cd00e9 on 12-10, cd26dd8c on 12-28) → export not byte-identical. §4 corrected;
+      audit-generic.yml now prints "LEAN4EXPORT TAG NOT FOUND" on fallback (not yet run).
+- [ ] **TOP: Ni coverage rerun — fit check first.** Ni used its own audit-ni-primes.yml with the project's bootstrap script
+      (fetches anthropics/formal-math, eth-hamiltonicity; Lean 4.33.1, no lean4export tag v4.33.1 → first run used master 26cd00e9).
+      Check whether audit-generic.yml can run that bootstrap via `pre_build` (or add a bootstrap input), pass
+      lean4export_ref=26cd00e9aee06dffe313226ada0edafb58a717 explicitly (same as the first run), headline first, then dispatch once.
+      Inputs/hashes in audits/ni-prime-counting.md §4.
 - [ ] Tooling (reviewer Low, 2026-12-27): GATE diff should also check that only the `value` field of the target line changed
       (mutate_export.py rewrites the line via json.dumps). Add a field-level comparison to the gate.
 - [x] Nag TR26-167 triage DONE 2026-12-12 (audits/nag-near-cubic-wires.md): Lean artifact (devnag/near-cubic-wires

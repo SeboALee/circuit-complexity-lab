@@ -1,0 +1,663 @@
+﻿2026-12-29T05:24:37.9806497Z Current runner version: '2.338.2'
+2026-12-29T05:24:37.9832700Z ##[group]Runner Image Provisioner
+2026-12-29T05:24:37.9833622Z Hosted Compute Agent
+2026-12-29T05:24:37.9834176Z Version: 20261207.648
+2026-12-29T05:24:37.9835617Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T05:24:37.9836372Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T05:24:37.9837053Z Worker ID: {5e62d09f-5158-40a7-ad47-7b8bff41041d}
+2026-12-29T05:24:37.9837748Z Region: westus3
+2026-12-29T05:24:37.9838273Z Cloud: Azure
+2026-12-29T05:24:37.9838806Z ##[endgroup]
+2026-12-29T05:24:37.9840318Z ##[group]Operating System
+2026-12-29T05:24:37.9840958Z Ubuntu
+2026-12-29T05:24:37.9841493Z 26.04.1
+2026-12-29T05:24:37.9841977Z LTS
+2026-12-29T05:24:37.9842473Z ##[endgroup]
+2026-12-29T05:24:37.9843040Z ##[group]Runner Image
+2026-12-29T05:24:37.9843625Z Image: ubuntu-26.04
+2026-12-29T05:24:37.9844198Z Version: 20261214.36.1
+2026-12-29T05:24:37.9845775Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-29T05:24:37.9847238Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-29T05:24:37.9848149Z ##[endgroup]
+2026-12-29T05:24:37.9849219Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T05:24:37.9851800Z Contents: read
+2026-12-29T05:24:37.9852425Z Metadata: read
+2026-12-29T05:24:37.9852987Z ##[endgroup]
+2026-12-29T05:24:37.9855561Z Secret source: Actions
+2026-12-29T05:24:37.9856481Z Cache mode: write
+2026-12-29T05:24:37.9857411Z Prepare workflow directory
+2026-12-29T05:24:38.0266021Z Prepare all required actions
+2026-12-29T05:24:38.0338331Z Getting action download info
+2026-12-29T05:24:38.4459350Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-29T05:24:38.5539769Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-29T05:24:38.7106896Z Complete job name: audit
+2026-12-29T05:24:38.7924137Z ##[group]Run echo "label=cruz-ntime-dspace-cov repo=SeniorMars/ntime.dspace commit=f2cdebc43f851c1ed8f9d0d385b44f3b3293e926 subdir=lean"
+2026-12-29T05:24:38.7926336Z [36;1mecho "label=cruz-ntime-dspace-cov repo=SeniorMars/ntime.dspace commit=f2cdebc43f851c1ed8f9d0d385b44f3b3293e926 subdir=lean"[0m
+2026-12-29T05:24:38.7931542Z [36;1mecho "targets=NtimeDspace"; echo "imports=NtimeDspace.Cross.Theorem NtimeDspace.Cross.CountingFinal"; echo "theorems=NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general"[0m
+2026-12-29T05:24:38.7936704Z [36;1m# Large builds (openai/math) filled the 72 GB root disk and killed the runner (exit 143,[0m
+2026-12-29T05:24:38.7937893Z [36;1m# "No space left on device"). Remove preinstalled toolchains we never use.[0m
+2026-12-29T05:24:38.7939079Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \[0m
+2026-12-29T05:24:38.7940652Z [36;1m  /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \[0m
+2026-12-29T05:24:38.7941928Z [36;1m  /usr/lib/jvm /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules || true[0m
+2026-12-29T05:24:38.7942973Z [36;1msudo docker system prune --all --force >/dev/null 2>&1 || true[0m
+2026-12-29T05:24:38.7943920Z [36;1msudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true[0m
+2026-12-29T05:24:38.7945161Z [36;1m# The runner has ~8 GB RAM; big Mathlib files were OOM-killed (exit 143). Add swap on the[0m
+2026-12-29T05:24:38.7946151Z [36;1m# (now freed) root disk.[0m
+2026-12-29T05:24:38.7947634Z [36;1msudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true[0m
+2026-12-29T05:24:38.7948915Z [36;1mdf -h / /mnt || true[0m
+2026-12-29T05:24:38.7949498Z [36;1mdf -h /; nproc; free -g[0m
+2026-12-29T05:24:38.7981859Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:24:38.7983407Z env:
+2026-12-29T05:24:38.7984585Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:24:38.7985390Z ##[endgroup]
+2026-12-29T05:24:38.8123523Z label=cruz-ntime-dspace-cov repo=SeniorMars/ntime.dspace commit=f2cdebc43f851c1ed8f9d0d385b44f3b3293e926 subdir=lean
+2026-12-29T05:24:38.8125469Z targets=NtimeDspace
+2026-12-29T05:24:38.8126542Z imports=NtimeDspace.Cross.Theorem NtimeDspace.Cross.CountingFinal
+2026-12-29T05:24:38.8132349Z theorems=NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general
+2026-12-29T05:27:14.0302334Z swap 16G on
+2026-12-29T05:27:14.0323440Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-29T05:27:14.0324243Z /dev/root       145G   33G  113G  23% /
+2026-12-29T05:27:14.0325360Z /dev/root       145G   33G  113G  23% /
+2026-12-29T05:27:14.0335541Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-29T05:27:14.0336835Z /dev/root       145G   33G  113G  23% /
+2026-12-29T05:27:14.0363116Z 4
+2026-12-29T05:27:14.0376342Z                total        used        free      shared  buff/cache   available
+2026-12-29T05:27:14.0377378Z Mem:              15           1          12           0           2          14
+2026-12-29T05:27:14.0378113Z Swap:             15           0          15
+2026-12-29T05:27:14.0582387Z ##[group]Run actions/checkout@v4
+2026-12-29T05:27:14.0582829Z with:
+2026-12-29T05:27:14.0583162Z   path: lab
+2026-12-29T05:27:14.0583486Z   sparse-checkout: tools
+2026-12-29T05:27:14.0583912Z   repository: SeboALee/circuit-complexity-lab
+2026-12-29T05:27:14.0587629Z   token: ***
+2026-12-29T05:27:14.0587980Z   ssh-strict: true
+2026-12-29T05:27:14.0588299Z   ssh-user: git
+2026-12-29T05:27:14.0588640Z   persist-credentials: true
+2026-12-29T05:27:14.0589020Z   clean: true
+2026-12-29T05:27:14.0589364Z   sparse-checkout-cone-mode: true
+2026-12-29T05:27:14.0589716Z   fetch-depth: 1
+2026-12-29T05:27:14.0590012Z   fetch-tags: false
+2026-12-29T05:27:14.0590358Z   show-progress: true
+2026-12-29T05:27:14.0590689Z   lfs: false
+2026-12-29T05:27:14.0590992Z   submodules: false
+2026-12-29T05:27:14.0591360Z   set-safe-directory: true
+2026-12-29T05:27:14.0591715Z   allow-unsafe-pr-checkout: false
+2026-12-29T05:27:14.0592098Z env:
+2026-12-29T05:27:14.0592594Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:27:14.0593061Z ##[endgroup]
+2026-12-29T05:27:14.1605200Z Syncing repository: SeboALee/circuit-complexity-lab
+2026-12-29T05:27:14.1607527Z ##[group]Getting Git version info
+2026-12-29T05:27:14.1608481Z Working directory is '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab'
+2026-12-29T05:27:14.1609445Z [command]/usr/bin/git version
+2026-12-29T05:27:14.1633590Z git version 2.56.1
+2026-12-29T05:27:14.1650812Z ##[endgroup]
+2026-12-29T05:27:14.1664949Z Temporarily overriding HOME='/home/runner/work/_temp/720eb3e3-2125-4f7c-8e52-5a28cf2e4551' before making global git config changes
+2026-12-29T05:27:14.1666434Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T05:27:14.1670120Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-29T05:27:14.1742499Z ##[group]Initializing the repository
+2026-12-29T05:27:14.1745882Z [command]/usr/bin/git init /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-29T05:27:14.1859733Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T05:27:14.1861087Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T05:27:14.1862042Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T05:27:14.1862780Z hint: call:
+2026-12-29T05:27:14.1863263Z hint:
+2026-12-29T05:27:14.1863935Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T05:27:14.1864778Z hint:
+2026-12-29T05:27:14.1865608Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T05:27:14.1866581Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T05:27:14.1867428Z hint:
+2026-12-29T05:27:14.1867884Z hint: 	git branch -m <name>
+2026-12-29T05:27:14.1868355Z hint:
+2026-12-29T05:27:14.1869034Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T05:27:14.1873027Z Initialized empty Git repository in /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab/.git/
+2026-12-29T05:27:14.1883899Z [command]/usr/bin/git remote add origin https://github.com/SeboALee/circuit-complexity-lab
+2026-12-29T05:27:14.1949669Z ##[endgroup]
+2026-12-29T05:27:14.1950796Z ##[group]Disabling automatic garbage collection
+2026-12-29T05:27:14.1953257Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T05:27:14.1997011Z ##[endgroup]
+2026-12-29T05:27:14.1998191Z ##[group]Setting up auth
+2026-12-29T05:27:14.2007021Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T05:27:14.2049211Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T05:27:14.2516409Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T05:27:14.2546319Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T05:27:14.2774837Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T05:27:14.2804820Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T05:27:14.3040759Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T05:27:14.3084707Z ##[endgroup]
+2026-12-29T05:27:14.3085701Z ##[group]Fetching the repository
+2026-12-29T05:27:14.3094129Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +3a672f321067dccf391032a70b7d7c43185550c7:refs/remotes/origin/main
+2026-12-29T05:27:14.7067695Z From https://github.com/SeboALee/circuit-complexity-lab
+2026-12-29T05:27:14.7068905Z  * [new ref]         3a672f321067dccf391032a70b7d7c43185550c7 -> origin/main
+2026-12-29T05:27:14.7071671Z ##[endgroup]
+2026-12-29T05:27:14.7072550Z ##[group]Determining the checkout info
+2026-12-29T05:27:14.7075718Z ##[endgroup]
+2026-12-29T05:27:14.7076597Z ##[group]Setting up sparse checkout
+2026-12-29T05:27:14.7082611Z [command]/usr/bin/git sparse-checkout set tools
+2026-12-29T05:27:14.7138929Z ##[endgroup]
+2026-12-29T05:27:14.7139972Z ##[group]Checking out the ref
+2026-12-29T05:27:14.7144081Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-29T05:27:15.1884010Z Switched to a new branch 'main'
+2026-12-29T05:27:15.1890731Z branch 'main' set up to track 'origin/main'.
+2026-12-29T05:27:15.1895985Z ##[endgroup]
+2026-12-29T05:27:15.1979903Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T05:27:15.2005481Z 3a672f321067dccf391032a70b7d7c43185550c7
+2026-12-29T05:27:15.2133118Z ##[group]Run mkdir work && cd work
+2026-12-29T05:27:15.2133606Z [36;1mmkdir work && cd work[0m
+2026-12-29T05:27:15.2134209Z [36;1mgit init -q proj && cd proj && git remote add origin "https://github.com/SeniorMars/ntime.dspace"[0m
+2026-12-29T05:27:15.2135520Z [36;1mgit fetch -q --depth 1 origin "f2cdebc43f851c1ed8f9d0d385b44f3b3293e926" && git checkout -q FETCH_HEAD[0m
+2026-12-29T05:27:15.2136154Z [36;1mecho "checked out: $(git rev-parse HEAD)"[0m
+2026-12-29T05:27:15.2136524Z [36;1mcd "lean"[0m
+2026-12-29T05:27:15.2136893Z [36;1mcat lean-toolchain[0m
+2026-12-29T05:27:15.2137502Z [36;1mecho "word 'sorry' (incl. comments) per top dir:"; { grep -rnw --include='*.lean' sorry . || true; } | awk -F/ '{print $2}' | sort | uniq -c[0m
+2026-12-29T05:27:15.2138510Z [36;1mecho "lines starting with 'axiom' (may be comments):"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' . || true; } | head -20[0m
+2026-12-29T05:27:15.2139568Z [36;1mecho "native_decide / implemented_by / extern:"; { grep -rnE --include='*.lean' 'native_decide|implemented_by|@\[extern' . || true; } | head -20[0m
+2026-12-29T05:27:15.2164321Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:27:15.2165038Z env:
+2026-12-29T05:27:15.2165428Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:27:15.2165873Z ##[endgroup]
+2026-12-29T05:27:16.0705278Z checked out: f2cdebc43f851c1ed8f9d0d385b44f3b3293e926
+2026-12-29T05:27:16.0727232Z leanprover/lean4:v4.36.0-rc2
+2026-12-29T05:27:16.0730193Z word 'sorry' (incl. comments) per top dir:
+2026-12-29T05:27:16.0793191Z       1 NtimeChallengeCross.lean:24:      (fun a => C * (a.length 
+2026-12-29T05:27:16.0794014Z       1 NtimeChallengeCross.lean:28:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => n 
+2026-12-29T05:27:16.0795162Z       1 NtimeChallengeCross.lean:32:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => n) := sorry
+2026-12-29T05:27:16.0796106Z       1 NtimeChallengeCrossWrong.lean:26:      (fun a => C * (a.length 
+2026-12-29T05:27:16.0797027Z       1 NtimeChallengeCrossWrong.lean:30:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => n 
+2026-12-29T05:27:16.0798223Z       1 NtimeChallengeCrossWrong.lean:34:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => n) := sorry
+2026-12-29T05:27:16.0799233Z       1 NtimeChallengeGeneral.lean:25:      (fun a => C * (t a.length 
+2026-12-29T05:27:16.0800185Z       1 NtimeChallengeGeneral.lean:30:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => t n 
+2026-12-29T05:27:16.0801040Z       1 NtimeChallengeGeneral.lean:36:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits t := sorry
+2026-12-29T05:27:16.0801744Z       1 NtimeChallengeGeneral.lean:43:      Cslib.Complexity.NSPACE Turing.MultiTapeTM.encBits t := sorry
+2026-12-29T05:27:16.0802493Z       1 NtimeChallengeGeneral.lean:48:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits t := sorry
+2026-12-29T05:27:16.0803543Z       1 NtimeChallengeGeneral.lean:59:          ∃ x : List Bool, x.length = n ∧ ¬ ntm.RunsInTime x (n * Nat.sqrt n.log2 
+2026-12-29T05:27:16.0804644Z       1 NtimeChallengeGeneral.lean:64:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => t n 
+2026-12-29T05:27:16.0805578Z       1 NtimeChallengeGeneral.lean:69:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => t n 
+2026-12-29T05:27:16.0806224Z       1 NtimeChallengeGeneralWrong.lean:27:      (fun a => C * (t a.length 
+2026-12-29T05:27:16.0806938Z       1 NtimeChallengeGeneralWrong.lean:32:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => t n 
+2026-12-29T05:27:16.0807700Z       1 NtimeChallengeGeneralWrong.lean:38:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits t := sorry
+2026-12-29T05:27:16.0808472Z       1 NtimeChallengeGeneralWrong.lean:45:      Cslib.Complexity.NSPACE Turing.MultiTapeTM.encBits t := sorry
+2026-12-29T05:27:16.0809650Z       1 NtimeChallengeGeneralWrong.lean:50:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits t := sorry
+2026-12-29T05:27:16.0810505Z       1 NtimeChallengeGeneralWrong.lean:61:          ∃ x : List Bool, x.length = n ∧ ¬ ntm.RunsInTime x (n * Nat.sqrt n.log2 
+2026-12-29T05:27:16.0811357Z       1 NtimeChallengeGeneralWrong.lean:66:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => t n 
+2026-12-29T05:27:16.0812132Z       1 NtimeChallengeGeneralWrong.lean:71:      Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits (fun n => t n 
+2026-12-29T05:27:16.0812707Z lines starting with 'axiom' (may be comments):
+2026-12-29T05:27:16.0867487Z native_decide / implemented_by / extern:
+2026-12-29T05:27:16.1011683Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+2026-12-29T05:27:16.1012534Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2026-12-29T05:27:16.1013166Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2026-12-29T05:27:16.1013629Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-29T05:27:16.1040792Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:27:16.1041328Z env:
+2026-12-29T05:27:16.1041750Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:27:16.1042160Z ##[endgroup]
+2026-12-29T05:27:16.1939542Z info: downloading installer
+2026-12-29T05:27:16.6118247Z ##[group]Run cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+2026-12-29T05:27:16.6119088Z [36;1mcd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib[0m
+2026-12-29T05:27:16.6119789Z [36;1mgit fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD[0m
+2026-12-29T05:27:16.6120289Z [36;1mcargo build --release 2>&1 | tail -1[0m
+2026-12-29T05:27:16.6147461Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:27:16.6148025Z env:
+2026-12-29T05:27:16.6148426Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:27:16.6148869Z ##[endgroup]
+2026-12-29T05:27:42.8244666Z     Finished `release` profile [optimized] target(s) in 25.32s
+2026-12-29T05:27:42.8290992Z ##[group]Run cd work/proj/"lean"
+2026-12-29T05:27:42.8291438Z [36;1mcd work/proj/"lean"[0m
+2026-12-29T05:27:42.8291870Z [36;1mTC=$(cat lean-toolchain); VER=${TC##*:}[0m
+2026-12-29T05:27:42.8292310Z [36;1mREF=""; [ -z "$REF" ] && REF="refs/tags/$VER"[0m
+2026-12-29T05:27:42.8293034Z [36;1mcd "$GITHUB_WORKSPACE/work" && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export[0m
+2026-12-29T05:27:42.8293867Z [36;1mgit fetch -q --depth 1 origin "$REF" || git fetch -q --depth 1 origin refs/heads/master[0m
+2026-12-29T05:27:42.8294768Z [36;1mgit checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD) (requested $REF)"[0m
+2026-12-29T05:27:42.8295367Z [36;1mecho "$TC" > lean-toolchain[0m
+2026-12-29T05:27:42.8295825Z [36;1mlake build 2>&1 | tail -2; ls .lake/build/bin/[0m
+2026-12-29T05:27:42.8319032Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:27:42.8319532Z env:
+2026-12-29T05:27:42.8320045Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:27:42.8320469Z ##[endgroup]
+2026-12-29T05:27:43.1377940Z fatal: couldn't find remote ref refs/tags/v4.36.0-rc2
+2026-12-29T05:27:43.5458426Z lean4export cd26dd8cde59abdaac66874e05bbfd4131d8452b (requested refs/tags/v4.36.0-rc2)
+2026-12-29T05:28:10.8096407Z ✔ [11/11] Built lean4export:exe (810ms)
+2026-12-29T05:28:10.8098661Z Build completed successfully (11 jobs).
+2026-12-29T05:28:10.8130124Z lean4export
+2026-12-29T05:28:10.8130626Z lean4export.hash
+2026-12-29T05:28:10.8131048Z lean4export.rsp
+2026-12-29T05:28:10.8131421Z lean4export.trace
+2026-12-29T05:28:10.8444247Z ##[group]Run actions/cache/restore@v4
+2026-12-29T05:28:10.8444763Z with:
+2026-12-29T05:28:10.8445401Z   path: work/proj/lean/.lake/build
+work/proj/lean/.lake/packages/*/.lake/build
+!work/proj/lean/.lake/packages/mathlib/.lake/build
+
+2026-12-29T05:28:10.8446462Z   key: audit-cruz-ntime-dspace-cov-f2cdebc43f851c1ed8f9d0d385b44f3b3293e926-52456169802
+2026-12-29T05:28:10.8447202Z   restore-keys: audit-cruz-ntime-dspace-cov-f2cdebc43f851c1ed8f9d0d385b44f3b3293e926-
+2026-12-29T05:28:10.8447731Z   enableCrossOsArchive: false
+2026-12-29T05:28:10.8448082Z   fail-on-cache-miss: false
+2026-12-29T05:28:10.8448435Z   lookup-only: false
+2026-12-29T05:28:10.8448755Z env:
+2026-12-29T05:28:10.8449092Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:28:10.8449495Z ##[endgroup]
+2026-12-29T05:28:10.9565372Z (node:2923) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T05:28:10.9566383Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T05:28:11.1713858Z Cache not found for input keys: audit-cruz-ntime-dspace-cov-f2cdebc43f851c1ed8f9d0d385b44f3b3293e926-52456169802, audit-cruz-ntime-dspace-cov-f2cdebc43f851c1ed8f9d0d385b44f3b3293e926-
+2026-12-29T05:28:11.1832318Z ##[group]Run cd work/proj/"lean"
+2026-12-29T05:28:11.1832797Z [36;1mcd work/proj/"lean"[0m
+2026-12-29T05:28:11.1833127Z [36;1mlean --version[0m
+2026-12-29T05:28:11.1833489Z [36;1mif [ -n "" ]; then[0m
+2026-12-29T05:28:11.1833896Z [36;1m  cp lake-manifest.json /tmp/manifest.before[0m
+2026-12-29T05:28:11.1834357Z [36;1m  echo "### pre_build: "; bash -c "" 2>&1 | tail -40[0m
+2026-12-29T05:28:11.1835288Z [36;1m  echo "### lake-manifest.json changes after pre_build (expect none for a pinned project):"[0m
+2026-12-29T05:28:11.1835942Z [36;1m  diff /tmp/manifest.before lake-manifest.json && echo "(no changes)"[0m
+2026-12-29T05:28:11.1836456Z [36;1mfi[0m
+2026-12-29T05:28:11.1836983Z [36;1mif grep -qi mathlib lakefile* lake-manifest.json 2>/dev/null; then lake exe cache get 2>&1 | tail -2 || true; fi[0m
+2026-12-29T05:28:11.1838018Z [36;1m( while true; do sleep 300; echo "[mem $(date -u +%H:%M)] $(free -m | awk '/Mem:/{print "used "$3" MB of "$2}') disk free $(df -BG --output=avail / | tail -1)"; done ) &[0m
+2026-12-29T05:28:11.1838686Z [36;1mset +e[0m
+2026-12-29T05:28:11.1839064Z [36;1m/usr/bin/time -v lake build NtimeDspace > build.log 2>&1[0m
+2026-12-29T05:28:11.1839517Z [36;1mrc=$?[0m
+2026-12-29T05:28:11.1839817Z [36;1mset -e[0m
+2026-12-29T05:28:11.1840473Z [36;1m{ grep -vE "has local changes" build.log || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30[0m
+2026-12-29T05:28:11.1841501Z [36;1mif [ $rc -ne 0 ]; then echo "### build failed (exit $rc); last lines:"; tail -40 build.log; sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory" | tail -5 || true; exit $rc; fi[0m
+2026-12-29T05:28:11.1865432Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:28:11.1865848Z env:
+2026-12-29T05:28:11.1866277Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:28:11.1866700Z ##[endgroup]
+2026-12-29T05:28:11.2577289Z Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+2026-12-29T05:29:45.4893777Z Decompressed 9111 file(s)
+2026-12-29T05:29:45.4894694Z Already decompressed 9111 file(s)
+2026-12-29T05:34:45.5706195Z [mem 05:34] used 2201 MB of 15982 disk free  100G
+2026-12-29T05:39:45.6125776Z [mem 05:39] used 2441 MB of 15982 disk free   99G
+2026-12-29T05:44:45.6475767Z [mem 05:44] used 2777 MB of 15982 disk free   99G
+2026-12-29T05:44:53.6537358Z Build completed successfully (9402 jobs).
+2026-12-29T05:44:53.6537900Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:08.14
+2026-12-29T05:44:53.6538496Z 	Maximum resident set size (kbytes): 7009952
+2026-12-29T05:44:58.6628129Z ##[group]Run actions/cache/save@v4
+2026-12-29T05:44:58.6628504Z with:
+2026-12-29T05:44:58.6629078Z   path: work/proj/lean/.lake/build
+work/proj/lean/.lake/packages/*/.lake/build
+!work/proj/lean/.lake/packages/mathlib/.lake/build
+
+2026-12-29T05:44:58.6630018Z   key: audit-cruz-ntime-dspace-cov-f2cdebc43f851c1ed8f9d0d385b44f3b3293e926-52456169802
+2026-12-29T05:44:58.6630604Z   enableCrossOsArchive: false
+2026-12-29T05:44:58.6630958Z env:
+2026-12-29T05:44:58.6631281Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:44:58.6631861Z ##[endgroup]
+2026-12-29T05:44:58.9482030Z (node:11543) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T05:44:58.9484109Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T05:44:58.9864924Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/circuit-complexity-lab/circuit-complexity-lab --files-from manifest.txt --use-compress-program zstdmt
+2026-12-29T05:45:04.1684041Z (node:11543) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T05:45:05.1540941Z Sent 0 of 322831131 (0.0%), 0.0 MBs/sec
+2026-12-29T05:45:05.8145461Z Sent 322831131 of 322831131 (100.0%), 185.2 MBs/sec
+2026-12-29T05:45:05.9737810Z Cache saved with key: audit-cruz-ntime-dspace-cov-f2cdebc43f851c1ed8f9d0d385b44f3b3293e926-52456169802
+2026-12-29T05:45:05.9881247Z ##[group]Run cd work/proj/"lean"
+2026-12-29T05:45:05.9881752Z [36;1mcd work/proj/"lean"[0m
+2026-12-29T05:45:05.9882154Z [36;1mO=.lake/build/lib/lean; mkdir -p $O[0m
+2026-12-29T05:45:05.9882797Z [36;1m{ for m in NtimeDspace.Cross.Theorem NtimeDspace.Cross.CountingFinal; do echo "import $m"; done[0m
+2026-12-29T05:45:05.9883365Z [36;1m  echo "open Lean in"[0m
+2026-12-29T05:45:05.9883770Z [36;1m  echo "#eval show CoreM Unit from do"[0m
+2026-12-29T05:45:05.9884181Z [36;1m  echo "  for n in ["[0m
+2026-12-29T05:45:05.9886988Z [36;1m  first=1; for t in NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general; do if [ $first = 1 ]; then first=0; echo "    \`\`$t"; else echo "    , \`\`$t"; fi; done[0m
+2026-12-29T05:45:05.9889423Z [36;1m  echo "  ] do"[0m
+2026-12-29T05:45:05.9889827Z [36;1m  echo "    let ax ← collectAxioms n"[0m
+2026-12-29T05:45:05.9890263Z [36;1m  echo "    IO.println s!\"AXIOMS {n}: {ax.toList}\""[0m
+2026-12-29T05:45:05.9892644Z [36;1m  for t in NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general; do echo "#check @$t"; done[0m
+2026-12-29T05:45:05.9895336Z [36;1m  if [ -n "" ]; then echo; echo "-- extra (statement match) --"; echo "" | base64 -d; echo; echo '#eval IO.println "EXTRA STATEMENT CHECK ELABORATED"'; fi[0m
+2026-12-29T05:45:05.9896073Z [36;1m} > AuditGeneric.lean[0m
+2026-12-29T05:45:05.9896451Z [36;1mcat AuditGeneric.lean[0m
+2026-12-29T05:45:05.9897043Z [36;1mlake env lean -R . -o $O/AuditGeneric.olean AuditGeneric.lean > audit-out.txt 2>&1 || { tail -80 audit-out.txt; exit 1; }[0m
+2026-12-29T05:45:05.9897824Z [36;1mecho "### AXIOMS (one line per theorem)"; { grep "^AXIOMS" audit-out.txt || true; }[0m
+2026-12-29T05:45:05.9898797Z [36;1mecho "### non-standard axioms (expect none):"; { grep "^AXIOMS" audit-out.txt | grep -vE ': \[((propext|Classical.choice|Quot.sound)(, )?)*\]$' || true; }[0m
+2026-12-29T05:45:05.9899772Z [36;1mecho "### statements (#check), truncated"; { grep -v "has local changes" audit-out.txt | grep -v "^AXIOMS" || true; } | head -400[0m
+2026-12-29T05:45:05.9994017Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:45:05.9994599Z env:
+2026-12-29T05:45:05.9995108Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:45:05.9995548Z ##[endgroup]
+2026-12-29T05:45:06.0094643Z import NtimeDspace.Cross.Theorem
+2026-12-29T05:45:06.0095386Z import NtimeDspace.Cross.CountingFinal
+2026-12-29T05:45:06.0096053Z open Lean in
+2026-12-29T05:45:06.0096387Z #eval show CoreM Unit from do
+2026-12-29T05:45:06.0096736Z   for n in [
+2026-12-29T05:45:06.0097178Z     ``NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general
+2026-12-29T05:45:06.0097718Z     , ``NtimeDspace.Crossing.ntime_decidable_sqrtLog
+2026-12-29T05:45:06.0098171Z     , ``NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog
+2026-12-29T05:45:06.0098653Z     , ``NtimeDspace.Crossing.ntime_ssubset_dspace
+2026-12-29T05:45:06.0099372Z     , ``NtimeDspace.Crossing.ntime_decidable_sqrtLog_general
+2026-12-29T05:45:06.0099912Z     , ``NtimeDspace.Crossing.ntime_ssubset_dspace_general
+2026-12-29T05:45:06.0100358Z     , ``NtimeDspace.Crossing.ntime_ssubset_nspace_general
+2026-12-29T05:45:06.0100888Z     , ``NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general
+2026-12-29T05:45:06.0101423Z     , ``NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general
+2026-12-29T05:45:06.0101928Z     , ``NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general
+2026-12-29T05:45:06.0102484Z     , ``NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general
+2026-12-29T05:45:06.0102925Z   ] do
+2026-12-29T05:45:06.0103478Z     let ax ← collectAxioms n
+2026-12-29T05:45:06.0103857Z     IO.println s!"AXIOMS {n}: {ax.toList}"
+2026-12-29T05:45:06.0104290Z #check @NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general
+2026-12-29T05:45:06.0105235Z #check @NtimeDspace.Crossing.ntime_decidable_sqrtLog
+2026-12-29T05:45:06.0105699Z #check @NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog
+2026-12-29T05:45:06.0106171Z #check @NtimeDspace.Crossing.ntime_ssubset_dspace
+2026-12-29T05:45:06.0106628Z #check @NtimeDspace.Crossing.ntime_decidable_sqrtLog_general
+2026-12-29T05:45:06.0107169Z #check @NtimeDspace.Crossing.ntime_ssubset_dspace_general
+2026-12-29T05:45:06.0107641Z #check @NtimeDspace.Crossing.ntime_ssubset_nspace_general
+2026-12-29T05:45:06.0108128Z #check @NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general
+2026-12-29T05:45:06.0108742Z #check @NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general
+2026-12-29T05:45:06.0109280Z #check @NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general
+2026-12-29T05:45:06.0109815Z #check @NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general
+2026-12-29T05:45:08.9884756Z ### AXIOMS (one line per theorem)
+2026-12-29T05:45:08.9898301Z AXIOMS NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9899499Z AXIOMS NtimeDspace.Crossing.ntime_decidable_sqrtLog: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9900726Z AXIOMS NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9901914Z AXIOMS NtimeDspace.Crossing.ntime_ssubset_dspace: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9903046Z AXIOMS NtimeDspace.Crossing.ntime_decidable_sqrtLog_general: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9904009Z AXIOMS NtimeDspace.Crossing.ntime_ssubset_dspace_general: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9905253Z AXIOMS NtimeDspace.Crossing.ntime_ssubset_nspace_general: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9906087Z AXIOMS NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9907498Z AXIOMS NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9908391Z AXIOMS NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9909443Z AXIOMS NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general: [propext, Classical.choice, Quot.sound]
+2026-12-29T05:45:08.9910121Z ### non-standard axioms (expect none):
+2026-12-29T05:45:08.9917801Z ### statements (#check), truncated
+2026-12-29T05:45:08.9946718Z NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general : ∀ (t : ℕ → ℕ),
+2026-12-29T05:45:08.9947348Z   (∀ (n : ℕ), n ≤ t n) →
+2026-12-29T05:45:08.9947991Z     Cslib.Complexity.NTIME Turing.MultiTapeTM.encBits t ⊆
+2026-12-29T05:45:08.9948788Z       Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits fun n => t n / (t n).log2.sqrt + 1
+2026-12-29T05:45:08.9949779Z @NtimeDspace.Crossing.ntime_decidable_sqrtLog : ∀ {A : Set (List Bool)},
+2026-12-29T05:45:08.9950702Z   (A ∈ Cslib.Complexity.NTIME Turing.MultiTapeTM.encBits fun n => n) →
+2026-12-29T05:45:08.9951490Z     ∃ C,
+2026-12-29T05:45:08.9952138Z       Turing.MultiTapeTM.DecidableInTimeAndSpace A Turing.MultiTapeTM.encBits
+2026-12-29T05:45:08.9953517Z         (fun a => 2 ^ (C * (a.length / a.length.log2.sqrt + 1))) fun a => C * (a.length / a.length.log2.sqrt + 1)
+2026-12-29T05:45:08.9954825Z NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog : (Cslib.Complexity.NTIME Turing.MultiTapeTM.encBits fun n => n) ⊆
+2026-12-29T05:45:08.9956025Z   Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits fun n => n / n.log2.sqrt + 1
+2026-12-29T05:45:08.9957159Z NtimeDspace.Crossing.ntime_ssubset_dspace : (Cslib.Complexity.NTIME Turing.MultiTapeTM.encBits fun n => n) ⊂
+2026-12-29T05:45:08.9958114Z   Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits fun n => n
+2026-12-29T05:45:08.9959101Z NtimeDspace.Crossing.ntime_decidable_sqrtLog_general : ∀ (t : ℕ → ℕ),
+2026-12-29T05:45:08.9959870Z   (∀ (n : ℕ), n ≤ t n) →
+2026-12-29T05:45:08.9960408Z     ∀ {A : Set (List Bool)},
+2026-12-29T05:45:08.9961079Z       A ∈ Cslib.Complexity.NTIME Turing.MultiTapeTM.encBits t →
+2026-12-29T05:45:08.9961848Z         ∃ C,
+2026-12-29T05:45:08.9962502Z           Turing.MultiTapeTM.DecidableInTimeAndSpace A Turing.MultiTapeTM.encBits
+2026-12-29T05:45:08.9963350Z             (fun a => 2 ^ (C * (t a.length / (t a.length).log2.sqrt + 1))) fun a =>
+2026-12-29T05:45:08.9963991Z             C * (t a.length / (t a.length).log2.sqrt + 1)
+2026-12-29T05:45:08.9965305Z NtimeDspace.Crossing.ntime_ssubset_dspace_general : ∀ (t : ℕ → ℕ),
+2026-12-29T05:45:08.9966105Z   Cslib.Complexity.SpaceConstructible t →
+2026-12-29T05:45:08.9966653Z     (∀ (n : ℕ), n ≤ t n) →
+2026-12-29T05:45:08.9967563Z       Cslib.Complexity.NTIME Turing.MultiTapeTM.encBits t ⊂ Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits t
+2026-12-29T05:45:08.9968390Z NtimeDspace.Crossing.ntime_ssubset_nspace_general : ∀ (t : ℕ → ℕ),
+2026-12-29T05:45:08.9968892Z   Cslib.Complexity.SpaceConstructible t →
+2026-12-29T05:45:08.9969371Z     (∀ (n : ℕ), n ≤ t n) →
+2026-12-29T05:45:08.9970044Z       Cslib.Complexity.NTIME Turing.MultiTapeTM.encBits t ⊂ Cslib.Complexity.NSPACE Turing.MultiTapeTM.encBits t
+2026-12-29T05:45:08.9970839Z NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general : ∀ (t : ℕ → ℕ),
+2026-12-29T05:45:08.9971341Z   (∀ (n : ℕ), n ≤ t n) →
+2026-12-29T05:45:08.9971842Z     (Cslib.Complexity.NTIME Turing.MultiTapeTM.encBits fun n => t n * (t n).log2.sqrt) ⊆
+2026-12-29T05:45:08.9972504Z       Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits t
+2026-12-29T05:45:08.9973056Z NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general : ∃
+2026-12-29T05:45:08.9973675Z   L ∈ Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits fun n => n,
+2026-12-29T05:45:08.9974583Z   ∀ (k : ℕ) (State : Type) [Finite State] (ntm : Turing.MultiTapeNTM k Bool State) (B : Set (List Bool)),
+2026-12-29T05:45:08.9975705Z     B = L ∨ B = Lᶜ →
+2026-12-29T05:45:08.9976434Z       (∀ (x : List Bool), (∃ t, ntm.RunsInTime x t) ∧ (x ∈ B ↔ ntm.Accepts x)) →
+2026-12-29T05:45:08.9977128Z         ∃ C, 1 ≤ C ∧ ∀ᶠ (n : ℕ) in Filter.atTop, ∃ x, x.length = n ∧ ¬ntm.RunsInTime x (n * n.log2.sqrt / C)
+2026-12-29T05:45:08.9977890Z NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general : ∀ (t : ℕ → ℕ),
+2026-12-29T05:45:08.9978384Z   (∀ (n : ℕ), n ≤ t n) →
+2026-12-29T05:45:08.9978863Z     Cslib.Complexity.PPTIME Turing.MultiTapeTM.encBits t ⊆
+2026-12-29T05:45:08.9979448Z       Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits fun n => t n / (t n).log2.sqrt + 1
+2026-12-29T05:45:08.9980147Z NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general : ∀ (t : ℕ → ℕ),
+2026-12-29T05:45:08.9980665Z   (∀ (n : ℕ), n ≤ t n) →
+2026-12-29T05:45:08.9981110Z     Cslib.Complexity.BPTIME Turing.MultiTapeTM.encBits t ⊆
+2026-12-29T05:45:08.9981713Z       Cslib.Complexity.DSPACE Turing.MultiTapeTM.encBits fun n => t n / (t n).log2.sqrt + 1
+2026-12-29T05:45:09.0019706Z ##[group]Run cd work/proj/"lean"; O=.lake/build/lib/lean
+2026-12-29T05:45:09.0020269Z [36;1mcd work/proj/"lean"; O=.lake/build/lib/lean[0m
+2026-12-29T05:45:09.0021305Z [36;1mprintf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > NegA.lean[0m
+2026-12-29T05:45:09.0022443Z [36;1mprintf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > NegImportA.lean[0m
+2026-12-29T05:45:09.0023171Z [36;1mlake env lean -R . -o $O/NegA.olean NegA.lean[0m
+2026-12-29T05:45:09.0023694Z [36;1mlake env lean -R . -o $O/NegImportA.olean NegImportA.lean[0m
+2026-12-29T05:45:09.0024134Z [36;1mset +e[0m
+2026-12-29T05:45:09.0024921Z [36;1mecho "### leanchecker NegImportA (expect 0)"; lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-29T05:45:09.0026029Z [36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-29T05:45:09.0049113Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:45:09.0049527Z env:
+2026-12-29T05:45:09.0050006Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:45:09.0050452Z ##[endgroup]
+2026-12-29T05:45:12.2368498Z ### leanchecker NegImportA (expect 0)
+2026-12-29T05:45:16.7762654Z exit: 0
+2026-12-29T05:45:16.7763686Z ### leanchecker --fresh NegImportA (expect non-zero)
+2026-12-29T05:46:42.9046129Z but it is expected to have type
+2026-12-29T05:46:42.9047035Z   False
+2026-12-29T05:46:42.9102510Z exit: 1
+2026-12-29T05:46:42.9147182Z ##[group]Run cd work/proj/"lean"
+2026-12-29T05:46:42.9147642Z [36;1mcd work/proj/"lean"[0m
+2026-12-29T05:46:42.9148007Z [36;1mset +e[0m
+2026-12-29T05:46:42.9148408Z [36;1mif [ -n "$SKIP_FRESH" ]; then[0m
+2026-12-29T05:46:42.9148930Z [36;1m  case "$SKIP_FRESH" in *[!0-9]*) echo "skip_fresh must be a numeric run id"; exit 1;; esac[0m
+2026-12-29T05:46:42.9149764Z [36;1m  echo "### leanchecker --fresh AuditGeneric SKIPPED: passed in earlier run $SKIP_FRESH (same inputs; check that run's log)"; exit 0[0m
+2026-12-29T05:46:42.9150392Z [36;1mfi[0m
+2026-12-29T05:46:42.9150786Z [36;1mecho "### leanchecker --fresh AuditGeneric"[0m
+2026-12-29T05:46:42.9151574Z [36;1m/usr/bin/time -v lake env leanchecker --fresh AuditGeneric 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6[0m
+2026-12-29T05:46:42.9152347Z [36;1mrc=${PIPESTATUS[0]}; echo "exit: $rc"[0m
+2026-12-29T05:46:42.9153015Z [36;1m# 2026-12-25 reviewer: a non-zero --fresh exit must fail the step, not only be echoed.[0m
+2026-12-29T05:46:42.9153646Z [36;1m[ "$rc" = 0 ] || { echo "LEANCHECKER --fresh FAILED"; exit 1; }[0m
+2026-12-29T05:46:42.9177411Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:46:42.9177845Z env:
+2026-12-29T05:46:42.9178268Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T05:46:42.9178843Z   SKIP_FRESH: 
+2026-12-29T05:46:42.9179157Z ##[endgroup]
+2026-12-29T05:46:42.9225436Z ### leanchecker --fresh AuditGeneric
+2026-12-29T06:01:18.7730641Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:35.84
+2026-12-29T06:01:18.7731369Z 	Maximum resident set size (kbytes): 5220832
+2026-12-29T06:01:18.7734295Z exit: 0
+2026-12-29T06:01:18.7944678Z ##[group]Run cd work/proj/"lean"
+2026-12-29T06:01:18.7945312Z [36;1mcd work/proj/"lean"[0m
+2026-12-29T06:01:18.7945796Z [36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+2026-12-29T06:01:18.7946501Z [36;1mN=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin[0m
+2026-12-29T06:01:18.7947038Z [36;1mset +e[0m
+2026-12-29T06:01:18.7950121Z [36;1m/usr/bin/time -v lake env $X AuditGeneric -- NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general > main.ndjson 2> export_time.txt[0m
+2026-12-29T06:01:18.7953104Z [36;1mecho "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt | grep -v -E "Exit status|Page size" || true[0m
+2026-12-29T06:01:18.7953951Z [36;1mls -la main.ndjson; sha256sum main.ndjson[0m
+2026-12-29T06:01:18.7954802Z [36;1m# Coverage check (added 2026-12-17 after a reviewer noted near-identical decl counts across audits):[0m
+2026-12-29T06:01:18.7955700Z [36;1m# the export must contain each requested theorem's last name component and the project namespace.[0m
+2026-12-29T06:01:18.7956448Z [36;1mecho "### export coverage (each count must be >= 1)"[0m
+2026-12-29T06:01:18.7959896Z [36;1mfor t in NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general; do echo "COVER ${t##*.}: $(grep -c "\"${t##*.}\"" main.ndjson)"; done[0m
+2026-12-29T06:01:18.7966498Z [36;1mfor t in NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general; do echo "COVER ns ${t%%.*}: $(grep -c "\"${t%%.*}\"" main.ndjson)"; break; done[0m
+2026-12-29T06:01:18.7970224Z [36;1mecho "lines in export: $(wc -l < main.ndjson)"[0m
+2026-12-29T06:01:18.7971002Z [36;1m# Record-level check (added 2026-12-17, reviewer H1): each requested full name must carry a thm/def[0m
+2026-12-29T06:01:18.7971941Z [36;1m# record in the export, not merely appear as a name string (e.g. as prefix of Foo.bar.proof_1).[0m
+2026-12-29T06:01:18.7976020Z [36;1mpython3 $GITHUB_WORKSPACE/lab/tools/export_coverage.py main.ndjson NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general; RC_cov=$?; echo "record check exit: $RC_cov"[0m
+2026-12-29T06:01:18.7979865Z [36;1mlake env $X NegA -- NegA.bad > neg.ndjson; ls -la neg.ndjson[0m
+2026-12-29T06:01:18.7980689Z [36;1m# Targeted mutation control (added 2026-12-18): first requested theorem gets the second one's proof term,[0m
+2026-12-29T06:01:18.7981645Z [36;1m# one line changed in the audited export; nanoda must reject it. Skipped if fewer than 2 theorems.[0m
+2026-12-29T06:01:18.7984854Z [36;1mset -- NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.ntime_decidable_sqrtLog NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog NtimeDspace.Crossing.ntime_ssubset_dspace NtimeDspace.Crossing.ntime_decidable_sqrtLog_general NtimeDspace.Crossing.ntime_ssubset_dspace_general NtimeDspace.Crossing.ntime_ssubset_nspace_general NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general[0m
+2026-12-29T06:01:18.7986896Z [36;1mFILES="main neg"[0m
+2026-12-29T06:01:18.7987162Z [36;1mif [ $# -ge 2 ]; then[0m
+2026-12-29T06:01:18.7987616Z [36;1m  python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$1" "$2"; rc=$?[0m
+2026-12-29T06:01:18.7988311Z [36;1m  if [ $rc -ne 0 ]; then python3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson mut.ndjson "$2" "$1"; rc=$?; fi[0m
+2026-12-29T06:01:18.7988839Z [36;1m  echo "mutate exit: $rc"[0m
+2026-12-29T06:01:18.7989265Z [36;1m  if [ $rc -eq 0 ] && [ "$(wc -l < mut.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="main neg mut"; fi[0m
+2026-12-29T06:01:18.7989773Z [36;1melse echo "MUTATE skipped: fewer than 2 theorems"; fi[0m
+2026-12-29T06:01:18.7990347Z [36;1m# Headline mutation (added 2026-12-20): first requested theorem gets the proof term of the nearest EARLIER[0m
+2026-12-29T06:01:18.7991048Z [36;1m# thm record with the same levelParams and a different type (often a Mathlib lemma), so the headline[0m
+2026-12-29T06:01:18.7991692Z [36;1m# theorem itself is mutation-tested even when it is the earliest or only audited theorem.[0m
+2026-12-29T06:01:18.7992393Z [36;1mpython3 $GITHUB_WORKSPACE/lab/tools/mutate_export.py main.ndjson muta.ndjson "$1" auto > muta-log.txt 2>&1; rc=$?[0m
+2026-12-29T06:01:18.7992964Z [36;1mcat muta-log.txt; echo "mutate auto exit: $rc"[0m
+2026-12-29T06:01:18.7993424Z [36;1mif [ $rc -eq 0 ] && [ "$(wc -l < muta.ndjson)" = "$(wc -l < main.ndjson)" ]; then FILES="$FILES muta"[0m
+2026-12-29T06:01:18.7994091Z [36;1m  # Ported 2026-12-22 from audit-element-distinctness-nanoda-v2.yml (ED reviewer High, 2026-12-21): a later[0m
+2026-12-29T06:01:18.7994984Z [36;1m  # declaration may unfold the mutated headline proof, so a muta rejection need not be attributed to the target.[0m
+2026-12-29T06:01:18.7995665Z [36;1m  # mutt = muta truncated right after the target record; maint = the same prefix unmutated (must PASS).[0m
+2026-12-29T06:01:18.7996294Z [36;1m  # Every declaration before the target is identical in both and cannot refer to it, so a clean mutt[0m
+2026-12-29T06:01:18.7996843Z [36;1m  # rejection with maint passing comes from checking the target itself.[0m
+2026-12-29T06:01:18.7997393Z [36;1m  # Reviewer 2026-12-22: take the line from prefix_check.py (no regex on the name), which also checks that no[0m
+2026-12-29T06:01:18.7998011Z [36;1m  # earlier record refers to the target and that exactly one declaration record carries its name.[0m
+2026-12-29T06:01:18.7998796Z [36;1m  python3 $GITHUB_WORKSPACE/lab/tools/prefix_check.py main.ndjson "$1" > prefix.txt 2>&1; RC_prefix=$?; cat prefix.txt[0m
+2026-12-29T06:01:18.7999520Z [36;1m  TL=$(grep -oE "^TARGET_LINE=[0-9]+$" prefix.txt | cut -d= -f2); PD=$(grep -oE "^PREFIX_DECLS=[0-9]+$" prefix.txt | cut -d= -f2)[0m
+2026-12-29T06:01:18.8000271Z [36;1m  if [ -n "$TL" ]; then head -n "$TL" muta.ndjson > mutt.ndjson; head -n "$TL" main.ndjson > maint.ndjson[0m
+2026-12-29T06:01:18.8000926Z [36;1m    DL=$(diff maint.ndjson mutt.ndjson | grep -E "^[0-9]+c[0-9]+$" | tr '\n' ' '); ND=$(diff maint.ndjson mutt.ndjson | grep -c '^<')[0m
+2026-12-29T06:01:18.8001600Z [36;1m    echo "mutt/maint: truncated to $TL of $(wc -l < main.ndjson) lines; lines differing: $ND (diff hunks: $DL)"[0m
+2026-12-29T06:01:18.8002169Z [36;1m    FILES="$FILES maint mutt"; else echo "mutt: target line not found, not run"; fi[0m
+2026-12-29T06:01:18.8002556Z [36;1mfi[0m
+2026-12-29T06:01:18.8002768Z [36;1mfor f in $FILES; do[0m
+2026-12-29T06:01:18.8003971Z [36;1m  printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json[0m
+2026-12-29T06:01:18.8005434Z [36;1m  # 2026-12-19 reviewer: for the mutation run use 1 thread + backtrace so the failing caller is visible.[0m
+2026-12-29T06:01:18.8006180Z [36;1m  case $f in mut|muta|mutt|maint) sed -i 's/"num_threads": 2/"num_threads": 1/' nanoda-$f.json; export RUST_BACKTRACE=1;; *) unset RUST_BACKTRACE;; esac[0m
+2026-12-29T06:01:18.8006746Z [36;1m  touch pp-$f.txt[0m
+2026-12-29T06:01:18.8007147Z [36;1m  case $f in mut|muta|mutt) TO="timeout 30m";; *) TO="";; esac   # defeq donors could unfold for hours[0m
+2026-12-29T06:01:18.8007691Z [36;1m  echo "### nanoda $f"; $TO /usr/bin/time -v $N nanoda-$f.json > nanoda-$f.out 2>&1; rc=$?[0m
+2026-12-29T06:01:18.8008629Z [36;1m  grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$f.out | head -12; case $f in mut|muta|mutt) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$f.out | head -30;; esac; grep -E "Elapsed|Maximum resident" nanoda-$f.out; echo "exit: $rc"[0m
+2026-12-29T06:01:18.8009421Z [36;1m  eval "RC_$f=$rc"[0m
+2026-12-29T06:01:18.8009661Z [36;1mdone[0m
+2026-12-29T06:01:18.8010013Z [36;1m# Loud verdicts (reviewer M2, 2026-12-18): main must pass, controls must be rejected.[0m
+2026-12-29T06:01:18.8010464Z [36;1m[ "$RC_main" = 0 ] || echo "NANODA MAIN FAILED"[0m
+2026-12-29T06:01:18.8010827Z [36;1m[ "$RC_neg" != 0 ] || echo "NEGATIVE CONTROL ACCEPTED (bad)"[0m
+2026-12-29T06:01:18.8011502Z [36;1mif [ -n "${RC_mut+x}" ]; then [ "$RC_mut" != 0 ] && echo "MUTATION CONTROL rejected (good; check panic site is def_eq/type check)" || echo "MUTATION CONTROL ACCEPTED (bad)"; fi[0m
+2026-12-29T06:01:18.8012293Z [36;1m# Reviewer 2026-12-20: a non-zero exit alone is NOT a pass (OOM, stack overflow, a later declaration[0m
+2026-12-29T06:01:18.8012919Z [36;1m# unfolding the target's proof...). Count it only if the backtrace shows the value-vs-type def_eq check.[0m
+2026-12-29T06:01:18.8014081Z [36;1mif [ -n "${RC_muta+x}" ]; then [ "$RC_muta" != 0 ] && echo "HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the value-vs-type def_eq check)" || echo "HEADLINE MUTATION CONTROL ACCEPTED (bad, or donor type defeq to target: retry with another donor)"; else echo "HEADLINE MUTATION CONTROL NOT RUN"; fi[0m
+2026-12-29T06:01:18.8015464Z [36;1mecho "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero."[0m
+2026-12-29T06:01:18.8016364Z [36;1m# GATE block (ported 2026-12-22, tightened after review the same day). A mutant counts as rejected only with[0m
+2026-12-29T06:01:18.8016974Z [36;1m# exit 101 and the panic line itself at tc.rs:1006 followed by the def_eq assertion message.[0m
+2026-12-29T06:01:18.8017639Z [36;1m# The headline controls (muta, maint, mutt) are REQUIRED; `mut` is optional (needs >= 2 theorems).[0m
+2026-12-29T06:01:18.8018292Z [36;1mclean() { [ "$2" = 101 ] && grep -A1 -E "panicked at src/tc\.rs:1006:[0-9]+:" "$1" | grep -q "^assertion failed: self\.def_eq"; }[0m
+2026-12-29T06:01:18.8018873Z [36;1mok=1[0m
+2026-12-29T06:01:18.8019202Z [36;1m[ "$RC_cov" = 0 ] || { echo "GATE: record coverage not OK (exit $RC_cov)"; ok=0; }[0m
+2026-12-29T06:01:18.8019622Z [36;1m[ "$RC_main" = 0 ] || { echo "GATE: main failed"; ok=0; }[0m
+2026-12-29T06:01:18.8019983Z [36;1m[ "$RC_neg" != 0 ] || { echo "GATE: neg accepted"; ok=0; }[0m
+2026-12-29T06:01:18.8020438Z [36;1m[ "${RC_prefix:-x}" = 0 ] && echo "GATE prefix: OK" || { echo "GATE prefix: FAILED or not run"; ok=0; }[0m
+2026-12-29T06:01:18.8021166Z [36;1m[ -n "${TL:-}" ] && [ "${ND:-x}" = 1 ] && [ "$DL" = "${TL}c${TL} " ] && echo "GATE diff: only line $TL differs" || { echo "GATE diff: NOT exactly line ${TL:-?} (got '${DL:-}')"; ok=0; }[0m
+2026-12-29T06:01:18.8021780Z [36;1mif [ -n "${RC_maint+x}" ] && [ "$RC_maint" = 0 ]; then[0m
+2026-12-29T06:01:18.8022224Z [36;1m  MC=$(grep -oE "^Checked [0-9]+ declarations" nanoda-maint.out | grep -oE "[0-9]+")[0m
+2026-12-29T06:01:18.8022924Z [36;1m  [ "$MC" = "$PD" ] && echo "GATE maint: PASSED, checked $MC = $PD prefix records" || { echo "GATE maint: passed but checked '$MC' != $PD prefix records"; ok=0; }[0m
+2026-12-29T06:01:18.8023620Z [36;1melse echo "GATE maint: FAILED or not run (exit ${RC_maint:-none})"; ok=0; fi[0m
+2026-12-29T06:01:18.8024029Z [36;1mfor f in mut muta mutt; do[0m
+2026-12-29T06:01:18.8024350Z [36;1m  if [ -f nanoda-$f.out ]; then[0m
+2026-12-29T06:01:18.8024800Z [36;1m    eval "r=\$RC_$f"[0m
+2026-12-29T06:01:18.8025436Z [36;1m    if clean nanoda-$f.out "$r"; then echo "GATE $f: REJECTED at tc.rs:1006 def_eq (exit 101)"; else echo "GATE $f: NOT a clean rejection (exit $r)"; ok=0; fi[0m
+2026-12-29T06:01:18.8026115Z [36;1m  elif [ $f = mut ]; then echo "GATE mut: not run (optional)"[0m
+2026-12-29T06:01:18.8026549Z [36;1m  else echo "GATE $f: not run (required)"; ok=0; fi[0m
+2026-12-29T06:01:18.8026871Z [36;1mdone[0m
+2026-12-29T06:01:18.8027138Z [36;1m[ $ok = 1 ] || { echo "GATE: FAILED"; exit 1; }[0m
+2026-12-29T06:01:18.8049114Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T06:01:18.8049447Z env:
+2026-12-29T06:01:18.8049721Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-29T06:01:18.8050033Z ##[endgroup]
+2026-12-29T06:01:38.8065876Z export exit: 0
+2026-12-29T06:01:38.8076144Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:19.99
+2026-12-29T06:01:38.8076498Z 	Maximum resident set size (kbytes): 4931672
+2026-12-29T06:01:38.8105671Z 	Signals delivered: 0
+2026-12-29T06:01:38.8187815Z -rw-r--r-- 1 runner runner 356778480 Dec 29 06:01 main.ndjson
+2026-12-29T06:01:39.1154014Z 19950dde43f2c7b4b44f82827fb4b3d7e5b6edd006f0b930065edd2265d0e15e  main.ndjson
+2026-12-29T06:01:39.1158539Z ### export coverage (each count must be >= 1)
+2026-12-29T06:01:39.2507619Z COVER ntime_subset_dspace_sqrtLog_general: 1
+2026-12-29T06:01:39.4046465Z COVER ntime_decidable_sqrtLog: 1
+2026-12-29T06:01:39.5567505Z COVER ntime_subset_dspace_sqrtLog: 1
+2026-12-29T06:01:39.7322040Z COVER ntime_ssubset_dspace: 1
+2026-12-29T06:01:39.8697755Z COVER ntime_decidable_sqrtLog_general: 1
+2026-12-29T06:01:40.0165849Z COVER ntime_ssubset_dspace_general: 1
+2026-12-29T06:01:40.1634732Z COVER ntime_ssubset_nspace_general: 1
+2026-12-29T06:01:40.2969182Z COVER ntime_mul_sqrtLog_subset_dspace_general: 1
+2026-12-29T06:01:40.4117705Z COVER exists_dspace_linear_ntime_lower_bound_general: 1
+2026-12-29T06:01:40.5443923Z COVER pptime_subset_dspace_sqrtLog_general: 1
+2026-12-29T06:01:40.6786678Z COVER bptime_subset_dspace_sqrtLog_general: 1
+2026-12-29T06:01:40.9030626Z COVER ns NtimeDspace: 521
+2026-12-29T06:01:40.9579946Z lines in export: 6805580
+2026-12-29T06:01:51.7693931Z RECORD scan: 211781 names, 39117 declaration records
+2026-12-29T06:01:51.7697409Z RECORD NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general: thm
+2026-12-29T06:01:51.7697849Z RECORD NtimeDspace.Crossing.ntime_decidable_sqrtLog: thm
+2026-12-29T06:01:51.7698259Z RECORD NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog: thm
+2026-12-29T06:01:51.7698657Z RECORD NtimeDspace.Crossing.ntime_ssubset_dspace: thm
+2026-12-29T06:01:51.7699196Z RECORD NtimeDspace.Crossing.ntime_decidable_sqrtLog_general: thm
+2026-12-29T06:01:51.7699618Z RECORD NtimeDspace.Crossing.ntime_ssubset_dspace_general: thm
+2026-12-29T06:01:51.7700023Z RECORD NtimeDspace.Crossing.ntime_ssubset_nspace_general: thm
+2026-12-29T06:01:51.7700450Z RECORD NtimeDspace.Crossing.ntime_mul_sqrtLog_subset_dspace_general: thm
+2026-12-29T06:01:51.7700950Z RECORD NtimeDspace.Crossing.exists_dspace_linear_ntime_lower_bound_general: thm
+2026-12-29T06:01:51.7701438Z RECORD NtimeDspace.Crossing.pptime_subset_dspace_sqrtLog_general: thm
+2026-12-29T06:01:51.7701887Z RECORD NtimeDspace.Crossing.bptime_subset_dspace_sqrtLog_general: thm
+2026-12-29T06:01:51.7702244Z RECORD coverage: OK
+2026-12-29T06:01:51.7795148Z record check exit: 0
+2026-12-29T06:01:53.5253329Z -rw-r--r-- 1 runner runner 2444 Dec 29 06:01 neg.ndjson
+2026-12-29T06:02:03.7260384Z MUTATE error: donor record (line 5750175) after target (line 5750132); its proof term may be undefined at the target. Swap target and donor.
+2026-12-29T06:02:15.5766986Z MUTATE NtimeDspace.Crossing.ntime_decidable_sqrtLog: line 5750175, value 5525103 -> 5525069 (donor NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general); types 5525087 vs 5525062; donor line 5750132
+2026-12-29T06:02:15.5767896Z MUTATE written: mut.ndjson, lines changed: 1, lines differing on re-read: 1
+2026-12-29T06:02:15.5808062Z mutate exit: 0
+2026-12-29T06:02:27.4827453Z MUTATE auto donor: NtimeDspace.Crossing.generalSimulation (line 5750112)
+2026-12-29T06:02:27.4828879Z MUTATE NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general: line 5750132, value 5525069 -> 5525051 (donor NtimeDspace.Crossing.generalSimulation); types 5525062 vs 633194; donor line 5750112
+2026-12-29T06:02:27.4830225Z MUTATE written: muta.ndjson, lines changed: 1, lines differing on re-read: 1
+2026-12-29T06:02:27.4830785Z mutate auto exit: 0
+2026-12-29T06:02:54.3318166Z PREFIX declaration records named NtimeDspace.Crossing.ntime_subset_dspace_sqrtLog_general: [(5750132, 'thm')]
+2026-12-29T06:02:54.3318998Z TARGET_LINE=5750132
+2026-12-29T06:02:54.3319325Z PREFIX_DECLS=35086
+2026-12-29T06:02:54.3319730Z PREFIX const refs scanned before target: 58786 (must be > 0)
+2026-12-29T06:02:54.3320102Z PREFIX refs to target before its line: 0 (must be 0)
+2026-12-29T06:02:54.3320454Z PREFIX check: OK
+2026-12-29T06:02:55.9133375Z mutt/maint: truncated to 5750132 of 6805580 lines; lines differing: 1 (diff hunks: 5750132c5750132 )
+2026-12-29T06:02:55.9162125Z ### nanoda main
+2026-12-29T06:03:45.5208324Z Checked 39117 declarations with no errors
+2026-12-29T06:03:45.5209752Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-main.json"
+2026-12-29T06:03:45.5210555Z 	User time (seconds): 93.43
+2026-12-29T06:03:45.5222315Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:49.60
+2026-12-29T06:03:45.5222678Z 	Maximum resident set size (kbytes): 1436888
+2026-12-29T06:03:45.5223709Z exit: 0
+2026-12-29T06:03:45.5250622Z ### nanoda neg
+2026-12-29T06:03:45.5313609Z thread 'thread_0' (12652) panicked at src/tc.rs:1006:71:
+2026-12-29T06:03:45.5314306Z assertion failed: self.def_eq(u, v)
+2026-12-29T06:03:45.5315212Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-29T06:03:45.5315850Z Command exited with non-zero status 101
+2026-12-29T06:03:45.5333869Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+2026-12-29T06:03:45.5334514Z 	Maximum resident set size (kbytes): 3140
+2026-12-29T06:03:45.5335234Z exit: 101
+2026-12-29T06:03:45.5378467Z ### nanoda mut
+2026-12-29T06:05:07.1515392Z thread 'thread_0' (12664) panicked at src/tc.rs:1006:71:
+2026-12-29T06:05:07.1516130Z assertion failed: self.def_eq(u, v)
+2026-12-29T06:05:07.1516414Z stack backtrace:
+2026-12-29T06:05:07.1526704Z    0: __rustc::rust_begin_unwind
+2026-12-29T06:05:07.1545956Z thread 'thread_0' (12664) panicked at src/tc.rs:1006:71:
+2026-12-29T06:05:07.1546583Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-29T06:05:07.1559722Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:21.60
+2026-12-29T06:05:07.1560144Z 	Maximum resident set size (kbytes): 896724
+2026-12-29T06:05:07.1560428Z exit: 101
+2026-12-29T06:05:07.1603979Z ### nanoda muta
+2026-12-29T06:06:27.8280292Z thread 'thread_0' (12692) panicked at src/tc.rs:1006:71:
+2026-12-29T06:06:27.8280828Z assertion failed: self.def_eq(u, v)
+2026-12-29T06:06:27.8281194Z stack backtrace:
+2026-12-29T06:06:27.8281729Z    0: __rustc::rust_begin_unwind
+2026-12-29T06:06:27.8308746Z thread 'thread_0' (12692) panicked at src/tc.rs:1006:71:
+2026-12-29T06:06:27.8309480Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-29T06:06:27.8323704Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:20.66
+2026-12-29T06:06:27.8324520Z 	Maximum resident set size (kbytes): 896716
+2026-12-29T06:06:27.8324924Z exit: 101
+2026-12-29T06:06:27.8368499Z ### nanoda maint
+2026-12-29T06:07:43.0751371Z Checked 35086 declarations with no errors
+2026-12-29T06:07:43.0752184Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-maint.json"
+2026-12-29T06:07:43.0752794Z 	User time (seconds): 74.18
+2026-12-29T06:07:43.0766662Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:15.23
+2026-12-29T06:07:43.0767195Z 	Maximum resident set size (kbytes): 855832
+2026-12-29T06:07:43.0767590Z exit: 0
+2026-12-29T06:07:43.0813220Z ### nanoda mutt
+2026-12-29T06:08:58.3772035Z thread 'thread_0' (12722) panicked at src/tc.rs:1006:71:
+2026-12-29T06:08:58.3772590Z assertion failed: self.def_eq(u, v)
+2026-12-29T06:08:58.3773040Z stack backtrace:
+2026-12-29T06:08:58.3773326Z    0: __rustc::rust_begin_unwind
+2026-12-29T06:08:58.3800360Z thread 'thread_0' (12722) panicked at src/tc.rs:1006:71:
+2026-12-29T06:08:58.3801018Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2026-12-29T06:08:58.3814218Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:15.28
+2026-12-29T06:08:58.3815195Z 	Maximum resident set size (kbytes): 855716
+2026-12-29T06:08:58.3815776Z exit: 101
+2026-12-29T06:08:58.3816299Z MUTATION CONTROL rejected (good; check panic site is def_eq/type check)
+2026-12-29T06:08:58.3817187Z HEADLINE MUTATION CONTROL non-zero exit (counts only if panic site is the value-vs-type def_eq check)
+2026-12-29T06:08:58.3818343Z EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq); nanoda mut (if run) non-zero.
+2026-12-29T06:08:58.3819107Z GATE prefix: OK
+2026-12-29T06:08:58.3819525Z GATE diff: only line 5750132 differs
+2026-12-29T06:08:58.3838478Z GATE maint: PASSED, checked 35086 = 35086 prefix records
+2026-12-29T06:08:58.3853549Z GATE mut: REJECTED at tc.rs:1006 def_eq (exit 101)
+2026-12-29T06:08:58.3868070Z GATE muta: REJECTED at tc.rs:1006 def_eq (exit 101)
+2026-12-29T06:08:58.3882292Z GATE mutt: REJECTED at tc.rs:1006 def_eq (exit 101)
+2026-12-29T06:08:58.4019846Z Post job cleanup.
+2026-12-29T06:08:58.5014865Z [command]/usr/bin/git version
+2026-12-29T06:08:58.5060527Z git version 2.56.1
+2026-12-29T06:08:58.5103550Z Temporarily overriding HOME='/home/runner/work/_temp/dc64067b-fe23-4689-8fee-d04946bf5812' before making global git config changes
+2026-12-29T06:08:58.5105112Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T06:08:58.5110642Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2026-12-29T06:08:58.5157656Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T06:08:58.5197683Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T06:08:58.5528300Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T06:08:58.5557007Z http.https://github.com/.extraheader
+2026-12-29T06:08:58.5576097Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-29T06:08:58.5626539Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T06:08:58.5948458Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T06:08:58.5968246Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T06:08:58.6480469Z Cleaning up orphan processes
+2026-12-29T06:08:58.6789147Z Terminate orphan process: pid (3917) (bash)
+2026-12-29T06:08:58.6873886Z Terminate orphan process: pid (12677) (sleep)
+2026-12-29T06:08:58.6974236Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

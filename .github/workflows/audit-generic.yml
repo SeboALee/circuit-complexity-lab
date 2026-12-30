@@ -123,7 +123,7 @@ jobs:
           TC=$(cat lean-toolchain); VER=${TC##*:}
           REF="${{ inputs.lean4export_ref }}"; [ -z "$REF" ] && REF="refs/tags/$VER"
           cd "$GITHUB_WORKSPACE/work" && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export
-          git fetch -q --depth 1 origin "$REF" || git fetch -q --depth 1 origin refs/heads/master
+          git fetch -q --depth 1 origin "$REF" || { echo "LEAN4EXPORT TAG NOT FOUND: $REF; falling back to master (UNPINNED; pass lean4export_ref)"; git fetch -q --depth 1 origin refs/heads/master; }
           git checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD) (requested $REF)"
           echo "$TC" > lean-toolchain
           lake build 2>&1 | tail -2; ls .lake/build/bin/
