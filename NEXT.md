@@ -45,13 +45,20 @@
       def_eq; GATE OK → audits/cruz-ntime-dspace.md §4c. Reviewer High (verified): lean4export tag v4.36.0-rc2 does NOT exist
       upstream; both Cruz runs silently used master (26cd00e9 on 12-10, cd26dd8c on 12-28) → export not byte-identical. §4 corrected;
       audit-generic.yml now prints "LEAN4EXPORT TAG NOT FOUND" on fallback (not yet run).
-- [ ] **TOP: Ni coverage rerun — fit check first.** Ni used its own audit-ni-primes.yml with the project's bootstrap script
-      (fetches anthropics/formal-math, eth-hamiltonicity; Lean 4.33.1, no lean4export tag v4.33.1 → first run used master 26cd00e9).
-      Check whether audit-generic.yml can run that bootstrap via `pre_build` (or add a bootstrap input), pass
-      lean4export_ref=26cd00e9aee06dffe313226ada0edafb58a717 explicitly (same as the first run), headline first, then dispatch once.
-      Inputs/hashes in audits/ni-prime-counting.md §4.
+- [x] Ni coverage rerun fit check DONE 2026-12-30 Pacific: audit-generic.yml does NOT fit (Lake project external/eth-work exists
+      only after scripts/bootstrap.py; generic cd's into SUBDIR before pre_build; root has no lakefile). New
+      audit-ni-primes-coverage.yml = Ni workflow + ported coverage block, lean4export pinned to 26cd00e9c7aee06dffe313226ada0edafb58a717
+      (full SHA; NEXT.md had a truncated one), headline controls for ALL THREE endpoints, field-level GATE check, pin report after build.
+      Reviewed (no Critical; fixes applied). Dispatched once (run id in LOG).
+- [ ] **TOP: read Ni coverage run** (audit-ni-primes-coverage.yml; expect ~2.5–4 h). Check GATE lines per endpoint (primeSum,
+      primeCounting, primeFinding), "EXPORT BYTE-IDENTICAL" vs e2e01958…7356, 'has local changes' count, pin report after build.
+      Save log to results/, write audits/ni-prime-counting.md §6, reviewer pass. If prefix_check OOMs/times out, make it take
+      several targets in one pass (reviewer Medium).
+- [ ] Hardening (reviewer High, 2026-12-30; applies to every audit workflow, a caveat already implicit in "trusted"): untrusted
+      project code runs on the same VM (with sudo) as nanoda and our tools, so it could in principle tamper with the verdict.
+      Fix: upload the export as an artifact; a second job on a fresh VM builds nanoda, checks the export hash, runs all controls.
 - [ ] Tooling (reviewer Low, 2026-12-27): GATE diff should also check that only the `value` field of the target line changed
-      (mutate_export.py rewrites the line via json.dumps). Add a field-level comparison to the gate.
+      (mutate_export.py rewrites the line via json.dumps). DONE in audit-ni-primes-coverage.yml 2026-12-30; still to port to audit-generic.yml.
 - [x] Nag TR26-167 triage DONE 2026-12-12 (audits/nag-near-cubic-wires.md): Lean artifact (devnag/near-cubic-wires
       a17f32b) proves only the fixed-advantage version, conditional on 9 assumed published results; needs ≥96 GB RAM,
       so **Lean replay is infeasible for us even after the Actions reset — do not queue it**. Definitions read as

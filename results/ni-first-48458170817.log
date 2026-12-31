@@ -1,0 +1,358 @@
+﻿2026-12-10T02:39:05.1046793Z Current runner version: '2.338.2'
+2026-12-10T02:39:05.1092603Z ##[group]Runner Image Provisioner
+2026-12-10T02:39:05.1093584Z Hosted Compute Agent
+2026-12-10T02:39:05.1094127Z Version: 20261111.635
+2026-12-10T02:39:05.1094683Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T02:39:05.1095471Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T02:39:05.1096084Z Worker ID: {06b4ff0a-c29e-4fa5-beb5-db6abfcc9eea}
+2026-12-10T02:39:05.1096754Z Region: eastus2
+2026-12-10T02:39:05.1117751Z Cloud: Azure
+2026-12-10T02:39:05.1118260Z ##[endgroup]
+2026-12-10T02:39:05.1119856Z ##[group]Operating System
+2026-12-10T02:39:05.1120473Z Ubuntu
+2026-12-10T02:39:05.1120989Z 26.04.1
+2026-12-10T02:39:05.1121457Z LTS
+2026-12-10T02:39:05.1121902Z ##[endgroup]
+2026-12-10T02:39:05.1122438Z ##[group]Runner Image
+2026-12-10T02:39:05.1123017Z Image: ubuntu-26.04
+2026-12-10T02:39:05.1123496Z Version: 20261129.15.1
+2026-12-10T02:39:05.1124729Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T02:39:05.1126199Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T02:39:05.1127285Z ##[endgroup]
+2026-12-10T02:39:05.1128334Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T02:39:05.1130395Z Contents: read
+2026-12-10T02:39:05.1130958Z Metadata: read
+2026-12-10T02:39:05.1131506Z ##[endgroup]
+2026-12-10T02:39:05.1133404Z Secret source: Actions
+2026-12-10T02:39:05.1134267Z Cache mode: write
+2026-12-10T02:39:05.1135187Z Prepare workflow directory
+2026-12-10T02:39:05.1666991Z Prepare all required actions
+2026-12-10T02:39:05.1743499Z Complete job name: ni
+2026-12-10T02:39:05.3133340Z ##[group]Run sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+2026-12-10T02:39:05.3134682Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true[0m
+2026-12-10T02:39:05.3135559Z [36;1mdf -h /; nproc; free -g[0m
+2026-12-10T02:39:05.3466985Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:39:05.3468206Z env:
+2026-12-10T02:39:05.3468673Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T02:39:05.3469320Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T02:39:05.3469876Z ##[endgroup]
+2026-12-10T02:40:07.8690925Z Filesystem      Size  Used Avail Use% Mounted on
+2026-12-10T02:40:07.8692628Z /dev/root        72G   39G   33G  55% /
+2026-12-10T02:40:07.8704573Z 2
+2026-12-10T02:40:07.8719717Z                total        used        free      shared  buff/cache   available
+2026-12-10T02:40:07.8720394Z Mem:               7           0           6           0           1           6
+2026-12-10T02:40:07.8720994Z Swap:              2           0           2
+2026-12-10T02:40:07.8800632Z ##[group]Run mkdir work && cd work && git init -q ni && cd ni
+2026-12-10T02:40:07.8801096Z [36;1mmkdir work && cd work && git init -q ni && cd ni[0m
+2026-12-10T02:40:07.8801657Z [36;1mgit remote add origin https://github.com/6teamFurina/prime-algorithm[0m
+2026-12-10T02:40:07.8802173Z [36;1mgit fetch -q --depth 1 origin "$NI_COMMIT" && git checkout -q FETCH_HEAD[0m
+2026-12-10T02:40:07.8802580Z [36;1mecho "checked out: $(git rev-parse HEAD)"[0m
+2026-12-10T02:40:07.8803253Z [36;1msha256sum formal/independent/PrimeIndependent/MainResults.lean formal/independent/PrimeIndependent/Challenge.lean formal/independent/PrimeIndependent/Solution.lean[0m
+2026-12-10T02:40:07.8803818Z [36;1mecho "word 'sorry' in formal/ (incl. comments):"; { grep -rnw --include='*.lean' sorry formal || true; } | head -20[0m
+2026-12-10T02:40:07.8804281Z [36;1mecho "axiom-like lines in formal/:"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' formal || true; } | head -20[0m
+2026-12-10T02:40:07.8832087Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:40:07.8832320Z env:
+2026-12-10T02:40:07.8832498Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T02:40:07.8832735Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T02:40:07.8833138Z ##[endgroup]
+2026-12-10T02:40:08.1724500Z checked out: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T02:40:08.1745894Z cc0c773e3fe733fc72f14bf15c7396e737415926d3682d06b6ca2978d5ff8bab  formal/independent/PrimeIndependent/MainResults.lean
+2026-12-10T02:40:08.1746971Z 8252976fb3c96751e4301cf530059cbfcbbe0b42788af1bc65afc6f7539f06c3  formal/independent/PrimeIndependent/Challenge.lean
+2026-12-10T02:40:08.1748241Z 2b5970365dab9b1c6c8e6994e47a43cd65ac9f4cf27b51d54202807b1dce28c3  formal/independent/PrimeIndependent/Solution.lean
+2026-12-10T02:40:08.1750227Z word 'sorry' in formal/ (incl. comments):
+2026-12-10T02:40:08.1782309Z formal/independent/PrimeIndependent/Challenge.lean:3:/-! Comparator's declaration-only challenge. The three `sorry` placeholders are
+2026-12-10T02:40:08.1788096Z formal/independent/PrimeIndependent/Challenge.lean:9:  sorry
+2026-12-10T02:40:08.1807751Z formal/independent/PrimeIndependent/Challenge.lean:12:  sorry
+2026-12-10T02:40:08.1812303Z formal/independent/PrimeIndependent/Challenge.lean:15:  sorry
+2026-12-10T02:40:08.1812882Z axiom-like lines in formal/:
+2026-12-10T02:40:08.1851724Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+2026-12-10T02:40:08.1852300Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2026-12-10T02:40:08.1852668Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2026-12-10T02:40:08.1852890Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-10T02:40:08.1882432Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:40:08.1882733Z env:
+2026-12-10T02:40:08.1882914Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T02:40:08.1883152Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T02:40:08.1883356Z ##[endgroup]
+2026-12-10T02:40:08.2582400Z info: downloading installer
+2026-12-10T02:40:08.4705353Z ##[group]Run cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+2026-12-10T02:40:08.4705810Z [36;1mcd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib[0m
+2026-12-10T02:40:08.4706131Z [36;1mgit fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD[0m
+2026-12-10T02:40:08.4706361Z [36;1mcargo build --release 2>&1 | tail -1[0m
+2026-12-10T02:40:08.4735691Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:40:08.4735881Z env:
+2026-12-10T02:40:08.4736037Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T02:40:08.4736238Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T02:40:08.4736411Z ##[endgroup]
+2026-12-10T02:40:32.7669573Z     Finished `release` profile [optimized] target(s) in 23.69s
+2026-12-10T02:40:32.7706050Z ##[group]Run cd work && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export
+2026-12-10T02:40:32.7706586Z [36;1mcd work && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export[0m
+2026-12-10T02:40:32.7707012Z [36;1mgit fetch -q --depth 1 origin refs/tags/v4.33.1 || git fetch -q --depth 1 origin refs/heads/master[0m
+2026-12-10T02:40:32.7707611Z [36;1mgit checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD)"[0m
+2026-12-10T02:40:32.7707883Z [36;1mecho "leanprover/lean4:v4.33.1" > lean-toolchain[0m
+2026-12-10T02:40:32.7708117Z [36;1mlake build 2>&1 | tail -2; ls .lake/build/bin/[0m
+2026-12-10T02:40:32.7735673Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:40:32.7735871Z env:
+2026-12-10T02:40:32.7736023Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T02:40:32.7736276Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T02:40:32.7736468Z ##[endgroup]
+2026-12-10T02:40:32.8877730Z fatal: couldn't find remote ref refs/tags/v4.33.1
+2026-12-10T02:40:33.0519123Z lean4export 26cd00e9c7aee06dffe313226ada0edafb58a717
+2026-12-10T02:41:07.2400396Z ✔ [6/6] Built lean4export:exe (1.2s)
+2026-12-10T02:41:07.2400801Z Build completed successfully (6 jobs).
+2026-12-10T02:41:07.2400955Z lean4export
+2026-12-10T02:41:07.2401072Z lean4export.hash
+2026-12-10T02:41:07.2401195Z lean4export.rsp
+2026-12-10T02:41:07.2401328Z lean4export.trace
+2026-12-10T02:41:07.2492707Z ##[group]Run cd work/ni
+2026-12-10T02:41:07.2492892Z [36;1mcd work/ni[0m
+2026-12-10T02:41:07.2493063Z [36;1mpython3 scripts/bootstrap.py --cache 2>&1 | tail -15[0m
+2026-12-10T02:41:07.2493269Z [36;1mcat verification/local/bootstrap.json[0m
+2026-12-10T02:41:07.2520744Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:41:07.2520921Z env:
+2026-12-10T02:41:07.2521059Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T02:41:07.2521261Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T02:41:07.2521430Z ##[endgroup]
+2026-12-10T02:43:40.1131455Z ✔ [19/26] Built Cache.Query (831ms)
+2026-12-10T02:43:40.1131968Z ✔ [20/26] Built Cache.Query:c.o (265ms)
+2026-12-10T02:43:40.1132261Z ✔ [21/26] Built Cache.Requests:c.o (2.5s)
+2026-12-10T02:43:40.1132550Z ✔ [22/26] Built Cache.Warning (734ms)
+2026-12-10T02:43:40.1132835Z ✔ [23/26] Built Cache.Warning:c.o (222ms)
+2026-12-10T02:43:40.1133140Z ✔ [24/26] Built Cache.Main (869ms)
+2026-12-10T02:43:40.1133476Z ✔ [25/26] Built Cache.Main:c.o (539ms)
+2026-12-10T02:43:40.1133736Z ✔ [26/26] Built cache:exe (733ms)
+2026-12-10T02:43:40.1133960Z Current branch: HEAD
+2026-12-10T02:43:40.1134234Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-10T02:43:40.1134875Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-10T02:43:40.1135314Z 
+2026-12-10T02:43:40.1135486Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 80 KB/s], Decompressed: 0
+2026-12-10T02:43:40.1135882Z Downloaded: 62 file(s) [attempted 62/8690 = 0%, 159 KB/s], Decompressed: 3
+2026-12-10T02:43:40.1136312Z Downloaded: 164 file(s) [attempted 164/8690 = 1%, 791 KB/s], Decompressed: 13
+2026-12-10T02:43:40.1136729Z Downloaded: 271 file(s) [attempted 271/8690 = 3%, 3658 KB/s], Decompressed: 13
+2026-12-10T02:43:40.1137282Z Downloaded: 385 file(s) [attempted 385/8690 = 4%, 443 KB/s], Decompressed: 13
+2026-12-10T02:43:40.1137691Z Downloaded: 486 file(s) [attempted 486/8690 = 5%, 980 KB/s], Decompressed: 13
+2026-12-10T02:43:40.1138091Z Downloaded: 622 file(s) [attempted 622/8690 = 7%, 3073 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1201236Z Downloaded: 751 file(s) [attempted 751/8690 = 8%, 1173 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1201707Z Downloaded: 865 file(s) [attempted 865/8690 = 9%, 505 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1202192Z Downloaded: 984 file(s) [attempted 984/8690 = 11%, 455 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1202586Z Downloaded: 1117 file(s) [attempted 1117/8690 = 12%, 648 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1202994Z Downloaded: 1231 file(s) [attempted 1231/8690 = 14%, 1224 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1203431Z Downloaded: 1339 file(s) [attempted 1339/8690 = 15%, 291 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1203850Z Downloaded: 1455 file(s) [attempted 1455/8690 = 16%, 288 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1204277Z Downloaded: 1571 file(s) [attempted 1571/8690 = 18%, 438 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1204695Z Downloaded: 1696 file(s) [attempted 1696/8690 = 19%, 337 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1205136Z Downloaded: 1818 file(s) [attempted 1818/8690 = 20%, 5369 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1205560Z Downloaded: 1939 file(s) [attempted 1939/8690 = 22%, 338 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1205981Z Downloaded: 2066 file(s) [attempted 2066/8690 = 23%, 244 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1206393Z Downloaded: 2195 file(s) [attempted 2195/8690 = 25%, 1178 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1206852Z Downloaded: 2326 file(s) [attempted 2326/8690 = 26%, 3235 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1208273Z Downloaded: 2444 file(s) [attempted 2444/8690 = 28%, 1643 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1208724Z Downloaded: 2556 file(s) [attempted 2556/8690 = 29%, 297 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1209225Z Downloaded: 2657 file(s) [attempted 2657/8690 = 30%, 980 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1209797Z Downloaded: 2774 file(s) [attempted 2774/8690 = 31%, 843 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1210219Z Downloaded: 2898 file(s) [attempted 2898/8690 = 33%, 128 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1210642Z Downloaded: 3019 file(s) [attempted 3019/8690 = 34%, 864 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1211068Z Downloaded: 3113 file(s) [attempted 3113/8690 = 35%, 671 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1211492Z Downloaded: 3214 file(s) [attempted 3214/8690 = 36%, 1698 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1211905Z Downloaded: 3352 file(s) [attempted 3352/8690 = 38%, 3359 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1212308Z Downloaded: 3473 file(s) [attempted 3473/8690 = 39%, 3032 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1212724Z Downloaded: 3595 file(s) [attempted 3595/8690 = 41%, 4520 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1213151Z Downloaded: 3720 file(s) [attempted 3720/8690 = 42%, 1105 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1213555Z Downloaded: 3838 file(s) [attempted 3838/8690 = 44%, 636 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1213956Z Downloaded: 3942 file(s) [attempted 3942/8690 = 45%, 1731 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1214364Z Downloaded: 4068 file(s) [attempted 4068/8690 = 46%, 973 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1214783Z Downloaded: 4189 file(s) [attempted 4189/8690 = 48%, 3396 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1215214Z Downloaded: 4296 file(s) [attempted 4296/8690 = 49%, 4344 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1215635Z Downloaded: 4406 file(s) [attempted 4406/8690 = 50%, 1044 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1216061Z Downloaded: 4522 file(s) [attempted 4522/8690 = 52%, 1881 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1216496Z Downloaded: 4636 file(s) [attempted 4636/8690 = 53%, 1045 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1216903Z Downloaded: 4772 file(s) [attempted 4772/8690 = 54%, 520 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1218010Z Downloaded: 4899 file(s) [attempted 4899/8690 = 56%, 81 KB/s], Decompressed: 65
+2026-12-10T02:43:40.1218445Z Downloaded: 5036 file(s) [attempted 5036/8690 = 57%, 484 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1218864Z Downloaded: 5168 file(s) [attempted 5168/8690 = 59%, 411 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1219288Z Downloaded: 5299 file(s) [attempted 5299/8690 = 60%, 5075 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1219721Z Downloaded: 5434 file(s) [attempted 5434/8690 = 62%, 4414 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1220148Z Downloaded: 5557 file(s) [attempted 5557/8690 = 63%, 219 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1220577Z Downloaded: 5680 file(s) [attempted 5680/8690 = 65%, 1489 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1221007Z Downloaded: 5787 file(s) [attempted 5787/8690 = 66%, 1710 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1221430Z Downloaded: 5899 file(s) [attempted 5899/8690 = 67%, 176 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1221874Z Downloaded: 6028 file(s) [attempted 6028/8690 = 69%, 1542 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1222304Z Downloaded: 6131 file(s) [attempted 6131/8690 = 70%, 2517 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1222749Z Downloaded: 6263 file(s) [attempted 6263/8690 = 72%, 622 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1223206Z Downloaded: 6389 file(s) [attempted 6389/8690 = 73%, 2626 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1223646Z Downloaded: 6523 file(s) [attempted 6523/8690 = 75%, 2045 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1224098Z Downloaded: 6625 file(s) [attempted 6625/8690 = 76%, 2870 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1224560Z Downloaded: 6753 file(s) [attempted 6753/8690 = 77%, 2045 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1225181Z Downloaded: 6861 file(s) [attempted 6861/8690 = 78%, 220 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1225628Z Downloaded: 6988 file(s) [attempted 6988/8690 = 80%, 681 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1226210Z Downloaded: 7121 file(s) [attempted 7121/8690 = 81%, 1133 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1226671Z Downloaded: 7250 file(s) [attempted 7250/8690 = 83%, 537 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1227488Z Downloaded: 7388 file(s) [attempted 7388/8690 = 85%, 960 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1227943Z Downloaded: 7519 file(s) [attempted 7519/8690 = 86%, 1418 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1228412Z Downloaded: 7650 file(s) [attempted 7650/8690 = 88%, 277 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1228854Z Downloaded: 7783 file(s) [attempted 7783/8690 = 89%, 967 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1229316Z Downloaded: 7817 file(s) [attempted 7817/8690 = 89%, 1244 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1229788Z Downloaded: 7917 file(s) [attempted 7917/8690 = 91%, 655 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1230222Z Downloaded: 8048 file(s) [attempted 8048/8690 = 92%, 889 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1230672Z Downloaded: 8162 file(s) [attempted 8162/8690 = 93%, 1787 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1231132Z Downloaded: 8284 file(s) [attempted 8284/8690 = 95%, 1547 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1231593Z Downloaded: 8418 file(s) [attempted 8418/8690 = 96%, 1320 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1232038Z Downloaded: 8551 file(s) [attempted 8551/8690 = 98%, 79 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1232453Z Downloaded: 8682 file(s) [attempted 8682/8690 = 99%, 474 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1232886Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 474 KB/s], Decompressed: 514
+2026-12-10T02:43:40.1233219Z Decompressed 8690 file(s)
+2026-12-10T02:43:40.1233455Z Already decompressed 8690 file(s)
+2026-12-10T02:43:40.1233775Z Ready: ./scripts/unified_lake build PrimeIndependent.Solution
+2026-12-10T02:43:40.1234107Z {
+2026-12-10T02:43:40.1234277Z   "status": "ready",
+2026-12-10T02:43:40.1234766Z   "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-10T02:43:40.1235223Z   "sources": [
+2026-12-10T02:43:40.1235398Z     {
+2026-12-10T02:43:40.1235610Z       "name": "anthropic-formal-math",
+2026-12-10T02:43:40.1235938Z       "url": "https://github.com/anthropics/formal-math.git",
+2026-12-10T02:43:40.1236274Z       "rev": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5"
+2026-12-10T02:43:40.1236537Z     },
+2026-12-10T02:43:40.1236701Z     {
+2026-12-10T02:43:40.1236892Z       "name": "eth-hamiltonicity",
+2026-12-10T02:43:40.1237370Z       "url": "https://github.com/xennygrimmato/eth-hamiltonicity.git",
+2026-12-10T02:43:40.1237726Z       "rev": "41935962f954a4204446f4eddc438b3af6831722"
+2026-12-10T02:43:40.1237966Z     }
+2026-12-10T02:43:40.1238133Z   ],
+2026-12-10T02:43:40.1238389Z   "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-10T02:43:40.1238716Z   "mathlib_cache_requested": true,
+2026-12-10T02:43:40.1238971Z   "source_transport": "upstream Git URLs",
+2026-12-10T02:43:40.1239259Z   "independent_specifications_registered": true
+2026-12-10T02:43:40.1239500Z }
+2026-12-10T02:43:40.1287368Z ##[group]Run cd work/ni
+2026-12-10T02:43:40.1287553Z [36;1mcd work/ni[0m
+2026-12-10T02:43:40.1287983Z [36;1m/usr/bin/time -v ./scripts/unified_lake build PrimeIndependent.Solution 2>&1 | { grep -vE "has local changes" || true; } | grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" | tail -30[0m
+2026-12-10T02:43:40.1671535Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:43:40.1671747Z env:
+2026-12-10T02:43:40.1671907Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T02:43:40.1672104Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T02:43:40.1672438Z ##[endgroup]
+2026-12-10T03:30:29.6896691Z Build completed successfully (9743 jobs).
+2026-12-10T03:30:29.6920057Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 46:49.46
+2026-12-10T03:30:29.6922021Z 	Maximum resident set size (kbytes): 6226904
+2026-12-10T03:30:29.9216470Z ##[group]Run cd work/ni; E=external/eth-work; O=$E/.lake/build/lib/lean
+2026-12-10T03:30:29.9228850Z [36;1mcd work/ni; E=external/eth-work; O=$E/.lake/build/lib/lean[0m
+2026-12-10T03:30:29.9230570Z [36;1mcat > $E/AuditNi.lean <<'EOF'[0m
+2026-12-10T03:30:29.9230807Z [36;1mimport PrimeIndependent.Solution[0m
+2026-12-10T03:30:29.9232595Z [36;1mimport PrimeIndependent.MainResults[0m
+2026-12-10T03:30:29.9234639Z [36;1mopen Lean in[0m
+2026-12-10T03:30:29.9236342Z [36;1m#eval show CoreM Unit from do[0m
+2026-12-10T03:30:29.9236732Z [36;1m  for n in [``PrimeIndependent.primeSum_time, ``PrimeIndependent.primeCounting_time, ``PrimeIndependent.primeFinding_time] do[0m
+2026-12-10T03:30:29.9238767Z [36;1m    let ax ← collectAxioms n[0m
+2026-12-10T03:30:29.9244908Z [36;1m    IO.println s!"AXIOMS {n}: {ax.toList}"[0m
+2026-12-10T03:30:29.9246581Z [36;1m-- The proved endpoints must have exactly the Mathlib-only specification Props as types.[0m
+2026-12-10T03:30:29.9248978Z [36;1mexample : PrimeIndependent.ExactPrimeSum := PrimeIndependent.primeSum_time[0m
+2026-12-10T03:30:29.9250835Z [36;1mexample : PrimeIndependent.ExactPrimeCounting := PrimeIndependent.primeCounting_time[0m
+2026-12-10T03:30:29.9252559Z [36;1mexample : PrimeIndependent.ExactPrimeFinding := PrimeIndependent.primeFinding_time[0m
+2026-12-10T03:30:29.9253094Z [36;1m#check @PrimeIndependent.primeSum_time[0m
+2026-12-10T03:30:29.9255499Z [36;1m#check @PrimeIndependent.primeCounting_time[0m
+2026-12-10T03:30:29.9257828Z [36;1m#check @PrimeIndependent.primeFinding_time[0m
+2026-12-10T03:30:29.9259499Z [36;1m#print PrimeIndependent.ExactPrimeCounting[0m
+2026-12-10T03:30:29.9260096Z [36;1m#print PrimeIndependent.timeBound[0m
+2026-12-10T03:30:29.9261858Z [36;1m#print PrimeIndependent.Outputs[0m
+2026-12-10T03:30:29.9263584Z [36;1mEOF[0m
+2026-12-10T03:30:29.9265191Z [36;1msed -i 's/^          //' $E/AuditNi.lean[0m
+2026-12-10T03:30:29.9265623Z [36;1m./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/AuditNi.olean AuditNi.lean > audit-out.txt 2>&1 || { tail -60 audit-out.txt; exit 1; }[0m
+2026-12-10T03:30:29.9267798Z [36;1mcat audit-out.txt | head -120[0m
+2026-12-10T03:30:30.0074426Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T03:30:30.0076455Z env:
+2026-12-10T03:30:30.0078180Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T03:30:30.0080264Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T03:30:30.0080515Z ##[endgroup]
+2026-12-10T03:30:35.5126057Z AXIOMS PrimeIndependent.primeSum_time: [propext, Classical.choice, Quot.sound]
+2026-12-10T03:30:35.5130176Z AXIOMS PrimeIndependent.primeCounting_time: [propext, Classical.choice, Quot.sound]
+2026-12-10T03:30:35.5137251Z AXIOMS PrimeIndependent.primeFinding_time: [propext, Classical.choice, Quot.sound]
+2026-12-10T03:30:35.5137789Z PrimeIndependent.primeSum_time : PrimeIndependent.ExactPrimeSum
+2026-12-10T03:30:35.5139896Z PrimeIndependent.primeCounting_time : PrimeIndependent.ExactPrimeCounting
+2026-12-10T03:30:35.5142041Z PrimeIndependent.primeFinding_time : PrimeIndependent.ExactPrimeFinding
+2026-12-10T03:30:35.5144469Z def PrimeIndependent.ExactPrimeCounting : Prop :=
+2026-12-10T03:30:35.5174246Z ∃ M C,
+2026-12-10T03:30:35.5181495Z   (∀ (i : M.tm.K), Finite (M.tm.Γ i)) ∧
+2026-12-10T03:30:35.5185118Z     ∀ (N : ℕ), PrimeIndependent.Outputs M N.bits N.primeCounting.bits (PrimeIndependent.timeBound C N)
+2026-12-10T03:30:35.5187066Z def PrimeIndependent.timeBound : ℕ → ℕ → ℕ :=
+2026-12-10T03:30:35.5189451Z fun C N => ⌊↑C * 2 ^ (↑C * ↑N.bits.length / √(Real.logb 2 (↑N.bits.length + 2)))⌋₊
+2026-12-10T03:30:35.5189888Z def PrimeIndependent.Outputs : Turing.TM2ComputableAux Bool Bool → List Bool → List Bool → ℕ → Prop :=
+2026-12-10T03:30:35.5191828Z fun M x y t =>
+2026-12-10T03:30:35.5193863Z   Nonempty
+2026-12-10T03:30:35.5195886Z     (Turing.TM2OutputsInTime M.tm (List.map M.inputAlphabet.invFun x) (some (List.map M.outputAlphabet.invFun y)) t)
+2026-12-10T03:30:35.5293611Z ##[group]Run cd work/ni; E=external/eth-work
+2026-12-10T03:30:35.5295716Z [36;1mcd work/ni; E=external/eth-work[0m
+2026-12-10T03:30:35.5298098Z [36;1mprintf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > $E/NegA.lean[0m
+2026-12-10T03:30:35.5300524Z [36;1mprintf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > $E/NegImportA.lean[0m
+2026-12-10T03:30:35.5300929Z [36;1m./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/NegA.olean NegA.lean[0m
+2026-12-10T03:30:35.5303454Z [36;1m./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/NegImportA.olean NegImportA.lean[0m
+2026-12-10T03:30:35.5305312Z [36;1mset +e[0m
+2026-12-10T03:30:35.5307680Z [36;1mecho "### leanchecker NegImportA (expect 0)"; ./scripts/unified_lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-10T03:30:35.5310229Z [36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; ./scripts/unified_lake env leanchecker --fresh NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-10T03:30:35.5341090Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T03:30:35.5342799Z env:
+2026-12-10T03:30:35.5344737Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T03:30:35.5345004Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T03:30:35.5348175Z ##[endgroup]
+2026-12-10T03:30:39.9801079Z ### leanchecker NegImportA (expect 0)
+2026-12-10T03:30:47.9887528Z exit: 0
+2026-12-10T03:30:47.9890402Z ### leanchecker --fresh NegImportA (expect non-zero)
+2026-12-10T03:31:51.1452395Z but it is expected to have type
+2026-12-10T03:31:51.1474402Z   False
+2026-12-10T03:31:51.1510875Z exit: 1
+2026-12-10T03:31:51.1600683Z ##[group]Run cd work/ni
+2026-12-10T03:31:51.1602532Z [36;1mcd work/ni[0m
+2026-12-10T03:31:51.1604489Z [36;1mset +e[0m
+2026-12-10T03:31:51.1606596Z [36;1mecho "### leanchecker --fresh AuditNi"[0m
+2026-12-10T03:31:51.1607270Z [36;1m/usr/bin/time -v ./scripts/unified_lake env leanchecker --fresh AuditNi 2>&1 | { grep -v "has local changes" || true; } | grep -E "Elapsed|Maximum resident|error|exception|uncaught" | tail -6[0m
+2026-12-10T03:31:51.1609450Z [36;1mecho "exit: ${PIPESTATUS[0]}"[0m
+2026-12-10T03:31:51.1644006Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T03:31:51.1645800Z env:
+2026-12-10T03:31:51.1648208Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T03:31:51.1648498Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T03:31:51.1650705Z ##[endgroup]
+2026-12-10T03:31:51.2959326Z ### leanchecker --fresh AuditNi
+2026-12-10T03:59:03.8261763Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 27:12.49
+2026-12-10T03:59:03.8276645Z 	Maximum resident set size (kbytes): 6729020
+2026-12-10T03:59:03.8278777Z exit: 0
+2026-12-10T03:59:04.0332197Z ##[group]Run cd work/ni; E=$PWD/external/eth-work
+2026-12-10T03:59:04.0335926Z [36;1mcd work/ni; E=$PWD/external/eth-work[0m
+2026-12-10T03:59:04.0338337Z [36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+2026-12-10T03:59:04.0340186Z [36;1mN=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin[0m
+2026-12-10T03:59:04.0342483Z [36;1mset +e[0m
+2026-12-10T03:59:04.0344794Z [36;1m/usr/bin/time -v ./scripts/unified_lake env $X AuditNi -- PrimeIndependent.primeSum_time PrimeIndependent.primeCounting_time PrimeIndependent.primeFinding_time > $E/main.ndjson 2> export_time.txt[0m
+2026-12-10T03:59:04.0345566Z [36;1mecho "export exit: $?"; grep -E "Elapsed|Maximum resident" export_time.txt; tail -3 export_time.txt[0m
+2026-12-10T03:59:04.0347660Z [36;1m./scripts/unified_lake env $X NegA -- NegA.bad > $E/neg.ndjson[0m
+2026-12-10T03:59:04.0349911Z [36;1mcd $E; ls -la main.ndjson neg.ndjson; sha256sum main.ndjson[0m
+2026-12-10T03:59:04.0351735Z [36;1mfor f in main neg; do[0m
+2026-12-10T03:59:04.0354228Z [36;1m  printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": 2,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $f $f > nanoda-$f.json[0m
+2026-12-10T03:59:04.0356578Z [36;1m  touch pp-$f.txt[0m
+2026-12-10T03:59:04.0359536Z [36;1m  echo "### nanoda $f"; /usr/bin/time -v $N nanoda-$f.json 2>&1 | grep -E "Checked|error|Error|panicked|assert|Elapsed|Maximum resident" | tail -8; echo "exit: ${PIPESTATUS[0]}"[0m
+2026-12-10T03:59:04.0359987Z [36;1mdone[0m
+2026-12-10T03:59:04.0362104Z [36;1mecho "EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq)."[0m
+2026-12-10T03:59:04.1197932Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T03:59:04.1199892Z env:
+2026-12-10T03:59:04.1200178Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2026-12-10T03:59:04.1202261Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2026-12-10T03:59:04.1204114Z ##[endgroup]
+2026-12-10T03:59:49.1434678Z export exit: 0
+2026-12-10T03:59:49.1439827Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:44.92
+2026-12-10T03:59:49.1441593Z 	Maximum resident set size (kbytes): 6182500
+2026-12-10T03:59:49.1813739Z 	Signals delivered: 0
+2026-12-10T03:59:49.1814031Z 	Page size (bytes): 4096
+2026-12-10T03:59:49.1815735Z 	Exit status: 0
+2026-12-10T03:59:53.5326891Z -rw-r--r-- 1 runner runner 690789105 Dec 10 03:59 main.ndjson
+2026-12-10T03:59:53.5339498Z -rw-r--r-- 1 runner runner      2440 Dec 10 03:59 neg.ndjson
+2026-12-10T03:59:55.7784342Z e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356  main.ndjson
+2026-12-10T03:59:55.7854893Z ### nanoda main
+2026-12-10T04:00:48.3843202Z Checked 80915 declarations with no errors
+2026-12-10T04:00:48.3846454Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:52.59
+2026-12-10T04:00:48.3848774Z 	Maximum resident set size (kbytes): 816896
+2026-12-10T04:00:48.3850755Z exit: 0
+2026-12-10T04:00:48.3908243Z ### nanoda neg
+2026-12-10T04:00:48.3932525Z thread 'thread_0' (11857) panicked at src/tc.rs:1006:71:
+2026-12-10T04:00:48.3937723Z assertion failed: self.def_eq(u, v)
+2026-12-10T04:00:48.3937949Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+2026-12-10T04:00:48.3938221Z 	Maximum resident set size (kbytes): 3148
+2026-12-10T04:00:48.3938372Z exit: 101
+2026-12-10T04:00:48.3938646Z EXPECTED: nanoda main 'Checked N declarations with no errors' exit 0; nanoda neg non-zero (panic def_eq).
+2026-12-10T04:00:48.4710403Z Cleaning up orphan processes

@@ -1,0 +1,254 @@
+name: Audit - Ni prime counting/sum/finding, coverage rerun (record coverage, headline mutation controls)
+
+# Outside replay of github.com/6teamFurina/prime-algorithm v0.1-verified (febd5a5, Lean 4.33.1).
+# Claim: one fixed finite multi-stack Mathlib TM computes the exact prime count / prime sum /
+# a prime in (N, 2N] in floor(C * 2^(C*b/sqrt(log2(b+2)))) steps, b = bit length of N
+# (that is N^{O(1/sqrt(log log N))} = N^{o(1)}).
+# The project is assembled by its own scripts/bootstrap.py (pinned Anthropic ETH engine + Tulsyan bridge
+# + Mathlib 0df444a3), so the generic workflow does not fit. Steps: bootstrap, build the Solution,
+# our audit module (collectAxioms, statement type ascriptions against MainResults' Props),
+# planted-false controls, leanchecker --fresh, lean4export + nanoda with control.
+# Lean 4.33.1 predates `lake comparator`.
+# Owner (Sebo Lee) asked for audits to keep running (2026-12-09).
+#
+# COVERAGE RERUN (added 2026-12-30). Same inputs as run 48458170817 (audit-ni-primes.yml), plus the nanoda
+# coverage controls of audit-generic.yml: record-level coverage (tools/export_coverage.py), pairwise mutation,
+# and for EACH of the three endpoints the headline mutation control (muta, auto donor), prefix_check.py,
+# maint/mutt truncated controls, and a GATE that fails the job. Fit check (2026-12-30): audit-generic.yml
+# cannot run this project as is: the Lake project (external/eth-work) only exists after the project's
+# scripts/bootstrap.py, but the generic workflow cd's into SUBDIR and reads its lean-toolchain before its
+# pre_build hook, and it calls plain `lake` instead of scripts/unified_lake (project ELAN_HOME, Mathlib cache
+# env). So this is a copy of the Ni workflow with the generic coverage block ported.
+# Other changes vs audit-ni-primes.yml: lean4export pinned to the commit the first run actually used
+# (26cd00e9, master fallback; tag v4.33.1 does not exist), no fallback; lake's "has local changes" lines are
+# counted and printed instead of filtered; the checkout/pin report of audit-ni-pins.yml is run AFTER the build;
+# a non-zero leanchecker --fresh exit fails the job; the export is compared byte-wise with the first run's hash;
+# the GATE also checks field-level that mutt's target record differs from maint's only in thm.value.
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+  LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+  FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+
+# Untrusted project code runs during builds: give the job token read-only access.
+permissions:
+  contents: read
+
+jobs:
+  ni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          # Reviewer 2026-12-30: prefix_check.py holds the parsed export in memory (~17x the 690 MB file); add swap
+          # as audit-generic.yml does.
+          sudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true
+          sudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true
+          df -h /; nproc; free -g
+
+      - name: Our tools (tools/export_coverage.py, mutate_export.py, prefix_check.py)
+        uses: actions/checkout@v4
+        with:
+          path: lab
+          sparse-checkout: tools
+          persist-credentials: false
+
+      - name: Fetch project; source scan
+        run: |
+          mkdir work && cd work && git init -q ni && cd ni
+          git remote add origin https://github.com/6teamFurina/prime-algorithm
+          git fetch -q --depth 1 origin "$NI_COMMIT" && git checkout -q FETCH_HEAD
+          echo "checked out: $(git rev-parse HEAD)"
+          sha256sum formal/independent/PrimeIndependent/MainResults.lean formal/independent/PrimeIndependent/Challenge.lean formal/independent/PrimeIndependent/Solution.lean
+          echo "word 'sorry' in formal/ (incl. comments):"; { grep -rnw --include='*.lean' sorry formal || true; } | head -20
+          echo "axiom-like lines in formal/:"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' formal || true; } | head -20
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build nanoda (Rust)
+        run: |
+          cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+          git fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD
+          cargo build --release 2>&1 | tail -1
+
+      - name: Build lean4export (pinned commit, toolchain v4.33.1)
+        run: |
+          cd work && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export
+          git fetch -q --depth 1 origin "$LEAN4EXPORT_COMMIT" || { echo "LEAN4EXPORT COMMIT NOT FETCHED: $LEAN4EXPORT_COMMIT"; exit 1; }
+          git checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD)"
+          [ "$(git rev-parse HEAD)" = "$LEAN4EXPORT_COMMIT" ] || { echo "LEAN4EXPORT PIN MISMATCH"; exit 1; }
+          echo "leanprover/lean4:v4.33.1" > lean-toolchain
+          lake build 2>&1 | tail -2; ls .lake/build/bin/
+
+      - name: Bootstrap (project's own script; pinned sources; Mathlib cache)
+        run: |
+          cd work/ni
+          python3 scripts/bootstrap.py --cache 2>&1 | tail -15
+          cat verification/local/bootstrap.json
+
+      - name: Build Solution
+        run: |
+          cd work/ni
+          set +e
+          /usr/bin/time -v ./scripts/unified_lake build PrimeIndependent.Solution > build.log 2>&1; rc=$?
+          set -e
+          echo "### lake 'has local changes' lines (printed, not filtered; expect 0): $(grep -c 'has local changes' build.log || true)"
+          { grep 'has local changes' build.log || true; } | head -20
+          { grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" build.log || true; } | tail -30
+          [ $rc = 0 ] || { echo "### build failed (exit $rc)"; tail -40 build.log; exit $rc; }
+
+      - name: Checkout / pin report AFTER the build (as audit-ni-pins.yml, which ran after bootstrap only)
+        run: |
+          cd work/ni
+          set +e
+          echo "### project itself (git status, untracked build outputs excluded)"; git status --porcelain --untracked-files=no | head -40
+          for d in $(find . -name .git -not -path './.git' -prune 2>/dev/null | sed 's#/.git$##' | sort); do
+            echo "=================== $d $(git -C "$d" rev-parse HEAD)"
+            echo "--- status (tracked files)"; git -C "$d" status --porcelain --untracked-files=no | head -40
+            echo "--- diff --stat"; git -C "$d" diff --stat | tail -20
+          done
+          for m in $(find . -path '*packages/mathlib' -type d | sort); do
+            sha256sum $m/Mathlib/Computability/TuringMachine.lean $m/Mathlib/Computability/TMComputable.lean $m/Mathlib/NumberTheory/PrimeCounting.lean 2>&1
+          done
+
+      - name: Audit module (axioms; statement ascriptions)
+        run: |
+          cd work/ni; E=external/eth-work; O=$E/.lake/build/lib/lean
+          cat > $E/AuditNi.lean <<'EOF'
+          import PrimeIndependent.Solution
+          import PrimeIndependent.MainResults
+          open Lean in
+          #eval show CoreM Unit from do
+            for n in [``PrimeIndependent.primeSum_time, ``PrimeIndependent.primeCounting_time, ``PrimeIndependent.primeFinding_time] do
+              let ax ← collectAxioms n
+              IO.println s!"AXIOMS {n}: {ax.toList}"
+          -- The proved endpoints must have exactly the Mathlib-only specification Props as types.
+          example : PrimeIndependent.ExactPrimeSum := PrimeIndependent.primeSum_time
+          example : PrimeIndependent.ExactPrimeCounting := PrimeIndependent.primeCounting_time
+          example : PrimeIndependent.ExactPrimeFinding := PrimeIndependent.primeFinding_time
+          #check @PrimeIndependent.primeSum_time
+          #check @PrimeIndependent.primeCounting_time
+          #check @PrimeIndependent.primeFinding_time
+          #print PrimeIndependent.ExactPrimeCounting
+          #print PrimeIndependent.timeBound
+          #print PrimeIndependent.Outputs
+          EOF
+          sed -i 's/^          //' $E/AuditNi.lean
+          ./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/AuditNi.olean AuditNi.lean > audit-out.txt 2>&1 || { tail -60 audit-out.txt; exit 1; }
+          cat audit-out.txt | head -120
+
+      - name: Planted-false-theorem controls (leanchecker)
+        run: |
+          cd work/ni; E=external/eth-work
+          printf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > $E/NegA.lean
+          printf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > $E/NegImportA.lean
+          ./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/NegA.olean NegA.lean
+          ./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/NegImportA.olean NegImportA.lean
+          set +e
+          echo "### leanchecker NegImportA (expect 0)"; ./scripts/unified_lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"
+          echo "### leanchecker --fresh NegImportA (expect non-zero)"; ./scripts/unified_lake env leanchecker --fresh NegImportA 2>&1 | tail -2; r2=${PIPESTATUS[0]}; echo "exit: $r2"
+          [ "$r2" != 0 ] || { echo "CONTROL FAILED: leanchecker --fresh accepted the planted false theorem"; exit 1; }
+
+      - name: Lean kernel full-closure replay
+        run: |
+          cd work/ni
+          set +e
+          echo "### leanchecker --fresh AuditNi"
+          /usr/bin/time -v ./scripts/unified_lake env leanchecker --fresh AuditNi > fresh.log 2>&1; rc=$?
+          echo "'has local changes' lines: $(grep -c 'has local changes' fresh.log || true)"
+          { grep -E "Elapsed|Maximum resident|error|exception|uncaught" fresh.log || true; } | tail -6
+          echo "exit: $rc"
+          [ "$rc" = 0 ] || { echo "LEANCHECKER --fresh FAILED"; tail -20 fresh.log; exit 1; }
+
+      - name: Export closure; nanoda main/neg/mut; per-endpoint headline controls (muta, maint, mutt); GATE
+        run: |
+          cd work/ni; E=$PWD/external/eth-work
+          X=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export
+          N=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin
+          T=$GITHUB_WORKSPACE/lab/tools
+          THMS="PrimeIndependent.primeSum_time PrimeIndependent.primeCounting_time PrimeIndependent.primeFinding_time"
+          set +e
+          # Same command and theorem order as run 48458170817, so the export can be compared byte-wise.
+          /usr/bin/time -v ./scripts/unified_lake env $X AuditNi -- $THMS > $E/main.ndjson 2> export_time.txt
+          RC_exp=$?; echo "export exit: $RC_exp"; grep -E "Elapsed|Maximum resident" export_time.txt
+          ./scripts/unified_lake env $X NegA -- NegA.bad > $E/neg.ndjson
+          cd $E; ls -la main.ndjson neg.ndjson
+          H=$(sha256sum main.ndjson | cut -d' ' -f1); echo "main.ndjson sha256 $H"
+          [ "$H" = "$FIRST_RUN_EXPORT_SHA256" ] && echo "EXPORT BYTE-IDENTICAL to run 48458170817" || echo "EXPORT DIFFERS from run 48458170817 ($FIRST_RUN_EXPORT_SHA256)"
+          echo "lines in export: $(wc -l < main.ndjson)"
+          python3 $T/export_coverage.py main.ndjson $THMS; RC_cov=$?; echo "record check exit: $RC_cov"
+          cfg() { printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": %s,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $1 $2 $1 > nanoda-$1.json; touch pp-$1.txt; }
+          runn() {  # runn NAME THREADS TIMEOUT ; sets RC_NAME
+            cfg $1 $2
+            if [ $2 = 1 ]; then export RUST_BACKTRACE=1; else unset RUST_BACKTRACE; fi
+            echo "### nanoda $1"; $3 /usr/bin/time -v $N nanoda-$1.json > nanoda-$1.out 2>&1; local rc=$?
+            grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$1.out | head -12
+            case $1 in mut*) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$1.out | head -20;; esac
+            grep -E "Elapsed|Maximum resident" nanoda-$1.out; echo "exit: $rc"
+            eval "RC_${1//-/_}=$rc"
+          }
+          clean() { [ "$2" = 101 ] && grep -A1 -E "panicked at src/tc\.rs:1006:[0-9]+:" "$1" | grep -q "^assertion failed: self\.def_eq"; }
+          ok=1
+          # Export exit is gated; the byte-identity with the first run is INFORMATIONAL (a difference is recorded in
+          # the audit file, as for Cruz), since nanoda checks whatever export this run produced.
+          [ "$RC_exp" = 0 ] && [ -s main.ndjson ] && echo "GATE export: exit 0, non-empty" || { echo "GATE export: exit $RC_exp or empty"; ok=0; }
+          runn main 2 ""; runn neg 2 ""
+          [ "$RC_cov" = 0 ] || { echo "GATE: record coverage not OK (exit $RC_cov)"; ok=0; }
+          [ "$RC_main" = 0 ] && echo "GATE main: PASSED" || { echo "GATE: main failed"; ok=0; }
+          clean nanoda-neg.out "$RC_neg" && echo "GATE neg: REJECTED at tc.rs:1006 def_eq (exit 101)" || { echo "GATE neg: NOT a clean rejection (exit $RC_neg)"; ok=0; }
+          # Optional pairwise mutation (as audit-generic.yml): first theorem gets the second's proof term, or swapped.
+          python3 $T/mutate_export.py main.ndjson mut.ndjson PrimeIndependent.primeSum_time PrimeIndependent.primeCounting_time; rc=$?
+          [ $rc -ne 0 ] && { python3 $T/mutate_export.py main.ndjson mut.ndjson PrimeIndependent.primeCounting_time PrimeIndependent.primeSum_time; rc=$?; }
+          if [ $rc = 0 ]; then runn mut 1 "timeout 30m"; clean nanoda-mut.out $RC_mut && echo "GATE mut: REJECTED at tc.rs:1006 def_eq" || { echo "GATE mut: ran but NOT a clean rejection (exit $RC_mut)"; ok=0; }; rm -f mut.ndjson
+          else echo "GATE mut: not run (optional; mutate exit $rc)"; fi
+          # Headline controls for EACH endpoint (required). k = short tag.
+          for t in $THMS; do
+            k=${t##*.}; k=${k%_time}
+            echo "=================== endpoint $t ($k)"
+            python3 $T/mutate_export.py main.ndjson muta-$k.ndjson "$t" auto; rc=$?; echo "mutate auto exit: $rc"
+            if [ $rc != 0 ] || [ "$(wc -l < muta-$k.ndjson)" != "$(wc -l < main.ndjson)" ]; then echo "GATE $k: muta not written"; ok=0; continue; fi
+            python3 $T/prefix_check.py main.ndjson "$t" > prefix-$k.txt 2>&1; rp=$?; cat prefix-$k.txt
+            [ $rp = 0 ] && echo "GATE $k prefix: OK" || { echo "GATE $k prefix: FAILED"; ok=0; }
+            TL=$(grep -oE "^TARGET_LINE=[0-9]+$" prefix-$k.txt | cut -d= -f2); PD=$(grep -oE "^PREFIX_DECLS=[0-9]+$" prefix-$k.txt | cut -d= -f2)
+            [ -n "$TL" ] || { echo "GATE $k: target line not found"; ok=0; rm -f muta-$k.ndjson; continue; }
+            head -n "$TL" muta-$k.ndjson > mutt-$k.ndjson; head -n "$TL" main.ndjson > maint-$k.ndjson
+            DL=$(diff maint-$k.ndjson mutt-$k.ndjson | grep -E "^[0-9]+c[0-9]+$" | tr '\n' ' '); ND=$(diff maint-$k.ndjson mutt-$k.ndjson | grep -c '^<')
+            echo "mutt/maint $k: truncated to $TL of $(wc -l < main.ndjson) lines; lines differing: $ND (hunks: $DL)"
+            [ "$ND" = 1 ] && [ "$DL" = "${TL}c${TL} " ] && echo "GATE $k diff: only line $TL differs" || { echo "GATE $k diff: NOT exactly line $TL (got '$DL')"; ok=0; }
+            # Field-level check (reviewer Low 2026-12-27): the target record may differ only in thm.value.
+            python3 - "$TL" maint-$k.ndjson mutt-$k.ndjson <<'PY'
+          import json, sys, itertools
+          n = int(sys.argv[1])
+          line = lambda p: next(itertools.islice(open(p), n - 1, n))
+          a = json.loads(line(sys.argv[2])); b = json.loads(line(sys.argv[3]))
+          ok = "thm" in a and "thm" in b and set(a) == set(b) and all(a[x] == b[x] for x in a if x != "thm") \
+               and a["thm"]["value"] != b["thm"]["value"] \
+               and {x: y for x, y in a["thm"].items() if x != "value"} == {x: y for x, y in b["thm"].items() if x != "value"}
+          print("FIELDS", "OK: only thm.value differs" if ok else "FAIL")
+          sys.exit(0 if ok else 1)
+          PY
+            [ $? = 0 ] && echo "GATE $k fields: OK" || { echo "GATE $k fields: FAILED"; ok=0; }
+            runn muta-$k 1 "timeout 30m"; runn maint-$k 1 "timeout 60m"; runn mutt-$k 1 "timeout 30m"
+            eval "rm=\$RC_maint_$k"; MC=$(grep -oE "^Checked [0-9]+ declarations" nanoda-maint-$k.out | grep -oE "[0-9]+")
+            [ "$rm" = 0 ] && [ "$MC" = "$PD" ] && echo "GATE $k maint: PASSED, checked $MC = $PD prefix records" || { echo "GATE $k maint: exit $rm, checked '$MC' vs $PD"; ok=0; }
+            for f in muta mutt; do eval "r=\$RC_${f}_$k"
+              clean nanoda-$f-$k.out "$r" && echo "GATE $k $f: REJECTED at tc.rs:1006 def_eq (exit 101)" || { echo "GATE $k $f: NOT a clean rejection (exit $r)"; ok=0; }
+            done
+            rm -f muta-$k.ndjson mutt-$k.ndjson maint-$k.ndjson
+          done
+          echo "EXPECTED: main 'Checked N declarations with no errors' exit 0; neg, mut, muta-*, mutt-* exit 101 at tc.rs:1006 def_eq; maint-* pass."
+          [ $ok = 1 ] && echo "GATE: ALL OK" || { echo "GATE: FAILED"; exit 1; }
