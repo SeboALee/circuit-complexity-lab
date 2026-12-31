@@ -570,3 +570,23 @@
 - Tooling: audit-generic.yml lean4export fallback now prints "LEAN4EXPORT TAG NOT FOUND … UNPINNED" (not yet run).
 - Not dispatched this session: Ni needs a fit check first (own bootstrap script; see NEXT.md).
 - No Lean added to lean/. Not P vs NP: NTIME[n] ⊊ DSPACE[n] is a time–space result and does not bear on P vs NP.
+
+## 2026-12-30 ~21:21 Pacific / 2026-12-31 ~05:21 UTC (scheduled) — Track B: Ni coverage fit check; new workflow; dispatched
+- add_repo tool not available; used the existing clone (on main, up to date). Push succeeded (35b9381 and this entry).
+- Fit check: audit-generic.yml does not fit Ni. The Lake project (external/eth-work) is assembled by the project's
+  scripts/bootstrap.py; generic cd's into SUBDIR (source scan, lean4export step) before its pre_build hook runs, and with
+  SUBDIR=. there is no lakefile and pre_build's `bash -c` cannot change directory for later steps.
+- NEXT.md's lean4export SHA was truncated (38 hex). Full SHA from the first run's log (now saved as
+  results/ni-first-48458170817.log): 26cd00e9c7aee06dffe313226ada0edafb58a717 (lean4export master, 2026-11-30).
+- New .github/workflows/audit-ni-primes-coverage.yml: audit-ni-primes.yml + generic coverage block (record coverage, pairwise
+  mut, and muta/prefix_check/maint/mutt for EACH of the three endpoints), lean4export pinned with no fallback, export hash
+  compared with the first run (informational), field-level GATE check (target record differs only in thm.value; tested on
+  synthetic records), "has local changes" counted instead of filtered, pin report after the build, --fresh and planted-false
+  exits gated, 16 GB swap.
+- Reviewer (separate subagent, ran a stubbed end-to-end test of the last step): no Critical. High — untrusted project code runs
+  on the same VM as nanoda/tools (applies to all our audit workflows; queued in NEXT as a two-job hardening). Medium — export exit
+  and hash not gated (exit now gated, hash stated informational); prefix_check memory ~17x export → swap added. Low — neg/mut not
+  checked for a clean rejection, maint no timeout, planted-false exits not gated, persist-credentials. All fixed except the High.
+- Dispatched once: run 52908890558 (public repo, standard runner, not billed; est. 2.5–4 h). At ~6 min: lean4export pinned build
+  OK, bootstrap running. Result next session.
+- No Lean added to lean/. Not P vs NP: the Ni result is about prime-counting algorithms, not circuit lower bounds.
