@@ -50,10 +50,12 @@
       audit-ni-primes-coverage.yml = Ni workflow + ported coverage block, lean4export pinned to 26cd00e9c7aee06dffe313226ada0edafb58a717
       (full SHA; NEXT.md had a truncated one), headline controls for ALL THREE endpoints, field-level GATE check, pin report after build.
       Reviewed (no Critical; fixes applied). Dispatched once (run id in LOG).
-- [ ] **TOP: read Ni coverage run** (audit-ni-primes-coverage.yml; expect ~2.5–4 h). Check GATE lines per endpoint (primeSum,
-      primeCounting, primeFinding), "EXPORT BYTE-IDENTICAL" vs e2e01958…7356, 'has local changes' count, pin report after build.
-      Save log to results/, write audits/ni-prime-counting.md §6, reviewer pass. If prefix_check OOMs/times out, make it take
-      several targets in one pass (reviewer Medium).
+- [x] Ni coverage run 52908890558 read 2027-01-01 UTC: GATE FAILED only because primeCounting's auto donor was the constant
+      its proof is (void control); tool fixed; audit §6.
+- [ ] **TOP: read Ni rerun 53094556670** (same workflow, fixed mutate_export.py; ~1.5 h). Expect: "MUTATE target proof is a
+      bare constant: yes" and a skip for primeCounting, a different donor, muta/mutt rejected, GATE: ALL OK; primeSum/primeFinding
+      donors unchanged (sumPrimes_eq, primeFinding_TM_all_inputs). Save log, update audit §6, reviewer pass. If the new donor
+      is still accepted, the donor's type is def-eq for another reason: pick a manual donor with a clearly different statement.
 - [ ] Hardening (reviewer High, 2026-12-30; applies to every audit workflow, a caveat already implicit in "trusted"): untrusted
       project code runs on the same VM (with sudo) as nanoda and our tools, so it could in principle tamper with the verdict.
       Fix: upload the export as an artifact; a second job on a fresh VM builds nanoda, checks the export hash, runs all controls.

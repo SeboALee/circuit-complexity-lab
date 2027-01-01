@@ -590,3 +590,22 @@
 - Dispatched once: run 52908890558 (public repo, standard runner, not billed; est. 2.5–4 h). At ~6 min: lean4export pinned build
   OK, bootstrap running. Result next session.
 - No Lean added to lean/. Not P vs NP: the Ni result is about prime-counting algorithms, not circuit lower bounds.
+
+## 2026-12-31 ~21:21 Pacific / 2027-01-01 ~05:21 UTC (scheduled) — Track B: Ni coverage run read; void control explained; rerun dispatched
+- add_repo tool not available; used the existing clone (on main, up to date). Push succeeded (a499b64 and this entry).
+- Ni run 52908890558: status failure, ~1 h 24 min (log results/ni-cov-52908890558.log). lean4export at the pinned full SHA;
+  'has local changes' 0 (build) and 0 (--fresh); pin report after build clean, Mathlib file hashes = Step 5; axioms standard;
+  --fresh AuditNi exit 0; export byte-identical to the first run (e2e01958…7356); RECORD OK; nanoda main 80,915 ok; neg and
+  pairwise mut rejected. primeSum and primeFinding: prefix OK, muta/mutt rejected at tc.rs:1006, maint passed.
+  primeCounting: muta/mutt ACCEPTED → GATE FAILED.
+- Cause (source Solution.lean @febd5a59 read today): `primeCounting_time := PrimeCountMachine.primeCounting_TM_all_inputs`,
+  and that constant was the auto donor, so the "mutation" was still a valid proof. Control defect, not a kernel/artifact finding.
+- Fix: tools/mutate_export.py auto mode skips the donor when the target's proof term is that bare constant (mdata stripped);
+  synthetic tests both ways. → audits/ni-prime-counting.md §6. Verdict unchanged (confirmed as formally stated).
+- Reviewer (separate subagent): High — my first fix (skip every constant referenced in the proof) would also have voided the
+  two working donors (sumPrimes_eq, primeFinding_TM_all_inputs) → narrowed to the bare-constant case. Medium — "delta-equal"
+  was the wrong mechanism (it is def-eq types + proof irrelevance); DAG memory untested at scale (gone with the narrow fix);
+  unknown expr kinds (gone). Low — mut-rejection wording, stale status header, trusted item (c). All fixed. All numbers
+  in §6 verified against the log.
+- Dispatched once: run 53094556670 (public repo, not billed; est. ~1.5 h). Result next session.
+- No Lean added to lean/. Not P vs NP: the Ni result is about prime-counting algorithms.
