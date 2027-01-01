@@ -1,7 +1,8 @@
 # Audit: Ni et al., prime-algorithm v0.1-verified (exact prime counting / summing / finding in time N^{o(1)})
 
 Status: **COMPLETE 2026-12-10: confirmed as formally stated** (Lean kernel `--fresh` + nanoda, controls
-rejected; pin check clean, Step 5).
+rejected; pin check clean, Step 5). Coverage rerun 2026-12-31 (Step 6): export byte-identical, pins clean after build,
+headline controls rejected for primeSum/primeFinding; primeCounting control was void (donor = its proof), rerun pending.
 
 ## Source
 - Repo: github.com/6teamFurina/prime-algorithm @ febd5a596af595db5d91495d110c92bcc827f66d
@@ -119,13 +120,51 @@ Residual: the replay's build step (untrusted lakefiles run) could in principle m
 bootstrap; this job did not build. external/eth-work itself is an assembled copy, not a git
 checkout, so its contents are covered only by the bootstrap script's own assembly.
 
+## Step 6: coverage rerun (run 52908890558, `audit-ni-primes-coverage.yml`, 2026-12-31 UTC; log results/ni-cov-52908890558.log). Run status: failure (GATE FAILED, explained below).
+- Pins: lean4export built at the pinned full SHA 26cd00e9…a717 (no fallback); Lean 4.33.1 (819816b2); build 9,743 jobs,
+  29 min. Lake "has local changes" lines printed (not filtered): 0 in the build log, 0 in the `--fresh` log.
+- Pin report AFTER the build (closes Step 5's residual): every git checkout at its pin with empty tracked-file status and
+  empty diff (anthropic-formal-math 16a5ce41, eth-hamiltonicity 41935962, mathlib 0df444a3, batteries, aesop, Qq, plausible,
+  importGraph, proofwidgets, LeanSearchClient, Cli at the Step 5 SHAs); the three Mathlib file SHA-256s equal Step 5's.
+  (external/eth-work itself is still an assembled copy, not a git checkout.)
+- Axioms for all three endpoints: [propext, Classical.choice, Quot.sound]. Planted-false controls: plain leanchecker exit 0,
+  `--fresh` exit 1. `leanchecker --fresh AuditNi` exit 0 (~28 min).
+- Export exit 0, 690,789,105 bytes, **byte-identical to run 48458170817** (sha256 e2e01958…7356). RECORD coverage OK (thm records
+  for all three endpoints); 80,915 declaration records = nanoda main "Checked 80915 declarations with no errors". neg rejected.
+  Pairwise `mut` (primeCounting_time given primeSum_time's proof; first ordering refused by the tool because the donor came
+  later, then swapped) rejected at tc.rs:1006 def_eq.
+- Per-endpoint headline controls (auto donor; prefix check OK for each: one thm record, 0 earlier refs; GATE diff and
+  field-level checks OK: only `thm.value` of the target line changed):
+  - primeSum_time (donor sumPrimes_eq): muta and mutt rejected at tc.rs:1006; maint passed, 78,913 = prefix records.
+  - primeFinding_time (donor primeFinding_TM_all_inputs): muta and mutt rejected at tc.rs:1006; maint passed, 80,915.
+  - **primeCounting_time (donor PrimeCountMachine.primeCounting_TM_all_inputs): muta and mutt ACCEPTED** (exit 0,
+    80,915 / 79,580 checked); maint passed, 79,580. Hence GATE FAILED.
+- Explanation (checked in the source, Solution.lean at febd5a59, fetched 2026-12-31): the project's proof is literally
+  `theorem primeCounting_time : ExactPrimeCounting := PrimeAlgorithm.PrimeCountMachine.primeCounting_TM_all_inputs`.
+  The auto donor was exactly the constant the target's proof consists of, so the "mutated" value is that constant's own
+  proof term. Its type must be def-eq to ExactPrimeCounting (else the original `:= donor` would not typecheck), so the
+  mutated record is a correct proof and nanoda accepting it is the **correct** behaviour; this is a defect of our control (no mutation), not
+  evidence against the kernel or the artifact. (Different type ids, which is all the tool checked, do not imply
+  non-def-eq types.)
+- What still covers primeCounting_time in this run: the pairwise `mut` changes only that record's value to primeSum_time's
+  proof and nanoda rejected it; main passed and only that line differs. Attributing the rejection to the target itself
+  additionally assumes no later record's check unfolds the theorem's value (true for Lean's kernel in ordinary use, not
+  verified for nanoda); the mutt/prefix argument would remove that assumption.
+- Fix (2026-12-31): tools/mutate_export.py auto mode now skips the donor when the target's proof term is that bare constant
+  (mdata stripped). Tested on synthetic exports: bare-constant target → donor skipped; target applying the constant →
+  donor kept. Deliberately narrow: a first version skipping every constant referenced in the proof would also have dropped
+  this run's working donors (sumPrimes_eq and primeFinding_TM_all_inputs occur in their targets' proofs; reviewer).
+  Rerun dispatched — see LOG.md.
+- Verdict unchanged: confirmed as formally stated (two kernels, standard axioms, controls rejected for primeSum/primeFinding;
+  primeCounting headline control pending the rerun). Not P vs NP.
+
 ## What is checked vs trusted
 - Checked: the full proof closure of the three endpoints, by two independent kernels, with only
   the three standard axioms; the endpoint types are the MainResults Props.
 - Trusted: (a) that Mathlib's `Turing.TM2` / `FinTM2` / `TM2OutputsInTime` definitions mean what
   they say (read in Step 2 and by the reviewer, not machine-checked against a textbook model);
   (b) the Lean toolchain build and lean4export (shared by both kernel checks); (c) the bootstrap
-  fetched the stated revisions unmodified — checked after bootstrap in Step 5 (clean), not after build; (d) the cached Mathlib oleans match Mathlib
+  fetched the stated revisions unmodified — checked after bootstrap in Step 5 and after the build in Step 6 (both clean); (d) the cached Mathlib oleans match Mathlib
   source at 0df444a3; (e) the planted-false control is one import away, so it shows `--fresh`
   re-checks imports, not by itself that every module was reached (27 min / 6.7 GB is consistent).
 - Not formalized: the paper's informal prose, the concrete constant C (only existence is proved),

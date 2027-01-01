@@ -7,7 +7,13 @@ Usage: mutate_export.py IN.ndjson OUT.ndjson Target.Name Donor.Name
 With Donor.Name = "auto" (added 2026-12-20) the donor is the nearest thm record BEFORE the target that has the
 same levelParams and a different type and value id (typically a Mathlib or project lemma), so the target can be
 mutated even when it is the only or the earliest audited theorem. Candidates whose last name component equals
-the target's are skipped (likely restatements; added 2026-12-25).
+the target's are skipped (likely restatements; added 2026-12-25). If the target's proof term IS a constant (possibly
+under mdata), that constant is skipped as a donor (added 2026-12-31): Ni run 52908890558 auto-picked
+PrimeCountMachine.primeCounting_TM_all_inputs for PrimeIndependent.primeCounting_time, whose source proof is literally
+`:= PrimeAlgorithm.PrimeCountMachine.primeCounting_TM_all_inputs`; that donor's type is then def-eq to the target's
+(the original typechecks), so by proof irrelevance nanoda rightly ACCEPTED the "mutation" (no control).
+Prints "MUTATE auto skip: ... (the target's proof is this constant)". Deliberately narrow (reviewer 2026-12-31): skipping
+every constant referenced in the proof would also drop donors that did work (sumPrimes_eq, primeFinding_TM_all_inputs).
 
 Writes OUT = IN with exactly one line changed: the "thm" record of Target.Name gets the "value" (proof term id)
 of the "thm" record of Donor.Name. The two theorems must have different "type" ids. A sound checker that really
@@ -26,6 +32,7 @@ def scan(path, wanted, auto_for=None):
     names = {0: ""}
     recs = {}  # full name -> (line number, thm dict)
     cands = []
+    exprs = {}  # auto mode only: expr id -> ("const", name id) or ("mdata", inner expr id); other kinds not stored
     with open(path) as f:
         for ln, line in enumerate(f):
             s = line.strip()
@@ -40,6 +47,13 @@ def scan(path, wanted, auto_for=None):
                     p = names.get(o["num"]["pre"], "?")
                     names[o["in"]] = (p + "." if p else "") + str(o["num"]["i"])
                 continue
+            if "ie" in o:
+                if auto_for is not None and auto_for not in recs:
+                    if "const" in o:
+                        exprs[o["ie"]] = ("const", o["const"]["name"])
+                    elif "mdata" in o:
+                        exprs[o["ie"]] = ("mdata", o["mdata"]["expr"])
+                continue
             if "thm" in o:
                 nm = names.get(o["thm"]["name"])
                 if auto_for is not None and auto_for not in recs and nm != auto_for:
@@ -50,7 +64,19 @@ def scan(path, wanted, auto_for=None):
                     recs[nm] = (ln, o["thm"])
     if auto_for is not None:
         recs["auto"] = cands
+        recs["exprs"] = exprs
     return recs
+
+def head_const(exprs, e):
+    """Name id if expr e is a const (after stripping mdata), else None."""
+    for _ in range(1000):
+        k = exprs.get(e)
+        if k is None:
+            return None
+        if k[0] == "const":
+            return k[1]
+        e = k[1]
+    return None
 
 def main():
     src, dst, target, donor = sys.argv[1:5]
@@ -61,6 +87,8 @@ def main():
         if target not in recs:
             print(f"MUTATE error: no thm record for {target}"); sys.exit(2)
         t = recs[target][1]
+        alias = head_const(recs["exprs"], t["value"])
+        print(f"MUTATE target proof is a bare constant: {'yes, name id ' + str(alias) if alias is not None else 'no'}")
         pick = None
         for ln, nm, d in reversed(recs["auto"]):
             if nm is None or "?" in nm.split("."):
@@ -71,6 +99,9 @@ def main():
                 # muta, before the target; reviewer 2026-12-25). Precaution: a restatement donor may have a type defeq
                 # to the target's (muta ACCEPTED, no control) or costly to compare, so skip same-final-name lemmas.
                 print(f"MUTATE auto skip: {nm} (same final name component as the target)")
+                continue
+            if alias is not None and d["name"] == alias:
+                print(f"MUTATE auto skip: {nm} (the target's proof is this constant)")
                 continue
             if d.get("levelParams") == t.get("levelParams") and d["type"] != t["type"] and d["value"] != t["value"]:
                 pick = (ln, nm, d); break
