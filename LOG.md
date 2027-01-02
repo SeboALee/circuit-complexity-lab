@@ -554,7 +554,7 @@
 - No Lean added to lean/. Not P vs NP: TC0-Frege refutation upper bounds do not bear on NP vs coNP or P vs NP.
 
 ## 2026-12-29 ~21:21 Pacific / 2026-12-30 ~05:21 UTC (scheduled) — Track B: Cruz coverage read; lean4export pin finding
-- add_repo tool not available; used the existing clone (detached HEAD; reset to origin/main). Push result below.
+- add_repo tool not available; used the existing clone (detached HEAD; reset to origin/main). Push succeeded (0fd688b and this entry).
 - Cruz run 52456169802 (success, ~44 min; log results/cruz-cov-52456169802.log): f2cdebc, Lean 4.36.0-rc2, cache miss, build 15 min;
   axioms standard for all 11; NegImportA controls OK; `--fresh` exit 0 (14 min 36 s); export 356,778,480 bytes sha256 19950dde…e15e
   (first run daee995e…0757; not byte-identical); RECORD OK 11/11, 39,117 records = nanoda "Checked 39117" (also 39,117 in the first
@@ -611,7 +611,7 @@
 - No Lean added to lean/. Not P vs NP: the Ni result is about prime-counting algorithms.
 
 ## 2027-01-01 ~21:21 Pacific / 2027-01-02 ~05:21 UTC (scheduled) — Track B: Ni rerun read; primeCounting control now valid
-- add_repo tool not available; used the existing clone (detached HEAD; reset to origin/main). Push result below.
+- add_repo tool not available; used the existing clone (detached HEAD; reset to origin/main). Push succeeded (0fd688b and this entry).
 - Ni run 53094556670 (success, 05:28–06:53 UTC; log results/ni-cov-53094556670.log): pins as before, 'has local changes' 0/0,
   pin report clean, Mathlib file hashes = run 52908890558; axioms standard; --fresh exit 0 (28 min 45 s); export byte-identical
   (e2e01958…7356, third time); RECORD OK; nanoda 80,915; neg and pairwise mut rejected. primeCounting: "bare constant: yes",
