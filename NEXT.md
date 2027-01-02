@@ -52,10 +52,13 @@
       Reviewed (no Critical; fixes applied). Dispatched once (run id in LOG).
 - [x] Ni coverage run 52908890558 read 2027-01-01 UTC: GATE FAILED only because primeCounting's auto donor was the constant
       its proof is (void control); tool fixed; audit §6.
-- [ ] **TOP: read Ni rerun 53094556670** (same workflow, fixed mutate_export.py; ~1.5 h). Expect: "MUTATE target proof is a
-      bare constant: yes" and a skip for primeCounting, a different donor, muta/mutt rejected, GATE: ALL OK; primeSum/primeFinding
-      donors unchanged (sumPrimes_eq, primeFinding_TM_all_inputs). Save log, update audit §6, reviewer pass. If the new donor
-      is still accepted, the donor's type is def-eq for another reason: pick a manual donor with a clearly different statement.
+- [x] Ni rerun 53094556670 read 2027-01-01 Pacific: success, GATE: ALL OK. primeCounting "bare constant: yes", skipped
+      primeCounting_TM_all_inputs, donor PrimeCountMachine.primeCounting_TM (thm); muta/mutt rejected at tc.rs:1006, maint 79,580;
+      other two donors unchanged and rejected; export byte-identical (3rd time) → audits/ni-prime-counting.md §6b. Reviewer: no
+      Critical/High; Medium/Low fixes applied. Ni audit coverage work is finished.
+- [ ] **TOP:** Tooling (reviewer Low, 2027-01-01): in audit-ni-primes-coverage.yml and audit-generic.yml make the pairwise `mut`
+      control either required or reported as "GATE mut: SKIPPED" in the final line (now "GATE: ALL OK" can print without it);
+      guard the maint gate against empty MC/PD. Local edit + synthetic test only; no dispatch needed.
 - [ ] Hardening (reviewer High, 2026-12-30; applies to every audit workflow, a caveat already implicit in "trusted"): untrusted
       project code runs on the same VM (with sudo) as nanoda and our tools, so it could in principle tamper with the verdict.
       Fix: upload the export as an artifact; a second job on a fresh VM builds nanoda, checks the export hash, runs all controls.

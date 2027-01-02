@@ -609,3 +609,17 @@
   in §6 verified against the log.
 - Dispatched once: run 53094556670 (public repo, not billed; est. ~1.5 h). Result next session.
 - No Lean added to lean/. Not P vs NP: the Ni result is about prime-counting algorithms.
+
+## 2027-01-01 ~21:21 Pacific / 2027-01-02 ~05:21 UTC (scheduled) — Track B: Ni rerun read; primeCounting control now valid
+- add_repo tool not available; used the existing clone (detached HEAD; reset to origin/main). Push result below.
+- Ni run 53094556670 (success, 05:28–06:53 UTC; log results/ni-cov-53094556670.log): pins as before, 'has local changes' 0/0,
+  pin report clean, Mathlib file hashes = run 52908890558; axioms standard; --fresh exit 0 (28 min 45 s); export byte-identical
+  (e2e01958…7356, third time); RECORD OK; nanoda 80,915; neg and pairwise mut rejected. primeCounting: "bare constant: yes",
+  skipped primeCounting_TM_all_inputs, donor PrimeAlgorithm.PrimeCountMachine.primeCounting_TM; muta/mutt rejected at tc.rs:1006,
+  maint 79,580 = prefix. primeSum/primeFinding unchanged and rejected. GATE: ALL OK. Every pre-run expectation in NEXT.md met.
+  → audits/ni-prime-counting.md §6b. Verdict unchanged: confirmed as formally stated (mathematics still a candidate for expert review).
+- Reviewer (separate subagent): no Critical/High; all numbers verified. Medium — my "log does not print the donor's kind" was
+  wrong (auto mode only takes thm records; verified in mutate_export.py:57); verdict said "80,915 records" (they are declarations;
+  export has 12.9 M lines) and "confined to the prefix" was misleading. Low — full names, KiB vs GB, "third time" basis,
+  MainResults sha, GATE can print ALL OK without the optional mut control (queued in NEXT). All fixed.
+- No workflow dispatched (0 minutes). No Lean added to lean/. Not P vs NP: the Ni result is about prime-counting algorithms.

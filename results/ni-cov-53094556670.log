@@ -1,0 +1,781 @@
+﻿2027-01-01T05:28:22.6617466Z Current runner version: '2.338.2'
+2027-01-01T05:28:22.6647510Z ##[group]Runner Image Provisioner
+2027-01-01T05:28:22.6648507Z Hosted Compute Agent
+2027-01-01T05:28:22.6649214Z Version: 20261216.650
+2027-01-01T05:28:22.6650084Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-01T05:28:22.6650968Z Build Date: 2026-12-16T19:58:31Z
+2027-01-01T05:28:22.6652193Z Worker ID: {f25a7b72-90cb-431a-a601-07ed38da4b02}
+2027-01-01T05:28:22.6653260Z Region: eastus2
+2027-01-01T05:28:22.6653929Z Cloud: Azure
+2027-01-01T05:28:22.6654674Z ##[endgroup]
+2027-01-01T05:28:22.6656310Z ##[group]Operating System
+2027-01-01T05:28:22.6657065Z Ubuntu
+2027-01-01T05:28:22.6657799Z 26.04.1
+2027-01-01T05:28:22.6658397Z LTS
+2027-01-01T05:28:22.6659473Z ##[endgroup]
+2027-01-01T05:28:22.6660296Z ##[group]Runner Image
+2027-01-01T05:28:22.6661127Z Image: ubuntu-26.04
+2027-01-01T05:28:22.6662492Z Version: 20261220.41.1
+2027-01-01T05:28:22.6664039Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-01T05:28:22.6666149Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-01T05:28:22.6667420Z ##[endgroup]
+2027-01-01T05:28:22.6668659Z ##[group]GITHUB_TOKEN Permissions
+2027-01-01T05:28:22.6671107Z Contents: read
+2027-01-01T05:28:22.6672047Z Metadata: read
+2027-01-01T05:28:22.6672698Z ##[endgroup]
+2027-01-01T05:28:22.6675430Z Secret source: Actions
+2027-01-01T05:28:22.6676549Z Cache mode: write
+2027-01-01T05:28:22.6677799Z Prepare workflow directory
+2027-01-01T05:28:22.7134854Z Prepare all required actions
+2027-01-01T05:28:22.7193016Z Getting action download info
+2027-01-01T05:28:22.9637921Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-01T05:28:23.1142518Z Complete job name: ni
+2027-01-01T05:28:23.1803719Z ##[group]Run sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+2027-01-01T05:28:23.1804858Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true[0m
+2027-01-01T05:28:23.1805913Z [36;1m# Reviewer 2026-12-30: prefix_check.py holds the parsed export in memory (~17x the 690 MB file); add swap[0m
+2027-01-01T05:28:23.1806660Z [36;1m# as audit-generic.yml does.[0m
+2027-01-01T05:28:23.1807245Z [36;1msudo swapoff -a || true; sudo rm -f /swapfile /mnt/swapfile || true[0m
+2027-01-01T05:28:23.1808289Z [36;1msudo fallocate -l 16G /swapfile3 && sudo chmod 600 /swapfile3 && sudo mkswap /swapfile3 >/dev/null && sudo swapon /swapfile3 && echo "swap 16G on" || true[0m
+2027-01-01T05:28:23.1809211Z [36;1mdf -h /; nproc; free -g[0m
+2027-01-01T05:28:23.1982955Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T05:28:23.1983744Z env:
+2027-01-01T05:28:23.1984204Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:28:23.1984762Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T05:28:23.1985357Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:28:23.1986121Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T05:28:23.1986787Z ##[endgroup]
+2027-01-01T05:30:19.9259844Z swap 16G on
+2027-01-01T05:30:19.9344638Z Filesystem      Size  Used Avail Use% Mounted on
+2027-01-01T05:30:19.9345189Z /dev/root       145G   53G   92G  37% /
+2027-01-01T05:30:19.9369675Z 4
+2027-01-01T05:30:19.9384160Z                total        used        free      shared  buff/cache   available
+2027-01-01T05:30:19.9384648Z Mem:              15           0          13           0           2          14
+2027-01-01T05:30:19.9385064Z Swap:             15           0          15
+2027-01-01T05:30:19.9558203Z ##[group]Run actions/checkout@v4
+2027-01-01T05:30:19.9558502Z with:
+2027-01-01T05:30:19.9558720Z   path: lab
+2027-01-01T05:30:19.9558937Z   sparse-checkout: tools
+2027-01-01T05:30:19.9559183Z   persist-credentials: false
+2027-01-01T05:30:19.9559461Z   repository: SeboALee/circuit-complexity-lab
+2027-01-01T05:30:19.9562139Z   token: ***
+2027-01-01T05:30:19.9562366Z   ssh-strict: true
+2027-01-01T05:30:19.9562590Z   ssh-user: git
+2027-01-01T05:30:19.9562793Z   clean: true
+2027-01-01T05:30:19.9563008Z   sparse-checkout-cone-mode: true
+2027-01-01T05:30:19.9563261Z   fetch-depth: 1
+2027-01-01T05:30:19.9563465Z   fetch-tags: false
+2027-01-01T05:30:19.9563672Z   show-progress: true
+2027-01-01T05:30:19.9563883Z   lfs: false
+2027-01-01T05:30:19.9564086Z   submodules: false
+2027-01-01T05:30:19.9564296Z   set-safe-directory: true
+2027-01-01T05:30:19.9564532Z   allow-unsafe-pr-checkout: false
+2027-01-01T05:30:19.9564773Z env:
+2027-01-01T05:30:19.9565034Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:30:19.9565363Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T05:30:19.9565708Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:30:19.9566158Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T05:30:19.9566569Z ##[endgroup]
+2027-01-01T05:30:20.0387581Z Syncing repository: SeboALee/circuit-complexity-lab
+2027-01-01T05:30:20.0389721Z ##[group]Getting Git version info
+2027-01-01T05:30:20.0390335Z Working directory is '/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab'
+2027-01-01T05:30:20.0390963Z [command]/usr/bin/git version
+2027-01-01T05:30:20.0422810Z git version 2.56.1
+2027-01-01T05:30:20.0438852Z ##[endgroup]
+2027-01-01T05:30:20.0462892Z Temporarily overriding HOME='/home/runner/work/_temp/1977e7a2-9b56-449f-9269-146c47d3e27a' before making global git config changes
+2027-01-01T05:30:20.0464932Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T05:30:20.0466214Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2027-01-01T05:30:20.0507613Z ##[group]Initializing the repository
+2027-01-01T05:30:20.0511871Z [command]/usr/bin/git init /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2027-01-01T05:30:20.0590714Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-01T05:30:20.0591783Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-01T05:30:20.0592244Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-01T05:30:20.0592601Z hint: call:
+2027-01-01T05:30:20.0592799Z hint:
+2027-01-01T05:30:20.0593137Z hint: 	git config --global init.defaultBranch <name>
+2027-01-01T05:30:20.0593558Z hint:
+2027-01-01T05:30:20.0593887Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-01T05:30:20.0594344Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-01T05:30:20.0594802Z hint:
+2027-01-01T05:30:20.0595014Z hint: 	git branch -m <name>
+2027-01-01T05:30:20.0595283Z hint:
+2027-01-01T05:30:20.0595642Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-01T05:30:20.0600106Z Initialized empty Git repository in /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab/.git/
+2027-01-01T05:30:20.0609940Z [command]/usr/bin/git remote add origin https://github.com/SeboALee/circuit-complexity-lab
+2027-01-01T05:30:20.0900471Z ##[endgroup]
+2027-01-01T05:30:20.0901311Z ##[group]Disabling automatic garbage collection
+2027-01-01T05:30:20.0904277Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-01T05:30:20.0938065Z ##[endgroup]
+2027-01-01T05:30:20.0938607Z ##[group]Setting up auth
+2027-01-01T05:30:20.0943491Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T05:30:20.0974750Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T05:30:20.1360589Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T05:30:20.1391837Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T05:30:20.1632035Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T05:30:20.1662031Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T05:30:20.1900111Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-01T05:30:20.1944349Z ##[endgroup]
+2027-01-01T05:30:20.1945011Z ##[group]Fetching the repository
+2027-01-01T05:30:20.1952671Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +a499b641ef0733ab40ddf31f75b6a2a9e1e097ac:refs/remotes/origin/main
+2027-01-01T05:30:20.4883315Z From https://github.com/SeboALee/circuit-complexity-lab
+2027-01-01T05:30:20.4883854Z  * [new ref]         a499b641ef0733ab40ddf31f75b6a2a9e1e097ac -> origin/main
+2027-01-01T05:30:20.4896354Z ##[endgroup]
+2027-01-01T05:30:20.4896721Z ##[group]Determining the checkout info
+2027-01-01T05:30:20.4897064Z ##[endgroup]
+2027-01-01T05:30:20.4897383Z ##[group]Setting up sparse checkout
+2027-01-01T05:30:20.4899420Z [command]/usr/bin/git sparse-checkout set tools
+2027-01-01T05:30:20.4951579Z ##[endgroup]
+2027-01-01T05:30:20.4952038Z ##[group]Checking out the ref
+2027-01-01T05:30:20.4958244Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2027-01-01T05:30:20.7166523Z Switched to a new branch 'main'
+2027-01-01T05:30:20.7170228Z branch 'main' set up to track 'origin/main'.
+2027-01-01T05:30:20.7175408Z ##[endgroup]
+2027-01-01T05:30:20.7224868Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T05:30:20.7247389Z a499b641ef0733ab40ddf31f75b6a2a9e1e097ac
+2027-01-01T05:30:20.7256123Z ##[group]Removing auth
+2027-01-01T05:30:20.7259342Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T05:30:20.7285122Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T05:30:20.7525700Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T05:30:20.7547946Z http.https://github.com/.extraheader
+2027-01-01T05:30:20.7554622Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-01T05:30:20.7592289Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T05:30:20.7827122Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T05:30:20.7854231Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T05:30:20.8092730Z ##[endgroup]
+2027-01-01T05:30:20.8288444Z ##[group]Run mkdir work && cd work && git init -q ni && cd ni
+2027-01-01T05:30:20.8288815Z [36;1mmkdir work && cd work && git init -q ni && cd ni[0m
+2027-01-01T05:30:20.8289179Z [36;1mgit remote add origin https://github.com/6teamFurina/prime-algorithm[0m
+2027-01-01T05:30:20.8289581Z [36;1mgit fetch -q --depth 1 origin "$NI_COMMIT" && git checkout -q FETCH_HEAD[0m
+2027-01-01T05:30:20.8289927Z [36;1mecho "checked out: $(git rev-parse HEAD)"[0m
+2027-01-01T05:30:20.8290533Z [36;1msha256sum formal/independent/PrimeIndependent/MainResults.lean formal/independent/PrimeIndependent/Challenge.lean formal/independent/PrimeIndependent/Solution.lean[0m
+2027-01-01T05:30:20.8291436Z [36;1mecho "word 'sorry' in formal/ (incl. comments):"; { grep -rnw --include='*.lean' sorry formal || true; } | head -20[0m
+2027-01-01T05:30:20.8292055Z [36;1mecho "axiom-like lines in formal/:"; { grep -rnE --include='*.lean' '^\s*(private |protected )?axiom\s' formal || true; } | head -20[0m
+2027-01-01T05:30:20.8333689Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T05:30:20.8333974Z env:
+2027-01-01T05:30:20.8334180Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:30:20.8334472Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T05:30:20.8334772Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:30:20.8335166Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T05:30:20.8335535Z ##[endgroup]
+2027-01-01T05:30:21.2390288Z checked out: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:30:21.2419856Z cc0c773e3fe733fc72f14bf15c7396e737415926d3682d06b6ca2978d5ff8bab  formal/independent/PrimeIndependent/MainResults.lean
+2027-01-01T05:30:21.2420562Z 8252976fb3c96751e4301cf530059cbfcbbe0b42788af1bc65afc6f7539f06c3  formal/independent/PrimeIndependent/Challenge.lean
+2027-01-01T05:30:21.2425124Z 2b5970365dab9b1c6c8e6994e47a43cd65ac9f4cf27b51d54202807b1dce28c3  formal/independent/PrimeIndependent/Solution.lean
+2027-01-01T05:30:21.2426072Z word 'sorry' in formal/ (incl. comments):
+2027-01-01T05:30:21.2470547Z formal/independent/PrimeIndependent/Challenge.lean:3:/-! Comparator's declaration-only challenge. The three `sorry` placeholders are
+2027-01-01T05:30:21.2471782Z formal/independent/PrimeIndependent/Challenge.lean:9:  sorry
+2027-01-01T05:30:21.2472615Z formal/independent/PrimeIndependent/Challenge.lean:12:  sorry
+2027-01-01T05:30:21.2473271Z formal/independent/PrimeIndependent/Challenge.lean:15:  sorry
+2027-01-01T05:30:21.2474809Z axiom-like lines in formal/:
+2027-01-01T05:30:21.2543297Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+2027-01-01T05:30:21.2543925Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2027-01-01T05:30:21.2544359Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2027-01-01T05:30:21.2544625Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2027-01-01T05:30:21.2582553Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T05:30:21.2582815Z env:
+2027-01-01T05:30:21.2583015Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:30:21.2583305Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T05:30:21.2583609Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:30:21.2584006Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T05:30:21.2584343Z ##[endgroup]
+2027-01-01T05:30:21.4730370Z info: downloading installer
+2027-01-01T05:30:21.7486628Z ##[group]Run cd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib
+2027-01-01T05:30:21.7487221Z [36;1mcd work && git init -q nanoda && cd nanoda && git remote add origin https://github.com/ammkrn/nanoda_lib[0m
+2027-01-01T05:30:21.7487717Z [36;1mgit fetch -q --depth 1 origin "$NANODA_COMMIT" && git checkout -q FETCH_HEAD[0m
+2027-01-01T05:30:21.7488053Z [36;1mcargo build --release 2>&1 | tail -1[0m
+2027-01-01T05:30:21.7527357Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T05:30:21.7527639Z env:
+2027-01-01T05:30:21.7527841Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:30:21.7528130Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T05:30:21.7528441Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:30:21.7528842Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T05:30:21.7529223Z ##[endgroup]
+2027-01-01T05:30:45.8616471Z     Finished `release` profile [optimized] target(s) in 23.49s
+2027-01-01T05:30:45.8655651Z ##[group]Run cd work && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export
+2027-01-01T05:30:45.8656464Z [36;1mcd work && git init -q lean4export && cd lean4export && git remote add origin https://github.com/leanprover/lean4export[0m
+2027-01-01T05:30:45.8657102Z [36;1mgit fetch -q --depth 1 origin "$LEAN4EXPORT_COMMIT" || { echo "LEAN4EXPORT COMMIT NOT FETCHED: $LEAN4EXPORT_COMMIT"; exit 1; }[0m
+2027-01-01T05:30:45.8657628Z [36;1mgit checkout -q FETCH_HEAD; echo "lean4export $(git rev-parse HEAD)"[0m
+2027-01-01T05:30:45.8658062Z [36;1m[ "$(git rev-parse HEAD)" = "$LEAN4EXPORT_COMMIT" ] || { echo "LEAN4EXPORT PIN MISMATCH"; exit 1; }[0m
+2027-01-01T05:30:45.8658460Z [36;1mecho "leanprover/lean4:v4.33.1" > lean-toolchain[0m
+2027-01-01T05:30:45.8658756Z [36;1mlake build 2>&1 | tail -2; ls .lake/build/bin/[0m
+2027-01-01T05:30:45.8695936Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T05:30:45.8696243Z env:
+2027-01-01T05:30:45.8696449Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:30:45.8696751Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T05:30:45.8697066Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:30:45.8697457Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T05:30:45.8697802Z ##[endgroup]
+2027-01-01T05:30:46.0413850Z lean4export 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:31:02.5623858Z ✔ [6/6] Built lean4export:exe (820ms)
+2027-01-01T05:31:02.5624279Z Build completed successfully (6 jobs).
+2027-01-01T05:31:02.5654179Z lean4export
+2027-01-01T05:31:02.5654456Z lean4export.hash
+2027-01-01T05:31:02.5654723Z lean4export.rsp
+2027-01-01T05:31:02.5654988Z lean4export.trace
+2027-01-01T05:31:02.5930183Z ##[group]Run cd work/ni
+2027-01-01T05:31:02.5930505Z [36;1mcd work/ni[0m
+2027-01-01T05:31:02.5930876Z [36;1mpython3 scripts/bootstrap.py --cache 2>&1 | tail -15[0m
+2027-01-01T05:31:02.5931490Z [36;1mcat verification/local/bootstrap.json[0m
+2027-01-01T05:31:02.5968842Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T05:31:02.5969133Z env:
+2027-01-01T05:31:02.5969334Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:31:02.5969621Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T05:31:02.5969924Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:31:02.5970317Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T05:31:02.5970645Z ##[endgroup]
+2027-01-01T05:32:22.6198712Z ✔ [19/26] Built Cache.Query (627ms)
+2027-01-01T05:32:22.6217547Z ✔ [20/26] Built Cache.Query:c.o (236ms)
+2027-01-01T05:32:22.6217843Z ✔ [21/26] Built Cache.Warning (669ms)
+2027-01-01T05:32:22.6237857Z ✔ [22/26] Built Cache.Warning:c.o (278ms)
+2027-01-01T05:32:22.6238255Z ✔ [23/26] Built Cache.Requests:c.o (2.3s)
+2027-01-01T05:32:22.6238552Z ✔ [24/26] Built Cache.Main (1.0s)
+2027-01-01T05:32:22.6238814Z ✔ [25/26] Built Cache.Main:c.o (701ms)
+2027-01-01T05:32:22.6239049Z ✔ [26/26] Built cache:exe (642ms)
+2027-01-01T05:32:22.6239271Z Current branch: HEAD
+2027-01-01T05:32:22.6239514Z Using cache from origin: (some leanprover-community/mathlib4)
+2027-01-01T05:32:22.6240089Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2027-01-01T05:32:22.6240489Z 
+2027-01-01T05:32:22.6240646Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 112 KB/s], Decompressed: 0
+2027-01-01T05:32:22.6241001Z Downloaded: 91 file(s) [attempted 91/8690 = 1%, 770 KB/s], Decompressed: 33
+2027-01-01T05:32:22.6241519Z Downloaded: 220 file(s) [attempted 220/8690 = 2%, 1998 KB/s], Decompressed: 33
+2027-01-01T05:32:22.6241886Z Downloaded: 358 file(s) [attempted 358/8690 = 4%, 107 KB/s], Decompressed: 83
+2027-01-01T05:32:22.6242237Z Downloaded: 511 file(s) [attempted 511/8690 = 5%, 739 KB/s], Decompressed: 83
+2027-01-01T05:32:22.6242583Z Downloaded: 668 file(s) [attempted 668/8690 = 7%, 1460 KB/s], Decompressed: 83
+2027-01-01T05:32:22.6242928Z Downloaded: 821 file(s) [attempted 821/8690 = 9%, 3300 KB/s], Decompressed: 83
+2027-01-01T05:32:22.6278278Z Downloaded: 979 file(s) [attempted 979/8690 = 11%, 1735 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6278887Z Downloaded: 1134 file(s) [attempted 1134/8690 = 13%, 1007 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6279499Z Downloaded: 1283 file(s) [attempted 1283/8690 = 14%, 1871 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6279906Z Downloaded: 1438 file(s) [attempted 1438/8690 = 16%, 269 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6280359Z Downloaded: 1591 file(s) [attempted 1591/8690 = 18%, 2026 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6280845Z Downloaded: 1744 file(s) [attempted 1744/8690 = 20%, 272 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6281395Z Downloaded: 1892 file(s) [attempted 1892/8690 = 21%, 934 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6281947Z Downloaded: 2041 file(s) [attempted 2041/8690 = 23%, 4393 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6282415Z Downloaded: 2181 file(s) [attempted 2181/8690 = 25%, 1367 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6282787Z Downloaded: 2330 file(s) [attempted 2330/8690 = 26%, 1854 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6283147Z Downloaded: 2474 file(s) [attempted 2474/8690 = 28%, 3737 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6283508Z Downloaded: 2620 file(s) [attempted 2620/8690 = 30%, 1677 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6283897Z Downloaded: 2771 file(s) [attempted 2771/8690 = 31%, 143 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6284290Z Downloaded: 2922 file(s) [attempted 2922/8690 = 33%, 435 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6284885Z Downloaded: 3069 file(s) [attempted 3069/8690 = 35%, 3759 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6285258Z Downloaded: 3161 file(s) [attempted 3161/8690 = 36%, 3584 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6285624Z Downloaded: 3263 file(s) [attempted 3263/8690 = 37%, 653 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6285981Z Downloaded: 3403 file(s) [attempted 3403/8690 = 39%, 4756 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6286344Z Downloaded: 3554 file(s) [attempted 3554/8690 = 40%, 1939 KB/s], Decompressed: 239
+2027-01-01T05:32:22.6286702Z Downloaded: 3709 file(s) [attempted 3709/8690 = 42%, 935 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6287061Z Downloaded: 3855 file(s) [attempted 3855/8690 = 44%, 340 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6287417Z Downloaded: 4008 file(s) [attempted 4008/8690 = 46%, 1015 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6287779Z Downloaded: 4159 file(s) [attempted 4159/8690 = 47%, 2339 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6288136Z Downloaded: 4299 file(s) [attempted 4299/8690 = 49%, 1365 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6288510Z Downloaded: 4444 file(s) [attempted 4444/8690 = 51%, 784 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6288873Z Downloaded: 4573 file(s) [attempted 4573/8690 = 52%, 527 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6289228Z Downloaded: 4700 file(s) [attempted 4700/8690 = 54%, 568 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6289588Z Downloaded: 4829 file(s) [attempted 4829/8690 = 55%, 1716 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6289945Z Downloaded: 4954 file(s) [attempted 4954/8690 = 57%, 519 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6290296Z Downloaded: 5070 file(s) [attempted 5070/8690 = 58%, 1854 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6290658Z Downloaded: 5191 file(s) [attempted 5191/8690 = 59%, 1608 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6291021Z Downloaded: 5316 file(s) [attempted 5316/8690 = 61%, 381 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6291563Z Downloaded: 5467 file(s) [attempted 5467/8690 = 62%, 116 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6291930Z Downloaded: 5613 file(s) [attempted 5613/8690 = 64%, 419 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6292286Z Downloaded: 5652 file(s) [attempted 5652/8690 = 65%, 834 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6292636Z Downloaded: 5702 file(s) [attempted 5702/8690 = 65%, 188 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6292993Z Downloaded: 5787 file(s) [attempted 5787/8690 = 66%, 38 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6293483Z Downloaded: 5928 file(s) [attempted 5928/8690 = 68%, 433 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6293835Z Downloaded: 6027 file(s) [attempted 6027/8690 = 69%, 198 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6294201Z Downloaded: 6085 file(s) [attempted 6085/8690 = 70%, 3002 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6294560Z Downloaded: 6218 file(s) [attempted 6218/8690 = 71%, 1423 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6294917Z Downloaded: 6329 file(s) [attempted 6329/8690 = 72%, 631 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6295279Z Downloaded: 6474 file(s) [attempted 6474/8690 = 74%, 1282 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6295631Z Downloaded: 6605 file(s) [attempted 6605/8690 = 76%, 742 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6295982Z Downloaded: 6758 file(s) [attempted 6758/8690 = 77%, 104 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6296333Z Downloaded: 6892 file(s) [attempted 6892/8690 = 79%, 628 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6296693Z Downloaded: 7036 file(s) [attempted 7036/8690 = 80%, 906 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6297079Z Downloaded: 7186 file(s) [attempted 7186/8690 = 82%, 382 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6297678Z Downloaded: 7318 file(s) [attempted 7318/8690 = 84%, 292 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6298240Z Downloaded: 7471 file(s) [attempted 7471/8690 = 85%, 2569 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6298631Z Downloaded: 7602 file(s) [attempted 7602/8690 = 87%, 1166 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6299164Z Downloaded: 7745 file(s) [attempted 7745/8690 = 89%, 863 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6299534Z Downloaded: 7898 file(s) [attempted 7898/8690 = 90%, 3367 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6299896Z Downloaded: 8044 file(s) [attempted 8044/8690 = 92%, 2516 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6300252Z Downloaded: 8180 file(s) [attempted 8180/8690 = 94%, 612 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6300617Z Downloaded: 8311 file(s) [attempted 8311/8690 = 95%, 448 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6300971Z Downloaded: 8464 file(s) [attempted 8464/8690 = 97%, 301 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6301580Z Downloaded: 8619 file(s) [attempted 8619/8690 = 99%, 368 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6301955Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 3662 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6302330Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 3662 KB/s], Decompressed: 927
+2027-01-01T05:32:22.6302632Z Decompressed 8690 file(s)
+2027-01-01T05:32:22.6302836Z Already decompressed 8690 file(s)
+2027-01-01T05:32:22.6303116Z Ready: ./scripts/unified_lake build PrimeIndependent.Solution
+2027-01-01T05:32:22.6303402Z {
+2027-01-01T05:32:22.6303553Z   "status": "ready",
+2027-01-01T05:32:22.6303938Z   "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2027-01-01T05:32:22.6304349Z   "sources": [
+2027-01-01T05:32:22.6304506Z     {
+2027-01-01T05:32:22.6304682Z       "name": "anthropic-formal-math",
+2027-01-01T05:32:22.6304954Z       "url": "https://github.com/anthropics/formal-math.git",
+2027-01-01T05:32:22.6305247Z       "rev": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5"
+2027-01-01T05:32:22.6305474Z     },
+2027-01-01T05:32:22.6305616Z     {
+2027-01-01T05:32:22.6305776Z       "name": "eth-hamiltonicity",
+2027-01-01T05:32:22.6306042Z       "url": "https://github.com/xennygrimmato/eth-hamiltonicity.git",
+2027-01-01T05:32:22.6306335Z       "rev": "41935962f954a4204446f4eddc438b3af6831722"
+2027-01-01T05:32:22.6306554Z     }
+2027-01-01T05:32:22.6306696Z   ],
+2027-01-01T05:32:22.6306904Z   "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+2027-01-01T05:32:22.6307170Z   "mathlib_cache_requested": true,
+2027-01-01T05:32:22.6307392Z   "source_transport": "upstream Git URLs",
+2027-01-01T05:32:22.6307637Z   "independent_specifications_registered": true
+2027-01-01T05:32:22.6307989Z }
+2027-01-01T05:32:22.6998243Z ##[group]Run cd work/ni
+2027-01-01T05:32:22.6998506Z [36;1mcd work/ni[0m
+2027-01-01T05:32:22.6998682Z [36;1mset +e[0m
+2027-01-01T05:32:22.6999034Z [36;1m/usr/bin/time -v ./scripts/unified_lake build PrimeIndependent.Solution > build.log 2>&1; rc=$?[0m
+2027-01-01T05:32:22.6999410Z [36;1mset -e[0m
+2027-01-01T05:32:22.6999795Z [36;1mecho "### lake 'has local changes' lines (printed, not filtered; expect 0): $(grep -c 'has local changes' build.log || true)"[0m
+2027-01-01T05:32:22.7000260Z [36;1m{ grep 'has local changes' build.log || true; } | head -20[0m
+2027-01-01T05:32:22.7000724Z [36;1m{ grep -E "Build completed|error|Elapsed|Maximum resident|declaration uses 'sorry'" build.log || true; } | tail -30[0m
+2027-01-01T05:32:22.7001419Z [36;1m[ $rc = 0 ] || { echo "### build failed (exit $rc)"; tail -40 build.log; exit $rc; }[0m
+2027-01-01T05:32:22.7895472Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T05:32:22.7895766Z env:
+2027-01-01T05:32:22.7896062Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T05:32:22.7896363Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T05:32:22.7896672Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T05:32:22.7897069Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T05:32:22.7897403Z ##[endgroup]
+2027-01-01T06:01:20.8813892Z ### lake 'has local changes' lines (printed, not filtered; expect 0): 0
+2027-01-01T06:01:20.8867057Z Build completed successfully (9743 jobs).
+2027-01-01T06:01:20.8867415Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 28:58.04
+2027-01-01T06:01:20.8867689Z 	Maximum resident set size (kbytes): 7819712
+2027-01-01T06:01:20.8904954Z ##[group]Run cd work/ni
+2027-01-01T06:01:20.8905205Z [36;1mcd work/ni[0m
+2027-01-01T06:01:20.8905385Z [36;1mset +e[0m
+2027-01-01T06:01:20.8905805Z [36;1mecho "### project itself (git status, untracked build outputs excluded)"; git status --porcelain --untracked-files=no | head -40[0m
+2027-01-01T06:01:20.8906411Z [36;1mfor d in $(find . -name .git -not -path './.git' -prune 2>/dev/null | sed 's#/.git$##' | sort); do[0m
+2027-01-01T06:01:20.8906794Z [36;1m  echo "=================== $d $(git -C "$d" rev-parse HEAD)"[0m
+2027-01-01T06:01:20.8907194Z [36;1m  echo "--- status (tracked files)"; git -C "$d" status --porcelain --untracked-files=no | head -40[0m
+2027-01-01T06:01:20.8907603Z [36;1m  echo "--- diff --stat"; git -C "$d" diff --stat | tail -20[0m
+2027-01-01T06:01:20.8907872Z [36;1mdone[0m
+2027-01-01T06:01:20.8908118Z [36;1mfor m in $(find . -path '*packages/mathlib' -type d | sort); do[0m
+2027-01-01T06:01:20.8908746Z [36;1m  sha256sum $m/Mathlib/Computability/TuringMachine.lean $m/Mathlib/Computability/TMComputable.lean $m/Mathlib/NumberTheory/PrimeCounting.lean 2>&1[0m
+2027-01-01T06:01:20.8909256Z [36;1mdone[0m
+2027-01-01T06:01:20.8968398Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T06:01:20.8968694Z env:
+2027-01-01T06:01:20.8968901Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T06:01:20.8969197Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T06:01:20.8969509Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T06:01:20.8969909Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T06:01:20.8970243Z ##[endgroup]
+2027-01-01T06:01:20.9026629Z ### project itself (git status, untracked build outputs excluded)
+2027-01-01T06:01:21.1365091Z =================== ./.cache/git/anthropic-formal-math 16a5ce41304fcdaea4e0be7c132e1c361dc26da5
+2027-01-01T06:01:21.1365474Z --- status (tracked files)
+2027-01-01T06:01:21.5954002Z --- diff --stat
+2027-01-01T06:01:21.6010794Z =================== ./.cache/git/eth-hamiltonicity 41935962f954a4204446f4eddc438b3af6831722
+2027-01-01T06:01:21.6011709Z --- status (tracked files)
+2027-01-01T06:01:22.0187212Z --- diff --stat
+2027-01-01T06:01:22.0251561Z =================== ./external/eth-work/.lake/packages/Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+2027-01-01T06:01:22.0252732Z --- status (tracked files)
+2027-01-01T06:01:22.0304537Z --- diff --stat
+2027-01-01T06:01:22.0346785Z =================== ./external/eth-work/.lake/packages/LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+2027-01-01T06:01:22.0347536Z --- status (tracked files)
+2027-01-01T06:01:22.0447294Z --- diff --stat
+2027-01-01T06:01:22.0448173Z =================== ./external/eth-work/.lake/packages/Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+2027-01-01T06:01:22.0448836Z --- status (tracked files)
+2027-01-01T06:01:22.0508222Z --- diff --stat
+2027-01-01T06:01:22.0549091Z =================== ./external/eth-work/.lake/packages/aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+2027-01-01T06:01:22.0549672Z --- status (tracked files)
+2027-01-01T06:01:22.0817735Z --- diff --stat
+2027-01-01T06:01:22.0857853Z =================== ./external/eth-work/.lake/packages/batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+2027-01-01T06:01:22.0858477Z --- status (tracked files)
+2027-01-01T06:01:22.1120640Z --- diff --stat
+2027-01-01T06:01:22.1161609Z =================== ./external/eth-work/.lake/packages/importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+2027-01-01T06:01:22.1162225Z --- status (tracked files)
+2027-01-01T06:01:22.1279779Z --- diff --stat
+2027-01-01T06:01:22.1320657Z =================== ./external/eth-work/.lake/packages/mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+2027-01-01T06:01:22.1321395Z --- status (tracked files)
+2027-01-01T06:01:22.5270330Z --- diff --stat
+2027-01-01T06:01:22.5396505Z =================== ./external/eth-work/.lake/packages/plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+2027-01-01T06:01:22.5397404Z --- status (tracked files)
+2027-01-01T06:01:22.5457073Z --- diff --stat
+2027-01-01T06:01:22.5499298Z =================== ./external/eth-work/.lake/packages/proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+2027-01-01T06:01:22.5500067Z --- status (tracked files)
+2027-01-01T06:01:22.5879777Z --- diff --stat
+2027-01-01T06:01:22.7985423Z 116d12298d9a43624d0e0abcf79b367b6d30c10e3d3ab400434d3483adab90de  ./external/eth-work/.lake/packages/mathlib/Mathlib/Computability/TuringMachine.lean
+2027-01-01T06:01:22.7986311Z ac7114fa3b8aecbac58e41a0263f513e8c541fea4f6e88e0ab63e5eae33050f5  ./external/eth-work/.lake/packages/mathlib/Mathlib/Computability/TMComputable.lean
+2027-01-01T06:01:22.7987144Z 1e16d828297cfe981488e8cd4c4db7598adb96ed35a313f41f45baaf724c27f7  ./external/eth-work/.lake/packages/mathlib/Mathlib/NumberTheory/PrimeCounting.lean
+2027-01-01T06:01:22.8017782Z ##[group]Run cd work/ni; E=external/eth-work; O=$E/.lake/build/lib/lean
+2027-01-01T06:01:22.8018186Z [36;1mcd work/ni; E=external/eth-work; O=$E/.lake/build/lib/lean[0m
+2027-01-01T06:01:22.8018476Z [36;1mcat > $E/AuditNi.lean <<'EOF'[0m
+2027-01-01T06:01:22.8018822Z [36;1mimport PrimeIndependent.Solution[0m
+2027-01-01T06:01:22.8019205Z [36;1mimport PrimeIndependent.MainResults[0m
+2027-01-01T06:01:22.8019587Z [36;1mopen Lean in[0m
+2027-01-01T06:01:22.8019898Z [36;1m#eval show CoreM Unit from do[0m
+2027-01-01T06:01:22.8020617Z [36;1m  for n in [``PrimeIndependent.primeSum_time, ``PrimeIndependent.primeCounting_time, ``PrimeIndependent.primeFinding_time] do[0m
+2027-01-01T06:01:22.8021567Z [36;1m    let ax ← collectAxioms n[0m
+2027-01-01T06:01:22.8021948Z [36;1m    IO.println s!"AXIOMS {n}: {ax.toList}"[0m
+2027-01-01T06:01:22.8022540Z [36;1m-- The proved endpoints must have exactly the Mathlib-only specification Props as types.[0m
+2027-01-01T06:01:22.8023368Z [36;1mexample : PrimeIndependent.ExactPrimeSum := PrimeIndependent.primeSum_time[0m
+2027-01-01T06:01:22.8024187Z [36;1mexample : PrimeIndependent.ExactPrimeCounting := PrimeIndependent.primeCounting_time[0m
+2027-01-01T06:01:22.8025000Z [36;1mexample : PrimeIndependent.ExactPrimeFinding := PrimeIndependent.primeFinding_time[0m
+2027-01-01T06:01:22.8025628Z [36;1m#check @PrimeIndependent.primeSum_time[0m
+2027-01-01T06:01:22.8026087Z [36;1m#check @PrimeIndependent.primeCounting_time[0m
+2027-01-01T06:01:22.8026765Z [36;1m#check @PrimeIndependent.primeFinding_time[0m
+2027-01-01T06:01:22.8027198Z [36;1m#print PrimeIndependent.ExactPrimeCounting[0m
+2027-01-01T06:01:22.8027612Z [36;1m#print PrimeIndependent.timeBound[0m
+2027-01-01T06:01:22.8027998Z [36;1m#print PrimeIndependent.Outputs[0m
+2027-01-01T06:01:22.8028340Z [36;1mEOF[0m
+2027-01-01T06:01:22.8028637Z [36;1msed -i 's/^          //' $E/AuditNi.lean[0m
+2027-01-01T06:01:22.8029452Z [36;1m./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/AuditNi.olean AuditNi.lean > audit-out.txt 2>&1 || { tail -60 audit-out.txt; exit 1; }[0m
+2027-01-01T06:01:22.8030235Z [36;1mcat audit-out.txt | head -120[0m
+2027-01-01T06:01:22.8081768Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T06:01:22.8082204Z env:
+2027-01-01T06:01:22.8082515Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T06:01:22.8082976Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T06:01:22.8083482Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T06:01:22.8084097Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T06:01:22.8084633Z ##[endgroup]
+2027-01-01T06:01:27.4081424Z AXIOMS PrimeIndependent.primeSum_time: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:01:27.4081950Z AXIOMS PrimeIndependent.primeCounting_time: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:01:27.4082440Z AXIOMS PrimeIndependent.primeFinding_time: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:01:27.4082851Z PrimeIndependent.primeSum_time : PrimeIndependent.ExactPrimeSum
+2027-01-01T06:01:27.4083246Z PrimeIndependent.primeCounting_time : PrimeIndependent.ExactPrimeCounting
+2027-01-01T06:01:27.4083651Z PrimeIndependent.primeFinding_time : PrimeIndependent.ExactPrimeFinding
+2027-01-01T06:01:27.4083994Z def PrimeIndependent.ExactPrimeCounting : Prop :=
+2027-01-01T06:01:27.4084437Z ∃ M C,
+2027-01-01T06:01:27.4087855Z   (∀ (i : M.tm.K), Finite (M.tm.Γ i)) ∧
+2027-01-01T06:01:27.4088546Z     ∀ (N : ℕ), PrimeIndependent.Outputs M N.bits N.primeCounting.bits (PrimeIndependent.timeBound C N)
+2027-01-01T06:01:27.4089258Z def PrimeIndependent.timeBound : ℕ → ℕ → ℕ :=
+2027-01-01T06:01:27.4089743Z fun C N => ⌊↑C * 2 ^ (↑C * ↑N.bits.length / √(Real.logb 2 (↑N.bits.length + 2)))⌋₊
+2027-01-01T06:01:27.4090251Z def PrimeIndependent.Outputs : Turing.TM2ComputableAux Bool Bool → List Bool → List Bool → ℕ → Prop :=
+2027-01-01T06:01:27.4090625Z fun M x y t =>
+2027-01-01T06:01:27.4091078Z   Nonempty
+2027-01-01T06:01:27.4111359Z     (Turing.TM2OutputsInTime M.tm (List.map M.inputAlphabet.invFun x) (some (List.map M.outputAlphabet.invFun y)) t)
+2027-01-01T06:01:27.4139603Z ##[group]Run cd work/ni; E=external/eth-work
+2027-01-01T06:01:27.4139900Z [36;1mcd work/ni; E=external/eth-work[0m
+2027-01-01T06:01:27.4140638Z [36;1mprintf 'import Lean\nopen Lean Elab Command\nset_option debug.skipKernelTC true in\nrun_cmd liftCoreM (addDecl (Declaration.thmDecl { name := `NegA.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }))\n' > $E/NegA.lean[0m
+2027-01-01T06:01:27.4142414Z [36;1mprintf 'import NegA\ntheorem NegImportA.good : True := trivial\n' > $E/NegImportA.lean[0m
+2027-01-01T06:01:27.4142877Z [36;1m./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/NegA.olean NegA.lean[0m
+2027-01-01T06:01:27.4143336Z [36;1m./scripts/unified_lake env lean -R . -o .lake/build/lib/lean/NegImportA.olean NegImportA.lean[0m
+2027-01-01T06:01:27.4143678Z [36;1mset +e[0m
+2027-01-01T06:01:27.4144159Z [36;1mecho "### leanchecker NegImportA (expect 0)"; ./scripts/unified_lake env leanchecker NegImportA 2>&1 | tail -2; echo "exit: ${PIPESTATUS[0]}"[0m
+2027-01-01T06:01:27.4144973Z [36;1mecho "### leanchecker --fresh NegImportA (expect non-zero)"; ./scripts/unified_lake env leanchecker --fresh NegImportA 2>&1 | tail -2; r2=${PIPESTATUS[0]}; echo "exit: $r2"[0m
+2027-01-01T06:01:27.4145659Z [36;1m[ "$r2" != 0 ] || { echo "CONTROL FAILED: leanchecker --fresh accepted the planted false theorem"; exit 1; }[0m
+2027-01-01T06:01:27.4182998Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T06:01:27.4183275Z env:
+2027-01-01T06:01:27.4183478Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T06:01:27.4183774Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T06:01:27.4184078Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T06:01:27.4184464Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T06:01:27.4184810Z ##[endgroup]
+2027-01-01T06:01:31.9709325Z ### leanchecker NegImportA (expect 0)
+2027-01-01T06:01:39.5055706Z exit: 0
+2027-01-01T06:01:39.5056103Z ### leanchecker --fresh NegImportA (expect non-zero)
+2027-01-01T06:02:50.1712767Z but it is expected to have type
+2027-01-01T06:02:50.1713108Z   False
+2027-01-01T06:02:50.1745148Z exit: 1
+2027-01-01T06:02:50.1775593Z ##[group]Run cd work/ni
+2027-01-01T06:02:50.1775915Z [36;1mcd work/ni[0m
+2027-01-01T06:02:50.1776148Z [36;1mset +e[0m
+2027-01-01T06:02:50.1776418Z [36;1mecho "### leanchecker --fresh AuditNi"[0m
+2027-01-01T06:02:50.1776993Z [36;1m/usr/bin/time -v ./scripts/unified_lake env leanchecker --fresh AuditNi > fresh.log 2>&1; rc=$?[0m
+2027-01-01T06:02:50.1777700Z [36;1mecho "'has local changes' lines: $(grep -c 'has local changes' fresh.log || true)"[0m
+2027-01-01T06:02:50.1778393Z [36;1m{ grep -E "Elapsed|Maximum resident|error|exception|uncaught" fresh.log || true; } | tail -6[0m
+2027-01-01T06:02:50.1778916Z [36;1mecho "exit: $rc"[0m
+2027-01-01T06:02:50.1779324Z [36;1m[ "$rc" = 0 ] || { echo "LEANCHECKER --fresh FAILED"; tail -20 fresh.log; exit 1; }[0m
+2027-01-01T06:02:50.1817424Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T06:02:50.1817690Z env:
+2027-01-01T06:02:50.1817887Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T06:02:50.1818210Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T06:02:50.1818522Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T06:02:50.1818912Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T06:02:50.1819250Z ##[endgroup]
+2027-01-01T06:02:50.1871494Z ### leanchecker --fresh AuditNi
+2027-01-01T06:31:35.3680255Z 'has local changes' lines: 0
+2027-01-01T06:31:35.3712214Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 28:45.17
+2027-01-01T06:31:35.3712691Z 	Maximum resident set size (kbytes): 10723024
+2027-01-01T06:31:35.3716523Z exit: 0
+2027-01-01T06:31:35.3749154Z ##[group]Run cd work/ni; E=$PWD/external/eth-work
+2027-01-01T06:31:35.3749575Z [36;1mcd work/ni; E=$PWD/external/eth-work[0m
+2027-01-01T06:31:35.3749891Z [36;1mX=$GITHUB_WORKSPACE/work/lean4export/.lake/build/bin/lean4export[0m
+2027-01-01T06:31:35.3750272Z [36;1mN=$GITHUB_WORKSPACE/work/nanoda/target/release/nanoda_bin[0m
+2027-01-01T06:31:35.3750556Z [36;1mT=$GITHUB_WORKSPACE/lab/tools[0m
+2027-01-01T06:31:35.3750996Z [36;1mTHMS="PrimeIndependent.primeSum_time PrimeIndependent.primeCounting_time PrimeIndependent.primeFinding_time"[0m
+2027-01-01T06:31:35.3751731Z [36;1mset +e[0m
+2027-01-01T06:31:35.3752146Z [36;1m# Same command and theorem order as run 48458170817, so the export can be compared byte-wise.[0m
+2027-01-01T06:31:35.3752652Z [36;1m/usr/bin/time -v ./scripts/unified_lake env $X AuditNi -- $THMS > $E/main.ndjson 2> export_time.txt[0m
+2027-01-01T06:31:35.3753171Z [36;1mRC_exp=$?; echo "export exit: $RC_exp"; grep -E "Elapsed|Maximum resident" export_time.txt[0m
+2027-01-01T06:31:35.3753571Z [36;1m./scripts/unified_lake env $X NegA -- NegA.bad > $E/neg.ndjson[0m
+2027-01-01T06:31:35.3753877Z [36;1mcd $E; ls -la main.ndjson neg.ndjson[0m
+2027-01-01T06:31:35.3754192Z [36;1mH=$(sha256sum main.ndjson | cut -d' ' -f1); echo "main.ndjson sha256 $H"[0m
+2027-01-01T06:31:35.3754759Z [36;1m[ "$H" = "$FIRST_RUN_EXPORT_SHA256" ] && echo "EXPORT BYTE-IDENTICAL to run 48458170817" || echo "EXPORT DIFFERS from run 48458170817 ($FIRST_RUN_EXPORT_SHA256)"[0m
+2027-01-01T06:31:35.3755499Z [36;1mecho "lines in export: $(wc -l < main.ndjson)"[0m
+2027-01-01T06:31:35.3755890Z [36;1mpython3 $T/export_coverage.py main.ndjson $THMS; RC_cov=$?; echo "record check exit: $RC_cov"[0m
+2027-01-01T06:31:35.3757112Z [36;1mcfg() { printf '{\n "export_file_path": "%s.ndjson",\n "num_threads": %s,\n "stack_size_bytes": 1073741824,\n "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],\n "unpermitted_axiom_hard_error": true,\n "nat_extension": true,\n "string_extension": true,\n "pp_declars": [],\n "pp_output_path": "pp-%s.txt",\n "pp_to_stdout": false,\n "print_success_message": true\n}\n' $1 $2 $1 > nanoda-$1.json; touch pp-$1.txt; }[0m
+2027-01-01T06:31:35.3758218Z [36;1mrunn() {  # runn NAME THREADS TIMEOUT ; sets RC_NAME[0m
+2027-01-01T06:31:35.3758467Z [36;1m  cfg $1 $2[0m
+2027-01-01T06:31:35.3758735Z [36;1m  if [ $2 = 1 ]; then export RUST_BACKTRACE=1; else unset RUST_BACKTRACE; fi[0m
+2027-01-01T06:31:35.3759157Z [36;1m  echo "### nanoda $1"; $3 /usr/bin/time -v $N nanoda-$1.json > nanoda-$1.out 2>&1; local rc=$?[0m
+2027-01-01T06:31:35.3759576Z [36;1m  grep -E -A2 "Checked|error|Error|panicked|assert" nanoda-$1.out | head -12[0m
+2027-01-01T06:31:35.3760025Z [36;1m  case $1 in mut*) grep -E "tc\.rs|check_declar|nanoda_lib::" nanoda-$1.out | head -20;; esac[0m
+2027-01-01T06:31:35.3760427Z [36;1m  grep -E "Elapsed|Maximum resident" nanoda-$1.out; echo "exit: $rc"[0m
+2027-01-01T06:31:35.3760717Z [36;1m  eval "RC_${1//-/_}=$rc"[0m
+2027-01-01T06:31:35.3760916Z [36;1m}[0m
+2027-01-01T06:31:35.3761503Z [36;1mclean() { [ "$2" = 101 ] && grep -A1 -E "panicked at src/tc\.rs:1006:[0-9]+:" "$1" | grep -q "^assertion failed: self\.def_eq"; }[0m
+2027-01-01T06:31:35.3761884Z [36;1mok=1[0m
+2027-01-01T06:31:35.3762244Z [36;1m# Export exit is gated; the byte-identity with the first run is INFORMATIONAL (a difference is recorded in[0m
+2027-01-01T06:31:35.3762747Z [36;1m# the audit file, as for Cruz), since nanoda checks whatever export this run produced.[0m
+2027-01-01T06:31:35.3763326Z [36;1m[ "$RC_exp" = 0 ] && [ -s main.ndjson ] && echo "GATE export: exit 0, non-empty" || { echo "GATE export: exit $RC_exp or empty"; ok=0; }[0m
+2027-01-01T06:31:35.3763756Z [36;1mrunn main 2 ""; runn neg 2 ""[0m
+2027-01-01T06:31:35.3764064Z [36;1m[ "$RC_cov" = 0 ] || { echo "GATE: record coverage not OK (exit $RC_cov)"; ok=0; }[0m
+2027-01-01T06:31:35.3764444Z [36;1m[ "$RC_main" = 0 ] && echo "GATE main: PASSED" || { echo "GATE: main failed"; ok=0; }[0m
+2027-01-01T06:31:35.3765163Z [36;1mclean nanoda-neg.out "$RC_neg" && echo "GATE neg: REJECTED at tc.rs:1006 def_eq (exit 101)" || { echo "GATE neg: NOT a clean rejection (exit $RC_neg)"; ok=0; }[0m
+2027-01-01T06:31:35.3765815Z [36;1m# Optional pairwise mutation (as audit-generic.yml): first theorem gets the second's proof term, or swapped.[0m
+2027-01-01T06:31:35.3766451Z [36;1mpython3 $T/mutate_export.py main.ndjson mut.ndjson PrimeIndependent.primeSum_time PrimeIndependent.primeCounting_time; rc=$?[0m
+2027-01-01T06:31:35.3767172Z [36;1m[ $rc -ne 0 ] && { python3 $T/mutate_export.py main.ndjson mut.ndjson PrimeIndependent.primeCounting_time PrimeIndependent.primeSum_time; rc=$?; }[0m
+2027-01-01T06:31:35.3768034Z [36;1mif [ $rc = 0 ]; then runn mut 1 "timeout 30m"; clean nanoda-mut.out $RC_mut && echo "GATE mut: REJECTED at tc.rs:1006 def_eq" || { echo "GATE mut: ran but NOT a clean rejection (exit $RC_mut)"; ok=0; }; rm -f mut.ndjson[0m
+2027-01-01T06:31:35.3768698Z [36;1melse echo "GATE mut: not run (optional; mutate exit $rc)"; fi[0m
+2027-01-01T06:31:35.3769049Z [36;1m# Headline controls for EACH endpoint (required). k = short tag.[0m
+2027-01-01T06:31:35.3769339Z [36;1mfor t in $THMS; do[0m
+2027-01-01T06:31:35.3769538Z [36;1m  k=${t##*.}; k=${k%_time}[0m
+2027-01-01T06:31:35.3769773Z [36;1m  echo "=================== endpoint $t ($k)"[0m
+2027-01-01T06:31:35.3770171Z [36;1m  python3 $T/mutate_export.py main.ndjson muta-$k.ndjson "$t" auto; rc=$?; echo "mutate auto exit: $rc"[0m
+2027-01-01T06:31:35.3770845Z [36;1m  if [ $rc != 0 ] || [ "$(wc -l < muta-$k.ndjson)" != "$(wc -l < main.ndjson)" ]; then echo "GATE $k: muta not written"; ok=0; continue; fi[0m
+2027-01-01T06:31:35.3771524Z [36;1m  python3 $T/prefix_check.py main.ndjson "$t" > prefix-$k.txt 2>&1; rp=$?; cat prefix-$k.txt[0m
+2027-01-01T06:31:35.3771992Z [36;1m  [ $rp = 0 ] && echo "GATE $k prefix: OK" || { echo "GATE $k prefix: FAILED"; ok=0; }[0m
+2027-01-01T06:31:35.3772501Z [36;1m  TL=$(grep -oE "^TARGET_LINE=[0-9]+$" prefix-$k.txt | cut -d= -f2); PD=$(grep -oE "^PREFIX_DECLS=[0-9]+$" prefix-$k.txt | cut -d= -f2)[0m
+2027-01-01T06:31:35.3773022Z [36;1m  [ -n "$TL" ] || { echo "GATE $k: target line not found"; ok=0; rm -f muta-$k.ndjson; continue; }[0m
+2027-01-01T06:31:35.3773471Z [36;1m  head -n "$TL" muta-$k.ndjson > mutt-$k.ndjson; head -n "$TL" main.ndjson > maint-$k.ndjson[0m
+2027-01-01T06:31:35.3774018Z [36;1m  DL=$(diff maint-$k.ndjson mutt-$k.ndjson | grep -E "^[0-9]+c[0-9]+$" | tr '\n' ' '); ND=$(diff maint-$k.ndjson mutt-$k.ndjson | grep -c '^<')[0m
+2027-01-01T06:31:35.3774586Z [36;1m  echo "mutt/maint $k: truncated to $TL of $(wc -l < main.ndjson) lines; lines differing: $ND (hunks: $DL)"[0m
+2027-01-01T06:31:35.3775152Z [36;1m  [ "$ND" = 1 ] && [ "$DL" = "${TL}c${TL} " ] && echo "GATE $k diff: only line $TL differs" || { echo "GATE $k diff: NOT exactly line $TL (got '$DL')"; ok=0; }[0m
+2027-01-01T06:31:35.3775712Z [36;1m  # Field-level check (reviewer Low 2026-12-27): the target record may differ only in thm.value.[0m
+2027-01-01T06:31:35.3776118Z [36;1m  python3 - "$TL" maint-$k.ndjson mutt-$k.ndjson <<'PY'[0m
+2027-01-01T06:31:35.3776387Z [36;1mimport json, sys, itertools[0m
+2027-01-01T06:31:35.3776602Z [36;1mn = int(sys.argv[1])[0m
+2027-01-01T06:31:35.3776861Z [36;1mline = lambda p: next(itertools.islice(open(p), n - 1, n))[0m
+2027-01-01T06:31:35.3777211Z [36;1ma = json.loads(line(sys.argv[2])); b = json.loads(line(sys.argv[3]))[0m
+2027-01-01T06:31:35.3777607Z [36;1mok = "thm" in a and "thm" in b and set(a) == set(b) and all(a[x] == b[x] for x in a if x != "thm") \[0m
+2027-01-01T06:31:35.3777974Z [36;1m     and a["thm"]["value"] != b["thm"]["value"] \[0m
+2027-01-01T06:31:35.3778342Z [36;1m     and {x: y for x, y in a["thm"].items() if x != "value"} == {x: y for x, y in b["thm"].items() if x != "value"}[0m
+2027-01-01T06:31:35.3778753Z [36;1mprint("FIELDS", "OK: only thm.value differs" if ok else "FAIL")[0m
+2027-01-01T06:31:35.3779042Z [36;1msys.exit(0 if ok else 1)[0m
+2027-01-01T06:31:35.3779237Z [36;1mPY[0m
+2027-01-01T06:31:35.3779608Z [36;1m  [ $? = 0 ] && echo "GATE $k fields: OK" || { echo "GATE $k fields: FAILED"; ok=0; }[0m
+2027-01-01T06:31:35.3780022Z [36;1m  runn muta-$k 1 "timeout 30m"; runn maint-$k 1 "timeout 60m"; runn mutt-$k 1 "timeout 30m"[0m
+2027-01-01T06:31:35.3780533Z [36;1m  eval "rm=\$RC_maint_$k"; MC=$(grep -oE "^Checked [0-9]+ declarations" nanoda-maint-$k.out | grep -oE "[0-9]+")[0m
+2027-01-01T06:31:35.3781131Z [36;1m  [ "$rm" = 0 ] && [ "$MC" = "$PD" ] && echo "GATE $k maint: PASSED, checked $MC = $PD prefix records" || { echo "GATE $k maint: exit $rm, checked '$MC' vs $PD"; ok=0; }[0m
+2027-01-01T06:31:35.3781758Z [36;1m  for f in muta mutt; do eval "r=\$RC_${f}_$k"[0m
+2027-01-01T06:31:35.3782232Z [36;1m    clean nanoda-$f-$k.out "$r" && echo "GATE $k $f: REJECTED at tc.rs:1006 def_eq (exit 101)" || { echo "GATE $k $f: NOT a clean rejection (exit $r)"; ok=0; }[0m
+2027-01-01T06:31:35.3782662Z [36;1m  done[0m
+2027-01-01T06:31:35.3782876Z [36;1m  rm -f muta-$k.ndjson mutt-$k.ndjson maint-$k.ndjson[0m
+2027-01-01T06:31:35.3783132Z [36;1mdone[0m
+2027-01-01T06:31:35.3783601Z [36;1mecho "EXPECTED: main 'Checked N declarations with no errors' exit 0; neg, mut, muta-*, mutt-* exit 101 at tc.rs:1006 def_eq; maint-* pass."[0m
+2027-01-01T06:31:35.3784105Z [36;1m[ $ok = 1 ] && echo "GATE: ALL OK" || { echo "GATE: FAILED"; exit 1; }[0m
+2027-01-01T06:31:35.3820565Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T06:31:35.3821101Z env:
+2027-01-01T06:31:35.3821460Z   NI_COMMIT: febd5a596af595db5d91495d110c92bcc827f66d
+2027-01-01T06:31:35.3821750Z   NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+2027-01-01T06:31:35.3822056Z   LEAN4EXPORT_COMMIT: 26cd00e9c7aee06dffe313226ada0edafb58a717
+2027-01-01T06:31:35.3822454Z   FIRST_RUN_EXPORT_SHA256: e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T06:31:35.3822790Z ##[endgroup]
+2027-01-01T06:32:10.8387518Z export exit: 0
+2027-01-01T06:32:10.8401163Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.44
+2027-01-01T06:32:10.8401694Z 	Maximum resident set size (kbytes): 7840612
+2027-01-01T06:32:12.6794617Z -rw-r--r-- 1 runner runner 690789105 Jan  1 06:32 main.ndjson
+2027-01-01T06:32:12.6795159Z -rw-r--r-- 1 runner runner      2440 Jan  1 06:32 neg.ndjson
+2027-01-01T06:32:13.1319446Z main.ndjson sha256 e2e019586a838e3320b0734abfae80e1d801067f0b9f7e30a88a2c2c31ce7356
+2027-01-01T06:32:13.1320031Z EXPORT BYTE-IDENTICAL to run 48458170817
+2027-01-01T06:32:13.2035795Z lines in export: 12900276
+2027-01-01T06:32:32.0517668Z RECORD scan: 488392 names, 80915 declaration records
+2027-01-01T06:32:32.0519488Z RECORD PrimeIndependent.primeSum_time: thm
+2027-01-01T06:32:32.0519892Z RECORD PrimeIndependent.primeCounting_time: thm
+2027-01-01T06:32:32.0520303Z RECORD PrimeIndependent.primeFinding_time: thm
+2027-01-01T06:32:32.0520645Z RECORD coverage: OK
+2027-01-01T06:32:32.0746862Z record check exit: 0
+2027-01-01T06:32:32.0747286Z GATE export: exit 0, non-empty
+2027-01-01T06:32:32.0778575Z ### nanoda main
+2027-01-01T06:33:21.2175522Z Checked 80915 declarations with no errors
+2027-01-01T06:33:21.2176350Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-main.json"
+2027-01-01T06:33:21.2177167Z 	User time (seconds): 89.28
+2027-01-01T06:33:21.2191599Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:49.13
+2027-01-01T06:33:21.2192039Z 	Maximum resident set size (kbytes): 805232
+2027-01-01T06:33:21.2192392Z exit: 0
+2027-01-01T06:33:21.2219828Z ### nanoda neg
+2027-01-01T06:33:21.2278896Z thread 'thread_0' (14285) panicked at src/tc.rs:1006:71:
+2027-01-01T06:33:21.2279511Z assertion failed: self.def_eq(u, v)
+2027-01-01T06:33:21.2280390Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2027-01-01T06:33:21.2281393Z Command exited with non-zero status 101
+2027-01-01T06:33:21.2296426Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+2027-01-01T06:33:21.2296855Z 	Maximum resident set size (kbytes): 3136
+2027-01-01T06:33:21.2298039Z exit: 101
+2027-01-01T06:33:21.2298442Z GATE main: PASSED
+2027-01-01T06:33:21.2314162Z GATE neg: REJECTED at tc.rs:1006 def_eq (exit 101)
+2027-01-01T06:33:39.1673075Z MUTATE error: donor record (line 12516183) after target (line 12280651); its proof term may be undefined at the target. Swap target and donor.
+2027-01-01T06:34:00.0221474Z MUTATE PrimeIndependent.primeCounting_time: line 12516183, value 11957333 -> 11729211 (donor PrimeIndependent.primeSum_time); types 11957332 vs 11729115; donor line 12280651
+2027-01-01T06:34:00.0223902Z MUTATE written: mut.ndjson, lines changed: 1, lines differing on re-read: 1
+2027-01-01T06:34:00.0300400Z ### nanoda mut
+2027-01-01T06:35:28.4957969Z thread 'thread_0' (14326) panicked at src/tc.rs:1006:71:
+2027-01-01T06:35:28.4958454Z assertion failed: self.def_eq(u, v)
+2027-01-01T06:35:28.4958772Z stack backtrace:
+2027-01-01T06:35:28.4966015Z    0: __rustc::rust_begin_unwind
+2027-01-01T06:35:28.4984769Z thread 'thread_0' (14326) panicked at src/tc.rs:1006:71:
+2027-01-01T06:35:28.4986211Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2027-01-01T06:35:28.4998719Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:28.45
+2027-01-01T06:35:28.4999019Z 	Maximum resident set size (kbytes): 784256
+2027-01-01T06:35:28.5000324Z exit: 101
+2027-01-01T06:35:28.5014929Z GATE mut: REJECTED at tc.rs:1006 def_eq
+2027-01-01T06:35:28.5551928Z =================== endpoint PrimeIndependent.primeSum_time (primeSum)
+2027-01-01T06:35:49.9158989Z MUTATE target proof is a bare constant: no
+2027-01-01T06:35:49.9160045Z MUTATE auto donor: PrimeIndependent.sumPrimes_eq (line 12280545)
+2027-01-01T06:35:49.9160928Z MUTATE PrimeIndependent.primeSum_time: line 12280651, value 11729211 -> 11729114 (donor PrimeIndependent.sumPrimes_eq); types 11729115 vs 11729098; donor line 12280545
+2027-01-01T06:35:49.9789763Z MUTATE written: muta-primeSum.ndjson, lines changed: 1, lines differing on re-read: 1
+2027-01-01T06:35:49.9790495Z mutate auto exit: 0
+2027-01-01T06:37:00.5616554Z PREFIX declaration records named PrimeIndependent.primeSum_time: [(12280651, 'thm')]
+2027-01-01T06:37:00.5636511Z TARGET_LINE=12280651
+2027-01-01T06:37:00.5638755Z PREFIX_DECLS=78913
+2027-01-01T06:37:00.5640780Z PREFIX const refs scanned before target: 179622 (must be > 0)
+2027-01-01T06:37:00.5641316Z PREFIX refs to target before its line: 0 (must be 0)
+2027-01-01T06:37:00.5643445Z PREFIX check: OK
+2027-01-01T06:37:00.5645587Z GATE primeSum prefix: OK
+2027-01-01T06:37:05.1634900Z mutt/maint primeSum: truncated to 12280651 of 12900276 lines; lines differing: 1 (hunks: 12280651c12280651 )
+2027-01-01T06:37:05.1639712Z GATE primeSum diff: only line 12280651 differs
+2027-01-01T06:37:06.3784496Z FIELDS OK: only thm.value differs
+2027-01-01T06:37:06.3816524Z GATE primeSum fields: OK
+2027-01-01T06:37:06.3848857Z ### nanoda muta-primeSum
+2027-01-01T06:38:32.2964554Z thread 'thread_0' (14379) panicked at src/tc.rs:1006:71:
+2027-01-01T06:38:32.4196756Z assertion failed: self.def_eq(u, v)
+2027-01-01T06:38:32.4198856Z stack backtrace:
+2027-01-01T06:38:32.4207566Z    0: __rustc::rust_begin_unwind
+2027-01-01T06:38:32.4211599Z thread 'thread_0' (14379) panicked at src/tc.rs:1006:71:
+2027-01-01T06:38:32.4213809Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2027-01-01T06:38:32.4215878Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:25.90
+2027-01-01T06:38:32.4219641Z 	Maximum resident set size (kbytes): 784208
+2027-01-01T06:38:32.4221691Z exit: 101
+2027-01-01T06:38:32.4223581Z ### nanoda maint-primeSum
+2027-01-01T06:39:58.9810855Z Checked 78913 declarations with no errors
+2027-01-01T06:39:58.9813977Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-maint-primeSum.json"
+2027-01-01T06:39:58.9816309Z 	User time (seconds): 86.05
+2027-01-01T06:39:58.9823868Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:26.67
+2027-01-01T06:39:58.9825677Z 	Maximum resident set size (kbytes): 760532
+2027-01-01T06:39:58.9827660Z exit: 0
+2027-01-01T06:39:58.9853288Z ### nanoda mutt-primeSum
+2027-01-01T06:41:26.2189448Z thread 'thread_0' (14503) panicked at src/tc.rs:1006:71:
+2027-01-01T06:41:26.2193273Z assertion failed: self.def_eq(u, v)
+2027-01-01T06:41:26.2195332Z stack backtrace:
+2027-01-01T06:41:26.2197539Z    0: __rustc::rust_begin_unwind
+2027-01-01T06:41:26.2210793Z thread 'thread_0' (14503) panicked at src/tc.rs:1006:71:
+2027-01-01T06:41:26.2213264Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2027-01-01T06:41:26.2225485Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:27.22
+2027-01-01T06:41:26.2227707Z 	Maximum resident set size (kbytes): 760404
+2027-01-01T06:41:26.2229727Z exit: 101
+2027-01-01T06:41:26.2246458Z GATE primeSum maint: PASSED, checked 78913 = 78913 prefix records
+2027-01-01T06:41:26.2261487Z GATE primeSum muta: REJECTED at tc.rs:1006 def_eq (exit 101)
+2027-01-01T06:41:26.2275346Z GATE primeSum mutt: REJECTED at tc.rs:1006 def_eq (exit 101)
+2027-01-01T06:41:26.3604452Z =================== endpoint PrimeIndependent.primeCounting_time (primeCounting)
+2027-01-01T06:41:47.8581798Z MUTATE target proof is a bare constant: yes, name id 478965
+2027-01-01T06:41:47.8582708Z MUTATE auto skip: PrimeAlgorithm.PrimeCountMachine.primeCounting_TM_all_inputs (the target's proof is this constant)
+2027-01-01T06:41:47.8585638Z MUTATE auto donor: PrimeAlgorithm.PrimeCountMachine.primeCounting_TM (line 12516089)
+2027-01-01T06:41:47.8588543Z MUTATE PrimeIndependent.primeCounting_time: line 12516183, value 11957333 -> 11957248 (donor PrimeAlgorithm.PrimeCountMachine.primeCounting_TM); types 11957332 vs 11956969; donor line 12516089
+2027-01-01T06:41:47.8592013Z MUTATE written: muta-primeCounting.ndjson, lines changed: 1, lines differing on re-read: 1
+2027-01-01T06:41:47.9229241Z mutate auto exit: 0
+2027-01-01T06:42:38.7448456Z PREFIX declaration records named PrimeIndependent.primeCounting_time: [(12516183, 'thm')]
+2027-01-01T06:42:38.7451088Z TARGET_LINE=12516183
+2027-01-01T06:42:38.7453214Z PREFIX_DECLS=79580
+2027-01-01T06:42:38.7455097Z PREFIX const refs scanned before target: 180293 (must be > 0)
+2027-01-01T06:42:38.7459328Z PREFIX refs to target before its line: 0 (must be 0)
+2027-01-01T06:42:38.7459883Z PREFIX check: OK
+2027-01-01T06:42:38.7461936Z GATE primeCounting prefix: OK
+2027-01-01T06:42:41.8547652Z mutt/maint primeCounting: truncated to 12516183 of 12900276 lines; lines differing: 1 (hunks: 12516183c12516183 )
+2027-01-01T06:42:41.8548243Z GATE primeCounting diff: only line 12516183 differs
+2027-01-01T06:42:43.0788017Z FIELDS OK: only thm.value differs
+2027-01-01T06:42:43.0820481Z GATE primeCounting fields: OK
+2027-01-01T06:42:43.0848643Z ### nanoda muta-primeCounting
+2027-01-01T06:44:12.4068407Z thread 'thread_0' (14562) panicked at src/tc.rs:1006:71:
+2027-01-01T06:44:12.4070986Z assertion failed: self.def_eq(u, v)
+2027-01-01T06:44:12.4073676Z stack backtrace:
+2027-01-01T06:44:12.4076053Z    0: __rustc::rust_begin_unwind
+2027-01-01T06:44:12.4106123Z thread 'thread_0' (14562) panicked at src/tc.rs:1006:71:
+2027-01-01T06:44:12.4108340Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2027-01-01T06:44:12.4120383Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:29.31
+2027-01-01T06:44:12.4122410Z 	Maximum resident set size (kbytes): 784256
+2027-01-01T06:44:12.4124441Z exit: 101
+2027-01-01T06:44:12.4150648Z ### nanoda maint-primeCounting
+2027-01-01T06:45:40.4048177Z Checked 79580 declarations with no errors
+2027-01-01T06:45:40.4051533Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-maint-primeCounting.json"
+2027-01-01T06:45:40.4177795Z 	User time (seconds): 87.39
+2027-01-01T06:45:40.4178347Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:27.98
+2027-01-01T06:45:40.4182797Z 	Maximum resident set size (kbytes): 769552
+2027-01-01T06:45:40.4184827Z exit: 0
+2027-01-01T06:45:40.4186505Z ### nanoda mutt-primeCounting
+2027-01-01T06:47:13.6649488Z thread 'thread_0' (14600) panicked at src/tc.rs:1006:71:
+2027-01-01T06:47:13.6650460Z assertion failed: self.def_eq(u, v)
+2027-01-01T06:47:13.6653316Z stack backtrace:
+2027-01-01T06:47:13.6657924Z    0: __rustc::rust_begin_unwind
+2027-01-01T06:47:13.6675573Z thread 'thread_0' (14600) panicked at src/tc.rs:1006:71:
+2027-01-01T06:47:13.6677849Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2027-01-01T06:47:13.6690181Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33.24
+2027-01-01T06:47:13.6692047Z 	Maximum resident set size (kbytes): 769776
+2027-01-01T06:47:13.6694444Z exit: 101
+2027-01-01T06:47:13.6711814Z GATE primeCounting maint: PASSED, checked 79580 = 79580 prefix records
+2027-01-01T06:47:13.6726532Z GATE primeCounting muta: REJECTED at tc.rs:1006 def_eq (exit 101)
+2027-01-01T06:47:13.6741083Z GATE primeCounting mutt: REJECTED at tc.rs:1006 def_eq (exit 101)
+2027-01-01T06:47:13.8566032Z =================== endpoint PrimeIndependent.primeFinding_time (primeFinding)
+2027-01-01T06:47:35.4794539Z MUTATE target proof is a bare constant: no
+2027-01-01T06:47:35.4795355Z MUTATE auto donor: PrimeAlgorithm.PrimeFindingMachine.primeFinding_TM_all_inputs (line 12900193)
+2027-01-01T06:47:35.4796717Z MUTATE PrimeIndependent.primeFinding_time: line 12900276, value 12330458 -> 12330382 (donor PrimeAlgorithm.PrimeFindingMachine.primeFinding_TM_all_inputs); types 12330383 vs 12330220; donor line 12900193
+2027-01-01T06:47:35.4797651Z MUTATE written: muta-primeFinding.ndjson, lines changed: 1, lines differing on re-read: 1
+2027-01-01T06:47:35.5449740Z mutate auto exit: 0
+2027-01-01T06:48:24.3891714Z PREFIX declaration records named PrimeIndependent.primeFinding_time: [(12900276, 'thm')]
+2027-01-01T06:48:24.3892486Z TARGET_LINE=12900276
+2027-01-01T06:48:24.3892676Z PREFIX_DECLS=80915
+2027-01-01T06:48:24.3892908Z PREFIX const refs scanned before target: 184648 (must be > 0)
+2027-01-01T06:48:24.3893209Z PREFIX refs to target before its line: 0 (must be 0)
+2027-01-01T06:48:24.3893446Z PREFIX check: OK
+2027-01-01T06:48:24.3894549Z GATE primeFinding prefix: OK
+2027-01-01T06:48:27.5951809Z mutt/maint primeFinding: truncated to 12900276 of 12900276 lines; lines differing: 1 (hunks: 12900276c12900276 )
+2027-01-01T06:48:27.5952765Z GATE primeFinding diff: only line 12900276 differs
+2027-01-01T06:48:28.8567894Z FIELDS OK: only thm.value differs
+2027-01-01T06:48:28.8601978Z GATE primeFinding fields: OK
+2027-01-01T06:48:28.8632490Z ### nanoda muta-primeFinding
+2027-01-01T06:50:00.7058430Z thread 'thread_0' (14665) panicked at src/tc.rs:1006:71:
+2027-01-01T06:50:00.7058973Z assertion failed: self.def_eq(u, v)
+2027-01-01T06:50:00.7063536Z stack backtrace:
+2027-01-01T06:50:00.7065913Z    0: __rustc::rust_begin_unwind
+2027-01-01T06:50:00.7086360Z thread 'thread_0' (14665) panicked at src/tc.rs:1006:71:
+2027-01-01T06:50:00.7088083Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2027-01-01T06:50:00.7105691Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31.83
+2027-01-01T06:50:00.7106208Z 	Maximum resident set size (kbytes): 784204
+2027-01-01T06:50:00.7108462Z exit: 101
+2027-01-01T06:50:00.7130351Z ### nanoda maint-primeFinding
+2027-01-01T06:51:39.9258293Z Checked 80915 declarations with no errors
+2027-01-01T06:51:39.9259391Z 	Command being timed: "/home/runner/work/circuit-complexity-lab/circuit-complexity-lab/work/nanoda/target/release/nanoda_bin nanoda-maint-primeFinding.json"
+2027-01-01T06:51:39.9262273Z 	User time (seconds): 98.61
+2027-01-01T06:51:39.9270630Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:39.20
+2027-01-01T06:51:39.9272850Z 	Maximum resident set size (kbytes): 784344
+2027-01-01T06:51:39.9274760Z exit: 0
+2027-01-01T06:51:39.9299759Z ### nanoda mutt-primeFinding
+2027-01-01T06:53:13.6129123Z thread 'thread_0' (14699) panicked at src/tc.rs:1006:71:
+2027-01-01T06:53:13.6133940Z assertion failed: self.def_eq(u, v)
+2027-01-01T06:53:13.6134390Z stack backtrace:
+2027-01-01T06:53:13.6473919Z    0: __rustc::rust_begin_unwind
+2027-01-01T06:53:13.6476607Z thread 'thread_0' (14699) panicked at src/tc.rs:1006:71:
+2027-01-01T06:53:13.6478737Z    3: <nanoda_lib::util::ExportFile>::check_declar
+2027-01-01T06:53:13.6480628Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33.67
+2027-01-01T06:53:13.6481826Z 	Maximum resident set size (kbytes): 784276
+2027-01-01T06:53:13.6483948Z exit: 101
+2027-01-01T06:53:13.6486035Z GATE primeFinding maint: PASSED, checked 80915 = 80915 prefix records
+2027-01-01T06:53:13.6488044Z GATE primeFinding muta: REJECTED at tc.rs:1006 def_eq (exit 101)
+2027-01-01T06:53:13.6489604Z GATE primeFinding mutt: REJECTED at tc.rs:1006 def_eq (exit 101)
+2027-01-01T06:53:13.8065013Z EXPECTED: main 'Checked N declarations with no errors' exit 0; neg, mut, muta-*, mutt-* exit 101 at tc.rs:1006 def_eq; maint-* pass.
+2027-01-01T06:53:13.8067986Z GATE: ALL OK
+2027-01-01T06:53:14.1518363Z Post job cleanup.
+2027-01-01T06:53:14.5376022Z [command]/usr/bin/git version
+2027-01-01T06:53:14.5424205Z git version 2.56.1
+2027-01-01T06:53:14.5462101Z Temporarily overriding HOME='/home/runner/work/_temp/84107fad-4aae-45fd-876f-6d1db1cf0304' before making global git config changes
+2027-01-01T06:53:14.5465404Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T06:53:14.5466762Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/circuit-complexity-lab/circuit-complexity-lab/lab
+2027-01-01T06:53:14.5515804Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T06:53:14.5555797Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T06:53:14.6124805Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T06:53:14.6159587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T06:53:14.6468093Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T06:53:14.6499169Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T06:53:14.6964855Z Cleaning up orphan processes
+2027-01-01T06:53:14.7916902Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

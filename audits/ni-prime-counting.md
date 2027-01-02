@@ -2,7 +2,8 @@
 
 Status: **COMPLETE 2026-12-10: confirmed as formally stated** (Lean kernel `--fresh` + nanoda, controls
 rejected; pin check clean, Step 5). Coverage rerun 2026-12-31 (Step 6): export byte-identical, pins clean after build,
-headline controls rejected for primeSum/primeFinding; primeCounting control was void (donor = its proof), rerun pending.
+headline controls rejected for primeSum/primeFinding; primeCounting control was void (donor = its proof). Rerun 2027-01-01
+(Step 6b, run 53094556670): GATE: ALL OK — headline controls rejected for all three endpoints.
 
 ## Source
 - Repo: github.com/6teamFurina/prime-algorithm @ febd5a596af595db5d91495d110c92bcc827f66d
@@ -158,6 +159,29 @@ checkout, so its contents are covered only by the bootstrap script's own assembl
 - Verdict unchanged: confirmed as formally stated (two kernels, standard axioms, controls rejected for primeSum/primeFinding;
   primeCounting headline control pending the rerun). Not P vs NP.
 
+## Step 6b: coverage rerun with fixed mutate_export.py (run 53094556670, same workflow at a499b641, 2027-01-01 05:28–06:53 UTC; log results/ni-cov-53094556670.log). Run status: success, GATE: ALL OK.
+- Same pins as Step 6 (Ni febd5a59, nanoda 7aa17cf6, lean4export 26cd00e9…a717, no fallback). Build 9,743 jobs, 29 min;
+  Lake "has local changes" lines: 0 (build), 0 (`--fresh`). Pin report after build: every checkout at its Step 5 SHA,
+  empty status and diff; the three Mathlib file SHA-256s identical to Step 6's log (diffed).
+- Axioms for all three endpoints: [propext, Classical.choice, Quot.sound]; endpoint types are the MainResults Props (MainResults.lean sha256 cc0c773e… unchanged from Step 4).
+  Planted-false controls: plain leanchecker exit 0, `--fresh` exit 1. `leanchecker --fresh AuditNi` exit 0 (28 min 45 s, max RSS 10,723,024 KiB ≈ 10.2 GiB).
+- Export exit 0, sha256 e2e01958…7356: third identical export (Steps 4, 6, 6b; this log compares with Step 4's sha, Step 6's log shows the same). RECORD coverage OK; nanoda main
+  "Checked 80915 declarations with no errors"; neg rejected (exit 101); pairwise `mut` (swapped order, as in Step 6) rejected at tc.rs:1006 def_eq.
+- Headline controls (prefix check OK for each: one thm record, 0 earlier refs; GATE diff and field checks OK):
+  - primeSum_time: "bare constant: no"; donor PrimeIndependent.sumPrimes_eq (unchanged); muta/mutt rejected at tc.rs:1006; maint 78,913 = prefix.
+  - **primeCounting_time: "bare constant: yes"; auto skipped PrimeAlgorithm.PrimeCountMachine.primeCounting_TM_all_inputs (the constant its
+    proof is) and used donor PrimeAlgorithm.PrimeCountMachine.primeCounting_TM (line 12,516,089; type id 11956969 vs target 11957332);
+    muta and mutt REJECTED at tc.rs:1006 def_eq; maint passed, 79,580 = prefix records.** This closes Step 6's void control.
+    The donor is a thm record (auto mode only considers thm records, tools/mutate_export.py scan()), earlier in the file;
+    only the target's thm.value changed (field check) and maint on the same prefix passed, so the rejection comes from
+    checking the target's new value against its type. (def_eq failure = "not shown def-eq by nanoda", which is all the control needs.)
+  - primeFinding_time: "bare constant: no"; donor PrimeAlgorithm.PrimeFindingMachine.primeFinding_TM_all_inputs (unchanged); muta/mutt rejected; maint 80,915.
+- Workflow caveats (reviewer; none triggered here): the pairwise `mut` control is optional (GATE: ALL OK can print
+  without it — it ran and was rejected in this run); maint gate `MC = PD` would pass if both were empty (both were
+  78,913/79,580/80,915 here); AXIOMS lines are printed, not gated (nanoda's unpermitted_axiom_hard_error covers it).
+- Every expectation written in NEXT.md before the run was met. Verdict unchanged, caveats unchanged; the primeCounting
+  "pending" caveat of Step 6 is removed.
+
 ## What is checked vs trusted
 - Checked: the full proof closure of the three endpoints, by two independent kernels, with only
   the three standard axioms; the endpoint types are the MainResults Props.
@@ -174,7 +198,9 @@ checkout, so its contents are covered only by the bootstrap script's own assembl
 **Confirmed as formally stated**: Lean proves, under the trusted base above, that for some fixed finite-control multi-stack machine (Mathlib TM2,
 finite alphabets) and constant C, for every N the machine outputs Σ_{p≤N} p, π(N), and a prime in
 (N, 2·max(N,1)] respectively within ⌊C·2^(C·b/√log₂(b+2))⌋ steps, b = bit length of N, i.e.
-N^{o(1)} time (in input length b: 2^{Θ(b/√log b)}, superpolynomial). Caveats: existential C (no explicit constant, could be astronomically large);
+N^{o(1)} time (in input length b: 2^{Θ(b/√log b)}, superpolynomial). Coverage: nanoda checked all 80,915 exported
+declarations, and for each of the three endpoints rejected another theorem's proof substituted for its proof, both in the full
+export and in the export truncated at that endpoint, whose unmutated version passes (Step 6b). Caveats: existential C (no explicit constant, could be astronomically large);
 trust in Mathlib's TM2 time model as a faithful step count; one shared Lean build for both kernels; item (d) (cached
 Mathlib oleans match source).
 This is a number-theory / algorithms result; it has no bearing on P vs NP.
